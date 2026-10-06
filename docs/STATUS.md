@@ -113,6 +113,15 @@
 
 **仍未做**：机器狗遥控真机联调（协议对齐 `ToyDogUnified` 固件文档，未见真机）；iOS 出包需 Mac；上架三件套（图标/启动图美术稿、法务文本定稿、生成式 AI 备案）。
 
+### 4.5 2026-10-06 第七批（GitHub 私有仓库备份 · 首次入库）
+
+| 项 | 动作 | 证据 |
+| --- | --- | --- |
+| 建仓 | `gh` CLI 已用 keyring 登录 izzyHuCN（token scope 含 repo），**不需要浏览器、也不需要过 2FA** 即可建库与推送 | 私有库 `izzyHuCN/AITOY`，默认分支 `main` |
+| 入库 | 4,177 文件 / 266 MB：根文档与 CSV、`docs`、`tools`、`doll-voice`（语音源 + 29 张审计 CSV）、`doll-product`、`筛选工程_交接`、`deploy`、`xiaozhi-server`（不含数据卷/种子 SQL）、App 文档与机器狗工程、`_dist` 交付 APK、`BGM素材`、`christmas-assets`、`_tmp` 草稿、`_archive`（含 bundle 与 patch 两个快照） | 首次提交 `d546cfa`；`git ls-remote origin HEAD` 与本地 HEAD 逐字一致 |
+| 不入库 | vendor（`esp-idf-5.5` / `esp-spot` / `app/flutter_app`，各自上游或独立仓库）、构建产物、以及全部密钥：`.env`、`deploy\keys\`、`*.jks`/`key.properties`、`seed_agents*.sql`、`.config.yaml*`（含 `.bak-*`/`.local-mode`/`.api-mode` 变体）、`xiaozhi-server\mysql\|redis\|uploadfile`、`deploy\out\`、`_backup_before_volc.sql.gz` | `.gitignore`（1.0 KB）+ `.gitattributes`（`* -text`，禁止 EOL 转换 → 保住 `.ps1` 的 BOM+LF 与 `.bat` 的 GBK+CRLF 原字节） |
+| 脱敏 | 交接文档 §3.1 密钥表（9 行，火山/DeepSeek/百炼/智控台/MySQL/Redis/GLM/SSH）与 4 份历史文档里的 API Key 改成指针 | 全仓复扫 `sk-*`/`AKLT*` 命中 0；明文集中到 `C:\Users\26922\.aitoy-secrets\项目密钥清单.md` |
+| 残余（已知） | ① MySQL/Redis 口令是 31 个脚本与文档里的本地约定值（`deploy\.env` 为真源），未逐个改写 —— 改一处会破坏一排工具 ② 机器狗工程里场地 WiFi/OTA/Telnet 口令按原样入库（运行期配置，改源码会影响构建） | 需要收敛时单开一批，不在本次范围内 |
 ## 5. 已知文档滞后（批次 1 用脚本统一治理）
 
 | 文档 | 写的 | 实际 |
@@ -136,6 +145,7 @@
 | 3 | 减重：`app\flutter_app\build` 3.1 GB、esp-spot 4 个 build 615 MB、`.mimosa`、`_tmp\sieve\temp`；`_tmp\flutter_setup` 2 GB **只搬不删** | ✅ 完成：删构建产物 3,697.6 MB + 搬走 2,407.1 MB（隔离区 `C:\AITOY-quarantine-20261006`）→ 工作区 8,780.4 → 2,675.6 MB；验收 = 22 个关键路径在位 + esp-spot git 干净 + 两个 checker exit 0（见 §4.3） |
 | App | App 线收口：未提交改动入库 + 文档同步 + 推私有库（`48209df` / `1e54832`，`flutter test` 151/151） | ✅ 完成 2026-10-06（见 §4.4） |
 | 4 | 上云（Phase 0~5） | 等正式板到货 |
+| GitHub | GitHub 私有仓库备份（私有库 izzyHuCN/AITOY，首次入库 d546cfa，4,177 文件 / 266 MB） | ✅ 完成 2026-10-06（见 §4.5） |
 
 ## 7. 铁律（碰了就是事故）
 
@@ -150,4 +160,5 @@
 9. **改动产线固件源码前先想"会不会动 app 分区的 md5"**：`_tmp\_final_verify.py` 用 md5 证明四个灵敏度变体零影响、`_tmp\_baseline_manifest.json` 是编辑前基线；`esp_spot_touch_filter.cc` 的日志格式、`config.h` 的物理行布局都被**故意**保持逐字节稳定，改它们必须先重建 + 重新基线，否则证明链断。
 
 10. **`build` 产物和 `.mimosa` 不进工作区**：构建产物随用随删（删前确认交付件已落地，见 §7.7）；`.mimosa` 是 mimosa 插件的改动基线，会自动重建，别提交。批次 3 搬走的 2.41 GB 在 `C:\AITOY-quarantine-20261006`，确认无用后可整体删。
-11. **三个 git 仓库各有本地改动，别对着工作区乱清**：`esp-spot` 的产品化改动已入分支 `aitoy/doll-productization`（`b4afabb`，**未推**——`origin` 是上游 Gitee `esp-friends/esp-spot`，绝不能推；快照在 `_archive\esp-spot_doll-productization-20261006.bundle`）；`app\flutter_app` 已入库并推自有私有库（`1e54832`，2026-10-06）；`esp-idf-5.5` 的 FreeRTOS `xTaskCreateRestrictedPinnedToCore` 等本机改动物**只在工作区**，快照 `_archive\esp-idf-5.5-local-patch-20261006.patch`（4,076 B，reverse-apply 校验通过）。
+11. **四个 git 仓库各有本地改动，别对着工作区乱清**：`esp-spot` 的产品化改动已入分支 `aitoy/doll-productization`（`b4afabb`，**未推**——`origin` 是上游 Gitee `esp-friends/esp-spot`，绝不能推；快照在 `_archive\esp-spot_doll-productization-20261006.bundle`）；`app\flutter_app` 已入库并推自有私有库（`1e54832`，2026-10-06）；`esp-idf-5.5` 的 FreeRTOS `xTaskCreateRestrictedPinnedToCore` 等本机改动物**只在工作区**，快照 `_archive\esp-idf-5.5-local-patch-20261006.patch`（4,076 B，reverse-apply 校验通过）。
+12. **密钥只住在 `C:\Users\26922\.aitoy-secrets\`**（ACL 仅当前用户）：`项目密钥清单.md`（火山单 Key / DeepSeek / 百炼 / 智控台 secret / MySQL·Redis / SSH 说明）、`android-keystore-password.txt`、`C:\Users\26922\.aitoy-secrets\_archive\seed_agents.backup-20260926.sql`。仓库里所有密钥位置只留指针，**不要把该目录内容提交回仓库**；根目录本身也是 git 仓库（origin = github.com/izzyHuCN/AITOY，私有），所以别在根目录跑 `git checkout .` / `git clean -fd`。
