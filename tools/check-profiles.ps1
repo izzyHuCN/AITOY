@@ -34,7 +34,7 @@
 #    6) 生成过的 sdkconfig.console-<tag>（在的话）里四个 CONFIG_ESP_SPOT_PAD_IOxx_FUNC
 #       与真源一致、没有把老的 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 打开，
 #       音乐点与 bgm 列一致（off 必须是 =0；on/hold 必须是一个正数通道；hold 还要有
-#       CONFIG_ESP_SPOT_BGM_HOLD_MS=2000），
+#       CONFIG_ESP_SPOT_BGM_HOLD_MS=1000），
 #       触摸过滤与 filter 列一致（on = CONFIG_ESP_SPOT_TOUCH_FILTER=y +
 #       CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3 都在；off = 开关那行不许出现）、
 #       灯环与 led 列一致（非空 = CONFIG_ESP_SPOT_LED_GPIO/_COUNT 写着那对数；
@@ -43,7 +43,7 @@
 #       缺省 = 不查）
 #    7) 已编出来的 build-<tag>\xiaozhi.bin（在的话）里 grep 得到真实映射串、
 #       该档位的阈值串、sens level，以及音乐点的开机串（bgm=IO<n> / bgm=none ...；
-#       bgm=hold 另加 ", bgm=hold2s" —— 非 hold 的档不许有它）；
+#       bgm=hold 另加 ", bgm=hold1s" —— 非 hold 的档不许有它）；
 #       filter=on 还要有整行 "touch filter: on (blank 300ms, debounce 3, cooldown
 #       500ms, burst 250ms, playing-guard)"（并单独查一次 ", playing-guard"—— 第 4 层
 #       播放期屏蔽的证据，防它被静默摘掉），filter=off 反过来不许有这半行
@@ -125,7 +125,7 @@ foreach ($ln in [System.IO.File]::ReadAllLines($profPath)) {
     $tag = $f[0].Trim()
     if ($tag -notmatch '^[A-Za-z0-9_]+$') { Bad ("产品档 tag「$tag」不合法：只许 A-Za-z0-9_（要进文件名与 sdkconfig 名）"); continue }
     # 第 10 列 bgm（可省，缺省 on）：on = 音乐点（第 5 个 pad）照旧（点一下就放）；
-    # off = 关掉它；hold = 音乐点长按 2 秒才放（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000）。
+    # off = 关掉它；hold = 音乐点长按 1 秒才放（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）。
     $bgm = "on"
     if ($f.Count -ge 10 -and $f[9].Trim() -ne "") { $bgm = $f[9].Trim() }
     # 第 11 列 filter（可省，缺省 off）：on = 编四层触摸过滤；off = 一行过滤代码都不编。
@@ -171,7 +171,7 @@ foreach ($r in $rows) {
     $allDefault = ($r.Io3.Num -eq 0 -and $r.Io9.Num -eq 0 -and $r.Io13.Num -eq 0 -and $r.Io14.Num -eq 0)
     if ($allDefault) { Bad ("产品档 $($r.Tag)：四个引脚全是 default = 今天的生产映射，那不是产品档（开机日志也不会走 (profile) 那条）—— 至少一个引脚要显式指定") }
     if ($r.Lang -notin @("zh", "en", "es")) { Bad ("产品档 $($r.Tag)：语言「$($r.Lang)」不在 zh/en/es 里") }
-    if ($r.Bgm -notin @("on", "off", "hold")) { Bad ("产品档 $($r.Tag)：第 10 列 bgm「$($r.Bgm)」不合法 —— 只能是 on（缺省，音乐点照旧）/ off（关掉音乐点）/ hold（长按 2 秒才放）") }
+    if ($r.Bgm -notin @("on", "off", "hold")) { Bad ("产品档 $($r.Tag)：第 10 列 bgm「$($r.Bgm)」不合法 —— 只能是 on（缺省，音乐点照旧）/ off（关掉音乐点）/ hold（长按 1 秒才放）") }
     if ($r.Filter -notin @("on", "off")) { Bad ("产品档 $($r.Tag)：第 11 列 filter「$($r.Filter)」不合法 —— 只能是 on（编四层触摸过滤）/ off（缺省，一行过滤代码都不编）") }
     # 第 12 列 led（可省，缺省 = 11x1 板载单颗）：<GPIO>x<颗数>，如 45x12。
     if ($r.Led -ne "") {
@@ -374,13 +374,13 @@ foreach ($r in $rows) {
                 $pinOk = $false
             }
         }
-        # 第 10 列 bgm=hold：sdkconfig 里必须有 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000（音乐点
-        # 长按 2 秒才放）；on/off 反过来 —— 不许有非 0 的值（长按代码一行都不编）。
+        # 第 10 列 bgm=hold：sdkconfig 里必须有 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（音乐点
+        # 长按 1 秒才放）；on/off 反过来 —— 不许有非 0 的值（长按代码一行都不编）。
         if ($r.Bgm -eq "hold") {
-            if ($txt -match "(?m)^CONFIG_ESP_SPOT_BGM_HOLD_MS=2000\s*$") {
-                Ok ("产品档 $($r.Tag)：sdkconfig.console-$($r.Tag) 里音乐点是长按档（CONFIG_ESP_SPOT_BGM_HOLD_MS=2000）")
+            if ($txt -match "(?m)^CONFIG_ESP_SPOT_BGM_HOLD_MS=1000\s*$") {
+                Ok ("产品档 $($r.Tag)：sdkconfig.console-$($r.Tag) 里音乐点是长按档（CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）")
             } else {
-                Bad ("产品档 $($r.Tag)：第 10 列 bgm=hold，但 sdkconfig.console-$($r.Tag) 里没有 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000（长按没打开）")
+                Bad ("产品档 $($r.Tag)：第 10 列 bgm=hold，但 sdkconfig.console-$($r.Tag) 里没有 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（长按没打开）")
                 $pinOk = $false
             }
         } else {
@@ -457,9 +457,9 @@ foreach ($r in $rows) {
             #           on  = 必须是 bgm=IO<正整数>（通道号就是 IO 号）。
             if ($r.Bgm -eq "off") { $okBgm = $btxt.Contains("bgm=none (BGM pad disabled by config)") }
             else { $okBgm = ($btxt -match " bgm=IO[0-9]") }
-            # 第 10 列 bgm=hold：bin 里要有开机日志后缀 ", bgm=hold2s"（长按档的证据）；
+            # 第 10 列 bgm=hold：bin 里要有开机日志后缀 ", bgm=hold1s"（长按档的证据）；
             # 非 hold 反过来 —— 不许有这半行（一行长按代码都没编，老档 bin 才逐字节不变）。
-            if ($r.Bgm -eq "hold") { $okHold = $btxt.Contains(", bgm=hold2s") }
+            if ($r.Bgm -eq "hold") { $okHold = $btxt.Contains(", bgm=hold1s") }
             else { $okHold = -not $btxt.Contains(", bgm=hold") }
             # 第 11 列 filter：on = 整行 "touch filter: on (blank 300ms, debounce 3,
             #   cooldown 500ms, burst 250ms, playing-guard)" 必须在（与 config.h 的

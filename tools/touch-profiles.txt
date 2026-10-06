@@ -39,8 +39,8 @@
 #                         第 5 个 pad 连通道都不注册 —— 不自触发、不放 bgm，也就不会
 #                         AbortSpeaking/StopListening 打断正在播的触摸语音。
 #                         开机日志打 "bgm=none (BGM pad disabled by config)"。
-#                  hold = 音乐点照开（通道同 on），但**长按 2 秒才放**（短按什么都不做）：
-#                         生成器额外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000（Kconfig：
+#                  hold = 音乐点照开（通道同 on），但**长按 1 秒才放**（短按什么都不做）：
+#                         生成器额外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（Kconfig：
 #                         ESP_SPOT_BGM_HOLD_MS，0 = 点一下就放 = on 的行为）。
 #                         **hold 必须同时 filter=on**（config.h 有 #error 守卫）：IO7
 #                         浮空时"空闲 15 秒关功放"的电源瞬变会把它顶起来、连续 active
@@ -54,7 +54,7 @@
 #                         长按档把"放歌 + 接管"只挂在 BUTTON_LONG_PRESS_START 上：耦合
 #                         尖刺是毫秒级，iot_button 要求通道连续 active 满 2000ms
 #                         （400 个 5ms tick）才发这个事件 —— 结构上到不了，不会再误触。
-#                         开机日志在 "(threshold ...)" 后面多 ", bgm=hold2s"（生成器自检 9
+#                         开机日志在 "(threshold ...)" 后面多 ", bgm=hold1s"（生成器自检 9
 #                         与 tools\check-profiles.ps1 都按它判）。
 #                  不写第 10 列的老行 = on，行为与加这一列之前**逐字节一样**。
 #                  什么时候用 off：IO7 还没接线 / 线松了（浮空通道读噪声会自触发），
@@ -81,7 +81,7 @@
 #                  数据脚与颗数，写 <GPIO>x<颗数>（如 45x12 = IO45 上挂 12 颗的环）。
 #                  生成器写 CONFIG_ESP_SPOT_LED_GPIO / CONFIG_ESP_SPOT_LED_COUNT；
 #                  缺省 = 11x1（板载单颗状态灯，行为与加这一列之前**逐字节一样**）。
-#                  开机日志在 "(threshold ...)"（hold 档再加 ", bgm=hold2s"）后面多
+#                  开机日志在 "(threshold ...)"（hold 档再加 ", bgm=hold1s"）后面多
 #                  ", led=IO45 x12"（生成器自检 10 与 tools\check-profiles.ps1 都按它判；
 #                  缺省档 = 空串，那一行一个字都不差）。灯光效果用固件现成的状态机
 #                  （待机渐暗 / 唤醒红 / 说话绿 / 联网闪 —— CircularStrip::OnStateChanged），
@@ -124,7 +124,7 @@
 #  2026-10-02 深夜（二）：备用方案扶正 —— 用户报"BGM 会打断触摸词与云端对话"。机理：
 #  第 4 层 playing-guard 只覆盖本地 clip（doll_voice::IsLocalAudioPlaying()），**云端 TTS
 #  期间不生效**；音乐点被播放声耦合触发后 AbortSpeaking/StopListening 就把对话掐了。
-#  所以 cookie_r25 本行第 10 列 on -> hold（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000）：
+#  所以 cookie_r25 本行第 10 列 on -> hold（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）：
 #  短按什么都不做、长按 2 秒照旧放歌+接管。其余四档（santa / bear_teddy / elf /
 #  cookie_r25_bgm）一个字段都没动 = 掩码后逐字节相同（_tmp\_bin_identity_check.py）。
 #  2026-10-03：santa 板（d0:cf:13:31:64:48）两处改 —— IO3 由 nose 改 belly、

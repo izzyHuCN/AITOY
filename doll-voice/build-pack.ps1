@@ -18,7 +18,11 @@ param(
     [Parameter(Mandatory=$true)][ValidateSet("zh", "en", "es")][string]$Lang,
     [string]$FirmwareProject = "C:\AITOY\esp-spot\example\xiaozhi_wakeword_up",
     [string]$OutDir = "C:\AITOY\doll-voice\packs",
-    [int]$Threshold = 30,
+    # 2026-10-06 用户定：0.30 太钝（唤醒难触发），改 0.22。
+    #   文档刻度：原型机 20 偏灵敏（环境声误触发）、旧统一值 30 偏钝；22 取中间。
+    #   改这里 = 改所有新包的 index.json threshold（固件的 CONFIG_CUSTOM_WAKE_WORD_THRESHOLD
+    #   只在没有资源包时生效）。改完必须重打包并跑 verify-pack-contents.py。
+    [int]$Threshold = 22,
     [string]$PythonExe = "",
     [switch]$KeepSdkconfig
 )

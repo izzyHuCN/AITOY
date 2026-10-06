@@ -32,6 +32,9 @@ services:
       - ./models/vosk-model-small-es-0.42:/opt/xiaozhi-esp32-server/models/vosk-model-small-es-0.42
       - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
       - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      # 绑定码提示音/告别语在 TTS 就绪前会 conn.tts.xxx -> AttributeError，
+      # 这条会话静默失败（2026-10-06 实测 50 分钟 3 次）。挂一份带空值保护的副本。
+      - ./patches/receiveAudioHandle.py:/opt/xiaozhi-esp32-server/core/handle/receiveAudioHandle.py:ro
       # 让"对话的声音"与"触摸的本地语音包"完全一致：
       #   火山腿（现役）—— PCM 流式回声（复刻 ffmpeg aecho）+ 火山原生 pitch，见 aitoy_tts_fx.py
       #   EdgeTTS 腿（回滚）—— 同一条 ffmpeg 后期链（aecho + rubberband + loudnorm -18 LUFS）

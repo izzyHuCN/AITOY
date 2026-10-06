@@ -97,7 +97,7 @@ def main():
 
             has_off = "bgm=none (BGM pad disabled by config)" in text
             m = re.search(r"bgm=IO(\d+)", text)
-            has_hold = ", bgm=hold2s" in text
+            has_hold = ", bgm=hold1s" in text
             if bgm == "off":
                 if not has_off:
                     bad.append("bgm=off 但 bin 里没有 bgm=none 那行")

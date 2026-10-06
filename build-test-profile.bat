@@ -311,8 +311,8 @@ REM  第 10 列说明 / tools\check-profiles.ps1 的 hold 检查（都按 2000 判）。
 set "BGM_HOLD_MS="
 set "BGM_HOLD_TAG="
 if /i "!P_BGM!"=="hold" (
-    set "BGM_HOLD_MS=2000"
-    set "BGM_HOLD_TAG=, bgm=hold2s"
+    set "BGM_HOLD_MS=1000"
+    set "BGM_HOLD_TAG=, bgm=hold1s"
     if "!BGM_EFF!"=="0" echo    [提示] 档位 sdkconfig 里音乐点本来就是 0 —— 这一档 bgm=hold 也等于关（长按也不会有东西放）。
 )
 

@@ -1,0 +1,2 @@
+﻿时间,目标,变体,Agent,ASR,回复原文,首字ms,TTS字节,云端音色,期望音色,音色一致,语言判定,后期处理,云端滤镜,归属依据,第几次通过,结果,备注
+16:50:42,local,bear_r33/en,ag_bear_r33_en,,,,,en_male_michael_uranus_bigtts,en_male_michael_uranus_bigtts,是,不符,已应用,pitch=0.96,本槽人设签名命中(首行355字),-,FAIL,无音频/会话失败；回复语言不符；回复为空；TTS字节=无

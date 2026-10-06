@@ -25,6 +25,9 @@ services:
       # 语音合成同理：新版控制台的授权挂在单 Key 上，旧版头会 401
       # （load grant: requested grant not found in SaaS storage）
       - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      # 绑定码提示音/告别语在 TTS 就绪前会 conn.tts.xxx -> AttributeError，
+      # 这条会话静默失败（2026-10-06 实测 50 分钟 3 次）。挂一份带空值保护的副本。
+      - ./patches/receiveAudioHandle.py:/opt/xiaozhi-esp32-server/core/handle/receiveAudioHandle.py:ro
       # 本地离线识别模型（FunASR/SenseVoice）的挂载已移除：
       # 本部署用云端识别（豆包 Seed ASR），不需要本地模型文件；
       # 保留这行会在缺少 model.pt 时把目录当成文件挂进去，导致容器起不来。
