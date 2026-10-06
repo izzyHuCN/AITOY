@@ -158,6 +158,7 @@ if not "%ESPCODE%"=="0" (
 del "%TMPOUT%" >nul 2>nul
 echo.
 echo [OK] 资源包已写入 %ROLE% / %LANG%
+echo [OK] PACK_FLASHED %ROLE%/%LANG%
 call :align
 echo      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
 exit /b 0

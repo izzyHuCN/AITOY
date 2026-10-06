@@ -39,6 +39,11 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+# 子进程（build-console.bat / flash-assets.bat / idf.py）输出是 GBK。后台作业没有控制台时
+# [Console]::OutputEncoding 不是 936，中文会被解成乱码 —— 2026-10-06 实测：桩件里同一句
+# "[OK] 资源包已写入" 变成 "��Դ����д��"，把判成功的中文正则直接打成假失败。
+# 判定已改成认 ASCII 哨兵（PACK_FLASHED），这里再把编码显式指一下，让进度也是人话。
+try { [Console]::OutputEncoding = [Text.Encoding]::GetEncoding(936) } catch { }
 $Root = "C:\AITOY"
 $XZ = "$Root\esp-spot\example\xiaozhi_wakeword_up"
 $state = "$Root\.flashed-firmware.txt"
@@ -71,8 +76,12 @@ function Format-RoleLines([string[]]$roles) {
 #  通用 build-console（四触点 = 生产映射）—— 产品角色（骷髅/扫把/卫兵熊/腊肠犬…）走第 1 项就
 #  拿不到"肚子/头/手/脚"那套映射。现在：中文线路 + 该角色有产品档行 = 编/烧
 #  build-test-profile.bat <产品tag> 的那份固件（四触点按产品档走），判定见第 [1/4] 步。
-#  英文/西语包仍走通用 build-console-en：esp-sr 一个固件只认一种唤醒语言，产品档固件是
-#  中文唤醒的（要英文唤醒的产品档固件得另建一套 sdkconfig，尚未做）。
+#  英文/西语包以前只能走通用 build-console-en（esp-sr 一个固件只认一种唤醒语言，而产品档
+#  固件当时只有中文唤醒的）—— 于是四触点退回生产映射，体验卡说的与听到的不一样
+#  （用户 2026-10-06 报的就是这个）。
+#  2026-10-06 起：build-test-profile.bat 多了第 4 个参数 = 语言（zh|en|es），
+#  en/es 出 sdkconfig.console-en-<tag> + build-en-<tag>（只把 4 个 SR 语言键换成 EN
+#  multinet，四触点/阈值/摇晃/音量/音乐点/过滤/灯/深睡一字不动）
 $script:ProdRows = @()
 function Initialize-ProductProfiles {
     $p = Join-Path $Root "tools\touch-profiles.txt"
@@ -221,16 +230,19 @@ Initialize-ProductProfiles
 $prof = Get-ProductProfile $Role
 $profStatePath = "$Root\.flashed-profile.txt"
 $profHave = if (Test-Path $profStatePath) { (Get-Content $profStatePath -Raw).Trim() } else { "" }
-$profWanted = ($null -ne $prof) -and ($needBase -eq "console-cn")
+# 2026-10-06：产品档固件现在也有英文唤醒版（build-en-<tag>），所以判定不再限定 cn。
+$profWanted = ($null -ne $prof) -and ($needBase -like "console-*")
+$profEn = $profWanted -and ($Lang -ne "zh")
+$profBuildDir = if ($null -eq $prof) { "" } elseif ($profEn) { "build-en-" + $prof.Tag } else { "build-" + $prof.Tag }
 $need = $needBase
-if ($profWanted) { $need = "profile-" + $prof.Tag }
+if ($profWanted) { $need = $(if ($profEn) { "profile-en-" } else { "profile-" }) + $prof.Tag }
 if ($null -ne $prof) {
     if ($profWanted) {
-        Say ("  产品档：{0}（四触点 IO3={1} / IO9={2} / IO13={3} / IO14={4}，档位 {5}）-> 中文线走产品档固件" -f `
-             $prof.Tag, $prof.Pads[0], $prof.Pads[1], $prof.Pads[2], $prof.Pads[3], $prof.Level)
+        Say ("  产品档：{0}（四触点 IO3={1} / IO9={2} / IO13={3} / IO14={4}，档位 {5}）-> 走产品档固件 {6}" -f `
+             $prof.Tag, $prof.Pads[0], $prof.Pads[1], $prof.Pads[2], $prof.Pads[3], $prof.Level, $need)
     } else {
-        Say ("  产品档：{0} 有登记，但英文/西语包只能走通用固件（esp-sr 一个固件只认一种唤醒语言）" -f $prof.Tag)
-        Say "          -> 四触点 = 生产映射；要按产品档验四触点请用中文套（zh）"
+        Say ("  产品档：{0} 有登记，但本线路没有产品档固件（只有自建 console 线才有）" -f $prof.Tag)
+        Say "          -> 四触点 = 生产映射"
     }
 } elseif ($needBase -eq "console-cn") {
     Say "  产品档：该角色没有登记（四触点 = 生产映射：IO3=鼻子 / IO9=帽子 / IO13=肚子 / IO14=脖子）"
@@ -238,7 +250,7 @@ if ($null -ne $prof) {
 $slot = @(@(Get-DollSlots) | Where-Object { $_.Role -ceq $Role -and $_.Lang -ieq $Lang })[0]
 
 # 抓一次开机日志（会复位板子）——固件判定的唯一依据，见下面的 [1/4]
-function Get-PrepBootLog([string]$tag) {
+function Get-PrepBootLog([string]$tag, [int]$Duration = 25) {
     $free = "$Root\tools\free-serial-port.ps1"
     if (Test-Path -LiteralPath $free) {
         & powershell -NoProfile -ExecutionPolicy Bypass -File $free -Port $Port 2>&1 | Out-Null
@@ -246,7 +258,7 @@ function Get-PrepBootLog([string]$tag) {
     $p = Join-Path $Root ("_serial-prep-{0}-{1}.log" -f $tag, (Get-Date -Format "yyyyMMdd-HHmmss"))
     $sm = "$Root\tools\serial-monitor.ps1"
     if (Test-Path -LiteralPath $sm) {
-        & powershell -NoProfile -ExecutionPolicy Bypass -File $sm -Port $Port -Duration 25 -Reset -Out $p 2>&1 | Out-Null
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $sm -Port $Port -Duration $Duration -Reset -Out $p 2>&1 | Out-Null
     }
     return $p
 }
@@ -366,9 +378,11 @@ if ($needReflash) {
         }
     }
     if ($need -like "profile-*") {
-        # 产品档固件：build-test-profile.bat <tag> flash —— 它自己读 touch-profiles.txt
-        # 生成 sdkconfig.console-<tag> 再编 + 烧（自检 11 条，缺一条非零退出）。
-        Invoke-Fw ("`"{0}\build-test-profile.bat`" {1} flash {2}" -f $Root, $prof.Tag, $Port)
+        # 产品档固件：build-test-profile.bat <tag> flash [COMx] [zh|en] —— 它自己读
+        # touch-profiles.txt 生成 sdkconfig.console[-en]-<tag> 再编 + 烧（自检 11 条，
+        # 缺一条非零退出）。en/es 只把 4 个 SR 语言键换成 EN multinet，映射一字不动。
+        $fwLangArg = if ($profEn) { " en" } else { "" }
+        Invoke-Fw ("`"{0}\build-test-profile.bat`" {1} flash {2}{3}" -f $Root, $prof.Tag, $Port, $fwLangArg)
     } else {
         switch ($need) {
             "console-cn"  { Invoke-Fw "`"$Root\build-console.bat`" cn flash $Port" }
@@ -383,7 +397,7 @@ if ($needReflash) {
         # 状态文件只在"实测确认"之后才写：刷完再抓一次日志，确认线路与唤醒语言都对得上。
         # （避免再出现"文件说 en、板子实际 cn"这种假记录）
         Say "      [提示] 固件刷完，再抓一次日志实测确认（约 25 秒）…"
-        $probe2 = Get-PrepBootLog "verify"
+        $probe2 = Get-PrepBootLog "verify" -Duration 45
         $facts2 = Get-DollBootFacts -Path $probe2
         $confLang = ""
         $confLine = ""
@@ -426,7 +440,7 @@ $binMap = @{
     "console-cn"  = "build-console\xiaozhi.bin";    "console-en"  = "build-console-en\xiaozhi.bin"
     "official-cn" = "build\xiaozhi.bin";             "official-en" = "build-en\xiaozhi.bin"
 }
-$fwBin = if ($need -like "profile-*") { Join-Path $XZ ("build-{0}\xiaozhi.bin" -f $prof.Tag) } else { Join-Path $XZ $binMap[$need] }
+$fwBin = if ($need -like "profile-*") { Join-Path $XZ ("{0}\xiaozhi.bin" -f $profBuildDir) } else { Join-Path $XZ $binMap[$need] }
 if (Test-Path $fwBin) {
     $bytes = [System.IO.File]::ReadAllBytes($fwBin)
     $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
@@ -455,7 +469,7 @@ if (-not $SkipPack) {
     $pkCode = $LASTEXITCODE
     $pkLines = @($pkOut | ForEach-Object { "$_" })
     foreach ($l in ($pkLines | Select-Object -Last 12)) { Say ("      | " + $l) }
-    $pkOk = ($pkCode -eq 0) -and (($pkLines -join "`n") -match "\[OK\]\s*资源包已写入")
+    $pkOk = ($pkCode -eq 0) -and (($pkLines -join "`n") -match "\[OK\]\s*(资源包已写入|PACK_FLASHED)")
     if ($pkOk) { Say "      [OK] 资源包已烧（含唤醒词与本套 16 段触摸语音）" }
     else { [void]$failed.Add("资源包烧录"); Say ("      [失败] 资源包烧录没成功（exit {0}）" -f $pkCode) }
 } else {

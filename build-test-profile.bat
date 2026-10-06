@@ -94,6 +94,22 @@ set XZ=%HERE%\esp-spot\example\xiaozhi_wakeword_up
 set PROFILES=%HERE%\tools\touch-profiles.txt
 set LEVELS=%HERE%\tools\touch-levels.txt
 set PTAG=%~1
+REM  第 4 个参数 = 语言（zh 缺省 / en / es）。为什么要有它：esp-sr 一个固件只认一种唤醒
+REM  语言，而**产品档映射**是语言无关的。以前只有中文唤醒的产品档固件，英文包只能配
+REM  通用固件 -> 四触点退回生产映射（用户 2026-10-06 报"四个触摸点语音和体验卡不一样"）。
+REM  en/es 会把档位 sdkconfig 里 4 个 SR 语言键换成 EN multinet，其余一字不动：
+REM      zh -> sdkconfig.console-<tag>    + build-<tag>
+REM      en -> sdkconfig.console-en-<tag> + build-en-<tag>
+set "PLANG=%~4"
+if not defined PLANG set "PLANG=zh"
+if /i "!PLANG!"=="es" set "PLANG=en"
+if /i "!PLANG!"=="zh" goto :lang_ok
+if /i "!PLANG!"=="en" goto :lang_ok
+echo.
+echo [ERROR] 语言参数只能是 zh / en / es（省略 = zh）：%4
+echo         例：build-test-profile.bat bear_r33 flash COM8 en
+exit /b 6
+:lang_ok
 
 if not defined PTAG goto :usage
 if not exist "%PROFILES%" (
@@ -335,7 +351,7 @@ REM  变成可对账的东西，而不是靠对账脚本自己再实现一遍解析。
 if defined AITOY_PROFILE_PROBE goto :probe_done
 
 echo.
-echo === 产品档 !P_TAG!：角色 !P_ROLE! / 语言 !P_LANG! / 档位 !L_TAG!（阈值 !L_THRESH!，sens level !L_SENS!）===
+echo === 产品档 !P_TAG!：角色 !P_ROLE! / 表里语言 !P_LANG! / 本次固件语言 !PLANG!（!LANGTAG!） / 档位 !L_TAG!（阈值 !L_THRESH!，sens level !L_SENS!）===
 echo === 触摸映射：IO3=!NAME3!(!CNT3!) IO9=!NAME9!(!CNT9!) IO13=!NAME13!(!CNT13!) IO14=!NAME14!(!CNT14!) ===
 echo === 音乐点（第 5 个 pad）：本档 bgm=!P_BGM! -^>!BGM_TAG!!BGM_HOLD_TAG! ===
 REM  ^^ 这里（以及下面两处）的 ^> 是必须的：cmd 会把裸 > 当重定向，echo 里写 "-> sdkconfig ..."
@@ -357,8 +373,15 @@ REM       CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3（filter=off 时两行都不写 =
 REM       Kconfig 默认，一行过滤代码都不编 —— 老档 bin 逐字节一样）
 REM  idf.py 第一次编的时候会把这份文件按 Kconfig 顺序重排（符号一个不少），
 REM  所以下面自检 1 是去 build\config\sdkconfig.h 里验，不是验这份文本。
-set "SDKDST=%XZ%\sdkconfig.console-%PTAG%"
-set "BUILDDIR=%XZ%\build-%PTAG%"
+set "LANGTAG=中文唤醒"
+if /i "!PLANG!"=="en" (
+    set "SDKDST=%XZ%\sdkconfig.console-en-%PTAG%"
+    set "BUILDDIR=%XZ%\build-en-%PTAG%"
+    set "LANGTAG=英文唤醒（SR 走 EN multinet）"
+) else (
+    set "SDKDST=%XZ%\sdkconfig.console-%PTAG%"
+    set "BUILDDIR=%XZ%\build-%PTAG%"
+)
 if /i "!P_BGM!"=="off" (
     REM  bgm=off：把档位 sdkconfig 里的 BGM 行（=7 或 is not set）一起丢掉，下面再写 0。
     findstr /v /b /c:"CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING" /c:"CONFIG_ESP_SPOT_PAD_IO3_FUNC" /c:"CONFIG_ESP_SPOT_PAD_IO9_FUNC" /c:"CONFIG_ESP_SPOT_PAD_IO13_FUNC" /c:"CONFIG_ESP_SPOT_PAD_IO14_FUNC" /c:"CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL" /c:"# CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL" /c:"CONFIG_ESP_SPOT_BGM_HOLD_MS" /c:"# CONFIG_ESP_SPOT_BGM_HOLD_MS" /c:"CONFIG_ESP_SPOT_TOUCH_FILTER" /c:"# CONFIG_ESP_SPOT_TOUCH_FILTER" /c:"CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE" /c:"CONFIG_ESP_SPOT_LED_GPIO" /c:"# CONFIG_ESP_SPOT_LED_GPIO" /c:"CONFIG_ESP_SPOT_LED_COUNT" /c:"# CONFIG_ESP_SPOT_LED_COUNT" /c:"CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT" /c:"# CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT" "%SDKSRC%" > "%SDKDST%"
@@ -368,6 +391,16 @@ if /i "!P_BGM!"=="off" (
 if errorlevel 1 (
     echo [ERROR] 生成 sdkconfig 失败：findstr 读 %SDKSRC% 出错
     exit /b 6
+)
+REM  en 档：把档位 sdkconfig 里 4 个 SR 语言键整组丢掉（下面按 EN 重新写）——
+REM  档位 sdkconfig 的底子是中文唤醒档，不丢就会留下 CN multinet。
+if /i "!PLANG!"=="en" (
+    findstr /v /b /c:"CONFIG_SR_MN_CN_MULTINET7_QUANT" /c:"# CONFIG_SR_MN_CN_MULTINET7_QUANT" /c:"CONFIG_SR_MN_CN_NONE" /c:"# CONFIG_SR_MN_CN_NONE" /c:"CONFIG_SR_MN_EN_NONE" /c:"# CONFIG_SR_MN_EN_NONE" /c:"CONFIG_SR_MN_EN_MULTINET7_QUANT" /c:"# CONFIG_SR_MN_EN_MULTINET7_QUANT" "%SDKDST%" > "%SDKDST%.tmp"
+    if errorlevel 1 (
+        echo [ERROR] 生成英文档 sdkconfig 失败：findstr 过滤 SR 语言键出错
+        exit /b 6
+    )
+    move /y "%SDKDST%.tmp" "%SDKDST%" >nul
 )
 >>"%SDKDST%" echo # CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING is not set
 >>"%SDKDST%" echo CONFIG_ESP_SPOT_PAD_IO3_FUNC=!N3!
@@ -394,6 +427,13 @@ if defined P_LED (
 REM  第 13 列 sleep：显式写深睡超时（秒）；缺省档不写（继承档位值）。
 if defined P_SLEEP (
     >>"%SDKDST%" echo CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=!SLEEP_EFF!
+)
+REM  en 档：写 EN multinet（与 sdkconfig.console-en 的 4 行逐字一致）
+if /i "!PLANG!"=="en" (
+    >>"%SDKDST%" echo # CONFIG_SR_MN_CN_MULTINET7_QUANT is not set
+    >>"%SDKDST%" echo CONFIG_SR_MN_CN_NONE=y
+    >>"%SDKDST%" echo # CONFIG_SR_MN_EN_NONE is not set
+    >>"%SDKDST%" echo CONFIG_SR_MN_EN_MULTINET7_QUANT=y
 )
 echo        OK: 生成 %SDKDST%（底子 %L_SDKCONF% + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=!P_BGM! -^> !BGM_EFF!!BGM_HOLD_TAG! + 触摸过滤 filter=!P_FILTER! + 灯环 led=!P_LED! + 深睡 sleep=!P_SLEEP!）
 
@@ -425,6 +465,13 @@ if errorlevel 1 goto :sc1_fail
 findstr /x /c:"#define CONFIG_ESP_SPOT_PAD_IO14_FUNC !N14!" "%BUILDDIR%\config\sdkconfig.h" >nul
 if errorlevel 1 goto :sc1_fail
 echo        OK: IO3=!N3! IO9=!N9! IO13=!N13! IO14=!N14! 都进了 sdkconfig.h
+if /i "!PLANG!"=="en" (
+    findstr /x /c:"#define CONFIG_SR_MN_EN_MULTINET7_QUANT 1" "%BUILDDIR%\config\sdkconfig.h" >nul
+    if errorlevel 1 goto :sc_lang_fail
+    findstr /x /c:"#define CONFIG_SR_MN_CN_NONE 1" "%BUILDDIR%\config\sdkconfig.h" >nul
+    if errorlevel 1 goto :sc_lang_fail
+    echo        OK: 英文唤醒已编进 sdkconfig.h（CONFIG_SR_MN_EN_MULTINET7_QUANT=1 + CONFIG_SR_MN_CN_NONE=1）
+)
 goto :sc2
 
 :sc1_fail
@@ -432,6 +479,13 @@ echo [ERROR] 四个引脚功能没编进去：%BUILDDIR%\config\sdkconfig.h 里找不到
 echo         #define CONFIG_ESP_SPOT_PAD_IO3_FUNC !N3! / IO9 !N9! / IO13 !N13! / IO14 !N14!
 echo         看 %SDKDST% 里那 4 行 CONFIG_ESP_SPOT_PAD_IOxx_FUNC 是否还在、值对不对；
 echo         也看 config.h 里"只写了一半就 #error"那道守卫有没有报（报了就不会编过）。
+exit /b 2
+
+:sc_lang_fail
+echo [ERROR] 英文唤醒没编进去：%BUILDDIR%\config\sdkconfig.h 里找不到
+echo         #define CONFIG_SR_MN_EN_MULTINET7_QUANT 1 与 #define CONFIG_SR_MN_CN_NONE 1
+echo         看 %SDKDST% 末尾那 4 行 SR 键（en 档必须写 EN、不留 CN），以及上面那次
+echo         findstr 过滤动作有没有报错。
 exit /b 2
 
 :sc2
