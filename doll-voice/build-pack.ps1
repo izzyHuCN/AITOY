@@ -107,7 +107,18 @@ if (Test-Path $bgmDir) {
 
 & "$PythonExe" "$assetsScript" --sdkconfig "$tmpConfig" --output "$outBin" `
     --extra_files "$stageDir" --esp_sr_model_path "$srModelPath" @fontArgs 2>&1 | Out-Null
-$code = $LASTEXITCODE
+# 上游 build_default_assets.py 把中间产物写死在 %TEMP%\temp_build（不是 per-slot）：
+# 两个槽位同时打就会互相踩（2026-10-06 实测：并跑时随机报 "assets build failed"，
+# 而同一个槽位单独重跑就成功）。这里给本槽位一个专属 TEMP，只影响子进程，跑完即删。
+$env:TEMP = $slotTemp
+try {
+    & "$PythonExe" "$assetsScript" --sdkconfig "$tmpConfig" --output "$outBin" `
+        --extra_files "$stageDir" --esp_sr_model_path "$srModelPath" @fontArgs 2>&1 | Out-Null
+    $code = $LASTEXITCODE
+} finally {
+    $env:TEMP = $prevTemp
+}
+Remove-Item $slotTemp -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item $stageDir -Recurse -Force -ErrorAction SilentlyContinue
 if (-not $KeepSdkconfig) { Remove-Item $tmpConfig -Force -ErrorAction SilentlyContinue }
 if ($code -ne 0 -or -not (Test-Path $outBin)) { throw "assets build failed for $Role / $Lang (exit $code)" }

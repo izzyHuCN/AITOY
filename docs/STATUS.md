@@ -9,6 +9,8 @@
 固件产品化改动已于本日**首次入库**（esp-spot 分支 `aitoy/doll-productization`）；
 正式产品板未到货 → **上云暂缓**，但准备工作按批次推进。
 工作区体积（批次 3 后）：**8,780.4 MB → 2,675.6 MB**（净减 5.96 GB，明细见 §4.3）。
+资源包（`doll-voice\packs\`）在 2026-10-05 的清理轮里被整批误删，本日已**全量重打：150 个 / 454.73 MB**，
+逐包内容与 `voices.json` 校验一致（135 个与 10-02 基线逐字节同尺寸，其余 15 个是 10-05 新增产品）—— 明细见 §4.6。
 
 ## 1. 现役数字（唯一口径）
 
@@ -25,6 +27,7 @@
 | 固件灵敏度档 | **v1b**（touch 0.050 / sens level 9 / 播放音量 100）= FINAL | `tools\touch-levels.txt` |
 | 固件产品档 | **11 行 / 10 个 product_tag**（含 1 行 A/B 存档 `cookie_r25_bgm`） | `tools\touch-profiles.txt` |
 | 工作区当前固件 | `console-cn` + 档位 `skeleton_r31` | `.flashed-firmware.txt` / `.flashed-profile.txt` |
+| 资源包 | **150 个 / 454.73 MB**（50 角色 × 3 语；含 10-05 新增 5 款产品） | `doll-voice\packs\` + `doll-voice\_packs-summary.csv`；验收 `doll-voice\verify-pack-contents.py` |
 | 机器狗线 | App 侧 151 测试全绿；固件**未上板验证** | `app\robotdog\ToyDogUnified_ESP32S3\ToyDogUnified\` |
 
 ⚠️ 任何写 **45 角色 / 135 套 / 21 智能体 / 90 槽** 的文档都是历史残留（清单见 §5）。
@@ -122,13 +125,29 @@
 | 不入库 | vendor（`esp-idf-5.5` / `esp-spot` / `app/flutter_app`，各自上游或独立仓库）、构建产物、以及全部密钥：`.env`、`deploy\keys\`、`*.jks`/`key.properties`、`seed_agents*.sql`、`.config.yaml*`（含 `.bak-*`/`.local-mode`/`.api-mode` 变体）、`xiaozhi-server\mysql\|redis\|uploadfile`、`deploy\out\`、`_backup_before_volc.sql.gz` | `.gitignore`（1.0 KB）+ `.gitattributes`（`* -text`，禁止 EOL 转换 → 保住 `.ps1` 的 BOM+LF 与 `.bat` 的 GBK+CRLF 原字节） |
 | 脱敏 | 交接文档 §3.1 密钥表（9 行，火山/DeepSeek/百炼/智控台/MySQL/Redis/GLM/SSH）与 4 份历史文档里的 API Key 改成指针 | 全仓复扫 `sk-*`/`AKLT*` 命中 0；明文集中到 `C:\Users\26922\.aitoy-secrets\项目密钥清单.md` |
 | 残余（已知） | ① MySQL/Redis 口令是 31 个脚本与文档里的本地约定值（`deploy\.env` 为真源），未逐个改写 —— 改一处会破坏一排工具 ② 机器狗工程里场地 WiFi/OTA/Telnet 口令按原样入库（运行期配置，改源码会影响构建） | 需要收敛时单开一批，不在本次范围内 |
+### 4.6 2026-10-06 第八批（资源包全线重建 + 上游编码 bug）
+
+| 项 | 动作 | 证据 |
+| --- | --- | --- |
+| 定位 | 菜单第 1 项"不管选什么都报 `[失败] 资源包还没打`"的根因 = **`C:\AITOY\doll-voice\packs\` 目录不存在**，所以任意 `角色-语言` 都被 `tools\loadtest\prep-group.ps1:158-164` 的预检拦下 | `Test-Path` = MISSING；`docs\STATUS.md:131` 其实**早就记过这件事**（批次 1 归到"文档滞后"，没当故障处理 —— 我的漏判） |
+| 溯源 | 删除动作来自 2026-10-05 那轮清理：`_tmp\cleanup_aitoy.py:40` 把 packs 定义成 `PACKS`、`:103-106` 登记成 `bins`、`:141-144` `p.glob("*.bin") → unlink()` 整批删 150 个；随后 `_tmp\cleanup2.py:120-122` 删掉留下的空目录 | 10-02 基线 `_tmp\_baseline_manifest.json`（mtime 2026-10-02 15:10）里 150 个 `doll-voice/packs/*.bin` 全在（例 `santa-zh-assets.bin` = 3,173,221 B）；`cleanup_aitoy.py:3` 显式保护了 `app`，packs 没拿到同等保护 |
+| 重建 | `doll-voice\build-pack.ps1` 就地重打（**离线，不调火山 TTS**：每角色 `ogg\` 16 段 + `bgm\bgm_1..3.ogg` + `voices.json` 全在位），实测 **3.9 秒/包**；`build-all-packs.ps1` 全量跑完 **150/150 OK，exit 0，454.73 MB**，并写出 `doll-voice\_packs-summary.csv` | 上游依赖全在位：`esp-spot\example\xiaozhi_wakeword_up\scripts\build_default_assets.py`、`managed_components\espressif__esp-sr\model`、`managed_components\78__xiaozhi-fonts`、`C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe` |
+| 上游 bug ①读 | `build_default_assets.py` 4 处 `io.open(sdkconfig_path, "r")`（无 encoding）→ 中文 Windows 按 GBK 解 UTF-8 → `UnicodeDecodeError: 'gbk' codec can't decode byte 0xad`，**只有显示名恰好含非法 GBK 字节对的 `-zh` 槽位**（child/duck/pumpkin_monster/snowman/tree/skeleton/gnome_r10…共 14 个）失败 | 修法：新增 `_read_sdkconfig_text()`（UTF-8 → GBK → `utf-8,replace`，并把 CRLF/CR 归一成 LF 保持文本模式原语义），4 处改成 `io.StringIO(_read_sdkconfig_text(...))` |
+| 上游 bug ②打印 | `print(wake_word / display)` 在 `ñ`(U+00F1) 上 `UnicodeEncodeError: 'gbk' codec can't encode character '\xf1'`，而且发生在**包已生成之后** → 调用方把好包报成失败；`-zh` 修好后失败集合整体搬到 `-es`（8 个） | 修法：模块级 `sys.stdout.reconfigure(errors="replace")` / `stderr` 同款；顺带把 `open(config_path,'r')` 读 `generate_config_json()` 写的 UTF-8 也显式指定 `encoding='utf-8'` |
+| 并发坑 | 上游把中间产物写死在**固定** `%TEMP%\temp_build`（非 per-slot）→ 两个槽位同时打会互踩，表现为随机 `assets build failed`（单独重跑就好，`skeleton_r31-zh` 就是这么假失败的） | 修法：`doll-voice\build-pack.ps1` 给本槽位专属 `%TEMP%\dollpack-tmp-<role>-<lang>` 并在 `finally` 里还原；验收 = 两个槽位并发跑都 exit 0（BOM 已按铁律 8 补回、`parseErrors=0`） |
+| 内容门 | 新增 `doll-voice\verify-pack-contents.py`：逐包解容器 → `index.json` 严格 UTF-8 → 唤醒词/显示名逐字对 `voices.json`、语言 `cn`/`en`、21 文件 / 19 片段、每段 `OggS`、`srmodels.bin` 在位 | 跑出来 **150/150 content verified，ALL OK，exit 0**；`doll-voice\show-pack.py` 0 问题行 |
+| 反例（不验证就会漏） | 首轮我**在打补丁前**跑的包里有 136 个 `index.json` 显示名是**乱码**（`santa-zh` 实测 18 字节，正确「圣诞老人」12 字节）—— 尺寸/存在性检查完全看不出来；与 10-02 基线"36 个多 6 字节"正是 18−12 | 修好后重打：**135 个与 10-02 基线逐字节同尺寸、0 个不同**，其余 15 个是 10-05 新增的 5 款产品（`skeleton_r31/r32`、`bear_r33`、`dachshund_r34`、`broom_r35`，各 3 语），基线里本来就没有 |
+| 入库 | 上游修复提交进 `esp-spot` 分支 `aitoy/doll-productization`：`9e2a44a`（1 文件，+47/−6），提交后 `git status --porcelain` = 0 行（**未推**，`origin` 是上游 Gitee） | `git log --oneline -3` = `9e2a44a` / `b4afabb` / `06bba7b` |
+
+> 结论（可复用）：**"包在、包非空、包尺寸对"不等于"包内容对"**；重建资源包后一律跑 `doll-voice\verify-pack-contents.py`，它比对的是语义字段（唤醒词/显示名/语言），不是字节数。
+
 ## 5. 已知文档滞后（批次 1 用脚本统一治理）
 
 | 文档 | 写的 | 实际 |
 | --- | --- | --- |
 | `135套验收清单.md` | 文件名 135 | 正文 **150 套**（50 角色） |
 | `ESP-Spot玩偶_交接文档_20260926.md` | 45 角色 / 135 套 | 150 套；作者自己标注落后 |
-| `doll-voice\README.md`、`doll-product\*`、`筛选工程_交接\*` | 45 / 135 | 150 套；且 `doll-voice\README.md` 承诺的 `packs\` 目录当前不存在 |
+| `doll-voice\README.md`、`doll-product\*`、`筛选工程_交接\*` | 45 / 135 | 150 套；`doll-voice\README.md` 承诺的 `packs\` 目录 2026-10-05 被清理轮误删，**本日已全量重打**（150 个 / 454.73 MB，见 §4.6） |
 | `xiaozhi-server\seed_agents.sql` 头注、`deploy\README.md` | 135 / 242 音色 / 21 智能体 | **150 智能体 / 305 音色**（2026-10-06 直连本机 MySQL 实测 `ai_agent=150`、`ai_tts_voice=305`、`ai_device=5`）；`seed_agents.sql` 头注**已修**（批次 2：脚本改成从库里现查，重导后 805,663 B / 头注 150 智能体 + 305 音色 + 5 设备绑定） |
 | `deploy\out\db.sql` | 21 智能体快照（09-26） | **已重跑**（批次 2，`export-local.ps1`）：1,142,624 B / 150 智能体；同目录 `voice_fx.json` 补到 135 条配方 |
 | `tools\touch-profiles.txt` 表头 | 11 列（本条已过时） | **已补成 13 列**（P1-2，2026-10-06）：11 个数据行里 10 行 13 段、`cookie_r25_bgm` 10 段（尾部走缺省） |
@@ -144,6 +163,7 @@
 | 2 | 上云三处断点（`first-deploy.ps1` 硬断言 `ai_agent=="21"`、`out\` 09-26 旧快照、seed SQL 头注写死 135）—— **三处全修**：硬断言改成读 `out\expected.txt` 逐个比、`out\` 重跑、seed 头注改成现查库 · 筛选工程分母写死（记档搁置：收益仅 ~87 KB / 3.03 MB ≈ 2.8%） | ✅ 完成（P0-4 筛选工程**已落档搁置**：复核 `筛选工程_交接\07_复核_20261006_现状差量.md` —— 方案仍成立，但「6 条永不播」的前提已被产品化覆盖，收益 ≈2.8% 不足以单独开工） |
 | 3 | 减重：`app\flutter_app\build` 3.1 GB、esp-spot 4 个 build 615 MB、`.mimosa`、`_tmp\sieve\temp`；`_tmp\flutter_setup` 2 GB **只搬不删** | ✅ 完成：删构建产物 3,697.6 MB + 搬走 2,407.1 MB（隔离区 `C:\AITOY-quarantine-20261006`）→ 工作区 8,780.4 → 2,675.6 MB；验收 = 22 个关键路径在位 + esp-spot git 干净 + 两个 checker exit 0（见 §4.3） |
 | App | App 线收口：未提交改动入库 + 文档同步 + 推私有库（`48209df` / `1e54832`，`flutter test` 151/151） | ✅ 完成 2026-10-06（见 §4.4） |
+| 5 | 资源包全线重建（`doll-voice\packs\` 被 10-05 清理轮误删）+ 修上游 `build_default_assets.py` 的读写打印三处编码 bug（`esp-spot` `9e2a44a`）+ 新增 `doll-voice\verify-pack-contents.py` 内容门 | ✅ 完成 2026-10-06（见 §4.6） |
 | 4 | 上云（Phase 0~5） | 等正式板到货 |
 | GitHub | GitHub 私有仓库备份（私有库 izzyHuCN/AITOY，首次入库 d546cfa，4,177 文件 / 266 MB） | ✅ 完成 2026-10-06（见 §4.5） |
 
@@ -160,5 +180,8 @@
 9. **改动产线固件源码前先想"会不会动 app 分区的 md5"**：`_tmp\_final_verify.py` 用 md5 证明四个灵敏度变体零影响、`_tmp\_baseline_manifest.json` 是编辑前基线；`esp_spot_touch_filter.cc` 的日志格式、`config.h` 的物理行布局都被**故意**保持逐字节稳定，改它们必须先重建 + 重新基线，否则证明链断。
 
 10. **`build` 产物和 `.mimosa` 不进工作区**：构建产物随用随删（删前确认交付件已落地，见 §7.7）；`.mimosa` 是 mimosa 插件的改动基线，会自动重建，别提交。批次 3 搬走的 2.41 GB 在 `C:\AITOY-quarantine-20261006`，确认无用后可整体删。
-11. **四个 git 仓库各有本地改动，别对着工作区乱清**：`esp-spot` 的产品化改动已入分支 `aitoy/doll-productization`（`b4afabb`，**未推**——`origin` 是上游 Gitee `esp-friends/esp-spot`，绝不能推；快照在 `_archive\esp-spot_doll-productization-20261006.bundle`）；`app\flutter_app` 已入库并推自有私有库（`1e54832`，2026-10-06）；`esp-idf-5.5` 的 FreeRTOS `xTaskCreateRestrictedPinnedToCore` 等本机改动物**只在工作区**，快照 `_archive\esp-idf-5.5-local-patch-20261006.patch`（4,076 B，reverse-apply 校验通过）。
+11. **四个 git 仓库各有本地改动，别对着工作区乱清**：`esp-spot` 的产品化改动已入分支 `aitoy/doll-productization`（tip `9e2a44a` = 本日修 `scripts\build_default_assets.py` 三处编码 bug；此前 `b4afabb`。**未推**——`origin` 是上游 Gitee `esp-friends/esp-spot`，绝不能推；快照在 `_archive\esp-spot_doll-productization-20261006.bundle`）；`app\flutter_app` 已入库并推自有私有库（`1e54832`，2026-10-06）；`esp-idf-5.5` 的 FreeRTOS `xTaskCreateRestrictedPinnedToCore` 等本机改动物**只在工作区**，快照 `_archive\esp-idf-5.5-local-patch-20261006.patch`（4,076 B，reverse-apply 校验通过）。
 12. **密钥只住在 `C:\Users\26922\.aitoy-secrets\`**（ACL 仅当前用户）：`项目密钥清单.md`（火山单 Key / DeepSeek / 百炼 / 智控台 secret / MySQL·Redis / SSH 说明）、`android-keystore-password.txt`、`C:\Users\26922\.aitoy-secrets\_archive\seed_agents.backup-20260926.sql`。仓库里所有密钥位置只留指针，**不要把该目录内容提交回仓库**；根目录本身也是 git 仓库（origin = github.com/izzyHuCN/AITOY，私有），所以别在根目录跑 `git checkout .` / `git clean -fd`。
+13. **`doll-voice\packs\` 是可再生的，但绝不是垃圾**：它由 `doll-voice\build-pack.ps1`（离线、3.9 秒/包）从 `doll-voice\<角色>\{zh,en,es}\ogg\` + `<角色>\bgm\` + `voices.json` 重新打出。删除/搬迁前**必须问**——2026-10-05 的清理轮把它当"派生物"整批删了 150 个，直接让菜单第 1 项全线报错（见 §4.6）。
+14. **重打资源包后必须跑 `doll-voice\verify-pack-contents.py`**：它逐包比对 `index.json` 的唤醒词/显示名/语言 + 21 文件 / 19 片段 / `OggS` / `srmodels.bin` 与 `voices.json`。**尺寸对不等于内容对**（首轮 136 个包尺寸正常、显示名是乱码，只有这个门能抓出来）。
+15. **别在重打期间手跑打包脚本**：上游 `build_default_assets.py` 的中间产物写死在固定 `%TEMP%\temp_build`，两个槽位并发会互踩成随机 `assets build failed`。`build-pack.ps1` 已给每槽位专属 TEMP，但**同一条链上不要并发**。

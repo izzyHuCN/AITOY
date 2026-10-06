@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261006123900
+Username: IZZYHU\26922
+RunAs User: IZZYHU\26922
+Configuration Name: 
+Machine: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role pumpkin_pillow -Lang zh
+Process ID: 26716
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+[失败] 没找到板子 [MULTI_ESP]：另外可用 list-ports.ps1 看端口，或显式指定 -Port COMx
+       原因：有 5 个 Espressif 串口（COM5/COM7/COM8/COM9/COM10），挑不出哪个是这块板子
+       下一步：拔掉多余的 Espressif 板子只留一块，或用 -Port COMx 明确指定
+       当前系统里的串口：COM3  COM4  COM5(Espressif)  COM6  COM7(Espressif)  COM8(Espressif)  COM9(Espressif)  COM10(Espressif)
+       枚举来源（pnpe=Win32_PnPEntity / serial=Win32_SerialPort / pnpdev=Get-PnpDevice）：COM3<-pnpdev  COM4<-pnpdev  COM5<-pnpdev  COM6<-pnpdev  COM7<-pnpdev  COM8<-pnpdev  COM9<-pnpdev  COM10<-pnpdev
+       也可以显式指定端口：-Port COMx（不写 -Port 时本脚本才会自动识别）
+       没刷固件、没烧包、没改云端绑定。
+PS>TerminatingError(): "System error."
+**********************
+Windows PowerShell transcript end
+End time: 20261006123919
+**********************

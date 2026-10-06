@@ -38,6 +38,9 @@ xiaozhi-server/models/
 *.dill
 *.a
 *.so
+# 资源包是派生产物：doll-voice\build-pack.ps1 可离线重建（3.9 秒/包，150 个约 10 分钟），
+# 454 MB 的 bin 不进库；内容门 = doll-voice\verify-pack-contents.py（见 docs\STATUS.md §4.6）
+doll-voice/packs/
 
 # ---- 4) 隔离区与临时件 ----
 **/_tmptest/
