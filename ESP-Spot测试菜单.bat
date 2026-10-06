@@ -1232,6 +1232,17 @@ if not defined PVTAG (
     echo   [提示] 没有 _tmp\touch-profile.txt（第 15 项没选产品档？）—— 按默认 santa 处理。
     call :profile_row santa
 )
+REM  2026-10-06 起可选：这一套要验哪个语言？产品档映射与语言无关，但**固件唤醒语言必须与
+REM  包语言一致**（英文/西语包 = en 档固件）：zh -^> build-^<tag^>；en/es -^> build-en-^<tag^>。
+REM  选了非 zh 就同步改 _tmp\touch-profile.txt 的 lang —— 第 16 项按它判期望语言与云端绑定，
+REM  不改就会出现"烧的是 en、验收按 zh 判"的错配。
+set "PVFWLANG=zh"
+set "PWL="
+set /p PWL=  语言（回车=!PVLANG! / en / es）: 
+if /i "!PWL!"=="en" (set "PVLANG=en" & set "PVFWLANG=en")
+if /i "!PWL!"=="es" (set "PVLANG=es" & set "PVFWLANG=en")
+if /i "!PWL!"=="zh" set "PVLANG=zh"
+if not "!PWL!"=="" powershell -NoProfile -Command "$p='C:\AITOY\_tmp\touch-profile.txt'; if (Test-Path -LiteralPath $p) { $l=Get-Content -LiteralPath $p; $l=$l ^| ForEach-Object { if ($_ -like 'lang=*') { 'lang=!PVLANG!' } elseif ($_ -like 'when=*') { 'when=' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') } else { $_ } }; Set-Content -LiteralPath $p -Value $l -Encoding ASCII }"
 call :profile_map
 echo ============================================================
 echo   玩偶触摸测试：按产品档烧 固件 + 资源包 + 云端绑定
@@ -1239,6 +1250,7 @@ echo ============================================================
 echo.
 echo   串口：!AITOY_PDESC!
 echo   产品档：!PVTAG!   角色 !PVROLE! / 语言 !PVLANG!   档位 !PVLEVEL!
+echo   固件唤醒语言：!PVFWLANG!（zh = build-!PVTAG!\ ；en = build-en-!PVTAG!\）
 echo   期望映射：!PVMAP!
 echo   档位：!LVTAG!（第 !LVSEL! 号）  阈值 !LVTH!  sens level !LVSENS!  产物 !LVDIR!\
 echo   播放音量：!LVVOL! / 100（第 1 层；pin=!LVVOLPIN!）
@@ -1246,15 +1258,15 @@ echo   记录：C:\AITOY\_tmp\touch-profile.txt（产品档）+ _tmp\touch-level.txt（档
 echo         —— 第 16 项按这两份验收
 echo.
 echo ------------------------------------------------------------
-echo   [1/4] 编译并烧产品档固件 build-!PVTAG!\xiaozhi.bin
-echo         build-test-profile.bat !PVTAG! flash !AITOY_PORT!
+echo   [1/4] 编译并烧产品档固件（!PVFWLANG! 唤醒）
+echo         build-test-profile.bat !PVTAG! flash !AITOY_PORT! !PVFWLANG!
 echo ------------------------------------------------------------
 REM 旧测试板保护闸：先认板子 MAC 再决定烧不烧（认不出 / 是受保护那块都拒绝）
 call :gate_protected_mac
 set "GATERC=%errorlevel%"
 if "%GATERC%"=="5" goto :shell_test_protected
 if "%GATERC%"=="4" goto :shell_test_nomac
-call "%HERE%build-test-profile.bat" !PVTAG! flash !AITOY_PORT!
+call "%HERE%build-test-profile.bat" !PVTAG! flash !AITOY_PORT! !PVFWLANG!
 if errorlevel 1 goto :shell_test_fail
 echo.
 echo ------------------------------------------------------------
