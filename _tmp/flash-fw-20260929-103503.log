@@ -1,0 +1,325 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to 'C:\AITOY\esp-idf-5.5'.
+* Checking python version ... 3.11.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... cmd.exe
+* Detecting outdated tools in system ... Found tools that are not used by active ESP-IDF version.
+For removing old versions of cmake, esp-clang, esp-clangd, esp-rom-elfs, esp32ulp-elf, idf-driver, idf-python-wheels, openocd-esp32, riscv32-esp-elf, riscv32-esp-elf-gdb, xtensa-esp-elf, xtensa-esp-elf-gdb use command 'python.exe 
+C:\AITOY\esp-idf-5.5\tools\idf_tools.py uninstall'
+To free up even more space, remove installation packages of those tools.
+Use option python.exe C:\AITOY\esp-idf-5.5\tools\idf_tools.py uninstall --remove-archives.
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+=== 中文唤醒 + 智控台线路 + 触摸测试映射 IO13=hand IO14=foot ===
+=== -DSDKCONFIG=C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-test -B C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test ===
+Executing action: all (aliases: build)
+Running ninja in directory C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test
+Executing "ninja all"...
+[1/4] C:\Windows\system32\cmd.exe /C "cd /D C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/AITOY/esp-idf-5.5/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/partition_table/partition-table.bin C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/xiaozhi.bin"
+xiaozhi.bin binary size 0x231b50 bytes. Smallest app partition is 0x3f0000 bytes. 0x1be4b0 bytes (44%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/AITOY/esp-idf-5.5/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/bootloader/bootloader.bin"
+Bootloader binary size 0x3ee0 bytes. 0x4120 bytes (51%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m 0x0 build-test\bootloader\bootloader.bin 0x8000 build-test\partition_table\partition-table.bin 0xd000 build-test\ota_data_initial.bin 0x20000 build-test\xiaozhi.bin 0x800000 build-test\generated_assets.bin
+or from the "C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+
+=== 自检 1/2：配置里的测试开关 ===
+       OK: CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING=1
+=== 自检 2/2：bin 里的测试分支 ===
+       OK: bin 里有 "TOUCH TEST MAPPING" 分支
+[OK] 产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test\xiaozhi.bin  大小 2300752 字节
+=== flashing build-test to COM7 ===
+Executing action: flash
+Running ninja in directory C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test
+Executing "ninja flash"...
+[1/5] C:\Windows\system32\cmd.exe /C "cd /D C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/AITOY/esp-idf-5.5/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/partition_table/partition-table.bin C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/xiaozhi.bin"
+xiaozhi.bin binary size 0x231b50 bytes. Smallest app partition is 0x3f0000 bytes. 0x1be4b0 bytes (44%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-test\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/AITOY/esp-idf-5.5/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test/bootloader/bootloader.bin"
+Bootloader binary size 0x3ee0 bytes. 0x4120 bytes (51%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\Windows\system32\cmd.exe /C "cd /D C:\AITOY\esp-idf-5.5\components\esptool_py && C:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/AITOY/esp-idf-5.5 -D SERIAL_TOOL=C:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;C:/AITOY/esp-idf-5.5/components/esptool_py/esptool/esptool.py;--chip;esp32s3 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-test -P C:/AITOY/esp-idf-5.5/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32s3 -p COM7 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x20000 xiaozhi.bin 0x8000 partition_table/partition-table.bin 0xd000 ota_data_initial.bin 0x800000 generated_assets.bin
+esptool.py v4.12.0
+Serial port COM7
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: d0:cf:13:31:64:48
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00020000 to 0x00251fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000d000 to 0x0000efff...
+Flash will be erased from 0x00800000 to 0x00aaafff...
+SHA digest in image updated
+Compressed 16096 bytes to 11248...
+Writing at 0x00000000... (100 %)
+Wrote 16096 bytes (11248 compressed) at 0x00000000 in 0.2 seconds (effective 519.0 kbit/s)...
+Hash of data verified.
+Compressed 2300752 bytes to 1371535...
+Writing at 0x00020000... (1 %)
+Writing at 0x0002ba81... (2 %)
+Writing at 0x00039907... (3 %)
+Writing at 0x00045ca3... (4 %)
+Writing at 0x0004c47e... (5 %)
+Writing at 0x0005073d... (7 %)
+Writing at 0x00054a57... (8 %)
+Writing at 0x00059428... (9 %)
+Writing at 0x00066603... (10 %)
+Writing at 0x00074e33... (11 %)
+Writing at 0x0007b13d... (13 %)
+Writing at 0x0007fd9f... (14 %)
+Writing at 0x00084c47... (15 %)
+Writing at 0x0008a128... (16 %)
+Writing at 0x00091b5c... (17 %)
+Writing at 0x0009c3ba... (19 %)
+Writing at 0x000a5d3a... (20 %)
+Writing at 0x000b0139... (21 %)
+Writing at 0x000b5c79... (22 %)
+Writing at 0x000bbb1b... (23 %)
+Writing at 0x000c1fa5... (25 %)
+Writing at 0x000c863c... (26 %)
+Writing at 0x000cea47... (27 %)
+Writing at 0x000d4c6f... (28 %)
+Writing at 0x000da680... (29 %)
+Writing at 0x000df5d0... (30 %)
+Writing at 0x000e45e9... (32 %)
+Writing at 0x000e9465... (33 %)
+Writing at 0x000ee533... (34 %)
+Writing at 0x000f3496... (35 %)
+Writing at 0x000f8751... (36 %)
+Writing at 0x000fdb00... (38 %)
+Writing at 0x00102d7f... (39 %)
+Writing at 0x00109278... (40 %)
+Writing at 0x0010f3fd... (41 %)
+Writing at 0x00114d29... (42 %)
+Writing at 0x0011a233... (44 %)
+Writing at 0x0011f7c2... (45 %)
+Writing at 0x00125a1d... (46 %)
+Writing at 0x0012cc50... (47 %)
+Writing at 0x00132693... (48 %)
+Writing at 0x0014eb28... (50 %)
+Writing at 0x00159038... (51 %)
+Writing at 0x0015e6a8... (52 %)
+Writing at 0x00164311... (53 %)
+Writing at 0x00169d7e... (54 %)
+Writing at 0x0016f10b... (55 %)
+Writing at 0x0017493d... (57 %)
+Writing at 0x00179b44... (58 %)
+Writing at 0x0017ee7f... (59 %)
+Writing at 0x0018458c... (60 %)
+Writing at 0x0018a7e9... (61 %)
+Writing at 0x0019024b... (63 %)
+Writing at 0x0019544a... (64 %)
+Writing at 0x0019aa78... (65 %)
+Writing at 0x001a003c... (66 %)
+Writing at 0x001a55a5... (67 %)
+Writing at 0x001aa703... (69 %)
+Writing at 0x001af7dc... (70 %)
+Writing at 0x001b4f66... (71 %)
+Writing at 0x001ba6dc... (72 %)
+Writing at 0x001bfa19... (73 %)
+Writing at 0x001c4d4f... (75 %)
+Writing at 0x001ca2be... (76 %)
+Writing at 0x001d014c... (77 %)
+Writing at 0x001d5e5c... (78 %)
+Writing at 0x001daf1c... (79 %)
+Writing at 0x001e0108... (80 %)
+Writing at 0x001e7bcc... (82 %)
+Writing at 0x001efa56... (83 %)
+Writing at 0x001f74f3... (84 %)
+Writing at 0x001feecb... (85 %)
+Writing at 0x002046eb... (86 %)
+Writing at 0x0020a4b8... (88 %)
+Writing at 0x0020fcd1... (89 %)
+Writing at 0x00215482... (90 %)
+Writing at 0x0021b1c1... (91 %)
+Writing at 0x0022790a... (92 %)
+Writing at 0x0022d6dd... (94 %)
+Writing at 0x00232e89... (95 %)
+Writing at 0x002389fc... (96 %)
+Writing at 0x002414e2... (97 %)
+Writing at 0x002473d2... (98 %)
+Writing at 0x0024d5b6... (100 %)
+Wrote 2300752 bytes (1371535 compressed) at 0x00020000 in 16.5 seconds (effective 1116.7 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 142...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (142 compressed) at 0x00008000 in 0.0 seconds (effective 536.1 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 31...
+Writing at 0x0000d000... (100 %)
+Wrote 8192 bytes (31 compressed) at 0x0000d000 in 0.1 seconds (effective 762.8 kbit/s)...
+Hash of data verified.
+Compressed 2796152 bytes to 2252475...
+Writing at 0x00800000... (0 %)
+Writing at 0x008063b3... (1 %)
+Writing at 0x0080a822... (2 %)
+Writing at 0x0080eb3d... (2 %)
+Writing at 0x00812e50... (3 %)
+Writing at 0x0081871e... (4 %)
+Writing at 0x0081d27b... (5 %)
+Writing at 0x00822406... (5 %)
+Writing at 0x0082754c... (6 %)
+Writing at 0x0082c68b... (7 %)
+Writing at 0x0083133f... (7 %)
+Writing at 0x00835ddb... (8 %)
+Writing at 0x0083ae60... (9 %)
+Writing at 0x0083fdba... (10 %)
+Writing at 0x00845221... (10 %)
+Writing at 0x0084a310... (11 %)
+Writing at 0x0084ed6e... (12 %)
+Writing at 0x0085397f... (13 %)
+Writing at 0x008585c6... (13 %)
+Writing at 0x0085d582... (14 %)
+Writing at 0x0086268d... (15 %)
+Writing at 0x00866f72... (15 %)
+Writing at 0x0086be10... (16 %)
+Writing at 0x00870da1... (17 %)
+Writing at 0x00875f9e... (18 %)
+Writing at 0x0087ab66... (18 %)
+Writing at 0x0087f450... (19 %)
+Writing at 0x00884246... (20 %)
+Writing at 0x008892a2... (21 %)
+Writing at 0x0088e878... (21 %)
+Writing at 0x00894737... (22 %)
+Writing at 0x00898e29... (23 %)
+Writing at 0x0089d649... (23 %)
+Writing at 0x008a220b... (24 %)
+Writing at 0x008a6fe1... (25 %)
+Writing at 0x008abe41... (26 %)
+Writing at 0x008b0cf3... (26 %)
+Writing at 0x008b5b1a... (27 %)
+Writing at 0x008ba950... (28 %)
+Writing at 0x008bfc62... (28 %)
+Writing at 0x008c470a... (29 %)
+Writing at 0x008c8ed0... (30 %)
+Writing at 0x008cd6d0... (31 %)
+Writing at 0x008d1f4a... (31 %)
+Writing at 0x008d795a... (32 %)
+Writing at 0x008dca70... (33 %)
+Writing at 0x008e1842... (34 %)
+Writing at 0x008e6765... (34 %)
+Writing at 0x008eb281... (35 %)
+Writing at 0x008efeab... (36 %)
+Writing at 0x008f44e2... (36 %)
+Writing at 0x008f8b53... (37 %)
+Writing at 0x008fd2c5... (38 %)
+Writing at 0x0090198a... (39 %)
+Writing at 0x009063d2... (39 %)
+Writing at 0x0090b845... (40 %)
+Writing at 0x0091127f... (41 %)
+Writing at 0x00916ce4... (42 %)
+Writing at 0x0091c740... (42 %)
+Writing at 0x00922148... (43 %)
+Writing at 0x00927b28... (44 %)
+Writing at 0x0092d5a7... (44 %)
+Writing at 0x0093243e... (45 %)
+Writing at 0x00937158... (46 %)
+Writing at 0x0093c1c2... (47 %)
+Writing at 0x00940aad... (47 %)
+Writing at 0x00945285... (48 %)
+Writing at 0x0094a1f6... (49 %)
+Writing at 0x0094f384... (50 %)
+Writing at 0x00954911... (50 %)
+Writing at 0x00959829... (51 %)
+Writing at 0x0095e6da... (52 %)
+Writing at 0x00962d41... (52 %)
+Writing at 0x00967596... (53 %)
+Writing at 0x0096c243... (54 %)
+Writing at 0x009712ce... (55 %)
+Writing at 0x00976035... (55 %)
+Writing at 0x0097affd... (56 %)
+Writing at 0x0097f8bc... (57 %)
+Writing at 0x00983f95... (57 %)
+Writing at 0x009883f3... (58 %)
+Writing at 0x0098c95b... (59 %)
+Writing at 0x0099128e... (60 %)
+Writing at 0x00995cdd... (60 %)
+Writing at 0x0099aaf2... (61 %)
+Writing at 0x0099fc47... (62 %)
+Writing at 0x009a4be8... (63 %)
+Writing at 0x009ae151... (63 %)
+Writing at 0x009b7afe... (64 %)
+Writing at 0x009c1927... (65 %)
+Writing at 0x009c9aeb... (65 %)
+Writing at 0x009ce86e... (66 %)
+Writing at 0x009d3d01... (67 %)
+Writing at 0x009d8ef0... (68 %)
+Writing at 0x009dd9b1... (68 %)
+Writing at 0x009e2370... (69 %)
+Writing at 0x009e6e66... (70 %)
+Writing at 0x009ebb3a... (71 %)
+Writing at 0x009f0a1a... (71 %)
+Writing at 0x009f51cc... (72 %)
+Writing at 0x009f9777... (73 %)
+Writing at 0x009fdd72... (73 %)
+Writing at 0x00a023d2... (74 %)
+Writing at 0x00a06990... (75 %)
+Writing at 0x00a0af3f... (76 %)
+Writing at 0x00a0f533... (76 %)
+Writing at 0x00a13bbc... (77 %)
+Writing at 0x00a181f5... (78 %)
+Writing at 0x00a1cedb... (78 %)
+Writing at 0x00a21ce2... (79 %)
+Writing at 0x00a26c3a... (80 %)
+Writing at 0x00a2bbc6... (81 %)
+Writing at 0x00a3087d... (81 %)
+Writing at 0x00a35c49... (82 %)
+Writing at 0x00a3aaca... (83 %)
+Writing at 0x00a3f1dc... (84 %)
+Writing at 0x00a43afb... (84 %)
+Writing at 0x00a48b16... (85 %)
+Writing at 0x00a4dca5... (86 %)
+Writing at 0x00a52be3... (86 %)
+Writing at 0x00a577a8... (87 %)
+Writing at 0x00a5c19f... (88 %)
+Writing at 0x00a60eb5... (89 %)
+Writing at 0x00a65e65... (89 %)
+Writing at 0x00a6a4f3... (90 %)
+Writing at 0x00a6ebfb... (91 %)
+Writing at 0x00a739c2... (92 %)
+Writing at 0x00a787a4... (92 %)
+Writing at 0x00a7da34... (93 %)
+Writing at 0x00a82d11... (94 %)
+Writing at 0x00a8835c... (94 %)
+Writing at 0x00a8fc49... (95 %)
+Writing at 0x00a93d46... (96 %)
+Writing at 0x00a9807c... (97 %)
+Writing at 0x00a9c293... (97 %)
+Writing at 0x00aa042f... (98 %)
+Writing at 0x00aa474c... (99 %)
+Writing at 0x00aa88ea... (100 %)
+Wrote 2796152 bytes (2252475 compressed) at 0x00800000 in 22.1 seconds (effective 1011.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Done
+[OK] 已烧录：中文唤醒 + 智控台线路 + 触摸测试映射 IO13=hand IO14=foot   串口 COM7
+     开机日志应有：TOUCH TEST MAPPING 这行 (IO13 -> hand_1/hand_2, IO14 -> foot_1/foot_2)
+     接着烧资源包 + 绑云端：菜单第 15 项会自动做；也可手工 flash-assets.bat santa zh COM7

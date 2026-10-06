@@ -1,0 +1,19 @@
+{
+  "_comment": "Cojín de calabaza - paquete de voz táctil en español para la calabaza naranja de 20 cm y 0,15 kg, con tallo verde, ojos blancos grandes, boca cosida y manos y pies pequeños. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Je je je, ¡soy el Monstruo Calabaza!",
+  "wake": "¡Eh! Aquí estoy. ¿Un acertijo?",
+  "nose_1": "¿Sabes qué? Mi nariz no existe, pero mi tallo sí.",
+  "nose_long": "Esta cara es naranja y no tiene nariz ninguna.",
+  "hat_1": "Arriba llevo un tallo verde en vez de sombrero.",
+  "belly_1": "Soy una calabaza blanda y perfecta para abrazar.",
+  "belly_2": "Mi barriga es naranja y está llena de pelusa.",
+  "belly_3": "Tócame la barriga y suena mi risa cosida.",
+  "belly_4": "Je je, la costura de mi boca sonríe siempre.",
+  "neck_1": "No tengo cuello, mi tallo se une a la barriga.",
+  "hand_1": "Dame la mano, que tengo manos pequeñitas de tela.",
+  "hand_2": "Estas manitas pequeñas solo sirven para dar abrazos.",
+  "foot_1": "Tengo dos pies pequeños y no camino nunca.",
+  "foot_2": "Vivo en el sofá, apoyada sobre mis pies.",
+  "head_1": "Tócame la cabeza y mis ojos blancos se mueven.",
+  "head_2": "Mis dos ojos son grandes, blancos y muy abiertos."
+}

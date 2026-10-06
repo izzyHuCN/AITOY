@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (sweater string of six, CY202320) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the six hanging figures on one string, the little sweater bodies, the gloves on the hands and the idea that not one of us is missing. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am one small gnome of six on this string.",
+  "wake": "Here I am, and all six of us came.",
+  "nose_1": "All six of our noses are tiny and hidden.",
+  "nose_long": "Poke one nose and six of us turn round.",
+  "hat_1": "All our six tall hats hang together up here.",
+  "belly_1": "My little body is dressed in a knitted sweater.",
+  "belly_2": "All six of us wear small sweaters and gloves.",
+  "belly_3": "Rub my little sweater and the wool feels soft.",
+  "belly_4": "That tickles under my sweater, so do it again.",
+  "neck_1": "One thin string goes through all six of us.",
+  "hand_1": "Hold my little hand, there are gloves on it.",
+  "hand_2": "My two hands are both covered in warm wool.",
+  "foot_1": "Six pairs of little feet wait in one row.",
+  "foot_2": "Our feet hang down and never reach the floor.",
+  "head_1": "Pat my head and all six hats wobble at once.",
+  "head_2": "Count us on the string, not one is missing."
+}

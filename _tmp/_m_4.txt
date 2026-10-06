@@ -1,0 +1,8 @@
+echo                 touch sensitivity: threshold=!LVTX! milli=... ^(sens level !LVSENS!^)
+@@@@@
+echo                 touch sensitivity: threshold=!LVTX! milli=... ^(sens level !LVSENS!^)
+if /i "!LVTAG!"=="loud" (
+    echo                 audio volume: 100 / 100 ^(codec gain -3.6dB, source ...^) volume default=100 pin=1
+    echo                   ^(loud 档专有：第 1 层播放音量默认 100 且开机压过 NVS 旧值；
+    echo                    第 16 项会把这一行抄进验收记录，只记录、不参与 PASS/FAIL^)
+)

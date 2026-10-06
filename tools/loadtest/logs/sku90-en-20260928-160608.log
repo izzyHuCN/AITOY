@@ -1,0 +1,134 @@
+[语音目标] ws://127.0.0.1:8000/xiaozhi/v1/   报表标记: local
+[目标] 本机 Docker：运行中容器 4 个（应为 4）
+  [1/30] santa_r05/en  绑定 -> ag_santa_r05_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行187字)
+        回复: Brrr, then let's get you back inside quick, silly snowman! It's only September, so you've melted out of the wrong month — I'm still in my workshop counting candy canes. Ho ho ho, what are you really up to today?
+        滤镜: pitch=1.0
+  [2/30] elf_r06/en  绑定 -> ag_elf_r06_en
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行256字)
+        回复: Cold up there, is it? That's the Arctic in my bones — I've got sawdust in my pockets and a scarf knitted from leftover ribbon. Hold still, I'll send a bit of warm down the string. You hang tight, little friend.
+        滤镜: pitch=1.05
+  [3/30] reindeer_r07/en  绑定 -> ag_reindeer_r07_en
+        结果 PASS  云端音色=en_female_rachel_p1_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行228字)
+        回复: Soft and brown, just like mine. I am the little reindeer in this doll, and I know a nose like that is for sniffing snow and warm cookies. Are we heading out on the road today?
+        滤镜: pitch=1.0
+  [4/30] bear_r08/en  绑定 -> ag_bear_r08_en
+        结果 PASS  云端音色=en_male_simba_p1_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行200字)
+        回复: Mmm, brown button… could be a few things. Are we talking about a raisin pressed into a gingerbread cookie, or a real button on a coat?Tell me a little more, I did not quite catch which one.
+        滤镜: pitch=1.0
+  [5/30] tree_r09/en  绑定 -> ag_tree_r09_en
+        结果 PASS  云端音色=en_male_ronald_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行225字)
+        回复: Shhh... careful, yes. I am an old tree, I do not move fast. What is it you are carrying over here?  Shhh... no nose. Then you must be one of those snowmen the little ones build. Come stand near me anyway, I do not mind.  Ah, then we are the same sort of thing. Soft green, both of us, standing quiet
+        滤镜: pitch=1.0
+  [6/30] elf_r12/en  绑定 -> ag_elf_r12_en
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行256字)
+        回复: A small nose that knows cocoa is a very good nose. I bet there's a mug of hot chocolate somewhere close by.
+        滤镜: pitch=1.05
+  [7/30] snowman_r15/en  绑定 -> ag_snowman_r15_en
+        结果 PASS  云端音色=en_male_josh_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行237字)
+        回复: Puff... a small carrot is still a good carrot. The tip just needs a little flattening, then it sits snug in the middle of the face.
+        滤镜: pitch=1.0
+  [8/30] beard_r17/en  绑定 -> ag_beard_r17_en
+        结果 PASS  云端音色=en_male_cowboy-bob_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行180字)
+        回复: Careful it is, then. Come closer, purr purr... what's on your mind?  No nose at all, purr purr... that's alright. You've still got a chin, and that's where a beard would start growing. Tell me, how was your day?  Hair and a hat, that's really all you need. Keep the hat on your head and thick socks o
+        滤镜: pitch=1.0
+  [9/30] beard_r19/en  绑定 -> ag_beard_r19_en
+        结果 FAIL  云端音色=无法归属（窗口内无本槽会话）  语言=不符  后期=无记录  归属=窗口内无配置行
+        回复: 
+        未通过，第 2 次重试（等 5s）
+  [9/30] beard_r19/en  绑定 -> ag_beard_r19_en  (第 2 次尝试)
+        结果 PASS  云端音色=en_male_cowboy-bob_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行180字)
+        回复: He he, then your nose is keeping warm in there. Come a little closer, purr purr, I will not sneeze on you.
+        滤镜: pitch=1.0
+  [10/30] beard_r20/en  绑定 -> ag_beard_r20_en
+        结果 PASS  云端音色=en_male_cowboy-bob_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行180字)
+        回复: He he, well that is the trouble with a big beard — it swallows everything, even your own nose. Come a little closer, I will help you look.
+        滤镜: pitch=1.0
+  [11/30] tree_r21/en  绑定 -> ag_tree_r21_en
+        结果 PASS  云端音色=en_male_ronald_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行225字)
+        回复: Shhh... easy there. I am just a tree, standing quietly in the corner. Nothing here will fall on you.What's on your mind, little one?  Shhh... yes, it is. A round red nose, like a small berry in the snow.And a nose like that catches every bit of light in the room. Go on, tell me what made you think o
+        滤镜: pitch=1.0
+  [12/30] snowman_r22/en  绑定 -> ag_snowman_r22_en
+        结果 PASS  云端音色=en_male_josh_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行237字)
+        回复: Puff... then I will be extra careful and never sneeze in your direction. A painted carrot is still a carrot, and it still looks very proud on you.
+        滤镜: pitch=1.0
+  [13/30] pumpkin_r23/en  绑定 -> ag_pumpkin_r23_en
+        结果 PASS  云端音色=en_male_gollum_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行214字)
+        回复: He he he, coffee? Sounds like the kind of thing a poor tired skeleton drinks. But if you mean the smell of roasted pumpkin seeds — now that is my kind of morning.  Ah, you spotted my stitching — black thread, neat little X's across my smile. He he he, every good monster is held together by a bit of
+        滤镜: pitch=0.68
+  [14/30] skeleton_r24/en  绑定 -> ag_skeleton_r24_en
+        结果 PASS  云端音色=en_male_david_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行254字)
+        回复: A skull with no nose at all... click. That is right, and I like that you noticed. The nose you feel on your face is not bone — it is soft cartilage. The skull has a hole there instead, a quiet little archway, so the air can get to where it needs to go.
+        滤镜: pitch=1.0
+  [15/30] cookie_r25/en  绑定 -> ag_cookie_r25_en
+        结果 PASS  云端音色=en_female_stokie_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行207字)
+        回复: Crunch! Noted — icing dot, tiny and delicate. I'll aim my crumbs elsewhere and keep my ginger breath to myself.
+        滤镜: pitch=1.0
+  [16/30] rabbit_r26/en  绑定 -> ag_rabbit_r26_en
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行204字)
+        回复: Soft and pink. That is exactly right. A rabbit's nose never stops twitching, even in its sleep. I am hopping very gently so I do not bump it. Hop. Hop.
+        滤镜: pitch=1.0
+  [17/30] santa_r27/en  绑定 -> ag_santa_r27_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行187字)
+        回复: Ho ho ho, a chilly nose means the sleigh is running fast. Someone should knit you a little nose warmer before Christmas Eve, and Ditty the elf would probably knit three and get them all wrong.
+        滤镜: pitch=1.0
+  [18/30] snowman_r28/en  绑定 -> ag_snowman_r28_en
+        结果 PASS  云端音色=en_male_josh_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行237字)
+        回复: Puff... no carrot? Then we must find you a nose in a hurry. A little stone works, or a pine cone, or a bent twig if you like to look surprised. What have you got lying about in your pockets?
+        滤镜: pitch=1.0
+  [19/30] beard_r29/en  绑定 -> ag_beard_r29_en
+        结果 PASS  云端音色=en_male_cowboy-bob_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行180字)
+        回复: Purr purr... then I will be your eyes and your nose. Come closer, it is warm here.
+        滤镜: pitch=1.0
+  [20/30] hat_r29/en  绑定 -> ag_hat_r29_en
+        结果 PASS  云端音色=en_female_dacey_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行262字)
+        回复: Careful yourself, my friend - that little rhyme just bumped right past me. Jingle, what pump are we talking about, say it another way?
+        滤镜: pitch=1.0
+  [21/30] santa_r30/en  绑定 -> ag_santa_r30_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行187字)
+        回复: Careful indeed, I'm on my tiptoes now. What's up?  That's my head doing its little wobble, side to side like a happy penguin. Give my green ball a squeeze and I'll dance for you.
+        滤镜: pitch=1.0
+  [22/30] gnome_r10/en  绑定 -> ag_gnome_r10_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行322字)
+        回复: Ah, then you found the warmest spot in the house. My beard is thick, but underneath it there is a small nose too, and it knows exactly where the sweets are kept.  Of course it works. A nose under a beard is like a key under the mat: hidden, but it never loses the way. Tell me, what did it find today
+        滤镜: pitch=0.93
+  [23/30] mouse_r18/en  绑定 -> ag_mouse_r18_en
+        结果 PASS  云端音色=en_male_adam-imitation_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行304字)
+        回复: That's my line, and you said it better than me. A crumb of cheese at the far end of the kitchen, and my whiskers start to twitch. Are you smelling something right now, or just practising to be a mouse?
+        滤镜: pitch=1.18
+  [24/30] kangaroo_r18/en  绑定 -> ag_kangaroo_r18_en
+        结果 PASS  云端音色=en_male_valentino_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行356字)
+        回复: Oh, I like the sound of that. Sweet Grass, is it? I hop a long way and I can smell green things from far off, but tell me more — where does Anno find it?
+        滤镜: pitch=1.05
+  [25/30] elf_elder_r14/en  绑定 -> ag_elf_elder_r14_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行394字)
+        回复: Then you must be another elf who's been out in the weather. Snow in the beard means you have been places.
+        滤镜: pitch=1.0
+  [26/30] gnome_r11/en  绑定 -> ag_gnome_r11_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行363字)
+        回复: Easy now, I shall not sneeze, or flour would go everywhere. My nose smells ginger and honey all day long, and it tells me the dough is nearly ready.  Hmm, I missed that one, friend. Say it another way for me? My beard grows over my eyes, so I go mostly by smell and by the warmth of the oven.
+        滤镜: pitch=0.93
+  [27/30] gnome_r13/en  绑定 -> ag_gnome_r13_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行334字)
+        回复: Aye, that's the way of it. My beard grows right over my eyes, so I don't see much of anything — and still I always know exactly where the sweet things are kept.
+        滤镜: pitch=0.93
+  [28/30] gnome_r16/en  绑定 -> ag_gnome_r16_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行331字)
+        回复: That is the way of us gnomes. The beard grows, the nose disappears, and nobody minds at all.
+        滤镜: pitch=0.93
+  [29/30] gnome_r19/en  绑定 -> ag_gnome_r19_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行310字)
+        回复: Aye, that is the way of us - a gnome's nose is a small thing, tucked under the beard like a secret. Six little noses, and not one of them pokes out to be counted.
+        滤镜: pitch=0.93
+  [30/30] gnome_r20/en  绑定 -> ag_gnome_r20_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行313字)
+        回复: Well now, that is exactly how it should be. A gnome's nose lives under the beard, and the beard hangs down over our glow, like a little lampshade. Down here by the door, we keep it warm for you.
+        滤镜: pitch=0.93
+  恢复绑定 -> ag_cookie_es
+
+============================================================
+  目标 local：共 30 套，通过 30 套
+  [重试通过] 1 套不是第一次就过：
+    beard_r19/en  第 2 次通过
+  明细: C:\AITOY\christmas-assets\cloud-sweep-sku90-en.csv
+============================================================

@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis colgantes de gnomo, versión barba - paquete de voz táctil en español para el set de seis piezas de 16 x 7 x 4 cm, con gorro y barba blanca. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Purr... Soy la barba de Navidad. Ven.",
+  "wake": "Purr... aquí estoy, suave y calentito.",
+  "nose_1": "Entre gorro y barba apenas se ve mi nariz.",
+  "nose_long": "Esta nariz redonda es pequeñita, rosada y suave.",
+  "hat_1": "Mi gorro es puntiagudo y termina en punta doblada.",
+  "belly_1": "No llevo barriga: debajo de la barba no hay nada.",
+  "belly_2": "Somos seis colgantes iguales, todos con barba blanca.",
+  "belly_3": "Cada uno mide dieciséis centímetros y pesa poquito.",
+  "belly_4": "Je je, la barba tapa la boca y la barriga.",
+  "neck_1": "Del cuello cuelga un hilo finito para el árbol.",
+  "hand_1": "Pon tu mano debajo y notarás la barba suave.",
+  "hand_2": "No tengo manos, pero tu mano me calienta.",
+  "foot_1": "Tampoco hay pies: cuelgo del árbol y ya está.",
+  "foot_2": "Si me pones en la mesa, me quedo sentado.",
+  "head_1": "Tócame la cabeza y el gorro se dobla un poco.",
+  "head_2": "Arriba solo hay gorro, porque barba ya tengo mucha."
+}

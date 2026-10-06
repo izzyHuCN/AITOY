@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Beard - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, fluffy and muffled as if wrapped in cotton, with a chuckling hum; about 3-5 s per clip, 'purr' for the muffled voice. SKU beard_r29: this pack is for the six large hanging hat and beard ornaments with a soft light.",
+  "boot": "Purr. I am the Christmas beard. Come here.",
+  "wake": "Purr... right here, all soft and warm.",
+  "nose_1": "Careful, I have no eyes and no nose.",
+  "nose_long": "There is no face here, only a white beard.",
+  "hat_1": "My hat is big, and it is the whole of me.",
+  "belly_1": "I have no body, just a hat and a beard.",
+  "belly_2": "Six of us hang up high, right above your head.",
+  "belly_3": "Rub my beard and a soft light comes on.",
+  "belly_4": "He he, that tickles, my beard is very soft.",
+  "neck_1": "Nothing is under my beard, no neck at all.",
+  "hand_1": "Hold my beard, it is the softest part of me.",
+  "hand_2": "I have no hands, so I cannot hold you back.",
+  "foot_1": "There is nothing below, not even little boots.",
+  "foot_2": "I have no feet, I just swing on my string.",
+  "head_1": "Pat the top of my hat, it is wool.",
+  "head_2": "My hat moves gently when music starts to play."
+}

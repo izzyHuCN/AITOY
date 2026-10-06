@@ -1,0 +1,367 @@
+I (26507) touch_cal:   IO3-nose   14321  14370   -0.31% | .     I (43227) touch_cal:   IO3-nose   14292  14358   -0.51% | 1          1          1          1         
+I (43227) touch_cal:   IO9-hat    18046  17756   +1.82% | *2         .          1          *1        
+I (43227) touch_cal:   IO13-hand  11675  11676   -0.06% | .          .          .          .         
+I (43237) touch_cal:   IO14-foot  11549  11550   -0.03% | .          .          1          1         
+I (43247) touch_cal:   IO7-music  14172  13515   +4.79% | .          .          *2         *2        
+I (44257) touch_cal:   IO3-nose   14224  14356   -0.85% | 1          1          1          1         
+I (44257) touch_cal:   IO9-hat    18105  17756   +1.66% | *2         .          1          *1        
+I (44257) touch_cal:   IO13-hand  11675  11676   -0.02% | .          .          .          .         
+I (44267) touch_cal:   IO14-foot  11550  11550   +0.00% | .          .          1          1         
+I (44277) touch_cal:   IO7-music  14215  13515   +5.02% | .          .          *2         *2        
+I (45287) touch_cal:   IO3-nose   14221  14354   -0.91% | 1          1          1          1         
+I (45287) touch_cal:   IO9-hat    18008  17756   +1.42% | *2         .          1          1         
+I (45287) touch_cal:   IO13-hand  11673  11676   -0.02% | .          .          .          .         
+I (45297) touch_cal:   IO14-foot  11550  11550   -0.01% | .          .          1          1         
+I (45307) touch_cal:   IO7-music  14213  13515   +3.26% | .          .          *2         *2        
+W (46317) touch_cal: [触发] L2=0.035       IO7-music  阈值=0.035  该点累计第 1 次
+I (46317) touch_cal:   IO3-nose   14209  14352   -0.97% | 1          1          1          1         
+I (46317) touch_cal:   IO9-hat    17157  17747   -3.63% | 2          .          1          1         
+I (46327) touch_cal:   IO13-hand  11675  11676   -0.01% | .          .          .          .         
+I (46337) touch_cal:   IO14-foot  11550  11550   -0.01% | .          .          1          1         
+I (46347) touch_cal:   IO7-music  14782  13515   +7.84% | .          *1         *2         *2        
+I (47357) touch_cal:   IO3-nose   14072  14348   -1.90% | 1          1          1          1         
+I (47357) touch_cal:   IO9-hat    15488  17710  -13.21% | 2          .          1          1         
+I (47357) touch_cal:   IO13-hand  11674  11676   -0.01% | .          .          .          .         
+I (47367) touch_cal:   IO14-foot  11546  11550   -0.02% | .          .          1          1         
+I (47377) touch_cal:   IO7-music  14477  13515   +7.03% | .          *1         *2         *2        
+I (48387) touch_cal:   IO3-nose   14066  14344   -1.97% | 1          1          1          1         
+I (48387) touch_cal:   IO9-hat    15872  17680  -10.29% | 2          .          1          1         
+I (48387) touch_cal:   IO13-hand  11669  11676   -0.01% | .          .          .          .         
+I (48397) touch_cal:   IO14-foot  11551  11550   +0.00% | .          .          1          1         
+I (48407) touch_cal:   IO7-music  14588  13515   +7.92% | .          *1         *2         *2        
+I (49417) touch_cal:   IO3-nose   14049  14340   -1.99% | 1          1          1          1         
+I (49417) touch_cal:   IO9-hat    15855  17650  -10.24% | 2          .          1          1         
+I (49417) touch_cal:   IO13-hand  11674  11676   -0.07% | .          .          .          .         
+I (49427) touch_cal:   IO14-foot  11544  11550   -0.01% | .          .          1          1         
+I (49437) touch_cal:   IO7-music  14488  13515   +7.28% | .          *1         *2         *2        
+I (50447) touch_fsm: Channel 9: Baseline found: 15881
+I (50447) touch_cal:   IO3-nose   14061  14336   -2.05% | 1          1          1          1         
+I (50447) touch_cal:   IO9-hat    15869  17621   -9.96% | 2          .          1          1         
+I (50457) touch_cal:   IO13-hand  11674  11676   +0.00% | .          .          .          .         
+I (50467) touch_cal:   IO14-foot  11551  11550   +0.01% | .          .          1          1         
+I (50477) touch_cal:   IO7-music  14423  13515   +6.64% | .          *1         *2         *2        
+I (51477) touch_cal:   IO3-nose   14056  14332   -1.97% | 1          1          1          1         
+I (51477) touch_cal:   IO9-hat    15868  17592   -9.77% | 2          .          1          1         
+I (51477) touch_cal:   IO13-hand  11678  11676   +0.00% | .          .          .          .         
+I (51487) touch_cal:   IO14-foot  11548  11550   +0.00% | .          .          1          1         
+I (51497) touch_cal:   IO7-music  14429  13515   +6.62% | .          *1         *2         *2        
+I (52507) touch_cal: ----------------------------------------------------------------
+I (52507) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (52507) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (52517) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (52517) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (52527) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (52537) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (52537) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (52547) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (52557) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (52567) touch_cal:   IO3-nose   14047  14328   -1.93% | 1          1          1          1         
+I (52577) touch_cal:   IO9-hat    15863  17564   -9.51% | 2          .          1          1         
+I (52587) touch_cal:   IO13-hand  11677  11676   +0.01% | .          .          .          .         
+I (52597) touch_cal:   IO14-foot  11551  11550   +0.03% | .          .          1          1         
+I (52607) touch_cal:   IO7-music  14474  13515   +7.17% | .          *1         *2         *2        
+I (53617) touch_cal:   IO3-nose   14048  14324   -1.95% | 1          1          1          1         
+I (53617) touch_cal:   IO9-hat    15876  17536   -9.42% | 2          .          1          1         
+I (53617) touch_cal:   IO13-hand  11672  11676   -0.01% | .          .          .          .         
+I (53627) touch_cal:   IO14-foot  11553  11550   +0.01% | .          .          1          1         
+I (53637) touch_cal:   IO7-music  14672  13515   +8.14% | .          *1         *2         *2        
+I (54647) touch_cal:   IO3-nose   14049  14320   -1.91% | 1          1          1          1         
+I (54647) touch_cal:   IO9-hat    15881  17509   -9.35% | 2          .          1          1         
+I (54647) touch_cal:   IO13-hand  11670  11676   -0.03% | .          .          .          .         
+I (54657) touch_cal:   IO14-foot  11554  11550   -0.03% | .          .          1          1         
+I (54667) touch_cal:   IO7-music  14755  13515   +8.97% | .          *1         *2         *2        
+W (55677) touch_cal: [触发] L1=0.060(现产) IO7-music  阈值=0.060  该点累计第 1 次
+I (55677) touch_cal:   IO3-nose   14037  14316   -1.85% | 1          1          1          1         
+I (55677) touch_cal:   IO9-hat    15891  17483   -9.18% | 2          .          1          1         
+I (55687) touch_cal:   IO13-hand  11677  11676   -0.02% | .          .          .          .         
+I (55697) touch_cal:   IO14-foot  11554  11550   +0.03% | .          .          1          1         
+I (55707) touch_cal:   IO7-music  14825  13515   +9.65% | *1         *1         *2         *2        
+I (56717) touch_cal:   IO3-nose   14041  14312   -1.92% | 1          1          1          1         
+I (56717) touch_cal:   IO9-hat    15887  17457   -9.06% | 2          .          1          1         
+I (56717) touch_cal:   IO13-hand  11676  11676   +0.01% | .          .          .          .         
+I (56727) touch_cal:   IO14-foot  11552  11550   +0.00% | .          .          1          1         
+I (56737) touch_cal:   IO7-music  14640  13515   +8.78% | *1         *1         *2         *2        
+I (57747) touch_cal:   IO3-nose   14048  14308   -1.78% | 1          1          1          1         
+I (57747) touch_cal:   IO9-hat    15898  17432   -8.78% | 2          .          1          1         
+I (57747) touch_cal:   IO13-hand  11676  11676   -0.03% | .          .          .          .         
+I (57757) touch_cal:   IO14-foot  11547  11550   -0.02% | .          .          1          1         
+I (57767) touch_cal:   IO7-music  14379  13515   +6.40% | 1          *1         *2         *2        
+I (58777) touch_cal:   IO3-nose   14048  14304   -1.86% | 1          1          1          1         
+I (58777) touch_cal:   IO9-hat    15901  17407   -8.67% | 2          .          1          1         
+I (58777) touch_cal:   IO13-hand  11676  11676   -0.05% | .          .          .          .         
+I (58787) touch_cal:   IO14-foot  11551  11550   -0.03% | .          .          1          1         
+I (58797) touch_cal:   IO7-music  14357  13515   +6.27% | 1          *1         *2         *2        
+I (59807) touch_cal:   IO3-nose   14051  14300   -1.77% | 1          1          1          1         
+I (59807) touch_cal:   IO9-hat    15914  17383   -8.52% | 2          .          1          1         
+I (59807) touch_cal:   IO13-hand  11674  11676   -0.03% | .          .          .          .         
+I (59817) touch_cal:   IO14-foot  11553  11550   +0.00% | .          .          1          1         
+I (59827) touch_cal:   IO7-music  14357  13515   +6.20% | 1          *1         *2         *2        
+I (60837) touch_cal:   IO3-nose   14050  14296   -1.72% | 1          1          1          1         
+I (60837) touch_cal:   IO9-hat    15906  17359   -8.35% | 2          .          1          1         
+I (60837) touch_cal:   IO13-hand  11673  11676   +0.00% | .          .          .          .         
+I (60847) touch_cal:   IO14-foot  11549  11550   -0.02% | .          .          1          1         
+I (60857) touch_cal:   IO7-music  14357  13515   +6.24% | 1          *1         *2         *2        
+I (61867) touch_cal:   IO3-nose   14056  14292   -1.68% | 1          1          1          1         
+I (61867) touch_cal:   IO9-hat    15923  17336   -8.23% | 2          .          1          1         
+I (61867) touch_cal:   IO13-hand  11680  11676   +0.00% | .          .          .          .         
+I (61877) touch_cal:   IO14-foot  11552  11550   +0.00% | .          .          1          1         
+I (61887) touch_cal:   IO7-music  14358  13515   +6.26% | 1          *1         *2         *2        
+I (62897) touch_cal: ----------------------------------------------------------------
+I (62897) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (62897) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (62907) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (62907) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (62917) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (62927) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (62927) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (62937) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (62947) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (62957) touch_cal:   IO3-nose   14053  14289   -1.63% | 1          1          1          1         
+I (62967) touch_cal:   IO9-hat    15905  17313   -8.07% | 2          .          1          1         
+I (62977) touch_cal:   IO13-hand  11674  11676   -0.02% | .          .          .          .         
+I (62987) touch_cal:   IO14-foot  11548  11550   +0.00% | .          .          1          1         
+I (62997) touch_cal:   IO7-music  14349  13515   +6.19% | 1          *1         *2         *2        
+I (64007) touch_cal:   IO3-nose   14058  14286   -1.64% | 1          1          1          1         
+I (64007) touch_cal:   IO9-hat    15907  17290   -8.07% | 2          .          1          1         
+I (64007) touch_cal:   IO13-hand  11671  11676   -0.02% | .          .          .          .         
+I (64017) touch_cal:   IO14-foot  11551  11550   -0.01% | .          .          1          1         
+I (64027) touch_cal:   IO7-music  14343  13515   +6.06% | 1          *1         *2         *2        
+I (65037) touch_cal:   IO3-nose   14048  14283   -1.62% | 1          1          1          1         
+I (65037) touch_cal:   IO9-hat    15897  17267   -7.89% | 2          .          1          1         
+I (65037) touch_cal:   IO13-hand  11674  11676   -0.03% | .          .          .          .         
+I (65047) touch_cal:   IO14-foot  11551  11550   -0.03% | .          .          1          1         
+I (65057) touch_cal:   IO7-music  14358  13515   +6.09% | 1          *1         *2         *2        
+I (66067) touch_cal:   IO3-nose   14051  14280   -1.62% | 1          1          1          1         
+I (66067) touch_cal:   IO9-hat    15912  17245   -7.75% | 2          .          1          1         
+I (66067) touch_cal:   IO13-hand  11676  11676   -0.03% | .          .          .          .         
+I (66077) touch_cal:   IO14-foot  11546  11550   -0.03% | .          .          1          1         
+I (66087) touch_cal:   IO7-music  14337  13515   +6.20% | 1          *1         *2         *2        
+I (67097) touch_cal:   IO3-nose   14048  14277   -1.65% | 1          1          1          1         
+I (67097) touch_cal:   IO9-hat    15906  17223   -7.62% | 2          .          1          1         
+I (67097) touch_cal:   IO13-hand  11672  11676   -0.04% | .          .          .          .         
+I (67107) touch_cal:   IO14-foot  11549  11550   -0.02% | .          .          1          1         
+I (67117) touch_cal:   IO7-music  14343  13515   +6.19% | 1          *1         *2         *2        
+I (68127) touch_cal:   IO3-nose   14052  14274   -1.59% | 1          1          1          1         
+I (68127) touch_cal:   IO9-hat    15921  17202   -7.53% | 2          .          1          1         
+I (68127) touch_cal:   IO13-hand  11672  11676   -0.03% | .          .          .          .         
+I (68137) touch_cal:   IO14-foot  11549  11550   -0.04% | .          .          1          1         
+I (68147) touch_cal:   IO7-music  14339  13515   +6.19% | 1          *1         *2         *2        
+I (69157) touch_cal:   IO3-nose   14052  14271   -1.52% | 1          1          1          1         
+I (69157) touch_cal:   IO9-hat    15911  17181   -7.42% | 2          .          1          1         
+I (69157) touch_cal:   IO13-hand  11679  11676   +0.01% | .          .          .          .         
+I (69167) touch_cal:   IO14-foot  11554  11550   +0.01% | .          .          1          1         
+I (69177) touch_cal:   IO7-music  14357  13515   +6.20% | 1          *1         *2         *2        
+I (70187) touch_cal:   IO3-nose   14029  14267   -1.56% | 1          1          1          1         
+I (70187) touch_cal:   IO9-hat    15913  17160   -7.22% | 2          .          1          1         
+I (70187) touch_cal:   IO13-hand  11674  11676   +0.01% | .          .          .          .         
+I (70197) touch_cal:   IO14-foot  11552  11550   +0.00% | .          .          1          1         
+I (70207) touch_cal:   IO7-music  14337  13515   +6.17% | 1          *1         *2         *2        
+I (71217) touch_cal:   IO3-nose   14049  14264   -1.57% | 1          1          1          1         
+I (71217) touch_cal:   IO9-hat    15916  17140   -7.14% | 2          .          1          1         
+I (71217) touch_cal:   IO13-hand  11672  11676   -0.03% | .          .          .          .         
+I (71227) touch_cal:   IO14-foot  11546  11550   -0.04% | .          .          1          1         
+I (71237) touch_cal:   IO7-music  14345  13515   +6.11% | 1          *1         *2         *2        
+I (72247) touch_cal:   IO3-nose   14045  14261   -1.56% | 1          1          1          1         
+I (72247) touch_cal:   IO9-hat    15907  17120   -7.09% | 2          .          1          1         
+I (72247) touch_cal:   IO13-hand  11679  11676   -0.06% | .          .          .          .         
+I (72257) touch_cal:   IO14-foot  11546  11550   -0.03% | .          .          1          1         
+I (72267) touch_cal:   IO7-music  14337  13515   +6.10% | 1          *1         *2         *2        
+I (73277) touch_cal: ----------------------------------------------------------------
+I (73277) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (73277) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (73287) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (73287) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (73297) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (73307) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (73307) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (73317) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (73327) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (73337) touch_cal:   IO3-nose   14055  14258   -1.43% | 1          1          1          1         
+I (73347) touch_cal:   IO9-hat    15914  17100   -6.96% | 2          .          1          1         
+I (73357) touch_cal:   IO13-hand  11675  11676   -0.01% | .          .          .          .         
+I (73367) touch_cal:   IO14-foot  11546  11550   +0.01% | .          .          1          1         
+I (73377) touch_cal:   IO7-music  14366  13515   +6.19% | 1          *1         *2         *2        
+I (74387) touch_cal:   IO3-nose   14034  14255   -1.53% | 1          1          1          1         
+I (74387) touch_cal:   IO9-hat    15906  17081   -6.87% | 2          .          1          1         
+I (74387) touch_cal:   IO13-hand  11674  11676   -0.04% | .          .          .          .         
+I (74397) touch_cal:   IO14-foot  11554  11550   -0.04% | .          .          1          1         
+I (74407) touch_cal:   IO7-music  14387  13515   +6.96% | 1          *1         *2         *2        
+I (75417) touch_cal:   IO3-nose   13889  14249   -3.82% | 1          1          1          1         
+I (75417) touch_cal:   IO9-hat    15348  17053  -10.22% | 2          .          1          1         
+I (75417) touch_cal:   IO13-hand  11670  11676   -0.03% | .          .          .          .         
+I (75427) touch_cal:   IO14-foot  11550  11550   +0.01% | .          .          1          1         
+I (75437) touch_cal:   IO7-music  13322  13515   -2.61% | 1          *1         *2         *2        
+I (76447) touch_cal:   IO3-nose   13797  14242   -2.70% | 1          1          1          1         
+I (76447) touch_cal:   IO9-hat    15219  17023   -9.11% | 2          .          1          1         
+I (76447) touch_cal:   IO13-hand  11671  11676   +0.01% | .          .          .          .         
+I (76457) touch_cal:   IO14-foot  11550  11550   -0.02% | .          .          1          1         
+I (76467) touch_cal:   IO7-music  12699  13515   -4.12% | 1          *1         *2         *2        
+W (77477) touch_cal: [触发] L1=0.060(现产) IO7-music  阈值=0.060  该点累计第 2 次
+I (77477) touch_cal:   IO3-nose   13785  14235   -3.11% | 1          1          1          1         
+I (77477) touch_cal:   IO9-hat    15432  16997   -9.35% | 2          .          1          1         
+I (77487) touch_cal:   IO13-hand  11675  11676   +0.00% | .          .          .          .         
+I (77497) touch_cal:   IO14-foot  11552  11550   +0.00% | .          .          1          1         
+I (77507) touch_cal:   IO7-music  15638  13515  +14.68% | *2         *1         *2         *2        
+I (78517) touch_cal:   IO3-nose   13810  14228   -3.07% | 1          1          1          1         
+I (78517) touch_cal:   IO9-hat    15197  16967  -10.59% | 2          .          1          1         
+I (78517) touch_cal:   IO13-hand  11674  11676   -0.02% | .          .          .          .         
+I (78527) touch_cal:   IO14-foot  11553  11550   -0.03% | .          .          1          1         
+I (78537) touch_cal:   IO7-music  12385  13515   -7.63% | *2         *1         *2         *2        
+I (79547) touch_cal:   IO3-nose   13864  14222   -2.67% | 1          1          1          1         
+I (79547) touch_cal:   IO9-hat    15190  16938  -10.35% | 2          .          1          1         
+I (79547) touch_cal:   IO13-hand  11679  11676   -0.04% | .          .          .          .         
+I (79557) touch_cal:   IO14-foot  11546  11550   -0.04% | .          .          1          1         
+I (79567) touch_cal:   IO7-music  12282  13515   -8.26% | *2         *1         *2         *2        
+W (80577) touch_cal: [触发] L1=0.060(现产) IO14-foot  阈值=0.060  该点累计第 1 次
+W (80577) touch_cal: [触发] L2=0.035       IO14-foot  阈值=0.035  该点累计第 1 次
+W (80577) touch_cal: [触发] L3=0.015       IO14-foot  阈值=0.015  该点累计第 2 次
+W (80587) touch_cal: [触发] L4=0.008       IO14-foot  阈值=0.008  该点累计第 2 次
+W (80597) touch_cal: [触发] L4=0.008       IO14-foot  阈值=0.008  该点累计第 3 次
+I (80607) touch_cal:   IO3-nose   14124  14221   -2.64% | 1          1          1          1         
+I (80607) touch_cal:   IO9-hat    15718  16918   -8.62% | 2          .          1          1         
+I (80617) touch_cal:   IO13-hand  11680  11676   +0.01% | .          .          .          .         
+I (80627) touch_cal:   IO14-foot 411061  11550   +4.89% | 1          1          2          *3        
+I (80637) touch_cal:   IO7-music  12602  13515   -8.40% | *2         *1         *2         *2        
+I (81647) touch_cal:   IO3-nose   13877  14216   -2.24% | 1          1          1          1         
+I (81647) touch_cal:   IO9-hat    15289  16891   -8.06% | 2          .          1          1         
+I (81647) touch_cal:   IO13-hand  11677  11676   -0.03% | .          .          .          .         
+I (81657) touch_cal:   IO14-foot  11540  11550   -0.05% | 1          1          2          3         
+I (81667) touch_cal:   IO7-music  12477  13515   -6.37% | *2         *1         *2         *2        
+W (82677) touch_cal: [触发] L2=0.035       IO3-nose   阈值=0.035  该点累计第 2 次
+W (82677) touch_cal: [触发] L3=0.015       IO3-nose   阈值=0.015  该点累计第 2 次
+W (82677) touch_cal: [触发] L4=0.008       IO3-nose   阈值=0.008  该点累计第 2 次
+I (82687) touch_cal:   IO3-nose   15395  14216   +4.23% | 1          *2         *2         *2        
+I (82697) touch_cal:   IO9-hat    15985  16876   -7.09% | 2          .          1          1         
+I (82707) touch_cal:   IO13-hand  11674  11676   -0.02% | .          .          .          .         
+I (82717) touch_cal:   IO14-foot  11551  11550   -0.02% | 1          1          2          3         
+I (82717) touch_cal:   IO7-music  12482  13515   -8.06% | *2         *1         *2         *2        
+W (83727) touch_cal: [触发] L1=0.060(现产) IO3-nose   阈值=0.060  该点累计第 2 次
+I (83727) touch_cal: ----------------------------------------------------------------
+I (83727) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (83737) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (83747) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (83747) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (83757) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (83757) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (83767) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (83777) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (83787) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (83797) touch_cal:   IO3-nose   15321  14216  +10.38% | *2         *2         *2         *2        
+I (83807) touch_cal:   IO9-hat    15748  16858   -3.57% | 2          .          1          1         
+I (83817) touch_cal:   IO13-hand  11677  11676   +0.00% | .          .          .          .         
+I (83827) touch_cal:   IO14-foot  11548  11550   +0.00% | 1          1          2          3         
+I (83837) touch_cal:   IO7-music  12296  13515   -9.06% | *2         *1         *2         *2        
+W (84837) touch_cal: [触发] L1=0.060(现产) IO3-nose   阈值=0.060  该点累计第 3 次
+I (84837) touch_cal:   IO3-nose   43295  14216  +12.68% | *3         *2         *2         *2        
+I (84837) touch_cal:   IO9-hat    15499  16836   -7.89% | 2          .          1          1         
+I (84847) touch_cal:   IO13-hand  11677  11676   -0.01% | .          .          .          .         
+I (84857) touch_cal:   IO14-foot  11550  11550   -0.03% | 1          1          2          3         
+I (84867) touch_cal:   IO7-music  12295  13515   -9.19% | *2         *1         *2         *2        
+I (85877) touch_cal:   IO3-nose  1039930  14216  +15.27% | *3         *2         *2         *2        
+I (85877) touch_cal:   IO9-hat    15583  16816   -7.74% | 2          .          1          1         
+I (85877) touch_cal:   IO13-hand  11682  11676   +0.01% | .          .          .          .         
+I (85887) touch_cal:   IO14-foot  11554  11550   +0.00% | 1          1          2          3         
+I (85897) touch_cal:   IO7-music  12458  13515   -8.08% | *2         *1         *2         *2        
+I (86907) touch_fsm: Channel 9: Baseline found: 15503
+I (86907) touch_cal:   IO3-nose   71356  14216  +15.31% | *3         *2         *2         *2        
+I (86907) touch_cal:   IO9-hat    15549  16795   -7.40% | 2          .          1          1         
+I (86917) touch_cal:   IO13-hand  11678  11676   +0.01% | .          .          .          .         
+I (86927) touch_cal:   IO14-foot  11554  11550   +0.01% | 1          1          2          3         
+I (86937) touch_cal:   IO7-music  12457  13515   -7.87% | *2         *1         *2         *2        
+I (87937) touch_cal:   IO3-nose   18035  14216  +15.31% | *3         *2         *2         *2        
+I (87937) touch_cal:   IO9-hat    15589  16775   -7.27% | 2          .          1          1         
+I (87937) touch_cal:   IO13-hand  11680  11676   +0.00% | .          .          .          .         
+I (87947) touch_cal:   IO14-foot  11551  11550   -0.02% | 1          1          2          3         
+I (87957) touch_cal:   IO7-music  12478  13515   -7.70% | *2         *1         *2         *2        
+I (88967) touch_cal:   IO3-nose  421780  14216  +15.31% | *3         *2         *2         *2        
+I (88967) touch_cal:   IO9-hat    15572  16755   -7.05% | 2          .          1          1         
+I (88967) touch_cal:   IO13-hand  11678  11676   +0.01% | .          .          .          .         
+I (88977) touch_cal:   IO14-foot  11548  11550   +0.02% | 1          1          2          3         
+I (88987) touch_cal:   IO7-music  12478  13515   -7.75% | *2         *1         *2         *2        
+I (89997) touch_cal:   IO3-nose   14560  14216   +3.64% | 3          *2         *2         *2        
+I (89997) touch_cal:   IO9-hat    15755  16739   -5.24% | 2          .          1          1         
+I (89997) touch_cal:   IO13-hand  11680  11676   -0.02% | .          .          .          .         
+I (90007) touch_cal:   IO14-foot  11555  11550   -0.05% | 1          1          2          3         
+I (90017) touch_cal:   IO7-music  12511  13515   -7.26% | *2         *1         *2         *2        
+I (91027) touch_cal:   IO3-nose   14243  14216   +0.38% | 3          2          2          2         
+I (91027) touch_cal:   IO9-hat    15550  16720   -7.14% | 2          .          1          1         
+I (91027) touch_cal:   IO13-hand  11674  11676   +0.03% | .          .          .          .         
+I (91037) touch_cal:   IO14-foot  11553  11550   +0.00% | 1          1          2          3         
+I (91047) touch_cal:   IO7-music 177520  13515  +14.52% | *2         *1         *2         *2        
+I (92057) touch_cal:   IO3-nose   14334  14217   +0.35% | 3          2          2          2         
+I (92057) touch_cal:   IO9-hat    15846  16706   -6.39% | 2          .          1          1         
+I (92057) touch_cal:   IO13-hand  11680  11676   -0.03% | .          .          .          .         
+I (92067) touch_cal:   IO14-foot  11555  11550   -0.06% | 1          1          2          3         
+I (92077) touch_cal:   IO7-music 667685  13515  +13.73% | *2         *1         *2         *2        
+W (93087) touch_cal: [触发] L3=0.015       IO3-nose   阈值=0.015  该点累计第 3 次
+W (93087) touch_cal: [触发] L4=0.008       IO3-nose   阈值=0.008  该点累计第 3 次
+I (93087) touch_cal:   IO3-nose   14757  14217   +3.84% | 3          2          *3         *3        
+I (93097) touch_cal:   IO9-hat    15596  16688   -6.63% | 2          .          1          1         
+I (93107) touch_cal:   IO13-hand  11677  11676   +0.00% | .          .          .          .         
+I (93117) touch_cal:   IO14-foot  11548  11550   +0.03% | 1          1          2          3         
+I (93127) touch_cal:   IO7-music  12227  13515   -9.60% | *2         *1         *2         *2        
+I (94137) touch_cal: ----------------------------------------------------------------
+I (94137) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (94137) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (94147) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (94147) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (94157) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (94167) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (94167) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (94177) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (94187) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (94197) touch_cal:   IO3-nose   14403  14217   +1.89% | 3          2          *3         *3        
+I (94207) touch_cal:   IO9-hat    15527  16669   -7.32% | 2          .          1          1         
+I (94217) touch_cal:   IO13-hand  11678  11676   +0.01% | .          .          .          .         
+I (94227) touch_cal:   IO14-foot  11553  11550   +0.01% | 1          1          2          3         
+I (94237) touch_cal:   IO7-music  12165  13515   -9.73% | *2         *1         *2         *2        
+W (95247) touch_cal: [触发] L2=0.035       IO3-nose   阈值=0.035  该点累计第 3 次
+I (95247) touch_cal:   IO3-nose   15013  14217   +5.45% | 3          *3         *3         *3        
+I (95247) touch_cal:   IO9-hat    15693  16653   -5.16% | 2          .          1          1         
+I (95257) touch_cal:   IO13-hand  11681  11676   +0.02% | .          .          .          .         
+I (95267) touch_cal:   IO14-foot  11554  11550   +0.02% | 1          1          2          3         
+I (95277) touch_cal:   IO7-music  12207  13515   -9.57% | *2         *1         *2         *2        
+I (96287) touch_cal:   IO3-nose   14440  14217   +0.98% | 3          3          3          *3        
+I (96287) touch_cal:   IO9-hat    15812  16639   -4.96% | 2          .          1          1         
+I (96287) touch_cal:   IO13-hand  11677  11676   -0.02% | .          .          .          .         
+I (96297) touch_cal:   IO14-foot  11558  11550   +0.03% | 1          1          2          3         
+I (96307) touch_cal:   IO7-music  12105  13515   -9.73% | *2         *1         *2         *2        
+I (97317) touch_cal:   IO3-nose   14412  14217   +1.14% | 3          3          3          *3        
+I (97317) touch_cal:   IO9-hat    15934  16628   -4.23% | 2          .          1          1         
+I (97317) touch_cal:   IO13-hand  11680  11676   -0.01% | .          .          .          .         
+I (97327) touch_cal:   IO14-foot  11552  11550   +0.00% | 1          1          2          3         
+I (97337) touch_cal:   IO7-music  12236  13515   -9.55% | *2         *1         *2         *2        
+W (98347) touch_cal: [触发] L2=0.035       IO9-hat    阈值=0.035  该点累计第 1 次
+I (98347) touch_cal:   IO3-nose   14441  14217   +1.55% | 3          3          3          *3        
+I (98347) touch_cal:   IO9-hat    16283  16628   -2.17% | 2          *1         1          1         
+I (98357) touch_cal:   IO13-hand  11680  11676   +0.00% | .          .          .          .         
+I (98367) touch_cal:   IO14-foot  11559  11550   +0.01% | 1          1          2          3         
+I (98377) touch_cal:   IO7-music  12235  13515   -9.49% | *2         *1         *2         *2        
+W (99387) touch_cal: [触发] L1=0.060(现产) IO9-hat    阈值=0.060  该点累计第 3 次
+W (99387) touch_cal: [触发] L3=0.015       IO9-hat    阈值=0.015  该点累计第 2 次
+W (99387) touch_cal: [触发] L4=0.008       IO9-hat    阈值=0.008  该点累计第 2 次
+I (99397) touch_cal:   IO3-nose   14477  14217   +1.74% | 3          3          3          *3        
+I (99407) touch_cal:   IO9-hat    21850  16628  +14.70% | *3         *1         *2         *2        
+I (99417) touch_cal:   IO13-hand  11676  11676   +0.03% | .          .          .          .         
+I (99427) touch_cal:   IO14-foot  11553  11550   +0.05% | 1          1          2          3         
+I (99427) touch_cal:   IO7-music  12216  13515   -9.54% | *2         *1         *2         *2        
+I (100437) touch_cal:   IO3-nose   14392  14217   +1.76% | 3          3          3          *3        
+I (100437) touch_cal:   IO9-hat   2817453  16628  +14.97% | *3         *1         *2         *2        
+I (100437) touch_cal:   IO13-hand  11678  11676   +0.02% | .          .          .          .         
+I (100447) touch_cal:   IO14-foot  11553  11550   +0.03% | 1          1          2          3         
+I (100457) touch_cal:   IO7-music  12235  13515   -9.60% | *2         *1         *2         *2        
+I (101467) touch_cal:   IO3-nose   14220  14217   -0.14% | 3          3          3          3         
+I (101467) touch_cal:   IO9-hat    15525  16628   -6.57% | *3         1          *2         *2        
+I (101467) touch_cal:   IO13-hand  11679  11676   +0.03% | .          .          .          .         
+I (101477) touch_cal:   IO14-foot  11560  11550   +0.06% | 1          1          2          3         
+I (101487) touch_cal:   IO7-music  12255  13515   -9.44% | *2         *1         *2         *2        
+I (102497) touch_cal:   IO3-nose   14200  14217   -0.23% | 3          3          3          3         
+I (102497) touch_cal:   IO9-hat    15748  16628   -5.34% | *3         1          *2         *2        
+I (102497) touch_cal:   IO13-hand  11676  11676   +0.01% | .          .          .          .         
+I (102507) touch_cal:   IO14-foot  11553  11550   +0.00% | 1          1          2          3         
+I (102517) touch_cal:   IO7-music  12258  13515   -9.57% | *2         *1         *2         *2        
+I (103527) touch_cal:   IO3-nose   14213  14217   -0.08% | 3          3          3          3         
+I (103527) touch_cal:   IO9-hat    15784  16628   -5.06% | *3         1          *2         *2        
+I (103527) touch_cal:   IO13-hand  11674  11676   +0.00% | .          .          .          .         
+I (103537) touch_cal:   IO14-foot  11555  11550   -0.02% | 1          1          2          3         
+I (103547) touch_cal:   IO7-music  12236  13515   -9.52% | *2         *1         *2         *2        

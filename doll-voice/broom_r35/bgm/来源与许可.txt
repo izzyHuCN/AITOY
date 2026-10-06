@@ -1,0 +1,7 @@
+﻿broom_r35 的背景音乐（触摸专用引脚播放，随机挑一首）
+许可：Pixabay Content License —— 可商用、免署名；不可把原曲当素材转售或再分发。
+素材来自 Pixabay（逐首来源见下），截取版已做掠前奏 + 淡入淡出，本目录为资源包用格式。
+
+bgm_1.ogg  Halloween - Halloween Music  ——  作者 Tatamusic，Pixabay
+bgm_2.ogg  Spooky Halloween  ——  作者 SOULFULJAMTRACKS，Pixabay
+bgm_3.ogg  Spooky Halloween  ——  作者 The_Mountain，Pixabay

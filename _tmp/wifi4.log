@@ -1,0 +1,29 @@
+I (20642) WifiBoard: Free internal: 102075 minimal internal: 962I (130692) WifiBoard: Free internal: 101831 minimal internal: 96255
+W (133982) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (133992) WifiConfigurationAp: Connecting to WiFi Symbo-Launchpad
+I (136812) wifi:new:<6,2>, old:<6,0>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+I (136822) wifi:state: init -> auth (0xb0)
+I (136832) wifi:state: auth -> assoc (0x0)
+I (136842) wifi:state: assoc -> run (0x10)
+I (140692) WifiBoard: Free internal: 100955 minimal internal: 96255
+E (143992) WifiConfigurationAp: Failed to connect to WiFi Symbo-Launchpad
+I (145632) wifi:state: run -> init (0xf00)
+I (145642) wifi:new:<6,0>, old:<6,2>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+I (145642) wifi:new:<6,2>, old:<6,0>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+I (145642) wifi:state: init -> auth (0xb0)
+I (145652) wifi:state: auth -> assoc (0x0)
+I (145662) wifi:state: assoc -> run (0x10)
+W (148832) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+E (148832) wifi:sta is connecting, return error
+E (148832) WifiConfigurationAp: Failed to connect to WiFi: 12295
+W (150622) wifi:sta_scan: STA is connecting, scan are not allowed!
+I (150692) WifiBoard: Free internal: 101675 minimal internal: 96255
+I (154672) wifi:state: run -> init (0xf00)
+I (154682) wifi:new:<6,0>, old:<6,2>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+I (159812) wifi:station: 96:e7:59:34:a9:31 leave, AID = 1, reason = 8, bss_flags is 33721459, bss:0x3c23b7dc
+I (159812) wifi:new:<6,0>, old:<6,0>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+I (159812) wifi:<ba-del>idx:2, tid:0
+I (159822) WifiConfigurationAp: Station 96:e7:59:34:a9:31 left, AID=1
+I (160692) WifiBoard: Free internal: 101747 minimal internal: 96255
+I (170692) WifiBoard: Free internal: 101747 minimal internal: 96255
+I (180692) WifiBoard: Free internal: 101747 minimal internal: 96255

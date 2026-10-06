@@ -1,0 +1,40 @@
+===== santa =====
+   [0x84,0x86) 2 bytes  -> app_desc.date
+   [0xB0,0xBE) 14 bytes  -> app_desc.app_elf_sha256
+   [0xBF,0xD0) 17 bytes  -> app_desc.app_elf_sha256
+   [0x2321CF,0x2321F0) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== bear_teddy =====
+   [0x84,0x86) 2 bytes  -> app_desc.date
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x2321E0) 1 bytes  -> image_checksum+sha256(derived)
+   [0x2321E1,0x232200) 31 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== elf =====
+   [0x73,0x75) 2 bytes  -> app_desc.time
+   [0x76,0x78) 2 bytes  -> app_desc.time
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x232200) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== cookie_r25_bgm =====
+   [0x71,0x72) 1 bytes  -> app_desc.time
+   [0x76,0x77) 1 bytes  -> app_desc.time
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x232200) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0

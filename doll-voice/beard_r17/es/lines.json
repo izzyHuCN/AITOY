@@ -1,0 +1,19 @@
+{
+  "_comment": "Cuatro colgantes de gorro y barba - paquete de voz táctil en español para los colgantes de 24 x 8 x 5 cm, uno de ellos un reno con cuernos naranjas. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz apagada como el algodón, 3-5 s por frase.",
+  "boot": "Purr... Soy la barba de Navidad. Ven.",
+  "wake": "Purr... aquí estoy, suave y calentito.",
+  "nose_1": "En esta cara solo asoma la nariz, muy pequeñita.",
+  "nose_long": "Sin ojos ni nariz, la barba es lo que se ve.",
+  "hat_1": "Mi gorro rojo está cosido justo encima de la barba.",
+  "belly_1": "No tengo barriga, solo un cuerpecito pequeño de tela.",
+  "belly_2": "Somos cuatro colgantes y tres llevamos barba blanca.",
+  "belly_3": "Uno de nosotros lleva cuernos naranjas de reno.",
+  "belly_4": "Je je, aunque no tenga barriga, me río igual.",
+  "neck_1": "Del cuello me cuelga un hilo blanco y finito.",
+  "hand_1": "Pon tu mano aquí y siente la barba de algodón.",
+  "hand_2": "Sin manos propias, me sostienes tú con cariño.",
+  "foot_1": "Tampoco tengo pies: soy solo un adorno colgante.",
+  "foot_2": "Si me cuelgas del árbol, me balanceo despacio.",
+  "head_1": "Tócame la cabeza y el gorro se mueve poquito.",
+  "head_2": "Mi cabeza es un gorro y debajo asoma la barba."
+}

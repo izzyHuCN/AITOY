@@ -1,0 +1,19 @@
+{
+  "_comment": "Niño de Navidad - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Presupuesto: 3-5 s por frase.",
+  "boot": "¡Din! Soy el Niño de Navidad. ¡Vamos a jugar!",
+  "wake": "¡Aquí estoy, aquí estoy!",
+  "nose_1": "¡Ay! No me toques la nariz, salgo de la nieve.",
+  "nose_long": "¡Ja ja! Con mi nariz huelo las galletas.",
+  "hat_1": "¡Papá Noel me dio este gorro de aprendiz!",
+  "belly_1": "Mi barriga está llena de glaseado.",
+  "belly_2": "Grr grr, quiere un dulce más.",
+  "belly_3": "Tócame la barriga y ríe, nada es difícil.",
+  "belly_4": "¡Je je je, cosquillas! ¡Otra vez!",
+  "neck_1": "Mi campanita suena y Papá Noel me encuentra.",
+  "hand_1": "¡Toma mi mano! Vamos a jugar en la nieve.",
+  "hand_2": "¡Choca esos cinco! Tengo las manos muy pequeñitas.",
+  "foot_1": "Mis pies hacen huellitas cuando corro en la nieve.",
+  "foot_2": "¡Mira, doy un salto y no me caigo!",
+  "head_1": "¡Ay, mi cabeza! Me acabas de peinar un poquito.",
+  "head_2": "¡Eh! Esas son mis orejas, no las tires."
+}

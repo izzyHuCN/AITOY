@@ -1,0 +1,19 @@
+{
+  "_comment": "Muñeco de nieve colgante - paquete de voz táctil en español para el muñeco de 11 cm y 0,05 kg, de peluche blanco, con gorro rojo, bufanda azul y gancho dorado. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Uf... qué frío. ¿Me das un abrazo?",
+  "wake": "Uf... aquí estoy, con calma.",
+  "nose_1": "Mi nariz es una zanahoria diminuta y naranja.",
+  "nose_long": "Mi nariz es pequeña porque yo también soy pequeño.",
+  "hat_1": "Mi gorro es rojo y tiene un pompón blanco.",
+  "belly_1": "Mi barriga es blanca, redonda y de peluche suave.",
+  "belly_2": "Soy pequeñito: once centímetros y muy poquito peso.",
+  "belly_3": "Tócame la barriga y me balanceo en el aire.",
+  "belly_4": "Je je, doy vueltas colgado de mi gancho dorado.",
+  "neck_1": "Mi bufanda azul me da dos vueltas al cuello.",
+  "hand_1": "Dame la mano y tócame, que soy blandito.",
+  "hand_2": "Mis dos manitas están cosidas a la barriga.",
+  "foot_1": "Mis pies no tocan el suelo porque voy colgado.",
+  "foot_2": "Del gancho dorado cuelgo y mis pies bailan.",
+  "head_1": "Tócame la cabeza y el gorro rojo se mueve.",
+  "head_2": "Arriba tengo un gancho dorado para colgarme del árbol."
+}

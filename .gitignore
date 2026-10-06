@@ -1,0 +1,49 @@
+# ===== izzyHuCN/AITOY · 只入库"项目自产"；vendor、构建产物、密钥一律不进 =====
+
+# ---- 1) 密钥 / 私密材料（绝不入库；真源见 C:\Users\26922\.aitoy-secrets）----
+.env
+**/.env
+deploy/keys/
+deploy/out/
+xiaozhi-server/seed_agents*.sql
+xiaozhi-server/data/.config.yaml*
+xiaozhi-server/mysql/
+xiaozhi-server/redis/
+xiaozhi-server/uploadfile/
+_backup_before_volc.sql.gz
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pem
+**/*.key
+**/key.properties
+**/*password*.txt
+**/*密码*.txt
+
+# ---- 2) vendor / 第三方 SDK（各自上游或独立仓库）----
+esp-idf-5.5/
+esp-spot/
+app/flutter_app/
+xiaozhi-server/models/
+**/managed_components/
+**/node_modules/
+
+# ---- 3) 构建产物 / 缓存 ----
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/__pycache__/
+**/*.pyc
+**/.mimosa/
+*.dill
+*.a
+*.so
+
+# ---- 4) 隔离区与临时件 ----
+**/_tmptest/
+*.tmp
+~$*
+**/*.bak
+**/*.bak-*
+**/*.local-mode
+**/*.orig

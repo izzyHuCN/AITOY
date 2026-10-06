@@ -1,0 +1,22 @@
+﻿# ===================================================================
+#  人设最终版登记表（唯一真源）
+#
+#  口径：只有**真机验收通过**的「角色 + 语言」才登记为「是」。
+#  登记后菜单第 1/2/5 项的角色清单（tools\list-roles.ps1 -Numbered）会在该角色
+#  中文名后自动显示「（最终版·<语言>）」；三语都登记了就显示「（最终版）」。
+#
+#  列：角色slug,语言,最终版,依据记录,登记时间,备注
+#    角色slug  voices.json 的一级键（如 santa / santa_r05）
+#    语言      zh / en / es
+#    最终版    是 = 已真机验收通过（菜单显示标记）；待定 = 还没验完
+#    依据记录  christmas-assets\ 下的验收记录文件名；必须是**真的、且里面没有 [FAIL]**
+#    登记时间  yyyy-MM-dd
+#    备注      规则说明 + 复核结论。依据记录里若确实有 [FAIL]，必须在备注里写明
+#              「FAIL已复核」（那是 check-final-personas.ps1 唯一的放行口子：
+#              人已逐条复核这些 FAIL、判定不影响验收）；不写就是报错退出
+#
+#  自检：powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\check-final-personas.ps1
+#  改这一行就生效，不用改任何代码（list-roles.ps1 与本自检脚本都读这张表）。
+# ===================================================================
+角色slug,语言,最终版,依据记录,登记时间,备注
+santa,zh,是,touch-test-verify-20260929-114050.md,2026-09-30,圣诞老人·中文（真机验收通过，四触点=手/脚/鼻/帽）｜FAIL已复核：记录里 3 条 [FAIL] 已逐条查明不影响验收 —— A5=云端音色行的 docker 日志编码乱码（原文确有 voice=zh_male_yizhipiannan_uranus_bigtts）、A1c=4 个 santa 系 SKU 共用唤醒词「sheng dan lao ren」+显示名导致反查不唯一、A3a=手部触点只点了 1 下（hand_1 正常）；其余 8 项 PASS

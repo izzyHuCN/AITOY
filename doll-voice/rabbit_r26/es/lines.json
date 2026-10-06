@@ -1,0 +1,19 @@
+{
+  "_comment": "Dos conejos luminosos - paquete de voz táctil en español para los conejos de 11 x 11 x 24 cm, con vestido de flores, un huevo de colores en los brazos y luz amarilla cálida dentro. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Boing boing! Soy el conejo. ¿Galletas?",
+  "wake": "¡Boing! ¡Aquí estoy, muy saltarín!",
+  "nose_1": "Mi nariz rosa se mueve si me rascas aquí.",
+  "nose_long": "Esta nariz pequeñita huele la hierba del jardín.",
+  "hat_1": "No llevo gorro, llevo dos orejas muy largas.",
+  "belly_1": "Mi barriga brilla por dentro con luz amarilla.",
+  "belly_2": "Llevo un vestido de flores y un huevo en los brazos.",
+  "belly_3": "Somos dos conejos de luz, uno al lado del otro.",
+  "belly_4": "Je je, la luz de mi barriga es cálida y suave.",
+  "neck_1": "En el cuello llevo un lacito del mismo color.",
+  "hand_1": "Dame la patita y te enseño mi huevo pintado.",
+  "hand_2": "Con estas patitas sujeto un huevo de colores.",
+  "foot_1": "Mis patas de atrás son grandes y saltarinas.",
+  "foot_2": "Desde aquí doy un salto y llego al sofá.",
+  "head_1": "Tócame la cabeza y mis orejas se mueven solas.",
+  "head_2": "Mis dos orejas son largas y escuchan tus secretos."
+}

@@ -1,0 +1,27 @@
+REM  ---- loud 档（2026-09-29 晚：用户问"能不能把所有音量调到最大"）----------
+REM  触摸/摇晃/映射与 **v1 一模一样**，一个字都不动；只把"播放音量"拉满：
+REM      第 1 层（0~100 那个数）：开机默认 70 -> 100（Kconfig
+REM            CONFIG_ESP_SPOT_OUTPUT_VOLUME=100，写进
+REM            sdkconfig.console-test-loud），并且 pin=1
+REM            （CONFIG_ESP_SPOT_OUTPUT_VOLUME_PIN=y）：开机时**压过** NVS 里
+REM            记着的旧值，免得设备记着的旧 70 把"拉满"悄悄打回去。
+REM      sens level 标 1：它的触摸阈值与 v1 相同（都是 0.050），开机日志只能
+REM            靠这个标号区分（v1 = 7，loud = 1），所以表里也给它 1 号档位。
+REM      第 2 层（codec/PA 模拟基准 = es8311 的 pa 5.0V / dac 3.3V）与
+REM      第 3 层（音频文件 -18 LUFS）**都不动**。
+REM  开机日志应有（第 16 项会把这一行抄进验收记录，只记录、不参与 PASS/FAIL）：
+REM      audio volume: 100 / 100 (codec gain -3.6dB, source ...) volume default=100 pin=1
+if /i "%LEVEL%"=="loud" (
+    set MILLI=50
+    set PAT=0.05
+    set SENSLEVEL=1
+    set PUSHMG=200
+    set DIR=build-test-loud
+    set SDKCONF=%XZ%\sdkconfig.console-test-loud
+    set VOLUME=100
+    set VOLPIN=1
+    set LOUDCHK=1
+    set VARIANT=档loud 阈值0.050（= v1 的触摸/摇晃）+ 播放音量默认100 且开机压过旧值（音量拉满档）
+    goto :level_ok
+)
+

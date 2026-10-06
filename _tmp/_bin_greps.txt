@@ -1,0 +1,15 @@
+== v2 size 2301488
+    touch sensitivity: threshold=0.035 (sens level 5): %.3f charge_times=%d sample_period_ms=%dms
+    sens level 5): %.3f charge_times=%d sample_period_ms=%dms
+    motion desense: push_threshold_mg=300 push_min_hold_ms=80 push_gyro_gate_dps=40 shake_threshold_mg=2500 shake_min_peaks=4 shake_cooldown_ms=1500 imu_push_cooldo
+    TOUCH TEST MAPPING (belly pad IO%d -> hand_1/hand_2, neck pad IO%d -> foot_1/foot_2)
+== v2s size 2301488
+    touch sensitivity: threshold=0.02 (sens level 6): %.3f charge_times=%d sample_period_ms=%dms
+    sens level 6): %.3f charge_times=%d sample_period_ms=%dms
+    motion desense: push_threshold_mg=300 push_min_hold_ms=80 push_gyro_gate_dps=40 shake_threshold_mg=2500 shake_min_peaks=4 shake_cooldown_ms=1500 imu_push_cooldo
+    TOUCH TEST MAPPING (belly pad IO%d -> hand_1/hand_2, neck pad IO%d -> foot_1/foot_2)
+== base(v0) size 2301360
+    touch sensitivity: threshold=0.06 (sens level 0): %.3f charge_times=%d sample_period_ms=%dms
+    sens level 0): %.3f charge_times=%d sample_period_ms=%dms
+    motion desense: push_threshold_mg=150 push_min_hold_ms=40 push_gyro_gate_dps=60 shake_threshold_mg=1800 shake_min_peaks=3 shake_cooldown_ms=600 imu_push_cooldow
+    TOUCH TEST MAPPING (belly pad IO%d -> hand_1/hand_2, neck pad IO%d -> foot_1/foot_2)

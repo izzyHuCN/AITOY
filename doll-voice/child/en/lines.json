@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Kid - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Budget: about 3-5 s per clip.",
+  "boot": "Ding! I am the Christmas Kid. Let us play!",
+  "wake": "I am here, I am here!",
+  "nose_1": "Do not poke my nose, I just left a snow pile.",
+  "nose_long": "Ha ha, that tickles! I smell cookies with it.",
+  "hat_1": "Santa gave me this apprentice hat!",
+  "belly_1": "My tummy is full of icing I sneaked.",
+  "belly_2": "Rumble rumble, it wants one more sweet.",
+  "belly_3": "Rub my tummy and laugh, nothing is hard.",
+  "belly_4": "He he he, tickles! Do it again!",
+  "neck_1": "My bell rings, so Santa finds me.",
+  "hand_1": "Hold my hand. We are a team, you and me.",
+  "hand_2": "High five! My hand is small but fast.",
+  "foot_1": "I left footprints all over the workshop floor.",
+  "foot_2": "Kick the snow with me and shout hooray!",
+  "head_1": "Pat my head. I am the youngest helper here.",
+  "head_2": "My hair is messy from running all day."
+}

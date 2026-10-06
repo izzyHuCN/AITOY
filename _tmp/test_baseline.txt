@@ -1,0 +1,149 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading C:/AITOY/app/flutter_app/test/about_help_test.dart
+00:00 +0: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +1: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +2: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +3: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +4: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +5: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +6: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +7: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +8: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +9: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +10: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +11: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +12: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +13: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +14: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +15: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +16: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +17: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +18: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +19: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +20: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +21: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +22: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +23: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +24: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +25: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +26: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +27: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +28: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:01 +29: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +30: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +31: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +32: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +33: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +34: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +35: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +36: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +37: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +38: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +39: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +40: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +41: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +42: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +43: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +44: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +45: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +46: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +47: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +48: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +49: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +50: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +51: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +52: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +53: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +54: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +55: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +56: C:/AITOY/app/flutter_app/test/about_help_test.dart: 关于页：品牌块 + 法律 + AI 说明 + 公司信息都在（01 §2.7）
+00:02 +57: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +58: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +59: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +60: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +61: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +62: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +63: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +64: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:03 +65: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +66: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +67: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +68: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +69: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +70: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +71: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +72: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +73: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +74: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:04 +75: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+00:05 +76: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动装配不抛异常（正常路径 + 存储不可用的降级路径）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:05 +77: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:05 +77: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动无 token → 落在登录页
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:05 +78: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:05 +78: C:/AITOY/app/flutter_app/test/app_test.dart: 冷启动有 token → 直接进首页，且 token 已回填 ApiClient（无感进入）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:05 +79: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:05 +80: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:06 +81: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:06 +82: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 未配网（mac 为空）也能看对话 —— B4/B5 按 agentId 查（2026-10-02 起）
+00:06 +83: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第②→③步：点设备进 WiFi 步
+00:06 +84: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +85: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +86: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +87: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +88: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +89: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:06 +90: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +91: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +92: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +93: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +94: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +95: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +96: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +97: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:07 +98: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:08 +99: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:08 +100: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+00:08 +101: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：有 AppBar 的 7 个页面都能进入、标题正确、且能返回
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+[FBP] stopScan: already stopped
+00:08 +102: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第④步：设备上线后到「连上啦」，且**不假装绑定成功**
+00:08 +103: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第④步：设备上线后到「连上啦」，且**不假装绑定成功**
+00:08 +103: C:/AITOY/app/flutter_app/test/app_test.dart: M1：登录页是整屏表单（无 AppBar，有账号/密码/登录按钮）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:09 +104: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第④步：设备上线后到「连上啦」，且**不假装绑定成功**
+00:09 +105: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第④步：设备上线后到「连上啦」，且**不假装绑定成功**
+00:09 +105: C:/AITOY/app/flutter_app/test/app_test.dart: 中英双语：语言设为 en 时界面真的渲染英文
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:09 +106: C:/AITOY/app/flutter_app/test/add_device_test.dart: 第④步：设备上线后到「连上啦」，且**不假装绑定成功**
+00:09 +107: C:/AITOY/app/flutter_app/test/product_detail_test.dart: 缓存兜底：有缓存时断网也不清空（05 M3 判据 5）
+00:09 +108: C:/AITOY/app/flutter_app/test/app_test.dart: 中英双语：语言设为 zh 时界面是中文（覆盖默认）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:09 +109: C:/AITOY/app/flutter_app/test/add_device_test.dart: 兜底通道：手输设备码也能走到 WiFi 步（红线2，固件没 BLE 时靠它）
+00:09 +110: C:/AITOY/app/flutter_app/test/app_test.dart: 西语（es）：界面文案与产品数据都渲染西语
+00:09 +111: C:/AITOY/app/flutter_app/test/app_test.dart: 西语（es）：界面文案与产品数据都渲染西语
+00:10 +112: C:/AITOY/app/flutter_app/test/app_test.dart: 西语（es）：界面文案与产品数据都渲染西语
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:10 +113: C:/AITOY/app/flutter_app/test/app_test.dart: 产品数据随语言（英文）：切英文后线名/型号名不再是中文
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:10 +114: C:/AITOY/app/flutter_app/test/app_test.dart: 首页「我的设备」：已绑设备显示卡片（别名/型号+短码）、点击进详情页
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:11 +115: C:/AITOY/app/flutter_app/test/app_test.dart: 路由表覆盖 lib/routes.dart 里的全部路由（不落到兜底页）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+[FBP] stopScan: already stopped
+00:12 +116: C:/AITOY/app/flutter_app/test/app_test.dart: M1 判据4（2026-10-03 改版后）：首页两条产品线卡 → 产品线页逐项核对 26 个型号
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:13 +117: C:/AITOY/app/flutter_app/test/app_test.dart: 产品线页 → 商品信息页：简介/规格/「价格面议」/购买按钮禁用（店铺未开）
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:14 +118: C:/AITOY/app/flutter_app/test/app_test.dart: M1 判据5/7：设置页能打开二级页，且退出登录流程不崩
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:14 +119: C:/AITOY/app/flutter_app/test/app_test.dart: 设置页：切换服务器地址的对话框能打开
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:15 +120: C:/AITOY/app/flutter_app/test/app_test.dart: M0 判据3：主题色来自 lib/theme/app_theme.dart
+[启动] 环境=localDocker  baseUrl=http://127.0.0.1:8002/xiaozhi
+00:15 +121: C:/AITOY/app/flutter_app/test/app_test.dart: 设计令牌与 assets/brand/palette.md 的品牌色一致
+00:15 +122: C:/AITOY/app/flutter_app/test/app_test.dart: 路由名唯一真源：AppRoutes.all 无重复
+00:15 +123: All tests passed!

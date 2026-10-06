@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis colgantes de gorro y barba, versión gorro - paquete de voz táctil en español para el set de seis piezas de 20 x 15 x 10 cm, sin cuerpo ni ojos. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Tilín! ¡Ponte y no se te enfrían las orejas!",
+  "wake": "¡Tilín! ¡Aquí estoy, calentito!",
+  "nose_1": "Aquí apenas hay nariz, el gorro es el protagonista.",
+  "nose_long": "Con la barba tapando todo, mi nariz no se ve.",
+  "hat_1": "Mi gorro rojo es muy grande y se ve desde lejos.",
+  "belly_1": "Debajo del gorro solo hay barba y un poco de tela.",
+  "belly_2": "Somos seis gorros colgados y todos con barba blanca.",
+  "belly_3": "Todos medimos veinte centímetros y somos muy ligeritos.",
+  "belly_4": "Je je, el gorro pesa más que toda la barba.",
+  "neck_1": "Del borde del gorro sale un hilo para colgarme.",
+  "hand_1": "Mete la mano en el gorro y toca el forro suave.",
+  "hand_2": "Sin manos, tú me cuelgas y me dejas quietecito.",
+  "foot_1": "Debajo del gorro no hay pies, solo la barba.",
+  "foot_2": "Colgado del árbol, no necesito ningún pie para nada.",
+  "head_1": "Tócame arriba y el gorro se aplasta un poco.",
+  "head_2": "Lo que más se ve de mí es el gorro rojo."
+}

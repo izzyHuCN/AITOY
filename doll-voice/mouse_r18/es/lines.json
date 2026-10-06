@@ -1,0 +1,19 @@
+{
+  "_comment": "Dos ratones de Navidad - paquete de voz táctil en español para los dos ratones de 21 x 10 x 10 cm, uno con gorro de Navidad y otro con gorro de cocinero y delantal (mismo peluche que kangaroo_r18, versión ratón). Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz pequeña, aguda y rápida; el ¡chu! aparece solo en boot y wake.",
+  "boot": "Soy el ratón de casa, ¡chu!, y vivo en el muro.",
+  "wake": "Aquí estoy ya, ¡chu!, muy callado y con mis migas.",
+  "nose_1": "Mi nariz es pequeñita y huele las migas de casa.",
+  "nose_long": "Mi nariz siempre busca las migas por toda la casa.",
+  "hat_1": "Mi gorro de Santa es rojo y me queda grande.",
+  "belly_1": "Mi barriga es chica y en ella cabe una galleta.",
+  "belly_2": "Si me tocas aquí, te digo dónde hay más migas.",
+  "belly_3": "En casa somos dos ratones, uno cocina y otro come.",
+  "belly_4": "Mi amigo el ratón cocinero amasa muy bien la masa.",
+  "neck_1": "En el cuello llevo un lacito hecho de hilo blanco.",
+  "hand_1": "Dame la patita y te enseño mi escondite de migas.",
+  "hand_2": "Mis dos patitas abren las cajitas y bolsas sin ruido.",
+  "foot_1": "Mis dos patitas corren rapidito por el suelo de casa.",
+  "foot_2": "Doy pasitos muy pequeños y casi nunca me oyes bien.",
+  "head_1": "Tócame la cabeza y verás cómo muevo las dos orejas.",
+  "head_2": "Mis orejas redondas oyen muy bien hasta lo más suave."
+}

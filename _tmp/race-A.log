@@ -1,0 +1,91 @@
+Executing action: reconfigure
+Running cmake in directory C:\AITOY\_tmp\build-diag
+Executing "cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DSDKCONFIG=C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-bear_teddy -DCCACHE_ENABLE=1 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up"...
+-- Component directory C:/AITOY/esp-idf-5.5/components/esp_blockdev does not contain a CMakeLists.txt file. No component will be added
+skip submodule check on internal CI
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Processing 1 dependencies:
+NOTICE: [1/1] idf (5.5.5)
+NOTICE: Skipping optional dependency: espressif/esp_h264
+NOTICE: Skipping optional dependency: espressif/esp_ipa
+NOTICE: Skipping optional dependency: espressif/usb
+NOTICE: Skipping optional dependency: waveshare/esp_lcd_jd9365_10_1
+NOTICE: Skipping optional dependency: waveshare/esp_lcd_st7703
+NOTICE: Skipping optional dependency: espressif/esp32_p4_function_ev_board
+NOTICE: Skipping optional dependency: espressif/esp_lcd_ili9881c
+NOTICE: Skipping optional dependency: espressif/esp_lcd_ek79007
+NOTICE: Skipping optional dependency: espressif/esp_hosted
+NOTICE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTICE: Skipping optional dependency: espfriends/servo_dog_ctrl
+NOTICE: Skipping optional dependency: llgok/cpp_bus_driver
+NOTICE: Using component placed at C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\components\bmi270_sensor for dependency "bmi270_sensor", specified in C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\main\idf_component.yml
+NOTICE: Processing 55 dependencies:
+NOTICE: [1/55] 78/esp-ml307 (3.5.3)
+NOTICE: [2/55] 78/esp-opus (1.0.5)
+NOTICE: [3/55] 78/esp-opus-encoder (2.4.1)
+NOTICE: [4/55] 78/esp-wifi-connect (cf1e89fd402a0f10409a597cf208d760d7c40556)
+NOTICE: [5/55] 78/esp_lcd_nv3023 (1.0.1)
+NOTICE: [6/55] 78/xiaozhi-fonts (1.5.5)
+NOTICE: [7/55] espressif/adc_battery_estimation (0.2.2)
+NOTICE: [8/55] espressif/adc_mic (0.2.3)
+NOTICE: [9/55] espressif/button (4.1.7)
+NOTICE: [10/55] espressif/cmake_utilities (0.5.3)
+NOTICE: [11/55] espressif/dl_fft (0.7.0)
+NOTICE: [12/55] espressif/esp-dsp (1.6.0)
+NOTICE: [13/55] espressif/esp-sr (2.2.2)
+NOTICE: [14/55] espressif/esp_cam_sensor (1.5.2)
+NOTICE: [15/55] espressif/esp_codec_dev (1.5.4)
+NOTICE: [16/55] espressif/esp_image_effects (1.2.0)
+NOTICE: [17/55] espressif/esp_io_expander (1.2.1)
+NOTICE: [18/55] espressif/esp_io_expander_tca9554 (2.0.0)
+NOTICE: [19/55] espressif/esp_io_expander_tca95xx_16bit (2.0.2)
+NOTICE: [20/55] espressif/esp_lcd_axs15231b (1.0.1~1)
+NOTICE: [21/55] espressif/esp_lcd_gc9a01 (2.0.1)
+NOTICE: [22/55] espressif/esp_lcd_ili9341 (1.2.0)
+NOTICE: [23/55] espressif/esp_lcd_panel_io_additions (1.0.1~1)
+NOTICE: [24/55] espressif/esp_lcd_spd2010 (1.0.2)
+NOTICE: [25/55] espressif/esp_lcd_st7701 (1.1.5)
+NOTICE: [26/55] espressif/esp_lcd_st77916 (1.0.1)
+NOTICE: [27/55] espressif/esp_lcd_st7796 (1.3.5)
+NOTICE: [28/55] espressif/esp_lcd_touch (1.2.1)
+NOTICE: [29/55] espressif/esp_lcd_touch_cst816s (1.1.2)
+NOTICE: [30/55] espressif/esp_lcd_touch_ft5x06 (1.0.7)
+NOTICE: [31/55] espressif/esp_lcd_touch_gt1151 (1.1.1)
+NOTICE: [32/55] espressif/esp_lcd_touch_gt911 (1.2.1)
+NOTICE: [33/55] espressif/esp_lcd_touch_st7123 (1.0.2)
+NOTICE: [34/55] espressif/esp_lvgl_port (2.6.3)
+NOTICE: [35/55] espressif/esp_mmap_assets (2.0.1)
+NOTICE: [36/55] espressif/esp_new_jpeg (0.6.1)
+NOTICE: [37/55] espressif/esp_sccb_intf (0.0.9)
+NOTICE: [38/55] espressif/esp_video (1.3.1)
+NOTICE: [39/55] espressif/freetype (2.14.3~1)
+NOTICE: [40/55] espressif/i2c_bus (1.5.2)
+NOTICE: [41/55] espressif/knob (1.1.0)
+NOTICE: [42/55] espressif/led_strip (3.0.3)
+NOTICE: [43/55] espressif/touch_button_sensor (0.2.2~1)
+NOTICE: [44/55] espressif/touch_sensor_fsm (0.8.1~1)
+NOTICE: [45/55] espressif/touch_sensor_lowlevel (0.9.1~1)
+NOTICE: [46/55] espressif/usb_host_uvc (2.3.1)
+NOTICE: [47/55] espressif2022/esp_emote_gfx (1.2.0~1)
+NOTICE: [48/55] espressif2022/image_player (1.1.1)
+NOTICE: [49/55] lvgl/lvgl (9.3.0)
+NOTICE: [50/55] tny-robotics/sh1106-esp-idf (1.0.1)
+NOTICE: [51/55] txp666/otto-emoji-gif-component (1.3.0)
+NOTICE: [52/55] waveshare/esp_lcd_sh8601 (1.0.2)
+NOTICE: [53/55] waveshare/esp_lcd_touch_cst9217 (1.0.4)
+NOTICE: [54/55] wvirgil123/sscma_client (1.0.2)
+NOTICE: [55/55] idf (5.5.5)
+CMake Error at C:/AITOY/esp-idf-5.5/tools/cmake/component.cmake:258 (message):
+  ERROR: Cannot find component list file.  Please make sure this script is
+  executed from CMake
+
+Call Stack (most recent call first):
+  C:/AITOY/esp-idf-5.5/tools/cmake/build.cmake:683 (__component_get_requirements)
+  C:/AITOY/esp-idf-5.5/tools/cmake/project.cmake:752 (idf_build_process)
+  CMakeLists.txt:13 (project)
+
+
+-- Configuring incomplete, errors occurred!
+cmake failed with exit code 1, output of the command is in the C:\AITOY\_tmp\build-diag\log\idf_py_stderr_output_17580 and C:\AITOY\_tmp\build-diag\log\idf_py_stdout_output_17580

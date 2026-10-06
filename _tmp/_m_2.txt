@@ -1,0 +1,3 @@
+echo   [说明] 每个档位编到自己的目录（build-test-v1 / -v2 / -v2s / -v0 / -custom），四个生产目录
+@@@@@
+echo   [说明] 每个档位编到自己的目录（build-test-v1 / -v2 / -v2s / -v0 / -custom / -loud），四个生产目录

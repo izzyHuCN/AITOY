@@ -1,0 +1,19 @@
+{
+  "_comment": "Galleta de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz media-aguda, crujiente y dulce, como si se mordiera a si misma; 3-5 s por frase, con 'crac' para la textura. La muletilla 'Soy una galleta de jengibre' esta en boot.",
+  "boot": "¡Crac crac! ¡Soy una galleta de jengibre!",
+  "wake": "¡Crac! ¡Aquí estoy, bien crujiente!",
+  "nose_1": "¡Cuidado, se me cae el glaseado!",
+  "nose_long": "¡Crac! ¡Se cae el azúcar de mi nariz!",
+  "hat_1": "¡Mi gorro está espolvoreado de azúcar!",
+  "belly_1": "¡Mi barriga es canela y miel!",
+  "belly_2": "¡Crac crac! ¡Escucha qué crujiente!",
+  "belly_3": "¡Con un toque se caen unas migas!",
+  "belly_4": "¡Je je, no me partas en dos!",
+  "neck_1": "¡Un lazo de glaseado en mi cuello!",
+  "hand_1": "¡Crac! Aprieta mi mano, soy blandita por dentro.",
+  "hand_2": "¡Crac crac! Tengo cinco dedos y todos crujen.",
+  "foot_1": "Mis pies dejan migas por toda la casa.",
+  "foot_2": "¡Doy un pisotón en el suelo y suena crac!",
+  "head_1": "¡Crac! Me tocas la cabeza y suena hueca.",
+  "head_2": "¡Crac crac! Ráscame la cabeza, arriba soy crujiente."
+}

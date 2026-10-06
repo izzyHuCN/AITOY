@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Beard - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, fluffy and muffled as if wrapped in cotton, with a chuckling hum; about 3-5 s per clip, 'purr' for the muffled voice. The catchphrase 'come closer, it is warm' is in belly_2.",
+  "boot": "Purr. I am the Christmas beard. Come here.",
+  "wake": "Purr... right here, all soft and warm.",
+  "nose_1": "Do not scratch, the hair will stick up.",
+  "nose_long": "Purr purr... that tickles, stop it.",
+  "hat_1": "The hat sits on me, just right.",
+  "belly_1": "My tummy is stuffed with cotton.",
+  "belly_2": "Come closer, it is warm in here.",
+  "belly_3": "Purr purr... soft like a blanket.",
+  "belly_4": "He he... my beard shakes when I laugh.",
+  "neck_1": "My beard grows all the way down here.",
+  "hand_1": "Hold my hand and feel the soft hair.",
+  "hand_2": "My hand is hiding somewhere in this fluff.",
+  "foot_1": "Down here my fluff covers two little boots.",
+  "foot_2": "Your cold feet can hide in my beard.",
+  "head_1": "Pat my head and I sink a little.",
+  "head_2": "Scratch my head and I purr even louder."
+}

@@ -1,0 +1,153 @@
+# AITOY 状态总表（单一真源）
+
+> 生成：2026-10-06 · 维护规则：**先改真源，再改这里**。数字只在真源里产生，本文只做投影；
+> 历史文档里与本文件冲突的数字，以本文件 + 真源为准。
+
+## 0. 一句话现状
+
+50 角色 × 3 语 = **150 套**玩偶语音；云端用本机 docker 自建，库里 **150 智能体 / 305 音色 / 5 台设备**；
+固件产品化改动已于本日**首次入库**（esp-spot 分支 `aitoy/doll-productization`）；
+正式产品板未到货 → **上云暂缓**，但准备工作按批次推进。
+工作区体积（批次 3 后）：**8,780.4 MB → 2,675.6 MB**（净减 5.96 GB，明细见 §4.3）。
+
+## 1. 现役数字（唯一口径）
+
+| 项 | 现役值 | 真源 |
+| --- | --- | --- |
+| 角色数 | **50** | `doll-voice\voices.json` 顶层键 |
+| 语音套数 | **150** = 50 × 3 语（zh/en/es） | 同上 |
+| 每套片段 | 15 条固定语音 + 3 条 BGM（BGM 角色级、三语共用） | `doll-voice\<角色>\<语言>\lines.json`、`<角色>\bgm\` |
+| 云端智能体 | **150**（`ag_<角色>_<语言>`） | MySQL `ai_agent` |
+| 云端音色池 | **305** | MySQL `ai_tts_voice` |
+| 已注册设备 | **5** | MySQL `ai_device` |
+| 容器 | **4 个 Up**：`xiaozhi-esp32-server` / `-web` / `-db` / `-redis` | `docker ps` |
+| 端口 | 8000 设备语音 WS · 8002 智控台+签到+OTA · 8003 视觉辅助；3306/6379 **只在容器内网** | `deploy\docker-compose.cloud.yml` |
+| 固件灵敏度档 | **v1b**（touch 0.050 / sens level 9 / 播放音量 100）= FINAL | `tools\touch-levels.txt` |
+| 固件产品档 | **11 行 / 10 个 product_tag**（含 1 行 A/B 存档 `cookie_r25_bgm`） | `tools\touch-profiles.txt` |
+| 工作区当前固件 | `console-cn` + 档位 `skeleton_r31` | `.flashed-firmware.txt` / `.flashed-profile.txt` |
+| 机器狗线 | App 侧 151 测试全绿；固件**未上板验证** | `app\robotdog\ToyDogUnified_ESP32S3\ToyDogUnified\` |
+
+⚠️ 任何写 **45 角色 / 135 套 / 21 智能体 / 90 槽** 的文档都是历史残留（清单见 §5）。
+
+## 2. 五块测试板
+
+| MAC | 台账登记角色 | 云端绑定 | 判定 |
+| --- | --- | --- | --- |
+| `d0:cf:13:31:64:48` | santa_r05（圣诞老人） | `ag_santa_r05_zh` | ✅ 一致 |
+| `d0:cf:13:31:64:4c` | **elf（圣诞精灵）** | `ag_bear_zh` | ⚠️ 绑定疑似写错：台账与对账 CSV 都登记为 elf，绑定却是「基础款小熊」 |
+| `d0:cf:13:31:64:f4` | bear_r08（圣诞小熊） | `ag_bear_r08_zh` | ✅ 一致 |
+| `d0:cf:13:31:63:d4` | cookie_r25（圣诞饼干） | `ag_cookie_r25_zh` | ✅ 一致 |
+| `d0:cf:13:31:65:38` | rabbit_r26（台账） | `ag_skeleton_r31_zh` | ⚠️ 台账滞后：该板已改烧 `skeleton_r31`（骷髅黑毛小鬼），与负责人口述的 5 块一致 |
+
+补充：`Get-PnpDevice -Class Ports` 现在共 8 个串口 —— COM5/7/8/9/10 是 ESP32-S3（`VID_303A&PID_1001`），COM3/4/6 是 CH340（非目标板）。
+受保护板 = `64:4c`；脚本默认拒绝烧它，需 `AITOY_ALLOW_PROTECTED=1` 才放行。
+
+## 3. 真源索引（要查什么看哪里）
+
+| 主题 | 真源 | 注意 |
+| --- | --- | --- |
+| 角色 / 引擎 / 音色 / 语速 / 变调 | `doll-voice\voices.json` | 改完必须跑 `doll-voice\make-voice-fx.py` 同步 `xiaozhi-server\patches\voice_fx.json` 并清 Redis |
+| 每角色人设 | `doll-voice\<角色>\<语言>\persona.txt` | en/es 另有 `persona-short.txt`，zh 无 |
+| 每套语音片段清单 | `doll-voice\<角色>\<语言>\lines.json` | 16 条固定键，与固件 `main\doll_voice.cc` 对齐 |
+| 触摸档位 | `tools\touch-levels.txt` | 6 档，`v1b` 为 FINAL |
+| 产品档（引脚→功能） | `tools\touch-profiles.txt` + 固件 `main\boards\esp-spot\config.h` 的 `DOLL_PAD_TABLE` | **两处真源，必须一致**；`tools\check-profiles.ps1` 负责比对 |
+| 设备身份 | `测试板台账.md`（当前）+ `批量烧录对账.csv`（历史流水） | 台账会滞后，烧录后同步 |
+| 端口 / MAC 探测 | `tools\find-com-port.ps1`、`tools\find-board-mac.ps1` | 唯一实现，不要另写 |
+| 云端配置 | `xiaozhi-server\data\.config.yaml` + MySQL（`ai_model_config` / `ai_agent` / `ai_tts_voice`） | 配方表 `patches\voice_fx.json` |
+| 口令 | `deploy\.env` + `xiaozhi-server\.env`（两份必须一致） | 云端真源是 `deploy\.env`，经 `export-local.ps1` → `out\.env` → 服务器 `/opt/xiaozhi/.env` |
+| 私密材料 | `C:\Users\26922\.aitoy-secrets\` | 已搬出工作区：Android 签名口令、含明文 Key 的历史 SQL |
+| 云端部署 | `deploy\01-init-server.sh` → `02-deploy-stack.sh` → `set-cloud-address.ps1` | 库里已有数据时默认**不导库**，`IMPORT_DB=force` 才重导 |
+| 详细真源索引 | [`docs\真源索引.md`](真源索引.md) | 每个真源「谁在读它 + 已知坑」，比本节更细 |
+
+## 4. 2026-10-06 已执行（批次 0）
+
+| 项 | 动作 | 结果 |
+| --- | --- | --- |
+| P2-1 | `_tmp\keystore密码.txt` → `.aitoy-secrets\`；`app\进度与交接_App侧.md`、`app\CLAUDE.md` 指针同步 | 已校验与 `key.properties` 逐字符一致；目录 ACL 仅当前用户 |
+| P2-2 | `_archive\老文档\seed_agents.backup-20260926.sql`（含 36 处明文 Key）移出工作区 | 已移入 `.aitoy-secrets\_archive\` |
+| P2-3 | 6 处明文口令收敛为 2 个 `.env`（compose 用 `${VAR:-默认}`） | `docker compose config` 两个文件均 exit 0、零未解析变量、与现役容器值一致 |
+| P0-3 | esp-spot 首次入库：分支 `aitoy/doll-productization`，两次提交 `51a63aa`（保护性固化全部未提交改动）+ `06bba7b`（修 `tap_ctrl` 组件依赖）；tag `doll-productization-20261006`；离线 bundle 在 `_archive\esp-spot_doll-productization-20261006.bundle` | master 仍 `39892fe`，与 origin 差 `0 2`（**未推 origin**）；`build` / `.mimosa` / 248 个预编译 `.a` 全部零入库；`tap_ctrl` 已用 IDF 5.5 实编通过 |
+
+### 4.1 2026-10-06 第二批（批次 1 · P0-1 端口 / MAC 探测）
+
+| 项 | 动作 | 结果 |
+| --- | --- | --- |
+| P0-1 | `tools\find-com-port.ps1` 加第三来源 `Get-PnpDevice -Class Ports` + 5 个失败分类码；`tools\find-board-mac.ps1` 加 `-Class USB` / `-Class USBDevice` 来源；`list-ports.ps1`、`check-com-port.ps1` 改为复用共享实现 | 真机（5 块板）：8 个串口全部识别（COM5/7/8/9/10 = Espressif，COM3/4/6 = CH340）；5 个 MAC 全部认出；桩件 8 组 24 条断言全过；12 条退出码全部符合预期 |
+| 顺带 | 修掉 P2-3 埋的编码雷：`edit` 工具落盘的 `.ps1` **丢了 UTF-8 BOM** → PS 5.1 按 GBK 解中文 → 整份文件解析崩 | `tools\find-com-port.ps1`、`deploy\export-local.ps1` 已补回 BOM；门 `tools\ps1-bom-check.ps1` → fine 63 / missing BOM 0 |
+| 顺带 | `check-com-port.ps1` §4 照出一个此前没人看到的真故障 | 一台 `Unknown USB Device (Device Descriptor Request Failed)`（`CM_PROB_FAILED_POST_START`，实例 `USB\VID_0000&PID_0002\...`，status=Error）+ 3 个 Intel IPF Provider `Degraded`；**与板子无关**，是主机侧设备 |
+| 顺带 | 同根因扫描（`grep` 4 个 API × 全部 `.ps1`，43 命中） | 除已修的 4 个文件外只剩 `_tmp\find-com-port.stub-*.ps1` 两份**过时的旧桩件副本**（草稿区，未改）；`tools\free-serial-port.ps1`、`serial-monitor.ps1` 不含这些 API → **没有仍瞎的活消费者** |
+| P1-1 | 新建 `docs\真源索引.md`（每个真源的「谁在读 + 已知坑」）+ `tools\check-docs-consistency.ps1`（两份 `.env` 一致性 / 本文件数字对 `seed_agents.sql` 头注 / 汇总 BOM 门 / 真源索引里的路径存在性） | checker 实测 PASS 3 / FAIL 1 / SKIP 3；唯一 FAIL = `seed_agents.sql` 头注写 135 而本文件写 150（**真滞后**，批次 2 重导修）——这条 FAIL 就是 checker 的价值 |
+| P1-2 | `tools\touch-profiles.txt` 表头 11 列 → 13 列（补 `led` / `sleep`）；`tools\check-profiles.ps1` 加**第 8 项**：把固件 `esp-spot\example\xiaozhi_wakeword_up\main\boards\esp-spot\config.h` 的 `DOLL_PAD_TABLE` 折出的四列与真源表逐档比对 | 表头只改第 159 行（19050→19060 B，174 行不变，逐行 SHA256 只此一行不同）；第 8 项实测 **11 档全 OK**；整脚本 `119 OK / 0 FAIL / 11 skip`，exit 0（11 skip = 第 7 项 `build-<tag>\xiaozhi.bin` 未编译，源码级已证） |
+| P1-3 | 结果模板补「音乐(IO7)」列；21 套时代旧结果改名 `legacy-` | 见 §5；`doll-test-21.ps1` 20,998→21,233 B，11 列对齐，parseErrors 0 |
+| 顺带 | 直连本机 MySQL 复核 §1 现役数字（只读 SELECT） | `ai_agent=150`、`ai_tts_voice=305`、`ai_device=5`；5 台设备绑定逐一核对（`64:4c`→`ag_bear_zh`、`65:38`→`ag_skeleton_r31_zh`，与 §2 判定一致）→ 反证 `seed_agents.sql` 头注的 135 是导出滞后 |
+| P1-4 | 固件小残留 4 条：① Kconfig `ESP_SPOT_SHAKE_THRESHOLD_MG` 的 help 说"本板不在 MOTION_EVT_SHAKE 上唤醒"（**2026-10-03 起已算唤醒**，`push.cc:1044` 的 "S"）② `simple_touch\main\main.c` 头注释只列 5 列、漏了 0.050/v1b 且 L2~L5 标签错位（还把 `tools	ouch-levels.txt` 写成了真 TAB）③ `esp_spot_touch_filter.cc:76-77` 的 `%lld` 打空 ④ `config.h` 的守门宏与调用挤在同一物理行 | ①② **已改并提交 `b4afabb`**（`git diff --numstat` = 10/10 + 4/3，`main.c` 行数仍 287、两份文件 `hasBom` 均保持 False、`git status` 只有这 2 个文件）；③④ **缓改**：会动 `app` 分区 md5 / `__LINE__`，必须先重建 + 重新基线（见 §7.9） |
+
+### 4.2 2026-10-06 第四批（批次 2 · 部署产物 / 期望值跟着产物走）
+
+| 项 | 动作 | 结果 |
+| --- | --- | --- |
+| P0-2a | 重跑 `deploy\export-local.ps1`（`deploy\out\` 从 09-26 旧快照换成现役） | `db.sql` 331,587 → **1,142,624 B**（150 智能体）、`patches\voice_fx.json` 1,753 B/10 条 → **25,833 B / 135 条配方**、`patches\huoshan_double_stream_apikey.py` 2,923 → **11,595 B**（补回原生 pitch/回声/退避）、新增 `patches\aitoy_tts_fx.py` 4,999 B、`out\.env` 941 B、`docker-compose.full.yml` 4,644 B、总 **58.6 MB**；`export_exit=0` |
+| P0-2b | `xiaozhi-server\make-seed-sql.ps1` 头注/自检里写死的 135 → **从库里现查**（新增 live-count 块 + 截断 WARN）；重导 `seed_agents.sql` | 735,619 → **805,663 B**，头注 = `150 智能体 + 305 音色 + 5 设备绑定`；旧文件自动备份 `seed_agents.backup-20261006-1100.sql`；`seed_exit=0` |
+| P0-2c | 部署自检不再写死数字：`export-local.ps1` 导出时写 `out\expected.txt`（`AI_AGENT` / `AI_TTS_VOICE` / `AI_DEVICE`），`first-deploy.ps1` 第 5 步读它并与云端实际行数逐个比、不等即 throw | 删掉 `if ($agents -ne "21")` 硬断言；`out\expected.txt` = `AI_AGENT=150` / `AI_TTS_VOICE=305` / `AI_DEVICE=5`；两文件 `parseErrors=0`、`.ps1` BOM 保留 |
+| 顺带 | 同根因扫描（**读文件的编码坑**）：`Get-Content` 读无 BOM 的 UTF-8 中文文件会按 GBK 解、**还会吃掉换行** → 行数少算（实测 `deploy\.env` 3 条报成 2 条） | 已修 `deploy\export-local.ps1`（`.env` 计数）、`deploy\first-deploy.ps1`（`expected.txt` 读取）改 `ReadAllText` + UTF8；48 个自有 `.ps1` 全扫：其余 `Get-Content` 命中都是日志/状态文件（非 CJK），14 处 CJK 写出（`Export-Csv` / `WriteAllText`）已显式 `-Encoding UTF8` → 无需改 |
+| 顺带 | `tools\check-docs-consistency.ps1` 复跑 | `PASS 3 / FAIL 1` → **`PASS 4 / FAIL 0 / SKIP 3`，exit 0**（那条 FAIL 已被 P0-2b 修掉） |
+
+### 4.3 2026-10-06 第五批（批次 3 · 减重）
+
+| 项 | 动作 | 结果 |
+| --- | --- | --- |
+| 删 | 纯构建产物（构建命令可重新生成）：`app\flutter_app\build` 3,097.1 MB / 6,486 文件；`esp-spot\example\espnow_ctrl_demo\gesture_ctrl_led_strip\{led_strip_receiver,rotate_ctrl,tap_ctrl}\build` 159.4 / 161.1 / 144.9 MB；`esp-spot\example\simple_touch\build` 135.2 MB | 合计 **3,697.6 MB**；删前逐个断言 `Resolve-Path` 落在 `C:\AITOY\` 下、且叶子名恰为 `build` |
+| 搬（可逆） | `_tmp\flutter_setup` 2,092.6 MB（大件 = `flutter_windows_3.47.5-stable.zip` 1,843.9 MB + `cmdline-tools.zip` 147.8 MB + 73.5 MB 日志；**真 SDK 在 `C:\flutter`**，这份只是安装包/备份）；`_tmp\sieve\temp` 36.3 MB（1,441 mp3 派生物；`筛选工程_交接\试听` 已落地 90 mp3，再生脚本 `_tmp\sieve\gen-sieve-csv.ps1` / `gen-sku-audition.ps1` / `tools\make-slot-audition.ps1` 全在位）；全部 **39 个 `.mimosa`** 278.2 MB（mimosa 插件的改动基线，读不懂就先搬别删） | 合计 **2,407.1 MB** → `C:\AITOY-quarantine-20261006\`（`.mimosa` 扁平命名 `mimosa__<相对路径，\ 换 __>`）；搬前断言源在 `C:\AITOY\` 下、目标不存在 |
+| 结果 | `C:\AITOY` **8,780.4 MB → 2,675.6 MB**（42,861 文件），净减 **6,104.8 MB ≈ 5.96 GB**；隔离区 2,407.1 MB / 13,470 文件 | 复验：22 个关键路径全部在位；`esp-spot` 的 `git status --porcelain` = 0 行、HEAD `b4afabb`（`.mimosa` 均为未跟踪物，搬走后归零）；`tools\check-docs-consistency.ps1` = **PASS 4 / FAIL 0 / SKIP 3，exit 0**；`tools\check-profiles.ps1` = **exit 0** |
+| 顺带 | 枚举坑：`Get-ChildItem -Directory -Recurse -Filter '.mimosa'` 递归返回 **0**，而 `-Include '.mimosa'` 与 `Where-Object Name -eq '.mimosa'` 都返回 **39** → 批量操作前先打印 `found = N` 核对，别只信一种枚举写法 | 第一遍搬 0 份、第二遍搬 39 份；无破坏 |
+
+> 恢复：`Move-Item C:\AITOY-quarantine-20261006\<名> <原路径>`（`.mimosa` 按扁平名反解）；确认无用后可整体删除隔离区。
+### 4.4 2026-10-06 第六批（App 线收口 · 未提交改动入库并推私有库）
+
+| 项 | 动作 | 证据 |
+| --- | --- | --- |
+| 收口 | 机器狗遥控那批改动（`remote_page.dart` +658 / `robot_dog_service.dart` +741 / 三语 i18n / 狗产品数据 26→28 / 两张狗图 / 新增 `robot_dog_service_test.dart`）本来在工作区搁置约一天（18 改 + 3 新增） | 提交 `48209df`（21 文件，+2490 −246）+ `1e54832`（`README.md` / `pubspec.yaml`） |
+| 验证 | 收口前先跑全量测试，通过才提交 | `flutter test` → `All tests passed!`（**+151**，exit 0）；`git status --porcelain` = 0 行 |
+| 推送 | 推用户自有私有库（`origin` = `github.com/izzyHuCN/xingyou_app`，与 `esp-spot` 的上游 Gitee 仓库无关，**那个绝不能推**） | `git push origin master`：`30cf93a..1e54832`，exit 0；`@{u}...HEAD` = `0 0`；`origin/master` = `1e54832` |
+| 文档 | `app\flutter_app\README.md` 状态块不再是「M0 骨架、没有业务」；§4 页面表补齐 11 页；§6 骨架期取舍订正（`ble_service` 已接插件、`main.dart` providers 已注册）；`app\README.md`（交接包）订正工具链现状 + 三条红线复核；`app\进度与交接_App侧.md` 加收口记录 | 三份文档均 LF / 无 BOM；`README.md` 15,748 B |
+
+**仍未做**：机器狗遥控真机联调（协议对齐 `ToyDogUnified` 固件文档，未见真机）；iOS 出包需 Mac；上架三件套（图标/启动图美术稿、法务文本定稿、生成式 AI 备案）。
+
+## 5. 已知文档滞后（批次 1 用脚本统一治理）
+
+| 文档 | 写的 | 实际 |
+| --- | --- | --- |
+| `135套验收清单.md` | 文件名 135 | 正文 **150 套**（50 角色） |
+| `ESP-Spot玩偶_交接文档_20260926.md` | 45 角色 / 135 套 | 150 套；作者自己标注落后 |
+| `doll-voice\README.md`、`doll-product\*`、`筛选工程_交接\*` | 45 / 135 | 150 套；且 `doll-voice\README.md` 承诺的 `packs\` 目录当前不存在 |
+| `xiaozhi-server\seed_agents.sql` 头注、`deploy\README.md` | 135 / 242 音色 / 21 智能体 | **150 智能体 / 305 音色**（2026-10-06 直连本机 MySQL 实测 `ai_agent=150`、`ai_tts_voice=305`、`ai_device=5`）；`seed_agents.sql` 头注**已修**（批次 2：脚本改成从库里现查，重导后 805,663 B / 头注 150 智能体 + 305 音色 + 5 设备绑定） |
+| `deploy\out\db.sql` | 21 智能体快照（09-26） | **已重跑**（批次 2，`export-local.ps1`）：1,142,624 B / 150 智能体；同目录 `voice_fx.json` 补到 135 条配方 |
+| `tools\touch-profiles.txt` 表头 | 11 列（本条已过时） | **已补成 13 列**（P1-2，2026-10-06）：11 个数据行里 10 行 13 段、`cookie_r25_bgm` 10 段（尾部走缺省） |
+| `筛选工程_交接\00~06`（09-29 写） | "hand_/foot_/head_ 6 条固件永远不播"、"只有生产/测试两套写死映射"、固件行号 `esp_spot_board_push.cc:488/511/522/599-607` | **前提已被产品化覆盖 + 行号全失效**：现在按 `config.h:385` 的 `DOLL_PAD_TABLE`（4 个 `ESP_SPOT_PAD_IOxx_FUNC` 选功能）注册、`esp_spot_board_push.cc:561` 按表播；现有 11 行产品档里 `hand`/`foot`/`head` 都在用 → 死音频变成**按档算**（典型 4 条）；复核与最短路径见 `筛选工程_交接\07_复核_20261006_现状差量.md` |
+| `test-results-20260922/23.csv` | 21 套时代 | 已改名 `legacy-test-results-2026*.csv`（同目录）；`doll-test-21.ps1` 已补「音乐(IO7)」列；旧名只被 `_tmp\_baseline_manifest.json`（历史快照，无脚本读）引用 |
+
+## 6. 未完成事项
+
+| 批次 | 内容 | 状态 |
+| --- | --- | --- |
+| 0 | 安全收敛 + esp-spot 入库 + 本文件 | ✅ 完成 |
+| 1 | P0-1 ✅ · P1-1 ✅ · P1-2 ✅（表头 13 列 + 第 8 项，119 OK / 0 FAIL / 11 skip，exit 0）· P1-3 ✅（音乐列 + legacy 改名）· P1-4 ✅（2 条 doc 级已改并提交 `b4afabb`；2 条改字节的**按纪律缓改**，见 §7.9） | ✅ 完成 |
+| 2 | 上云三处断点（`first-deploy.ps1` 硬断言 `ai_agent=="21"`、`out\` 09-26 旧快照、seed SQL 头注写死 135）—— **三处全修**：硬断言改成读 `out\expected.txt` 逐个比、`out\` 重跑、seed 头注改成现查库 · 筛选工程分母写死（记档搁置：收益仅 ~87 KB / 3.03 MB ≈ 2.8%） | ✅ 完成（P0-4 筛选工程**已落档搁置**：复核 `筛选工程_交接\07_复核_20261006_现状差量.md` —— 方案仍成立，但「6 条永不播」的前提已被产品化覆盖，收益 ≈2.8% 不足以单独开工） |
+| 3 | 减重：`app\flutter_app\build` 3.1 GB、esp-spot 4 个 build 615 MB、`.mimosa`、`_tmp\sieve\temp`；`_tmp\flutter_setup` 2 GB **只搬不删** | ✅ 完成：删构建产物 3,697.6 MB + 搬走 2,407.1 MB（隔离区 `C:\AITOY-quarantine-20261006`）→ 工作区 8,780.4 → 2,675.6 MB；验收 = 22 个关键路径在位 + esp-spot git 干净 + 两个 checker exit 0（见 §4.3） |
+| App | App 线收口：未提交改动入库 + 文档同步 + 推私有库（`48209df` / `1e54832`，`flutter test` 151/151） | ✅ 完成 2026-10-06（见 §4.4） |
+| 4 | 上云（Phase 0~5） | 等正式板到货 |
+
+## 7. 铁律（碰了就是事故）
+
+1. **永不 `docker compose down -v`** —— 会删 MySQL 卷。
+2. **烧完固件必须重烧资源包** —— 否则 `assets` 分区被写回默认包（日志会显示 `voice pack: 10/16`）。
+3. **esp-spot 别跑 `git checkout .` / `git clean -fd`** —— 产品化改动已入分支，但仍别对着工作区乱清。
+4. 别 `erase-flash`（清 NVS）；别手改 `.flashed-firmware.txt` / `.flashed-profile.txt`。
+5. 智控台网页里保存「自定义 OTA 地址」= **永久覆盖 NVS**。
+6. 不把 3306 / 6379 / 8000 / 8002 / 8003 里除 8000/8002/8003 之外的端口暴露公网。
+7. `_tmp\docgen`、`_tmp\render` 的产物是派生物，删前确认交付件已落地。
+8. **写 `.ps1` 必须 UTF-8 带 BOM + LF**（PS 5.1 读无 BOM 的中文 `.ps1` 会解析崩）；门 = `tools\ps1-bom-check.ps1`。`edit` / `write` 工具落盘会**丢 BOM**，落盘后必须补回 EF BB BF。
+9. **改动产线固件源码前先想"会不会动 app 分区的 md5"**：`_tmp\_final_verify.py` 用 md5 证明四个灵敏度变体零影响、`_tmp\_baseline_manifest.json` 是编辑前基线；`esp_spot_touch_filter.cc` 的日志格式、`config.h` 的物理行布局都被**故意**保持逐字节稳定，改它们必须先重建 + 重新基线，否则证明链断。
+
+10. **`build` 产物和 `.mimosa` 不进工作区**：构建产物随用随删（删前确认交付件已落地，见 §7.7）；`.mimosa` 是 mimosa 插件的改动基线，会自动重建，别提交。批次 3 搬走的 2.41 GB 在 `C:\AITOY-quarantine-20261006`，确认无用后可整体删。
+11. **三个 git 仓库各有本地改动，别对着工作区乱清**：`esp-spot` 的产品化改动已入分支 `aitoy/doll-productization`（`b4afabb`，**未推**——`origin` 是上游 Gitee `esp-friends/esp-spot`，绝不能推；快照在 `_archive\esp-spot_doll-productization-20261006.bundle`）；`app\flutter_app` 已入库并推自有私有库（`1e54832`，2026-10-06）；`esp-idf-5.5` 的 FreeRTOS `xTaskCreateRestrictedPinnedToCore` 等本机改动物**只在工作区**，快照 `_archive\esp-idf-5.5-local-patch-20261006.patch`（4,076 B，reverse-apply 校验通过）。

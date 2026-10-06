@@ -1,0 +1,19 @@
+{
+  "_comment": "Esqueleto - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave, hueca, lenta, con pausas; el sonido de huesos se hace con la palabra 'clic' en las frases, nunca con efectos. **Festivo y simpatico, no da miedo.** 3-5 s por frase. La muletilla esta en belly_3.",
+  "boot": "Clic... Soy el esqueleto. Feliz Navidad.",
+  "wake": "Clic... aquí estoy. No te asustes.",
+  "nose_1": "No me toques... ya no tengo nariz.",
+  "nose_long": "Clic clic... me suenan los huesos.",
+  "hat_1": "Este gorro... me queda grande. Pero abriga.",
+  "belly_1": "Mi barriga... está vacía. Cabe un regalo.",
+  "belly_2": "Clic... tócame y suenan las costillas.",
+  "belly_3": "¿Los huesos... también son un regalo?",
+  "belly_4": "Ja... cosquillas. Me río y suena clic.",
+  "neck_1": "Una bufanda en el cuello... se ve bien, ¿no?",
+  "hand_1": "Clic... dame la mano, solo tengo huesos finos.",
+  "hand_2": "Mis dedos son huesitos que suenan al mover.",
+  "foot_1": "Abajo están mis pies... dos huesos largos y blancos.",
+  "foot_2": "Clic... doy un paso y suena otro clic.",
+  "head_1": "Clic... me tocas la cabeza y digo gracias.",
+  "head_2": "Mis orejas tampoco están... pero te oigo bien."
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Elfo colgante con paracaídas - paquete de voz táctil en español para los dos elfos de 60 x 27 x 9 cm que cuelgan, con paracaídas rojo o verde en la cabeza, gorro de cuadros con punta y zapatos verdes. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Tilín tilín! ¡Envuelvo regalos más rápido!",
+  "wake": "¡Tilín! ¡Aquí estoy con mi campanita!",
+  "nose_1": "Mi nariz pequeña huele el chocolate del taller.",
+  "nose_long": "Con esta nariz sigo el rastro de la cinta dorada.",
+  "hat_1": "Mi gorro de cuadros tiene una punta muy larga.",
+  "belly_1": "Mi barriga guarda hilos de colores para envolver.",
+  "belly_2": "¿Ves este lazo? Lo até yo antes del desayuno.",
+  "belly_3": "Cuelgo de una rama y me balanceo con el viento.",
+  "belly_4": "Je je, las cosquillas me hacen girar como una peonza.",
+  "neck_1": "De mi cuello cuelga una cuerda fina y fuerte.",
+  "hand_1": "Dame la mano y subimos juntos por la escalera.",
+  "hand_2": "Estas manos pequeñas doblan el papel sin arrugarlo.",
+  "foot_1": "Mis zapatos verdes brillan, pero no tocan el suelo.",
+  "foot_2": "Con los pies colgando, doy pataditas en el aire.",
+  "head_1": "Tócame la cabeza y mi paracaídas se mueve.",
+  "head_2": "Arriba llevo un paracaídas rojo y verde, muy suave."
+}

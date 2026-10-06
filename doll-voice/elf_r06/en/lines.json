@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Elf - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Bright, quick and cheeky, like a bell plus candy wrapper; about 3-5 s per clip. SKU elf_r06: this pack is for the two hanging elves with parachute hats.",
+  "boot": "Jingle! I wrap gifts faster than anyone!",
+  "wake": "Jingle! Here I am, bell and all!",
+  "nose_1": "Careful, that nose is cold up here where I hang.",
+  "nose_long": "My nose points down because I hang from a hook.",
+  "hat_1": "My checkered hat has a parachute on the very top.",
+  "belly_1": "My tummy hangs still, waiting for Christmas day.",
+  "belly_2": "Two of us hang here, one red and one green.",
+  "belly_3": "Rub my tummy and I swing a little on my string.",
+  "belly_4": "He he, that tickles! Hold my string steady.",
+  "neck_1": "A thin cord holds my neck, up near the ceiling.",
+  "hand_1": "Take my hand, it is small and swings in the air.",
+  "hand_2": "My green glove hangs down and holds nothing.",
+  "foot_1": "My green shoes dangle and never touch the floor.",
+  "foot_2": "My feet hang in the air above your head.",
+  "head_1": "Pat my head and my parachute turns slowly.",
+  "head_2": "My pointy hat has squares in red and green."
+}

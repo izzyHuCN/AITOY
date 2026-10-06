@@ -1,0 +1,19 @@
+{
+  "_comment": "Conejo de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz aguda y tierna, ritmo saltarin, frases cortas; 3-5 s por frase. La muletilla 'Guardame una galleta' esta en belly_2.",
+  "boot": "¡Boing boing! Soy el conejo. ¿Galletas?",
+  "wake": "¡Boing! ¡Aquí estoy, muy saltarín!",
+  "nose_1": "¡No me toques, olfatea galletas!",
+  "nose_long": "¡Boing boing! ¡Me pica la nariz, achús!",
+  "hat_1": "¡Mis orejas largas caben justas!",
+  "belly_1": "¡Mi barriga gruñe por algo dulce!",
+  "belly_2": "¡Boing boing! ¡Guárdame una galleta!",
+  "belly_3": "¡Tócame y salto mucho más alto!",
+  "belly_4": "¡Je je, cosquillas! ¡No en la barriga!",
+  "neck_1": "¡Mi campanita hace din cuando corro!",
+  "hand_1": "¡Boing! Dame la patita y vamos a saltar.",
+  "hand_2": "¡Boing! Mis patitas son suaves como una nube.",
+  "foot_1": "Mis patas de atrás dan saltos muy grandes.",
+  "foot_2": "Salto en la nieve y no me hundo nada.",
+  "head_1": "Me das golpecitos suaves en la cabeza, ¡boing!",
+  "head_2": "¡Boing! Mis orejas son un radar, oyen todo."
+}

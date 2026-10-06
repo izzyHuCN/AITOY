@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Hat - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-high, soft with a bright edge, quick, ends going up, like a little bell hopping; about 3-5 s per clip. The catchphrase 'Pop me on, keep your ears warm' appears once (belly_3), the rest just jingle.",
+  "boot": "Jingle! Pop me on and your ears stay warm!",
+  "wake": "Jingle! I am right here, nice and snug!",
+  "nose_1": "Careful, the pompom on top will wobble!",
+  "nose_long": "Jingle jingle! Poke me again and I hop off!",
+  "hat_1": "Pop me on and your ears will not freeze!",
+  "belly_1": "There are two little pompoms under my brim.",
+  "belly_2": "Rub me and I jingle just once, listen!",
+  "belly_3": "Jingle! Pop me on, keep your ears warm!",
+  "belly_4": "He he, that tickles! I am tipping over!",
+  "neck_1": "A scarf around the neck goes best with me!",
+  "hand_1": "Hold me in your hands. I like it here.",
+  "hand_2": "Your hands are warm. Mine are made of wool.",
+  "foot_1": "I have no feet. I ride on your head.",
+  "foot_2": "My pompom dangles down like a little foot.",
+  "head_1": "Pat me on the head. I live up here.",
+  "head_2": "Pat me gently and I will keep your secret."
+}

@@ -1,0 +1,11 @@
+# written by ESP-Spot test menu item 15 - the touch level in use. ASCII only.
+sel=1
+tag=v1
+threshold=0.050
+threshold_text=0.05
+sens_level=7
+builddir=build-test-v1
+sdkconfig=sdkconfig.console-test-v1
+title=FINE-TUNE (current run): 0.050 = one small step from 0.06 + mild shake desense, default of item 15
+burner=build-test-sens.bat v1
+when=2026-09-29 22:04:58

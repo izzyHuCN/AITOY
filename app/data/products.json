@@ -1,0 +1,1740 @@
+{
+  "_generated": {
+    "date": "2026-09-28",
+    "generator": "one-shot script, kept in %TEMP% (not in repo)",
+    "sources": [
+      "doll-voice/voices.json",
+      "选品-人设对照表_30套_20260928.csv",
+      "tools/list-roles.ps1 -Numbered",
+      "doll-voice/<slug>/zh/persona.txt 【本款说明】",
+      "christmas-assets/cloud-sweep-sku90-{zh,en,es}.csv"
+    ],
+    "hierarchy": "productLine -> model (型号 = 选品图行 row05..row30) -> sku (人设/角色 = 编号 + agent)",
+    "agentsRule": "agent id = ag_<slug>_<lang>，由 christmas-assets/cloud-sweep-sku90-*.csv 实测导出",
+    "imageNote": "assets/products/rowNN.png 目前对应 _archive/sku-imgs/rowNN.png（300x224 占位图，非成品图）"
+  },
+  "productLines": [
+    {
+      "id": "doll",
+      "name": "AI 毛绒玩偶",
+      "description": "圣诞组(a) / 万圣组(b) 的毛绒玩偶与抱枕。一玩偶一人设：出厂即绑定该 SKU 对应的 agent，换角色 = 换/烧 assets 资源包 + 换绑定。",
+      "models": [
+        {
+          "modelId": "doll-row05",
+          "code": "a-1-2",
+          "name": "圣诞老人·立式摆件",
+          "wake": "sheng dan lao ren",
+          "wakeDisplay": "圣诞老人",
+          "wakes": {
+            "zh": "圣诞老人",
+            "en": "Santa Claus",
+            "es": "Papá Noel"
+          },
+          "agents": {
+            "zh": "ag_santa_r05_zh",
+            "en": "ag_santa_r05_en",
+            "es": "ag_santa_r05_es"
+          },
+          "image": "assets/products/row05.png",
+          "desc": "本款是六只一组的立式圣诞老人摆件，63×22×18CM，高锥帽、长白胡、白靴，手里拿着小号和花环，六个并排站着像一支小队。",
+          "category": "大玩偶/摆件",
+          "partNo": "EE3-11-16",
+          "size": "63×22×18CM",
+          "appearance": "6 只立式圣诞老人摆件（高锥帽、长白胡、有眼有眉、白靴，手持乐器与花环）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-1-2",
+              "slug": "santa_r05",
+              "roleType": "SKU",
+              "name": "圣诞老人·立式摆件",
+              "wake": "sheng dan lao ren",
+              "wakeDisplay": "圣诞老人",
+              "wakes": {
+                "zh": "圣诞老人",
+                "en": "Santa Claus",
+                "es": "Papá Noel"
+              },
+              "agents": {
+                "zh": "ag_santa_r05_zh",
+                "en": "ag_santa_r05_en",
+                "es": "ag_santa_r05_es"
+              },
+              "desc": "本款是六只一组的立式圣诞老人摆件，63×22×18CM，高锥帽、长白胡、白靴，手里拿着小号和花环，六个并排站着像一支小队。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞老人·立式摆件",
+            "en": "Santa Claus · Standing",
+            "es": "Papá Noel · De Pie"
+          },
+          "descs": {
+            "zh": "本款是六只一组的立式圣诞老人摆件，63×22×18CM，高锥帽、长白胡、白靴，手里拿着小号和花环，六个并排站着像一支小队。",
+            "en": "Six standing Santa figurines, 63×22×18cm, with tall cone hats, long white beards and white boots, each holding a small horn and a wreath — lined up like a little squad.",
+            "es": "Seis figuras de Papá Noel de pie, 63×22×18cm, con altos gorros cónicos, largas barbas blancas y botas blancas, cada uno con una trompeta y una corona — alineados como un pequeño escuadrón."
+          },
+          "categoryNames": {
+            "zh": "大玩偶/摆件",
+            "en": "Large Plush / Figurine",
+            "es": "Peluche Grande / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row06",
+          "code": "a-6-2",
+          "name": "圣诞精灵·悬挂款",
+          "wake": "sheng dan jing ling",
+          "wakeDisplay": "圣诞精灵",
+          "wakes": {
+            "zh": "圣诞精灵",
+            "en": "Christmas Elf",
+            "es": "Elfo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_elf_r06_zh",
+            "en": "ag_elf_r06_en",
+            "es": "ag_elf_r06_es"
+          },
+          "image": "assets/products/row06.png",
+          "desc": "本款是两只可以吊起来的悬挂精灵，60×27×9CM，头顶红绿两色降落伞帽、戴格纹尖帽配绿鞋，挂在窗边会轻轻晃。",
+          "category": "大玩偶/摆件",
+          "partNo": "Z1-25/26",
+          "size": "60×27×9CM",
+          "appearance": "2 只悬挂精灵（头顶红/绿\"降落伞\"、格纹尖帽、绿鞋）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-6-2",
+              "slug": "elf_r06",
+              "roleType": "SKU",
+              "name": "圣诞精灵·悬挂款",
+              "wake": "sheng dan jing ling",
+              "wakeDisplay": "圣诞精灵",
+              "wakes": {
+                "zh": "圣诞精灵",
+                "en": "Christmas Elf",
+                "es": "Elfo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_elf_r06_zh",
+                "en": "ag_elf_r06_en",
+                "es": "ag_elf_r06_es"
+              },
+              "desc": "本款是两只可以吊起来的悬挂精灵，60×27×9CM，头顶红绿两色降落伞帽、戴格纹尖帽配绿鞋，挂在窗边会轻轻晃。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞精灵·悬挂款",
+            "en": "Christmas Elf · Hanging",
+            "es": "Elfo de Navidad · Colgante"
+          },
+          "descs": {
+            "zh": "本款是两只可以吊起来的悬挂精灵，60×27×9CM，头顶红绿两色降落伞帽、戴格纹尖帽配绿鞋，挂在窗边会轻轻晃。",
+            "en": "Two hanging elves, 60×27×9cm, with red-and-green parachute hats, plaid pointed hats and green shoes — they sway gently by the window.",
+            "es": "Dos elfos colgantes, 60×27×9cm, con gorros-paracaídas rojos y verdes, gorros de pico a cuadros y zapatos verdes — se balancean suavemente junto a la ventana."
+          },
+          "categoryNames": {
+            "zh": "大玩偶/摆件",
+            "en": "Large Plush / Figurine",
+            "es": "Peluche Grande / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row07",
+          "code": "a-4-2",
+          "name": "圣诞麋鹿·毛绒款",
+          "wake": "sheng dan mi lu",
+          "wakeDisplay": "圣诞麋鹿",
+          "wakes": {
+            "zh": "圣诞麋鹿",
+            "en": "Christmas Reindeer",
+            "es": "Reno de Navidad"
+          },
+          "agents": {
+            "zh": "ag_reindeer_r07_zh",
+            "en": "ag_reindeer_r07_en",
+            "es": "ag_reindeer_r07_es"
+          },
+          "image": "assets/products/row07.png",
+          "desc": "本款是两只毛绒驯鹿，32CM左右，一立一卧，两只都长着鹿角，侧卧约0.45kg、站姿约0.51kg。",
+          "category": "大玩偶/摆件",
+          "partNo": "圣诞麋鹿",
+          "size": "32cm（侧卧 0.45kg / 站姿 0.51kg）",
+          "appearance": "2 只毛绒驯鹿（一立一卧、有鹿角）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-4-2",
+              "slug": "reindeer_r07",
+              "roleType": "SKU",
+              "name": "圣诞麋鹿·毛绒款",
+              "wake": "sheng dan mi lu",
+              "wakeDisplay": "圣诞麋鹿",
+              "wakes": {
+                "zh": "圣诞麋鹿",
+                "en": "Christmas Reindeer",
+                "es": "Reno de Navidad"
+              },
+              "agents": {
+                "zh": "ag_reindeer_r07_zh",
+                "en": "ag_reindeer_r07_en",
+                "es": "ag_reindeer_r07_es"
+              },
+              "desc": "本款是两只毛绒驯鹿，32CM左右，一立一卧，两只都长着鹿角，侧卧约0.45kg、站姿约0.51kg。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞麋鹿·毛绒款",
+            "en": "Christmas Reindeer · Plush",
+            "es": "Reno de Navidad · Peluche"
+          },
+          "descs": {
+            "zh": "本款是两只毛绒驯鹿，32CM左右，一立一卧，两只都长着鹿角，侧卧约0.45kg、站姿约0.51kg。",
+            "en": "Two plush reindeer, about 32cm, one standing and one lying down, both with antlers; the lying one weighs ~0.45kg, the standing one ~0.51kg.",
+            "es": "Dos renos de peluche, unos 32cm, uno de pie y otro recostado, ambos con astas; el recostado pesa ~0,45kg y el de pie ~0,51kg."
+          },
+          "categoryNames": {
+            "zh": "大玩偶/摆件",
+            "en": "Large Plush / Figurine",
+            "es": "Peluche Grande / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row08",
+          "code": "a-3-2",
+          "name": "圣诞小熊·泰迪款",
+          "wake": "sheng dan xiao xiong",
+          "wakeDisplay": "圣诞小熊",
+          "wakes": {
+            "zh": "圣诞小熊",
+            "en": "Christmas Bear",
+            "es": "Osito de Navidad"
+          },
+          "agents": {
+            "zh": "ag_bear_r08_zh",
+            "en": "ag_bear_r08_en",
+            "es": "ag_bear_r08_es"
+          },
+          "image": "assets/products/row08.png",
+          "desc": "本款是30CM的泰迪熊，有米白和浅棕两种颜色，戴圣诞帽、围一条条纹围巾，抱在怀里刚刚好。",
+          "category": "大玩偶/摆件",
+          "partNo": "爱心泰迪熊",
+          "size": "30CM",
+          "appearance": "泰迪熊（米白/浅棕、圣诞帽与条纹围巾）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-3-2",
+              "slug": "bear_r08",
+              "roleType": "SKU",
+              "name": "圣诞小熊·泰迪款",
+              "wake": "sheng dan xiao xiong",
+              "wakeDisplay": "圣诞小熊",
+              "wakes": {
+                "zh": "圣诞小熊",
+                "en": "Christmas Bear",
+                "es": "Osito de Navidad"
+              },
+              "agents": {
+                "zh": "ag_bear_r08_zh",
+                "en": "ag_bear_r08_en",
+                "es": "ag_bear_r08_es"
+              },
+              "desc": "本款是30CM的泰迪熊，有米白和浅棕两种颜色，戴圣诞帽、围一条条纹围巾，抱在怀里刚刚好。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞小熊·泰迪款",
+            "en": "Christmas Bear · Teddy",
+            "es": "Osito de Navidad · Teddy"
+          },
+          "descs": {
+            "zh": "本款是30CM的泰迪熊，有米白和浅棕两种颜色，戴圣诞帽、围一条条纹围巾，抱在怀里刚刚好。",
+            "en": "A 30cm teddy bear in cream or light brown, wearing a Santa hat and a striped scarf — just right for a hug.",
+            "es": "Un osito de peluche de 30cm en color crema o marrón claro, con gorro de Papá Noel y bufanda a rayas — perfecto para abrazar."
+          },
+          "categoryNames": {
+            "zh": "大玩偶/摆件",
+            "en": "Large Plush / Figurine",
+            "es": "Peluche Grande / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row09",
+          "code": "a-11-2",
+          "name": "圣诞树·锥形款",
+          "wake": "sheng dan shu",
+          "wakeDisplay": "圣诞树",
+          "wakes": {
+            "zh": "圣诞树",
+            "en": "Christmas Tree",
+            "es": "Árbol de Navidad"
+          },
+          "agents": {
+            "zh": "ag_tree_r09_zh",
+            "en": "ag_tree_r09_en",
+            "es": "ag_tree_r09_es"
+          },
+          "image": "assets/products/row09.png",
+          "desc": "本款是绿绒锥形圣诞树，有30/40/60CM三个尺寸，树顶一颗黄星、枝上缀小红果和蝴蝶结，这一套台词三个尺寸通用。",
+          "category": "大玩偶/摆件",
+          "partNo": "圣诞树",
+          "size": "30cm / 40cm / 60cm",
+          "appearance": "绿绒锥形树（顶黄星、小红果蝴蝶结）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-11-2",
+              "slug": "tree_r09",
+              "roleType": "SKU",
+              "name": "圣诞树·锥形款",
+              "wake": "sheng dan shu",
+              "wakeDisplay": "圣诞树",
+              "wakes": {
+                "zh": "圣诞树",
+                "en": "Christmas Tree",
+                "es": "Árbol de Navidad"
+              },
+              "agents": {
+                "zh": "ag_tree_r09_zh",
+                "en": "ag_tree_r09_en",
+                "es": "ag_tree_r09_es"
+              },
+              "desc": "本款是绿绒锥形圣诞树，有30/40/60CM三个尺寸，树顶一颗黄星、枝上缀小红果和蝴蝶结，这一套台词三个尺寸通用。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞树·锥形款",
+            "en": "Christmas Tree · Cone",
+            "es": "Árbol de Navidad · Cono"
+          },
+          "descs": {
+            "zh": "本款是绿绒锥形圣诞树，有30/40/60CM三个尺寸，树顶一颗黄星、枝上缀小红果和蝴蝶结，这一套台词三个尺寸通用。",
+            "en": "A green fuzzy cone Christmas tree in 30/40/60cm, topped with a yellow star and trimmed with red berries and bows — the same lines work for all three sizes.",
+            "es": "Un árbol de Navidad cónico de felpa verde en 30/40/60cm, coronado por una estrella amarilla y decorado con bayas rojas y lazos — las mismas frases sirven para los tres tamaños."
+          },
+          "categoryNames": {
+            "zh": "大玩偶/摆件",
+            "en": "Large Plush / Figurine",
+            "es": "Peluche Grande / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row10",
+          "code": "a-13-1",
+          "name": "圣诞小矮人",
+          "wake": "sheng dan xiao ai ren",
+          "wakeDisplay": "圣诞小矮人",
+          "wakes": {
+            "zh": "圣诞小矮人",
+            "en": "Christmas Gnome",
+            "es": "Gnomo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_gnome_r10_zh",
+            "en": "ag_gnome_r10_en",
+            "es": "ag_gnome_r10_es"
+          },
+          "image": "assets/products/row10.png",
+          "desc": "本款是33×15×20CM的站姿地精摆件，高锥条纹帽、白胡子遮住脸，手里拄着一根滑雪杖，适合放在门边或者玄关。",
+          "category": "中玩偶/摆件",
+          "partNo": "CY202212",
+          "size": "33×15×20",
+          "appearance": "北欧侏儒 gnome（高锥条纹帽、白胡遮脸无眼、拄滑雪杖）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-13-1",
+              "slug": "gnome_r10",
+              "roleType": "SKU",
+              "name": "圣诞小矮人",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r10_zh",
+                "en": "ag_gnome_r10_en",
+                "es": "ag_gnome_r10_es"
+              },
+              "desc": "本款是33×15×20CM的站姿地精摆件，高锥条纹帽、白胡子遮住脸，手里拄着一根滑雪杖，适合放在门边或者玄关。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞小矮人",
+            "en": "Christmas Gnome",
+            "es": "Gnomo de Navidad"
+          },
+          "descs": {
+            "zh": "本款是33×15×20CM的站姿地精摆件，高锥条纹帽、白胡子遮住脸，手里拄着一根滑雪杖，适合放在门边或者玄关。",
+            "en": "A 33×15×20cm standing gnome with a tall striped cone hat and a white beard covering his face, leaning on a ski pole — great by the door or in the hallway.",
+            "es": "Un gnomo de pie de 33×15×20cm con alto gorro cónico a rayas y barba blanca que le cubre la cara, apoyado en un bastón de esquí — ideal junto a la puerta o en el recibidor."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row11",
+          "code": "a-13-2",
+          "name": "圣诞小矮人·姜饼款",
+          "wake": "sheng dan xiao ai ren",
+          "wakeDisplay": "圣诞小矮人",
+          "wakes": {
+            "zh": "圣诞小矮人",
+            "en": "Christmas Gnome",
+            "es": "Gnomo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_gnome_r11_zh",
+            "en": "ag_gnome_r11_en",
+            "es": "ag_gnome_r11_es"
+          },
+          "image": "assets/products/row11.png",
+          "desc": "本款是28×17×11CM的地精摆件，红帽子上有白雪花点，系着围裙、捧着姜饼人，适合放在炉子边或者餐桌上。",
+          "category": "中玩偶/摆件",
+          "partNo": "CY202323",
+          "size": "28×17×11",
+          "appearance": "2 只红帽侏儒（白雪花帽、捧姜饼人）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-13-2",
+              "slug": "gnome_r11",
+              "roleType": "SKU",
+              "name": "圣诞小矮人·姜饼款",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r11_zh",
+                "en": "ag_gnome_r11_en",
+                "es": "ag_gnome_r11_es"
+              },
+              "desc": "本款是28×17×11CM的地精摆件，红帽子上有白雪花点，系着围裙、捧着姜饼人，适合放在炉子边或者餐桌上。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞小矮人·姜饼款",
+            "en": "Christmas Gnome · Gingerbread",
+            "es": "Gnomo de Navidad · Galleta"
+          },
+          "descs": {
+            "zh": "本款是28×17×11CM的地精摆件，红帽子上有白雪花点，系着围裙、捧着姜饼人，适合放在炉子边或者餐桌上。",
+            "en": "A 28×17×11cm gnome with a snow-dotted red hat and an apron, holding a gingerbread man — perfect by the fireplace or on the dining table.",
+            "es": "Un gnomo de 28×17×11cm con gorro rojo nevado y delantal, sosteniendo un hombre de jengibre — perfecto junto a la chimenea o en la mesa."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row12",
+          "code": "a-6-3",
+          "name": "圣诞精灵·长腿款",
+          "wake": "sheng dan jing ling",
+          "wakeDisplay": "圣诞精灵",
+          "wakes": {
+            "zh": "圣诞精灵",
+            "en": "Christmas Elf",
+            "es": "Elfo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_elf_r12_zh",
+            "en": "ag_elf_r12_en",
+            "es": "ag_elf_r12_es"
+          },
+          "image": "assets/products/row12.png",
+          "desc": "本款是两只精灵娃娃，27×15×9CM、腿长17CM，有眼睛和尖耳朵、穿格纹衣、长腿长袜，坐着也能稳稳站住。",
+          "category": "中玩偶/摆件",
+          "partNo": "CY202413",
+          "size": "27×15×9（腿长 17）",
+          "appearance": "2 只精灵娃娃（有眼有精灵耳、格纹衣、长腿长袜）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-6-3",
+              "slug": "elf_r12",
+              "roleType": "SKU",
+              "name": "圣诞精灵·长腿款",
+              "wake": "sheng dan jing ling",
+              "wakeDisplay": "圣诞精灵",
+              "wakes": {
+                "zh": "圣诞精灵",
+                "en": "Christmas Elf",
+                "es": "Elfo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_elf_r12_zh",
+                "en": "ag_elf_r12_en",
+                "es": "ag_elf_r12_es"
+              },
+              "desc": "本款是两只精灵娃娃，27×15×9CM、腿长17CM，有眼睛和尖耳朵、穿格纹衣、长腿长袜，坐着也能稳稳站住。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞精灵·长腿款",
+            "en": "Christmas Elf · Long Legs",
+            "es": "Elfo de Navidad · Piernas Largas"
+          },
+          "descs": {
+            "zh": "本款是两只精灵娃娃，27×15×9CM、腿长17CM，有眼睛和尖耳朵、穿格纹衣、长腿长袜，坐着也能稳稳站住。",
+            "en": "Two elf dolls, 27×15×9cm with 17cm legs, with eyes and pointed ears, plaid outfits and long stockings — they sit and stand steadily on their own.",
+            "es": "Dos muñecos elfos, 27×15×9cm con piernas de 17cm, con ojos y orejas puntiagudas, ropa a cuadros y calcetines largos — se mantienen de pie o sentados con estabilidad."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row13",
+          "code": "a-13-3",
+          "name": "圣诞小矮人·点纹尖帽款",
+          "wake": "sheng dan xiao ai ren",
+          "wakeDisplay": "圣诞小矮人",
+          "wakes": {
+            "zh": "圣诞小矮人",
+            "en": "Christmas Gnome",
+            "es": "Gnomo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_gnome_r13_zh",
+            "en": "ag_gnome_r13_en",
+            "es": "ag_gnome_r13_es"
+          },
+          "image": "assets/products/row13.png",
+          "desc": "本款是三只一组的点纹尖帽地精摆件，尺寸分36、30、19CM三种，灰毛胡配小手套；名字里有\"发光\"，实物是否带灯效请以样品为准，不带灯就当三只安静的摆件介绍。",
+          "category": "中玩偶/摆件",
+          "partNo": "CY202315",
+          "size": "36/30/19×14×12",
+          "appearance": "3 只侏儒摆件（点纹尖帽+灰毛胡+手套）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-13-3",
+              "slug": "gnome_r13",
+              "roleType": "SKU",
+              "name": "圣诞小矮人·点纹尖帽款",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r13_zh",
+                "en": "ag_gnome_r13_en",
+                "es": "ag_gnome_r13_es"
+              },
+              "desc": "本款是三只一组的点纹尖帽地精摆件，尺寸分36、30、19CM三种，灰毛胡配小手套；名字里有\"发光\"，实物是否带灯效请以样品为准，不带灯就当三只安静的摆件介绍。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞小矮人·点纹尖帽款",
+            "en": "Christmas Gnome · Dotted Hat",
+            "es": "Gnomo de Navidad · Gorro Punteado"
+          },
+          "descs": {
+            "zh": "本款是三只一组的点纹尖帽地精摆件，尺寸分36、30、19CM三种，灰毛胡配小手套；名字里有\"发光\"，实物是否带灯效请以样品为准，不带灯就当三只安静的摆件介绍。",
+            "en": "A set of three dotted cone-hat gnomes in 36/30/19cm, with grey fur beards and little gloves; the name mentions \"light-up\" — please check the sample for actual lighting; if not, present them as three quiet figurines.",
+            "es": "Un juego de tres gnomos con gorro cónico de puntos, en 36/30/19cm, con barba de pelo gris y guantes; el nombre menciona \"luminoso\" — confirma con la muestra si tiene luz; si no, preséntalos como tres figuras tranquilas."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row14",
+          "code": "a-6-4",
+          "name": "圣诞精灵·老人版",
+          "wake": "sheng dan lao jing ling",
+          "wakeDisplay": "圣诞精灵·老人版",
+          "wakes": {
+            "zh": "圣诞精灵·老人版",
+            "en": "Christmas Elf Elder",
+            "es": "Elfo Anciano de Navidad"
+          },
+          "agents": {
+            "zh": "ag_elf_elder_r14_zh",
+            "en": "ag_elf_elder_r14_en",
+            "es": "ag_elf_elder_r14_es"
+          },
+          "image": "assets/products/row14.png",
+          "desc": "本款是34×17×8CM的老精灵玩偶，针织尖帽盖着头，长胡子上结着雪，鹿角上挂着小铃铛，身上会发暖光。",
+          "category": "中玩偶/摆件",
+          "partNo": "E2-1/2",
+          "size": "34×17×8CM",
+          "appearance": "发光玩偶（针织尖帽盖住头、无五官）→ **你定：圣诞精灵·老人版**（长了胡须和鹿角的老精灵）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-6-4",
+              "slug": "elf_elder_r14",
+              "roleType": "SKU",
+              "name": "圣诞精灵·老人版",
+              "wake": "sheng dan lao jing ling",
+              "wakeDisplay": "圣诞精灵·老人版",
+              "wakes": {
+                "zh": "圣诞精灵·老人版",
+                "en": "Christmas Elf Elder",
+                "es": "Elfo Anciano de Navidad"
+              },
+              "agents": {
+                "zh": "ag_elf_elder_r14_zh",
+                "en": "ag_elf_elder_r14_en",
+                "es": "ag_elf_elder_r14_es"
+              },
+              "desc": "本款是34×17×8CM的老精灵玩偶，针织尖帽盖着头，长胡子上结着雪，鹿角上挂着小铃铛，身上会发暖光。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞精灵·老人版",
+            "en": "Christmas Elf Elder",
+            "es": "Elfo Anciano de Navidad"
+          },
+          "descs": {
+            "zh": "本款是34×17×8CM的老精灵玩偶，针织尖帽盖着头，长胡子上结着雪，鹿角上挂着小铃铛，身上会发暖光。",
+            "en": "A 34×17×8cm elder elf in a knit pointed hat, with snow on his long beard and little bells on his antlers — he glows warmly.",
+            "es": "Un elfo anciano de 34×17×8cm con gorro de punto, nieve en la larga barba y cascabeles en las astas — brilla con luz cálida."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row15",
+          "code": "a-8-2",
+          "name": "圣诞雪人·发光款",
+          "wake": "sheng dan xue ren",
+          "wakeDisplay": "圣诞雪人",
+          "wakes": {
+            "zh": "圣诞雪人",
+            "en": "Christmas Snowman",
+            "es": "Muñeco de Nieve"
+          },
+          "agents": {
+            "zh": "ag_snowman_r15_zh",
+            "en": "ag_snowman_r15_en",
+            "es": "ag_snowman_r15_es"
+          },
+          "image": "assets/products/row15.png",
+          "desc": "本款是三个一组的发光雪人娃娃，21×11×11CM，胡萝卜鼻子、三色针织球球帽，身上会发暖光。",
+          "category": "中玩偶/摆件",
+          "partNo": "P3-18/19/20",
+          "size": "21×11×11CM",
+          "appearance": "3 只发光雪人娃娃（胡萝卜鼻、三色针织球球帽）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-8-2",
+              "slug": "snowman_r15",
+              "roleType": "SKU",
+              "name": "圣诞雪人·发光款",
+              "wake": "sheng dan xue ren",
+              "wakeDisplay": "圣诞雪人",
+              "wakes": {
+                "zh": "圣诞雪人",
+                "en": "Christmas Snowman",
+                "es": "Muñeco de Nieve"
+              },
+              "agents": {
+                "zh": "ag_snowman_r15_zh",
+                "en": "ag_snowman_r15_en",
+                "es": "ag_snowman_r15_es"
+              },
+              "desc": "本款是三个一组的发光雪人娃娃，21×11×11CM，胡萝卜鼻子、三色针织球球帽，身上会发暖光。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞雪人·发光款",
+            "en": "Christmas Snowman · Glow",
+            "es": "Muñeco de Nieve · Luminoso"
+          },
+          "descs": {
+            "zh": "本款是三个一组的发光雪人娃娃，21×11×11CM，胡萝卜鼻子、三色针织球球帽，身上会发暖光。",
+            "en": "A set of three glowing snowman dolls, 21×11×11cm, with carrot noses and tri-color knit pom hats — they glow warmly.",
+            "es": "Un juego de tres muñecos de nieve luminosos, 21×11×11cm, con nariz de zanahoria y gorros de borla tricolor — brillan con luz cálida."
+          },
+          "categoryNames": {
+            "zh": "中玩偶/摆件",
+            "en": "Medium Plush / Figurine",
+            "es": "Peluche Mediano / Figura"
+          }
+        },
+        {
+          "modelId": "doll-row16",
+          "code": "a-13-4",
+          "name": "圣诞小矮人·挂件款",
+          "wake": "sheng dan xiao ai ren",
+          "wakeDisplay": "圣诞小矮人",
+          "wakes": {
+            "zh": "圣诞小矮人",
+            "en": "Christmas Gnome",
+            "es": "Gnomo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_gnome_r16_zh",
+            "en": "ag_gnome_r16_en",
+            "es": "ag_gnome_r16_es"
+          },
+          "image": "assets/products/row16.png",
+          "desc": "本款是23×15CM的两只装地精挂件，大胡子遮脸、针织帽、小靴子，可以挂在包上或者钥匙上，跟你出门晃一路。",
+          "category": "小玩偶/挂件",
+          "partNo": "CY202121",
+          "size": "23×15",
+          "appearance": "2 只北欧侏儒（大胡子遮脸、针织帽、小靴）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-13-4",
+              "slug": "gnome_r16",
+              "roleType": "SKU",
+              "name": "圣诞小矮人·挂件款",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r16_zh",
+                "en": "ag_gnome_r16_en",
+                "es": "ag_gnome_r16_es"
+              },
+              "desc": "本款是23×15CM的两只装地精挂件，大胡子遮脸、针织帽、小靴子，可以挂在包上或者钥匙上，跟你出门晃一路。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞小矮人·挂件款",
+            "en": "Christmas Gnome · Hanging",
+            "es": "Gnomo de Navidad · Colgante"
+          },
+          "descs": {
+            "zh": "本款是23×15CM的两只装地精挂件，大胡子遮脸、针织帽、小靴子，可以挂在包上或者钥匙上，跟你出门晃一路。",
+            "en": "Two 23×15cm gnome pendants with big beards, knit hats and little boots — clip them on your bag or keys and take them along.",
+            "es": "Dos colgantes de gnomo de 23×15cm, con gran barba, gorros de punto y botitas — cuélgalos de la mochila o las llaves y llévalos contigo."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row17",
+          "code": "a-12-2",
+          "name": "圣诞胡须·挂件款",
+          "wake": "sheng dan hu xu",
+          "wakeDisplay": "圣诞胡须",
+          "wakes": {
+            "zh": "圣诞胡须",
+            "en": "Christmas Beard",
+            "es": "Barba de Navidad"
+          },
+          "agents": {
+            "zh": "ag_beard_r17_zh",
+            "en": "ag_beard_r17_en",
+            "es": "ag_beard_r17_es"
+          },
+          "image": "assets/products/row17.png",
+          "desc": "本款是四个帽子加胡须的挂件，24×8×5CM，没有身体也没有眼睛，其中一个还戴着橙色鹿角，是驯鹿款。",
+          "category": "小玩偶/挂件",
+          "partNo": "yiyi202602",
+          "size": "24×8×5",
+          "appearance": "4 个\"帽子+胡须\"挂件（含 1 个橙鹿角驯鹿款）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-12-2",
+              "slug": "beard_r17",
+              "roleType": "SKU",
+              "name": "圣诞胡须·挂件款",
+              "wake": "sheng dan hu xu",
+              "wakeDisplay": "圣诞胡须",
+              "wakes": {
+                "zh": "圣诞胡须",
+                "en": "Christmas Beard",
+                "es": "Barba de Navidad"
+              },
+              "agents": {
+                "zh": "ag_beard_r17_zh",
+                "en": "ag_beard_r17_en",
+                "es": "ag_beard_r17_es"
+              },
+              "desc": "本款是四个帽子加胡须的挂件，24×8×5CM，没有身体也没有眼睛，其中一个还戴着橙色鹿角，是驯鹿款。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞胡须·挂件款",
+            "en": "Christmas Beard · Hanging",
+            "es": "Barba de Navidad · Colgante"
+          },
+          "descs": {
+            "zh": "本款是四个帽子加胡须的挂件，24×8×5CM，没有身体也没有眼睛，其中一个还戴着橙色鹿角，是驯鹿款。",
+            "en": "Four hat-and-beard pendants, 24×8×5cm, with no body or eyes; one wears orange antlers — the reindeer one.",
+            "es": "Cuatro colgantes de gorro y barba, 24×8×5cm, sin cuerpo ni ojos; uno lleva astas naranjas — el reno."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row18",
+          "code": "a-14-1",
+          "name": "圣诞老鼠",
+          "wake": "sheng dan lao shu",
+          "wakeDisplay": "圣诞老鼠",
+          "wakes": {
+            "zh": "圣诞老鼠",
+            "en": "Christmas Mouse",
+            "es": "Ratón de Navidad"
+          },
+          "agents": {
+            "zh": "ag_mouse_r18_zh",
+            "en": "ag_mouse_r18_en",
+            "es": "ag_mouse_r18_es"
+          },
+          "image": "assets/products/row18.png",
+          "desc": "本款是21×10×10CM的两只装小老鼠，一只戴圣诞帽，一只戴厨师帽系围裙，挂包上或者放在厨房都合适。",
+          "category": "小玩偶/挂件",
+          "partNo": "CY202429",
+          "size": "21×10×10",
+          "appearance": "2 只毛绒老鼠（一只圣诞帽、一只厨师帽围裙）",
+          "skuCount": 2,
+          "skus": [
+            {
+              "code": "a-14-1",
+              "slug": "mouse_r18",
+              "roleType": "SKU",
+              "name": "圣诞老鼠",
+              "wake": "sheng dan lao shu",
+              "wakeDisplay": "圣诞老鼠",
+              "wakes": {
+                "zh": "圣诞老鼠",
+                "en": "Christmas Mouse",
+                "es": "Ratón de Navidad"
+              },
+              "agents": {
+                "zh": "ag_mouse_r18_zh",
+                "en": "ag_mouse_r18_en",
+                "es": "ag_mouse_r18_es"
+              },
+              "desc": "本款是21×10×10CM的两只装小老鼠，一只戴圣诞帽，一只戴厨师帽系围裙，挂包上或者放在厨房都合适。"
+            },
+            {
+              "code": "a-15-1",
+              "slug": "kangaroo_r18",
+              "roleType": "SKU",
+              "name": "圣诞袋鼠",
+              "wake": "sheng dan dai shu",
+              "wakeDisplay": "圣诞袋鼠",
+              "wakes": {
+                "zh": "圣诞袋鼠",
+                "en": "Christmas Kangaroo",
+                "es": "Canguro de Navidad"
+              },
+              "agents": {
+                "zh": "ag_kangaroo_r18_zh",
+                "en": "ag_kangaroo_r18_en",
+                "es": "ag_kangaroo_r18_es"
+              },
+              "desc": "本款是21×10×10CM的两只装袋鼠挂件，肚子前面有育儿袋，一只戴圣诞帽，一只系着围裙，挂包上或者摆桌上都合适。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞老鼠",
+            "en": "Christmas Mouse",
+            "es": "Ratón de Navidad"
+          },
+          "descs": {
+            "zh": "本款是21×10×10CM的两只装小老鼠，一只戴圣诞帽，一只戴厨师帽系围裙，挂包上或者放在厨房都合适。",
+            "en": "Two 21×10×10cm mice — one in a Santa hat, one in a chef hat and apron — clip one on your bag or keep one in the kitchen.",
+            "es": "Dos ratoncitos de 21×10×10cm — uno con gorro de Papá Noel y otro con gorro de cocinero y delantal — cuélgalos de la mochila o déjalos en la cocina."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row19",
+          "code": "a-12-3",
+          "name": "圣诞胡须·白胡挂饰款",
+          "wake": "sheng dan hu xu",
+          "wakeDisplay": "圣诞胡须",
+          "wakes": {
+            "zh": "圣诞胡须",
+            "en": "Christmas Beard",
+            "es": "Barba de Navidad"
+          },
+          "agents": {
+            "zh": "ag_beard_r19_zh",
+            "en": "ag_beard_r19_en",
+            "es": "ag_beard_r19_es"
+          },
+          "image": "assets/products/row19.png",
+          "desc": "本款是六个一组的侏儒挂饰，单个16×7×4CM，尖帽子加白胡子把脸遮住，适合挂在圣诞树或者门边。",
+          "category": "小玩偶/挂件",
+          "partNo": "CY202320",
+          "size": "单个 16×7×4（6 件套）",
+          "appearance": "6 个侏儒挂饰（下排：帽+白胡）",
+          "skuCount": 2,
+          "skus": [
+            {
+              "code": "a-12-3",
+              "slug": "beard_r19",
+              "roleType": "SKU",
+              "name": "圣诞胡须·白胡挂饰款",
+              "wake": "sheng dan hu xu",
+              "wakeDisplay": "圣诞胡须",
+              "wakes": {
+                "zh": "圣诞胡须",
+                "en": "Christmas Beard",
+                "es": "Barba de Navidad"
+              },
+              "agents": {
+                "zh": "ag_beard_r19_zh",
+                "en": "ag_beard_r19_en",
+                "es": "ag_beard_r19_es"
+              },
+              "desc": "本款是六个一组的侏儒挂饰，单个16×7×4CM，尖帽子加白胡子把脸遮住，适合挂在圣诞树或者门边。"
+            },
+            {
+              "code": "a-13-5",
+              "slug": "gnome_r19",
+              "roleType": "SKU",
+              "name": "圣诞小矮人·毛衣挂饰款",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r19_zh",
+                "en": "ag_gnome_r19_en",
+                "es": "ag_gnome_r19_es"
+              },
+              "desc": "本款是六个一串的地精挂饰，上排穿毛衣身配手套，一根绳子拴六个，挂门边、挂圣诞树都合适，一个都不少。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞胡须·白胡挂饰款",
+            "en": "Christmas Beard · White Beard",
+            "es": "Barba de Navidad · Barba Blanca"
+          },
+          "descs": {
+            "zh": "本款是六个一组的侏儒挂饰，单个16×7×4CM，尖帽子加白胡子把脸遮住，适合挂在圣诞树或者门边。",
+            "en": "A set of six gnome ornaments, 16×7×4cm each, with pointed hats and white beards covering their faces — made for the tree or the door.",
+            "es": "Un juego de seis adornos de gnomo, 16×7×4cm cada uno, con gorros puntiagudos y barbas blancas que cubren sus caras — para el árbol o la puerta."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row20",
+          "code": "a-12-4",
+          "name": "圣诞胡须·黄光锥款",
+          "wake": "sheng dan hu xu",
+          "wakeDisplay": "圣诞胡须",
+          "wakes": {
+            "zh": "圣诞胡须",
+            "en": "Christmas Beard",
+            "es": "Barba de Navidad"
+          },
+          "agents": {
+            "zh": "ag_beard_r20_zh",
+            "en": "ag_beard_r20_en",
+            "es": "ag_beard_r20_es"
+          },
+          "image": "assets/products/row20.png",
+          "desc": "本款是六个一组的侏儒挂饰，单个16×7×7CM，下半段是黄色锥形身子、里面带光，六个挂一排像一串小灯。",
+          "category": "小玩偶/挂件",
+          "partNo": "CY202321",
+          "size": "单个 16×7×7（6 件套）",
+          "appearance": "6 个侏儒挂饰（下排：黄光锥身）",
+          "skuCount": 2,
+          "skus": [
+            {
+              "code": "a-12-4",
+              "slug": "beard_r20",
+              "roleType": "SKU",
+              "name": "圣诞胡须·黄光锥款",
+              "wake": "sheng dan hu xu",
+              "wakeDisplay": "圣诞胡须",
+              "wakes": {
+                "zh": "圣诞胡须",
+                "en": "Christmas Beard",
+                "es": "Barba de Navidad"
+              },
+              "agents": {
+                "zh": "ag_beard_r20_zh",
+                "en": "ag_beard_r20_en",
+                "es": "ag_beard_r20_es"
+              },
+              "desc": "本款是六个一组的侏儒挂饰，单个16×7×7CM，下半段是黄色锥形身子、里面带光，六个挂一排像一串小灯。"
+            },
+            {
+              "code": "a-13-6",
+              "slug": "gnome_r20",
+              "roleType": "SKU",
+              "name": "圣诞小矮人·黄光锥款",
+              "wake": "sheng dan xiao ai ren",
+              "wakeDisplay": "圣诞小矮人",
+              "wakes": {
+                "zh": "圣诞小矮人",
+                "en": "Christmas Gnome",
+                "es": "Gnomo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_gnome_r20_zh",
+                "en": "ag_gnome_r20_en",
+                "es": "ag_gnome_r20_es"
+              },
+              "desc": "本款是六个一串的地精挂饰，下排身子是黄色锥形、带暖黄光，六个挂一排像门口一串小灯。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞胡须·黄光锥款",
+            "en": "Christmas Beard · Yellow Glow",
+            "es": "Barba de Navidad · Cono Amarillo"
+          },
+          "descs": {
+            "zh": "本款是六个一组的侏儒挂饰，单个16×7×7CM，下半段是黄色锥形身子、里面带光，六个挂一排像一串小灯。",
+            "en": "A set of six gnome ornaments, 16×7×7cm each, with glowing yellow cone bodies — hang them in a row like a string of lights.",
+            "es": "Un juego de seis adornos de gnomo, 16×7×7cm cada uno, con cuerpos cónicos amarillos luminosos — cuélgalos en fila como una tira de luces."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row21",
+          "code": "a-11-3",
+          "name": "圣诞树·带腿款",
+          "wake": "sheng dan shu",
+          "wakeDisplay": "圣诞树",
+          "wakes": {
+            "zh": "圣诞树",
+            "en": "Christmas Tree",
+            "es": "Árbol de Navidad"
+          },
+          "agents": {
+            "zh": "ag_tree_r21_zh",
+            "en": "ag_tree_r21_en",
+            "es": "ag_tree_r21_es"
+          },
+          "image": "assets/products/row21.png",
+          "desc": "本款是带腿的小号圣诞树玩偶，22×9CM，有绿款和白色雪版两种，有眼睛还有红鼻子，能自己站在桌上。",
+          "category": "小玩偶/挂件",
+          "partNo": "CY202532",
+          "size": "22×9",
+          "appearance": "带腿圣诞树玩偶（绿款 + 白色雪版，有眼有红鼻）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-11-3",
+              "slug": "tree_r21",
+              "roleType": "SKU",
+              "name": "圣诞树·带腿款",
+              "wake": "sheng dan shu",
+              "wakeDisplay": "圣诞树",
+              "wakes": {
+                "zh": "圣诞树",
+                "en": "Christmas Tree",
+                "es": "Árbol de Navidad"
+              },
+              "agents": {
+                "zh": "ag_tree_r21_zh",
+                "en": "ag_tree_r21_en",
+                "es": "ag_tree_r21_es"
+              },
+              "desc": "本款是带腿的小号圣诞树玩偶，22×9CM，有绿款和白色雪版两种，有眼睛还有红鼻子，能自己站在桌上。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞树·带腿款",
+            "en": "Christmas Tree · With Legs",
+            "es": "Árbol de Navidad · Con Piernas"
+          },
+          "descs": {
+            "zh": "本款是带腿的小号圣诞树玩偶，22×9CM，有绿款和白色雪版两种，有眼睛还有红鼻子，能自己站在桌上。",
+            "en": "A small Christmas tree plush with little legs, 22×9cm, in green or snowy white, with eyes and a red nose — stands on the desk by itself.",
+            "es": "Un pequeño árbol de Navidad de peluche con patitas, 22×9cm, en versión verde o blanca con nieve, con ojos y nariz roja — se mantiene de pie sobre la mesa."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row22",
+          "code": "a-8-3",
+          "name": "圣诞雪人·挂件款",
+          "wake": "sheng dan xue ren",
+          "wakeDisplay": "圣诞雪人",
+          "wakes": {
+            "zh": "圣诞雪人",
+            "en": "Christmas Snowman",
+            "es": "Muñeco de Nieve"
+          },
+          "agents": {
+            "zh": "ag_snowman_r22_zh",
+            "en": "ag_snowman_r22_en",
+            "es": "ag_snowman_r22_es"
+          },
+          "image": "assets/products/row22.png",
+          "desc": "本款是单只白绒雪人挂件，11CM、0.05kg，红帽配蓝围巾，头顶有个金色挂扣，可以挂在包上带着走。",
+          "category": "小玩偶/挂件",
+          "partNo": "蓝围巾雪人挂件",
+          "size": "11cm（0.05kg）",
+          "appearance": "单只白绒雪人挂件（红帽、蓝围巾、金挂扣）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-8-3",
+              "slug": "snowman_r22",
+              "roleType": "SKU",
+              "name": "圣诞雪人·挂件款",
+              "wake": "sheng dan xue ren",
+              "wakeDisplay": "圣诞雪人",
+              "wakes": {
+                "zh": "圣诞雪人",
+                "en": "Christmas Snowman",
+                "es": "Muñeco de Nieve"
+              },
+              "agents": {
+                "zh": "ag_snowman_r22_zh",
+                "en": "ag_snowman_r22_en",
+                "es": "ag_snowman_r22_es"
+              },
+              "desc": "本款是单只白绒雪人挂件，11CM、0.05kg，红帽配蓝围巾，头顶有个金色挂扣，可以挂在包上带着走。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞雪人·挂件款",
+            "en": "Christmas Snowman · Hanging",
+            "es": "Muñeco de Nieve · Colgante"
+          },
+          "descs": {
+            "zh": "本款是单只白绒雪人挂件，11CM、0.05kg，红帽配蓝围巾，头顶有个金色挂扣，可以挂在包上带着走。",
+            "en": "A single white fuzzy snowman pendant, 11cm, 0.05kg, with a red hat, blue scarf and a golden clasp on top — clip it on your bag.",
+            "es": "Un colgante de muñeco de nieve blanco y suave, 11cm, 0,05kg, con gorro rojo, bufanda azul y un enganche dorado — cuélgalo de tu mochila."
+          },
+          "categoryNames": {
+            "zh": "小玩偶/挂件",
+            "en": "Small Plush / Pendant",
+            "es": "Peluche Pequeño / Colgante"
+          }
+        },
+        {
+          "modelId": "doll-row23",
+          "code": "b-2-2",
+          "name": "南瓜怪·抱枕款",
+          "wake": "nan gua guai",
+          "wakeDisplay": "南瓜怪",
+          "wakes": {
+            "zh": "南瓜怪",
+            "en": "Pumpkin Monster",
+            "es": "Monstruo Calabaza"
+          },
+          "agents": {
+            "zh": "ag_pumpkin_r23_zh",
+            "en": "ag_pumpkin_r23_en",
+            "es": "ag_pumpkin_r23_es"
+          },
+          "image": "assets/products/row23.png",
+          "desc": "本款是20CM的橙色南瓜抱枕，0.15kg，绿蒂、大白眼、缝线笑嘴，还缝着小手小脚，能抱着也能当靠垫。",
+          "category": "抱枕/扁平类",
+          "partNo": "南瓜抱枕",
+          "size": "20cm（0.15kg）",
+          "appearance": "橙色南瓜抱枕（绿蒂、大白眼、缝线笑嘴、有小手脚）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "b-2-2",
+              "slug": "pumpkin_r23",
+              "roleType": "SKU",
+              "name": "南瓜怪·抱枕款",
+              "wake": "nan gua guai",
+              "wakeDisplay": "南瓜怪",
+              "wakes": {
+                "zh": "南瓜怪",
+                "en": "Pumpkin Monster",
+                "es": "Monstruo Calabaza"
+              },
+              "agents": {
+                "zh": "ag_pumpkin_r23_zh",
+                "en": "ag_pumpkin_r23_en",
+                "es": "ag_pumpkin_r23_es"
+              },
+              "desc": "本款是20CM的橙色南瓜抱枕，0.15kg，绿蒂、大白眼、缝线笑嘴，还缝着小手小脚，能抱着也能当靠垫。"
+            }
+          ],
+          "names": {
+            "zh": "南瓜怪·抱枕款",
+            "en": "Pumpkin Monster · Pillow",
+            "es": "Monstruo Calabaza · Cojín"
+          },
+          "descs": {
+            "zh": "本款是20CM的橙色南瓜抱枕，0.15kg，绿蒂、大白眼、缝线笑嘴，还缝着小手小脚，能抱着也能当靠垫。",
+            "en": "A 20cm orange pumpkin pillow, 0.15kg, with a green stem, big white eyes, a stitched smile and tiny sewn hands and feet — to hug or lean on.",
+            "es": "Un cojín de calabaza naranja de 20cm, 0,15kg, con tallo verde, grandes ojos blancos, sonrisa cosida y manitas y piececitos — para abrazar o apoyar."
+          },
+          "categoryNames": {
+            "zh": "抱枕/扁平类",
+            "en": "Pillow / Flat",
+            "es": "Cojín / Plano"
+          }
+        },
+        {
+          "modelId": "doll-row24",
+          "code": "b-3-2",
+          "name": "骷髅怪·抱枕款",
+          "wake": "ku lou guai",
+          "wakeDisplay": "骷髅怪",
+          "wakes": {
+            "zh": "骷髅怪",
+            "en": "Skeleton",
+            "es": "Esqueleto"
+          },
+          "agents": {
+            "zh": "ag_skeleton_r24_zh",
+            "en": "ag_skeleton_r24_en",
+            "es": "ag_skeleton_r24_es"
+          },
+          "image": "assets/products/row24.png",
+          "desc": "本款是20CM的米白色蛋形骷髅抱枕，0.15kg，骷髅脸配绣上去的肋骨，还有小手脚，抱起来很软。",
+          "category": "抱枕/扁平类",
+          "partNo": "骷髅怪",
+          "size": "20cm（0.15kg）",
+          "appearance": "米白蛋形抱枕（骷髅脸、绣肋骨、小手脚）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "b-3-2",
+              "slug": "skeleton_r24",
+              "roleType": "SKU",
+              "name": "骷髅怪·抱枕款",
+              "wake": "ku lou guai",
+              "wakeDisplay": "骷髅怪",
+              "wakes": {
+                "zh": "骷髅怪",
+                "en": "Skeleton",
+                "es": "Esqueleto"
+              },
+              "agents": {
+                "zh": "ag_skeleton_r24_zh",
+                "en": "ag_skeleton_r24_en",
+                "es": "ag_skeleton_r24_es"
+              },
+              "desc": "本款是20CM的米白色蛋形骷髅抱枕，0.15kg，骷髅脸配绣上去的肋骨，还有小手脚，抱起来很软。"
+            }
+          ],
+          "names": {
+            "zh": "骷髅怪·抱枕款",
+            "en": "Skeleton · Pillow",
+            "es": "Esqueleto · Cojín"
+          },
+          "descs": {
+            "zh": "本款是20CM的米白色蛋形骷髅抱枕，0.15kg，骷髅脸配绣上去的肋骨，还有小手脚，抱起来很软。",
+            "en": "A 20cm cream egg-shaped skull pillow, 0.15kg, with a skull face, embroidered ribs and little hands and feet — soft to hug.",
+            "es": "Un cojín de calavera en forma de huevo color crema, 20cm, 0,15kg, con cara de calavera, costillas bordadas y manitas y piececitos — muy suave."
+          },
+          "categoryNames": {
+            "zh": "抱枕/扁平类",
+            "en": "Pillow / Flat",
+            "es": "Cojín / Plano"
+          }
+        },
+        {
+          "modelId": "doll-row25",
+          "code": "a-10-2",
+          "name": "圣诞饼干·姜饼人款",
+          "wake": "sheng dan bing gan",
+          "wakeDisplay": "圣诞饼干",
+          "wakes": {
+            "zh": "圣诞饼干",
+            "en": "Christmas Cookie",
+            "es": "Galleta de Navidad"
+          },
+          "agents": {
+            "zh": "ag_cookie_r25_zh",
+            "en": "ag_cookie_r25_en",
+            "es": "ag_cookie_r25_es"
+          },
+          "image": "assets/products/row25.png",
+          "desc": "本款是两个一组的扁平姜饼人，25×20×6CM，一个戴厨师帽系围裙、一个戴圣诞帽穿背带裤。",
+          "category": "抱枕/扁平类",
+          "partNo": "yiyi202605",
+          "size": "25×20×6",
+          "appearance": "2 个姜饼人（厨师帽围裙 / 圣诞帽背带裤）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-10-2",
+              "slug": "cookie_r25",
+              "roleType": "SKU",
+              "name": "圣诞饼干·姜饼人款",
+              "wake": "sheng dan bing gan",
+              "wakeDisplay": "圣诞饼干",
+              "wakes": {
+                "zh": "圣诞饼干",
+                "en": "Christmas Cookie",
+                "es": "Galleta de Navidad"
+              },
+              "agents": {
+                "zh": "ag_cookie_r25_zh",
+                "en": "ag_cookie_r25_en",
+                "es": "ag_cookie_r25_es"
+              },
+              "desc": "本款是两个一组的扁平姜饼人，25×20×6CM，一个戴厨师帽系围裙、一个戴圣诞帽穿背带裤。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞饼干·姜饼人款",
+            "en": "Christmas Cookie · Gingerbread Man",
+            "es": "Galleta de Navidad · Hombre de Jengibre"
+          },
+          "descs": {
+            "zh": "本款是两个一组的扁平姜饼人，25×20×6CM，一个戴厨师帽系围裙、一个戴圣诞帽穿背带裤。",
+            "en": "Two flat gingerbread figures, 25×20×6cm — one in a chef hat and apron, one in a Santa hat and overalls.",
+            "es": "Dos figuras planas de hombre de jengibre, 25×20×6cm — uno con gorro de cocinero y delantal, otro con gorro de Papá Noel y peto."
+          },
+          "categoryNames": {
+            "zh": "抱枕/扁平类",
+            "en": "Pillow / Flat",
+            "es": "Cojín / Plano"
+          }
+        },
+        {
+          "modelId": "doll-row26",
+          "code": "a-9-2",
+          "name": "圣诞兔子·发光款",
+          "wake": "sheng dan tu zi",
+          "wakeDisplay": "圣诞兔子",
+          "wakes": {
+            "zh": "圣诞兔子",
+            "en": "Christmas Rabbit",
+            "es": "Conejo de Navidad"
+          },
+          "agents": {
+            "zh": "ag_rabbit_r26_zh",
+            "en": "ag_rabbit_r26_en",
+            "es": "ag_rabbit_r26_es"
+          },
+          "image": "assets/products/row26.png",
+          "desc": "本款是两只暖黄内发光的兔子，单只11×11×24CM，穿碎花裙、抱着彩蛋，是复活节场景（配向日葵）。",
+          "category": "抱枕/扁平类",
+          "partNo": "D1-1/2（港恋）",
+          "size": "11×11×24CM",
+          "appearance": "2 只发光兔子（碎花裙、抱彩蛋，暖黄内发光）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-9-2",
+              "slug": "rabbit_r26",
+              "roleType": "SKU",
+              "name": "圣诞兔子·发光款",
+              "wake": "sheng dan tu zi",
+              "wakeDisplay": "圣诞兔子",
+              "wakes": {
+                "zh": "圣诞兔子",
+                "en": "Christmas Rabbit",
+                "es": "Conejo de Navidad"
+              },
+              "agents": {
+                "zh": "ag_rabbit_r26_zh",
+                "en": "ag_rabbit_r26_en",
+                "es": "ag_rabbit_r26_es"
+              },
+              "desc": "本款是两只暖黄内发光的兔子，单只11×11×24CM，穿碎花裙、抱着彩蛋，是复活节场景（配向日葵）。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞兔子·发光款",
+            "en": "Christmas Rabbit · Glow",
+            "es": "Conejo de Navidad · Luminoso"
+          },
+          "descs": {
+            "zh": "本款是两只暖黄内发光的兔子，单只11×11×24CM，穿碎花裙、抱着彩蛋，是复活节场景（配向日葵）。",
+            "en": "Two warm-yellow glowing bunnies, 11×11×24cm each, in floral dresses holding Easter eggs — an Easter scene (with sunflowers).",
+            "es": "Dos conejitos luminosos de color amarillo cálido, 11×11×24cm cada uno, con vestidos floreados y huevos de Pascua — una escena de Pascua (con girasoles)."
+          },
+          "categoryNames": {
+            "zh": "抱枕/扁平类",
+            "en": "Pillow / Flat",
+            "es": "Cojín / Plano"
+          }
+        },
+        {
+          "modelId": "doll-row27",
+          "code": "a-1-3",
+          "name": "圣诞老人·雪橇款",
+          "wake": "sheng dan lao ren",
+          "wakeDisplay": "圣诞老人",
+          "wakes": {
+            "zh": "圣诞老人",
+            "en": "Santa Claus",
+            "es": "Papá Noel"
+          },
+          "agents": {
+            "zh": "ag_santa_r27_zh",
+            "en": "ag_santa_r27_en",
+            "es": "ag_santa_r27_es"
+          },
+          "image": "assets/products/row27.png",
+          "desc": "本款是三个圣诞老人一起坐在绿色雪橇上的摆件，41×25×10CM，戴针织帽、穿红袍，背板是松枝花环，摆在桌面上刚刚好。",
+          "category": "发光/音乐类",
+          "partNo": "Y2-42/GG3-36/37",
+          "size": "41×25×10CM",
+          "appearance": "3 只圣诞老人坐绿色雪橇（针织帽、红袍，背景松枝花环）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-1-3",
+              "slug": "santa_r27",
+              "roleType": "SKU",
+              "name": "圣诞老人·雪橇款",
+              "wake": "sheng dan lao ren",
+              "wakeDisplay": "圣诞老人",
+              "wakes": {
+                "zh": "圣诞老人",
+                "en": "Santa Claus",
+                "es": "Papá Noel"
+              },
+              "agents": {
+                "zh": "ag_santa_r27_zh",
+                "en": "ag_santa_r27_en",
+                "es": "ag_santa_r27_es"
+              },
+              "desc": "本款是三个圣诞老人一起坐在绿色雪橇上的摆件，41×25×10CM，戴针织帽、穿红袍，背板是松枝花环，摆在桌面上刚刚好。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞老人·雪橇款",
+            "en": "Santa Claus · Sleigh",
+            "es": "Papá Noel · Trineo"
+          },
+          "descs": {
+            "zh": "本款是三个圣诞老人一起坐在绿色雪橇上的摆件，41×25×10CM，戴针织帽、穿红袍，背板是松枝花环，摆在桌面上刚刚好。",
+            "en": "Three Santas riding a green sleigh, 41×25×10cm, in knit hats and red coats with a pine-wreath backdrop — sized just right for a desktop.",
+            "es": "Tres Papás Noel montados en un trineo verde, 41×25×10cm, con gorros de punto y abrigos rojos sobre un fondo de corona de pino — perfecto para el escritorio."
+          },
+          "categoryNames": {
+            "zh": "发光/音乐类",
+            "en": "Light-up / Musical",
+            "es": "Luminoso / Musical"
+          }
+        },
+        {
+          "modelId": "doll-row28",
+          "code": "a-8-4",
+          "name": "圣诞雪人·球状发光款",
+          "wake": "sheng dan xue ren",
+          "wakeDisplay": "圣诞雪人",
+          "wakes": {
+            "zh": "圣诞雪人",
+            "en": "Christmas Snowman",
+            "es": "Muñeco de Nieve"
+          },
+          "agents": {
+            "zh": "ag_snowman_r28_zh",
+            "en": "ag_snowman_r28_en",
+            "es": "ag_snowman_r28_es"
+          },
+          "image": "assets/products/row28.png",
+          "desc": "本款是两只暖黄发光的球状公仔，10×7×7CM，白色圆身缝着纽扣、围棕色围巾、头顶一对绒耳，是雪人感的球球款。",
+          "category": "发光/音乐类",
+          "partNo": "E2-5/6",
+          "size": "10×7×7CM",
+          "appearance": "2 只暖黄发光球状公仔（雪人感：白圆身+纽扣、棕围巾绒耳）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-8-4",
+              "slug": "snowman_r28",
+              "roleType": "SKU",
+              "name": "圣诞雪人·球状发光款",
+              "wake": "sheng dan xue ren",
+              "wakeDisplay": "圣诞雪人",
+              "wakes": {
+                "zh": "圣诞雪人",
+                "en": "Christmas Snowman",
+                "es": "Muñeco de Nieve"
+              },
+              "agents": {
+                "zh": "ag_snowman_r28_zh",
+                "en": "ag_snowman_r28_en",
+                "es": "ag_snowman_r28_es"
+              },
+              "desc": "本款是两只暖黄发光的球状公仔，10×7×7CM，白色圆身缝着纽扣、围棕色围巾、头顶一对绒耳，是雪人感的球球款。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞雪人·球状发光款",
+            "en": "Christmas Snowman · Glow Ball",
+            "es": "Muñeco de Nieve · Bola Luminosa"
+          },
+          "descs": {
+            "zh": "本款是两只暖黄发光的球状公仔，10×7×7CM，白色圆身缝着纽扣、围棕色围巾、头顶一对绒耳，是雪人感的球球款。",
+            "en": "Two warm-yellow glowing round figures, 10×7×7cm, white round bodies with sewn buttons, brown scarves and fuzzy ears — snowman-inspired balls.",
+            "es": "Dos figuras redondas luminosas de color amarillo cálido, 10×7×7cm, cuerpos blancos con botones cosidos, bufandas marrones y orejas de felpa — bolitas inspiradas en el muñeco de nieve."
+          },
+          "categoryNames": {
+            "zh": "发光/音乐类",
+            "en": "Light-up / Musical",
+            "es": "Luminoso / Musical"
+          }
+        },
+        {
+          "modelId": "doll-row29",
+          "code": "a-12-5",
+          "name": "圣诞胡须·发光挂饰款",
+          "wake": "sheng dan hu xu",
+          "wakeDisplay": "圣诞胡须",
+          "wakes": {
+            "zh": "圣诞胡须",
+            "en": "Christmas Beard",
+            "es": "Barba de Navidad"
+          },
+          "agents": {
+            "zh": "ag_beard_r29_zh",
+            "en": "ag_beard_r29_en",
+            "es": "ag_beard_r29_es"
+          },
+          "image": "assets/products/row29.png",
+          "desc": "本款是六个帽子加胡须的发光挂饰，20×15×10CM，没有身体也没有眼睛，只有帽子和白胡子在发光。",
+          "category": "发光/音乐类",
+          "partNo": "圣诞老人挂饰",
+          "size": "20×15×10cm",
+          "appearance": "6 个\"帽子+胡须\"挂饰（无身体无眼）",
+          "skuCount": 2,
+          "skus": [
+            {
+              "code": "a-12-5",
+              "slug": "beard_r29",
+              "roleType": "SKU",
+              "name": "圣诞胡须·发光挂饰款",
+              "wake": "sheng dan hu xu",
+              "wakeDisplay": "圣诞胡须",
+              "wakes": {
+                "zh": "圣诞胡须",
+                "en": "Christmas Beard",
+                "es": "Barba de Navidad"
+              },
+              "agents": {
+                "zh": "ag_beard_r29_zh",
+                "en": "ag_beard_r29_en",
+                "es": "ag_beard_r29_es"
+              },
+              "desc": "本款是六个帽子加胡须的发光挂饰，20×15×10CM，没有身体也没有眼睛，只有帽子和白胡子在发光。"
+            },
+            {
+              "code": "a-7-2",
+              "slug": "hat_r29",
+              "roleType": "SKU",
+              "name": "圣诞帽子·发光挂饰款",
+              "wake": "sheng dan mao zi",
+              "wakeDisplay": "圣诞帽子",
+              "wakes": {
+                "zh": "圣诞帽子",
+                "en": "Christmas Hat",
+                "es": "Gorro de Navidad"
+              },
+              "agents": {
+                "zh": "ag_hat_r29_zh",
+                "en": "ag_hat_r29_en",
+                "es": "ag_hat_r29_es"
+              },
+              "desc": "本款是和胡须款同一批的帽子版发光挂饰，20×15×10CM、六个一组，只保留红帽子本体，挂在暗处会亮。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞胡须·发光挂饰款",
+            "en": "Christmas Beard · Glow Ornament",
+            "es": "Barba de Navidad · Adorno Luminoso"
+          },
+          "descs": {
+            "zh": "本款是六个帽子加胡须的发光挂饰，20×15×10CM，没有身体也没有眼睛，只有帽子和白胡子在发光。",
+            "en": "Six glowing hat-and-beard ornaments, 20×15×10cm, with no body or eyes — only the hats and white beards glow.",
+            "es": "Seis adornos luminosos de gorro y barba, 20×15×10cm, sin cuerpo ni ojos — solo brillan los gorros y las barbas blancas."
+          },
+          "categoryNames": {
+            "zh": "发光/音乐类",
+            "en": "Light-up / Musical",
+            "es": "Luminoso / Musical"
+          }
+        },
+        {
+          "modelId": "doll-row30",
+          "code": "a-1-4",
+          "name": "圣诞老人·电动扭动款",
+          "wake": "sheng dan lao ren",
+          "wakeDisplay": "圣诞老人",
+          "wakes": {
+            "zh": "圣诞老人",
+            "en": "Santa Claus",
+            "es": "Papá Noel"
+          },
+          "agents": {
+            "zh": "ag_santa_r30_zh",
+            "en": "ag_santa_r30_en",
+            "es": "ag_santa_r30_es"
+          },
+          "image": "assets/products/row30.png",
+          "desc": "本款是会自己扭动跳舞的电动圣诞老人，16×11.5×33CM，手里举着绿色灯球，脑袋会左右摆、自带音乐，一开机就热闹。",
+          "category": "发光/音乐类",
+          "partNo": "V1-32/33",
+          "size": "16×11.5×33CM",
+          "appearance": "1 只电动扭动圣诞老人（手持绿灯球，会摆头）",
+          "skuCount": 1,
+          "skus": [
+            {
+              "code": "a-1-4",
+              "slug": "santa_r30",
+              "roleType": "SKU",
+              "name": "圣诞老人·电动扭动款",
+              "wake": "sheng dan lao ren",
+              "wakeDisplay": "圣诞老人",
+              "wakes": {
+                "zh": "圣诞老人",
+                "en": "Santa Claus",
+                "es": "Papá Noel"
+              },
+              "agents": {
+                "zh": "ag_santa_r30_zh",
+                "en": "ag_santa_r30_en",
+                "es": "ag_santa_r30_es"
+              },
+              "desc": "本款是会自己扭动跳舞的电动圣诞老人，16×11.5×33CM，手里举着绿色灯球，脑袋会左右摆、自带音乐，一开机就热闹。"
+            }
+          ],
+          "names": {
+            "zh": "圣诞老人·电动扭动款",
+            "en": "Santa Claus · Dancing",
+            "es": "Papá Noel · Bailarín"
+          },
+          "descs": {
+            "zh": "本款是会自己扭动跳舞的电动圣诞老人，16×11.5×33CM，手里举着绿色灯球，脑袋会左右摆、自带音乐，一开机就热闹。",
+            "en": "A dancing electric Santa, 16×11.5×33cm, holding a green light ball, head swaying side to side with built-in music — lively the moment it is on.",
+            "es": "Un Papá Noel eléctrico que baila, 16×11.5×33cm, con una bola de luz verde en la mano, la cabeza girando de lado a lado y música incorporada — alegre desde que se enciende."
+          },
+          "categoryNames": {
+            "zh": "发光/音乐类",
+            "en": "Light-up / Musical",
+            "es": "Luminoso / Musical"
+          }
+        }
+      ],
+      "names": {
+        "zh": "AI 毛绒玩偶",
+        "en": "AI Plush Toys",
+        "es": "Juguetes de Peluche con IA"
+      }
+    },
+    {
+      "id": "dog",
+      "name": "AI 机器狗",
+      "status": "planned-in-engineering",
+      "description": "四足机械狗两款：星优2代（遥控版——狗头形遥控板，麦克风关键词识别 + 全按键；App 蓝牙直连遥控）与星优3代（AI 版——AI 机芯：云端对话 + 记忆，与 AI 毛绒玩偶同款能力）。设计图已交付（2026-10-05，只差焊接），售价与云端 agent 待补。",
+      "pendingReason": "待补：①云端 agent（对话/记忆界面需要 agentId）②售价与 1688 店铺链接③四足机械狗本体主板设计文件。App 侧蓝牙遥控已就绪（不依赖云端）。",
+      "known": {
+        "board": "ToyDogUnified（ESP32-S3 测试板）",
+        "soc": "ESP32-S3",
+        "remote": "星优2代遥控板：ESP32-S3-WROOM-1U-N16R8 + INMP441 麦克风 + 11 键 + WS2812 灯（无喇叭——只做关键词识别，不做对话）",
+        "aiCore": "星优3代 AI 机芯：ESP32-S3-WROOM-1(N16R8) + ES8311 编解码 + NS4150 功放 + 麦克风 + BMI270 + TP4057 电池管理 + USB-C（云端对话/记忆走火山 + DeepSeek，与 AI 玩偶同款）",
+        "note": "2026-10-05 从设计资料（嘉立创 EDA 工程）读出；App 遥控走 BLE 直连（ToyDogUnified 固件协议，见 app/待机器狗配合.md）。",
+        "blockers": [
+          "云端 agent 未创建（对话/记忆界面要 agentId）",
+          "售价与 1688 店铺链接未提供（页面已就位：价格面议 / 店铺筹备中）",
+          "四足机械狗本体主板设计文件未交付（现有资料只有遥控板与 AI 机芯）"
+        ]
+      },
+      "models": [
+        {
+          "modelId": "dog-r2",
+          "name": "星优2代 · 遥控机械狗",
+          "desc": "四足机械狗·遥控版：随附狗头形遥控板（内置麦克风，关键词即动作指令），手机 App 可蓝牙直连遥控（前进/后退/左右转/翻滚/蛙跳/倒立等 12 个动作）。",
+          "category": "机械狗",
+          "image": "assets/products/dog_r2.png",
+          "names": {
+            "zh": "星优2代 · 遥控机械狗",
+            "en": "Robot Dog Gen 2 · Remote",
+            "es": "Perro Robot Gen 2 · Mando"
+          },
+          "descs": {
+            "zh": "四足机械狗·遥控版：随附狗头形遥控板（内置麦克风，关键词即动作指令），手机 App 可蓝牙直连遥控（前进/后退/左右转/翻滚/蛙跳/倒立等 12 个动作）。",
+            "en": "Four-legged robot dog, remote version. Comes with a dog-head-shaped remote (built-in microphone: keywords trigger actions); your phone can also control it directly over Bluetooth (12 actions incl. forward, turns, rolls, frog jump and handstand).",
+            "es": "Perro robot de cuatro patas, versión con mando. Incluye un mando con forma de cabeza de perro (micrófono integrado: las palabras clave disparan acciones); el móvil también puede controlarlo por Bluetooth (12 acciones: avanzar, girar, volteretas, salto de rana, pino y más)."
+          },
+          "categoryNames": {
+            "zh": "机械狗",
+            "en": "Robot Dog",
+            "es": "Perro Robot"
+          },
+          "skuCount": 0,
+          "skus": []
+        },
+        {
+          "modelId": "dog-r3",
+          "name": "星优3代 · AI 机械狗",
+          "desc": "四足机械狗·AI 版：在遥控版全部能力之上，内置 AI 机芯（麦克风 + 喇叭），支持云端 AI 对话与记忆——与 AI 毛绒玩偶同款能力。",
+          "category": "机械狗",
+          "image": "assets/products/dog_r3.png",
+          "names": {
+            "zh": "星优3代 · AI 机械狗",
+            "en": "Robot Dog Gen 3 · AI",
+            "es": "Perro Robot Gen 3 · IA"
+          },
+          "descs": {
+            "zh": "四足机械狗·AI 版：在遥控版全部能力之上，内置 AI 机芯（麦克风 + 喇叭），支持云端 AI 对话与记忆——与 AI 毛绒玩偶同款能力。",
+            "en": "Four-legged robot dog, AI version. On top of everything the remote version does, it packs an AI core (microphone + speaker) for cloud AI conversation and memory — the same abilities as our AI plush toys.",
+            "es": "Perro robot de cuatro patas, versión IA. Además de todo lo de la versión con mando, incorpora un núcleo de IA (micrófono + altavoz) con conversación y memoria en la nube — las mismas capacidades que nuestros peluches con IA."
+          },
+          "categoryNames": {
+            "zh": "机械狗",
+            "en": "Robot Dog",
+            "es": "Perro Robot"
+          },
+          "skuCount": 0,
+          "skus": []
+        }
+      ],
+      "names": {
+        "zh": "AI 机器狗",
+        "en": "AI Robot Dog",
+        "es": "Perro Robot con IA"
+      }
+    }
+  ]
+}

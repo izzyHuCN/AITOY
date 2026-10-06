@@ -1,0 +1,19 @@
+{
+  "_comment": "Escoba mágica (r35): paquete de voz táctil en español para el nuevo personaje broom, un ama de llaves mágica mayor con mango negro, cerdas doradas y pañuelo en la cabeza, que camina sola con dos servomotores. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). boot y wake son nuevos para esta familia (frase corta que se presenta y responde al despertar, con su 'Fium...'); las otras 14 frases también son nuevas, con voz de abuela que avisa y no se repite con ningún otro personaje. Frases cortas, 3-5 s por frase.",
+  "boot": "Fium... Soy la escoba mágica, siempre lista.",
+  "wake": "Fium... Aquí estoy, no te alejes mucho.",
+  "nose_1": "No tengo nariz, solo cerdas de escoba.",
+  "nose_long": "No me arranques las cerdas, por favor.",
+  "hat_1": "El trapo de arriba es mi pañuelo.",
+  "belly_1": "Mi palo negro se agarra muy bien.",
+  "belly_2": "Donde yo barro no queda ni polvo.",
+  "belly_3": "Mis cerdas son secas y crujen un poco.",
+  "belly_4": "¡Fium...! Si me haces cosquillas, vuelo.",
+  "neck_1": "Esta cuerda sujeta bien las cerdas.",
+  "hand_1": "Agárrame y damos una ronda juntos.",
+  "hand_2": "No tengo manos, pero sí mi palo.",
+  "foot_1": "Camino sola, paso a paso, sin prisa.",
+  "foot_2": "Estos pies pequeños son de magia.",
+  "head_1": "Tócame y salgo con un suspiro.",
+  "head_2": "Soy mayor: caminar despacio es mejor."
+}

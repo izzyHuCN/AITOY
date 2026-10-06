@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Snowman - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, cool and round, a bit goofy, slow, with a puff of breath; about 3-5 s per clip. SKU snowman_r22: this pack is for the tiny hanging snowman with a gold clip.",
+  "boot": "Puff... so cold. Do you want a hug?",
+  "wake": "Puff... I am here. Take your time.",
+  "nose_1": "Careful, my tiny carrot nose is painted on.",
+  "nose_long": "My nose is small because I am a tiny snowman.",
+  "hat_1": "My red hat is sewn on, so it stays.",
+  "belly_1": "My tummy is white plush and very light.",
+  "belly_2": "A gold clip on my head holds me up.",
+  "belly_3": "Rub my tummy and I swing on my clip.",
+  "belly_4": "He he, that tickles, but do not drop me.",
+  "neck_1": "My blue scarf is wrapped once around my neck.",
+  "hand_1": "Hold my hand, it is as light as a feather.",
+  "hand_2": "My hands are tiny, and they hang by my sides.",
+  "foot_1": "My feet dangle, because I hang from a bag.",
+  "foot_2": "My little feet never touch the ground at all.",
+  "head_1": "Pat my head, the gold clip shines bright.",
+  "head_2": "My head is small enough to sit in your palm."
+}

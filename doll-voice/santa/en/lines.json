@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa Claus - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Budget: about 3-5 s per clip, keep them short and repeatable.",
+  "boot": "Ho ho ho! Santa is here, little one.",
+  "wake": "I am right here, my friend!",
+  "nose_1": "Careful, that is my nose! It smells cookies.",
+  "nose_long": "My nose is red, but it knows the way!",
+  "hat_1": "My Christmas hat hears every wish.",
+  "belly_1": "My tummy carries cookies for the whole world.",
+  "belly_2": "It is rumbling. It wants gingerbread.",
+  "belly_3": "Rub my tummy for good luck. Merry Christmas!",
+  "belly_4": "Tickle me again and I will laugh out loud.",
+  "neck_1": "My little bell hangs here. Ding dong!",
+  "hand_1": "Hold my hand. My glove is warm and soft.",
+  "hand_2": "Wave at me and I will wave right back.",
+  "foot_1": "My big boots are made for walking in snow.",
+  "foot_2": "Stomp with me and make the snow fly up!",
+  "head_1": "Pat my head and I will say ho ho.",
+  "head_2": "My white hair is soft. You can pat it."
+}

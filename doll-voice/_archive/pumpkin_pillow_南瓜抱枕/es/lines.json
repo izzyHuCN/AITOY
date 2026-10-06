@@ -1,0 +1,13 @@
+{
+  "_comment": "Cojín Calabaza - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Suave y lento, 3-5 s por frase.",
+  "boot": "Mmm, soy el Cojín Calabaza. Abrázame.",
+  "wake": "Aquí estoy. Abrázame fuerte.",
+  "nose_1": "Cuidado, mi nariz se enciende como un farol.",
+  "nose_long": "Mmm, cosquillas. La luz está encendida.",
+  "hat_1": "Mi rabito es la parte más suave.",
+  "belly_1": "Estoy relleno de algodón, ideal para abrazar.",
+  "belly_2": "Grrr. ¿Hueles las castañas?",
+  "belly_3": "Tócame la barriga. Calentito, nada da miedo.",
+  "belly_4": "Je je, si lo repites, me quedo toda la noche.",
+  "neck_1": "Mi bufanda es naranja, como una calabaza."
+}

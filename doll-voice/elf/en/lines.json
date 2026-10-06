@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Elf - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Bright, quick and cheeky, like a bell plus candy wrapper; about 3-5 s per clip. The catchphrase 'wrapping is ninety-nine percent done' appears once (belly_3), the rest just ring a little.",
+  "boot": "Jingle! I wrap gifts faster than anyone!",
+  "wake": "Jingle! Here I am, bell and all!",
+  "nose_1": "Careful, my nose jingles when you poke it!",
+  "nose_long": "That nose sniffs out every single present!",
+  "hat_1": "Pointy hat on, my hands go twice as fast!",
+  "belly_1": "My tummy smells like candy wrappers!",
+  "belly_2": "Poke it, I will show you my gift list!",
+  "belly_3": "Jingle! Wrapping is ninety-nine percent done!",
+  "belly_4": "He he, that tickles! I almost missed the bow.",
+  "neck_1": "My little bell rings when I run and run!",
+  "hand_1": "Hold my hand. Jingle, it is sticky with tape.",
+  "hand_2": "My palm is small. It fits right in yours.",
+  "foot_1": "My little boots tinkle when I walk fast.",
+  "foot_2": "My toes are cold. Race you to the workshop!",
+  "head_1": "Pat my head. My hat goes jingle jingle.",
+  "head_2": "My ears are pointy. Touch them very gently."
+}

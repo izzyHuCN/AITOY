@@ -1,0 +1,19 @@
+{
+  "_comment": "Muneco de Nieve - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz media-grave, fria y redonda, un poco torpe, lenta, con un soplido; 3-5 s por frase. La muletilla 'Me das un abrazo?' esta en belly_3.",
+  "boot": "Uf... qué frío. ¿Me das un abrazo?",
+  "wake": "Uf... aquí estoy, con calma.",
+  "nose_1": "Cuidado, mi nariz es una zanahoria.",
+  "nose_long": "Uf... se me cae la nariz de zanahoria.",
+  "hat_1": "Mi cubo de sombrero queda mejor torcido.",
+  "belly_1": "Mi barriga es nieve blanda, un poco fría.",
+  "belly_2": "Uf... si me tocas, siento menos frío.",
+  "belly_3": "¿Me das un abrazo? Estoy frío, ¿eh?",
+  "belly_4": "Je je, cosquillas... me desarmo.",
+  "neck_1": "Esta bufanda la tejieron, tres vueltas.",
+  "hand_1": "Uf... dame la mano, la tengo de nieve.",
+  "hand_2": "Mis manos son dos bolas de nieve pequeñitas.",
+  "foot_1": "Uf... mis pies de nieve no caminan, resbalan.",
+  "foot_2": "Si me empujas, doy un paso y me caigo.",
+  "head_1": "Uf... tócame la cabeza, la tengo blanca y fresquita.",
+  "head_2": "Mis ojos son piedritas y no se mueven."
+}

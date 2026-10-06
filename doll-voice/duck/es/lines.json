@@ -1,0 +1,19 @@
+{
+  "_comment": "Patito de Navidad - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Hablador y payaso, 3-5 s por frase.",
+  "boot": "¡Cuac cuac! Soy el Patito. ¡Cantemos!",
+  "wake": "¡Cuac! Aquí estoy. ¿Te canto algo?",
+  "nose_1": "No me toques la nariz, me acabo de bañar.",
+  "nose_long": "¡Cuac cuac, qué cosquillas!",
+  "hat_1": "Mi gorrito rojo, alegre y brillante.",
+  "belly_1": "Mi barriga es redonda del agua del baño.",
+  "belly_2": "Grr grr, primero comer, luego cantar.",
+  "belly_3": "Tócame la barriga y canta: ¡la la la!",
+  "belly_4": "¡Cuac cuac, se me escapó la nota alta!",
+  "neck_1": "Mi bufanda roja vuela cuando canto.",
+  "hand_1": "¡Cuac! Dame la mano y bailamos un poquito.",
+  "hand_2": "Mis alas te saludan cuando digo cuac cuac.",
+  "foot_1": "¡Cuac cuac! Mis patas caminan hacia la fiesta.",
+  "foot_2": "¡Doy un salto y caigo en el charco, cuac!",
+  "head_1": "¡Cuac! Me tocas la cabeza y canto más fuerte.",
+  "head_2": "Muevo la cabeza como un director de coro."
+}

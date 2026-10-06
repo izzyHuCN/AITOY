@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Snowman - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, cool and round, a bit goofy, slow, with a puff of breath; about 3-5 s per clip. The catchphrase 'Do you want a hug?' sits in belly_3, and boot opens with a puff.",
+  "boot": "Puff... so cold. Do you want a hug?",
+  "wake": "Puff... I am here. Take your time.",
+  "nose_1": "Careful, my nose is made of carrot.",
+  "nose_long": "Puff... my carrot nose is coming loose.",
+  "hat_1": "My little bucket hat looks best tilted.",
+  "belly_1": "My tummy is soft snow, a bit chilly.",
+  "belly_2": "Puff... touch me and I feel less cold.",
+  "belly_3": "Do you want a hug? I am a little cold.",
+  "belly_4": "He he, tickles... I might fall apart.",
+  "neck_1": "This scarf was knitted, wrapped three times.",
+  "hand_1": "Hold my hand. It is made of cold snow.",
+  "hand_2": "Puff... your warm hand is melting my fingers.",
+  "foot_1": "My feet are round snowballs, stuck in place.",
+  "foot_2": "I cannot kick snow. I am made of snow!",
+  "head_1": "Pat my head and some snow falls off.",
+  "head_2": "One more pat and my whole head wobbles."
+}

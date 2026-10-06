@@ -1,0 +1,151 @@
+﻿"槽位","pack字节","包内唤醒词","期望唤醒词","包语言","期望语言","云端音色","期望音色","云端rate","期望rate","云端pitch","期望pitch","配方","判定"
+santa-zh,0,,sheng dan lao ren,,cn,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa-en,0,,santa claus,,en,en_male_father-christmas_uranus_bigtts,en_male_father-christmas_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa-es,0,,santa claus,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+child-zh,0,,sheng dan xiao hai,,cn,zh_male_naiqimengwa_uranus_bigtts,zh_male_naiqimengwa_uranus_bigtts,0,0,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+child-en,0,,christmas kid,,en,zh_female_peiqi_uranus_bigtts,zh_female_peiqi_uranus_bigtts,0,0,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+child-es,0,,christmas kid,,en,mx_female_leslie_uranus_bigtts,mx_female_leslie_uranus_bigtts,0,0,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+bear-zh,0,,sheng dan xiao xiong,,cn,zh_male_wennuanahu_uranus_bigtts,zh_male_wennuanahu_uranus_bigtts,-8,-8,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+bear-en,0,,christmas bear,,en,en_male_simba_p1_uranus_bigtts,en_male_simba_p1_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+bear-es,0,,christmas bear,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer-zh,0,,sheng dan mi lu,,cn,zh_female_liuchangnv_uranus_bigtts,zh_female_liuchangnv_uranus_bigtts,2,2,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer-en,0,,christmas deer,,en,en_female_rachel_p1_uranus_bigtts,en_female_rachel_p1_uranus_bigtts,6,6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer-es,0,,christmas deer,,en,mx_female_leslie_uranus_bigtts,mx_female_leslie_uranus_bigtts,6,6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+duck-zh,0,,sheng dan ya zi,,cn,zh_female_yingtaowanzi_uranus_bigtts,zh_female_yingtaowanzi_uranus_bigtts,8,8,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+duck-en,0,,christmas duck,,en,en_male_gollum_uranus_bigtts,en_male_gollum_uranus_bigtts,12,12,4,4,volc+edge 腿都命中，pitch/fx 一致,一致
+duck-es,0,,christmas duck,,en,es_female_ht_mx_f6_uranus_bigtts,es_female_ht_mx_f6_uranus_bigtts,12,12,4,4,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_pillow-zh,0,,wan sheng you ling,,cn,zh_male_xuanyijieshuo_uranus_bigtts,zh_male_xuanyijieshuo_uranus_bigtts,-24,-24,-3,-3,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_pillow-en,0,,halloween ghost,,en,en_male_gollum_uranus_bigtts,en_male_gollum_uranus_bigtts,-20,-20,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_pillow-es,0,,halloween ghost,,en,mx_female_bv065_uranus_bigtts,mx_female_bv065_uranus_bigtts,-20,-20,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_monster-zh,0,,nan gua guai,,cn,zh_male_zhubajie_uranus_bigtts,zh_male_zhubajie_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_monster-en,0,,pumpkin monster,,en,en_male_gollum_uranus_bigtts,en_male_gollum_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_monster-es,0,,pumpkin monster,,en,mx_male_bv165narrator_uranus_bigtts,mx_male_bv165narrator_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+elf-zh,0,,sheng dan jing ling,,cn,saturn_zh_female_keainvsheng_tob,saturn_zh_female_keainvsheng_tob,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf-en,0,,christmas elf,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,12,12,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+elf-es,0,,christmas elf,,en,mx_female_bv166emotion_uranus_bigtts,mx_female_bv166emotion_uranus_bigtts,10,10,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+hat-zh,0,,sheng dan mao zi,,cn,zh_female_jitangnv_uranus_bigtts,zh_female_jitangnv_uranus_bigtts,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+hat-en,0,,santa hat,,en,en_female_dacey_uranus_bigtts,en_female_dacey_uranus_bigtts,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+hat-es,0,,santa hat,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman-zh,0,,sheng dan xue ren,,cn,zh_male_taocheng_uranus_bigtts,zh_male_taocheng_uranus_bigtts,-14,-14,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman-en,0,,snowman,,en,en_male_josh_uranus_bigtts,en_male_josh_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman-es,0,,snowman,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-12,-12,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit-zh,0,,sheng dan tu zi,,cn,zh_female_tianmeixiaoyuan_uranus_bigtts,zh_female_tianmeixiaoyuan_uranus_bigtts,14,14,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit-en,0,,rabbit,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,16,16,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit-es,0,,rabbit,,en,es_female_bv084_uranus_bigtts,es_female_bv084_uranus_bigtts,16,16,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie-zh,0,,sheng dan bing gan,,cn,zh_female_tianmeitaozi_uranus_bigtts,zh_female_tianmeitaozi_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie-en,0,,cookie,,en,en_female_stokie_uranus_bigtts,en_female_stokie_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie-es,0,,cookie,,en,mx_female_bv166emotion_uranus_bigtts,mx_female_bv166emotion_uranus_bigtts,8,8,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton-zh,0,,ku lou guai,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-20,-20,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton-en,0,,skeleton,,en,en_male_david_uranus_bigtts,en_male_david_uranus_bigtts,-20,-20,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton-es,0,,skeleton,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-20,-20,-4,-4,volc+edge 腿都命中，pitch/fx 一致,一致
+tree-zh,0,,sheng dan shu,,cn,zh_male_tangseng_uranus_bigtts,zh_male_tangseng_uranus_bigtts,-8,-8,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+tree-en,0,,christmas tree,,en,en_male_ronald_uranus_bigtts,en_male_ronald_uranus_bigtts,-15,-15,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+tree-es,0,,christmas tree,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-14,-14,-3,-3,volc+edge 腿都命中，pitch/fx 一致,一致
+beard-zh,0,,sheng dan hu xu,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-12,-12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard-en,0,,christmas beard,,en,en_male_cowboy-bob_uranus_bigtts,en_male_cowboy-bob_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard-es,0,,christmas beard,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-14,-14,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r05-zh,0,,sheng dan lao ren,,cn,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r05-en,0,,santa claus,,en,en_male_father-christmas_uranus_bigtts,en_male_father-christmas_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r05-es,0,,santa claus,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r06-zh,0,,sheng dan jing ling,,cn,saturn_zh_female_keainvsheng_tob,saturn_zh_female_keainvsheng_tob,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r06-en,0,,christmas elf,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,12,12,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r06-es,0,,christmas elf,,en,mx_female_bv166emotion_uranus_bigtts,mx_female_bv166emotion_uranus_bigtts,10,10,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer_r07-zh,0,,sheng dan mi lu,,cn,zh_female_liuchangnv_uranus_bigtts,zh_female_liuchangnv_uranus_bigtts,2,2,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer_r07-en,0,,christmas deer,,en,en_female_rachel_p1_uranus_bigtts,en_female_rachel_p1_uranus_bigtts,6,6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+reindeer_r07-es,0,,christmas deer,,en,mx_female_leslie_uranus_bigtts,mx_female_leslie_uranus_bigtts,6,6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r08-zh,0,,sheng dan xiao xiong,,cn,zh_male_wennuanahu_uranus_bigtts,zh_male_wennuanahu_uranus_bigtts,-8,-8,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r08-en,0,,christmas bear,,en,en_male_simba_p1_uranus_bigtts,en_male_simba_p1_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r08-es,0,,christmas bear,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r09-zh,0,,sheng dan shu,,cn,zh_male_tangseng_uranus_bigtts,zh_male_tangseng_uranus_bigtts,-8,-8,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r09-en,0,,christmas tree,,en,en_male_ronald_uranus_bigtts,en_male_ronald_uranus_bigtts,-15,-15,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r09-es,0,,christmas tree,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-14,-14,-3,-3,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r12-zh,0,,sheng dan jing ling,,cn,saturn_zh_female_keainvsheng_tob,saturn_zh_female_keainvsheng_tob,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r12-en,0,,christmas elf,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,12,12,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_r12-es,0,,christmas elf,,en,mx_female_bv166emotion_uranus_bigtts,mx_female_bv166emotion_uranus_bigtts,10,10,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r15-zh,0,,sheng dan xue ren,,cn,zh_male_taocheng_uranus_bigtts,zh_male_taocheng_uranus_bigtts,-14,-14,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r15-en,0,,snowman,,en,en_male_josh_uranus_bigtts,en_male_josh_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r15-es,0,,snowman,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-12,-12,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r17-zh,0,,sheng dan hu xu,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-12,-12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r17-en,0,,christmas beard,,en,en_male_cowboy-bob_uranus_bigtts,en_male_cowboy-bob_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r17-es,0,,christmas beard,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-14,-14,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r19-zh,0,,sheng dan hu xu,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-12,-12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r19-en,0,,christmas beard,,en,en_male_cowboy-bob_uranus_bigtts,en_male_cowboy-bob_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r19-es,0,,christmas beard,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-14,-14,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r20-zh,0,,sheng dan hu xu,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-12,-12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r20-en,0,,christmas beard,,en,en_male_cowboy-bob_uranus_bigtts,en_male_cowboy-bob_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r20-es,0,,christmas beard,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-14,-14,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r21-zh,0,,sheng dan shu,,cn,zh_male_tangseng_uranus_bigtts,zh_male_tangseng_uranus_bigtts,-8,-8,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r21-en,0,,christmas tree,,en,en_male_ronald_uranus_bigtts,en_male_ronald_uranus_bigtts,-15,-15,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+tree_r21-es,0,,christmas tree,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-14,-14,-3,-3,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r22-zh,0,,sheng dan xue ren,,cn,zh_male_taocheng_uranus_bigtts,zh_male_taocheng_uranus_bigtts,-14,-14,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r22-en,0,,snowman,,en,en_male_josh_uranus_bigtts,en_male_josh_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r22-es,0,,snowman,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-12,-12,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_r23-zh,0,,nan gua guai,,cn,zh_male_zhubajie_uranus_bigtts,zh_male_zhubajie_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_r23-en,0,,pumpkin monster,,en,en_male_gollum_uranus_bigtts,en_male_gollum_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+pumpkin_r23-es,0,,pumpkin monster,,en,mx_male_bv165narrator_uranus_bigtts,mx_male_bv165narrator_uranus_bigtts,-7,-7,-7,-7,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r24-zh,0,,ku lou guai,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-20,-20,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r24-en,0,,skeleton,,en,en_male_david_uranus_bigtts,en_male_david_uranus_bigtts,-20,-20,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r24-es,0,,skeleton,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-20,-20,-4,-4,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie_r25-zh,0,,sheng dan bing gan,,cn,zh_female_tianmeitaozi_uranus_bigtts,zh_female_tianmeitaozi_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie_r25-en,0,,cookie,,en,en_female_stokie_uranus_bigtts,en_female_stokie_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+cookie_r25-es,0,,cookie,,en,mx_female_bv166emotion_uranus_bigtts,mx_female_bv166emotion_uranus_bigtts,8,8,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit_r26-zh,0,,sheng dan tu zi,,cn,zh_female_tianmeixiaoyuan_uranus_bigtts,zh_female_tianmeixiaoyuan_uranus_bigtts,14,14,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit_r26-en,0,,rabbit,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,16,16,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+rabbit_r26-es,0,,rabbit,,en,es_female_bv084_uranus_bigtts,es_female_bv084_uranus_bigtts,16,16,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r27-zh,0,,sheng dan lao ren,,cn,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r27-en,0,,santa claus,,en,en_male_father-christmas_uranus_bigtts,en_male_father-christmas_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r27-es,0,,santa claus,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r28-zh,0,,sheng dan xue ren,,cn,zh_male_taocheng_uranus_bigtts,zh_male_taocheng_uranus_bigtts,-14,-14,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r28-en,0,,snowman,,en,en_male_josh_uranus_bigtts,en_male_josh_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+snowman_r28-es,0,,snowman,,en,es_male_guillem_uranus_bigtts,es_male_guillem_uranus_bigtts,-12,-12,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r29-zh,0,,sheng dan hu xu,,cn,zh_male_baqiqingshu_uranus_bigtts,zh_male_baqiqingshu_uranus_bigtts,-12,-12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r29-en,0,,christmas beard,,en,en_male_cowboy-bob_uranus_bigtts,en_male_cowboy-bob_uranus_bigtts,-14,-14,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+beard_r29-es,0,,christmas beard,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-14,-14,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+hat_r29-zh,0,,sheng dan mao zi,,cn,zh_female_jitangnv_uranus_bigtts,zh_female_jitangnv_uranus_bigtts,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+hat_r29-en,0,,santa hat,,en,en_female_dacey_uranus_bigtts,en_female_dacey_uranus_bigtts,12,12,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+hat_r29-es,0,,santa hat,,en,en_female_allison_uranus_bigtts,en_female_allison_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r30-zh,0,,sheng dan lao ren,,cn,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r30-en,0,,santa claus,,en,en_male_father-christmas_uranus_bigtts,en_male_father-christmas_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+santa_r30-es,0,,santa claus,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r10-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r10-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r10-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+mouse_r18-zh,0,,sheng dan lao shu,,cn,saturn_zh_female_tiaopigongzhu_tob,saturn_zh_female_tiaopigongzhu_tob,8,8,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+mouse_r18-en,0,,christmas mouse,,en,en_male_adam-imitation_uranus_bigtts,en_male_adam-imitation_uranus_bigtts,8,8,3,3,volc+edge 腿都命中，pitch/fx 一致,一致
+mouse_r18-es,0,,christmas mouse,,en,en_female_joanne_uranus_bigtts,en_female_joanne_uranus_bigtts,8,8,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+kangaroo_r18-zh,0,,sheng dan dai shu,,cn,saturn_zh_male_shuanglangshaonian_tob,saturn_zh_male_shuanglangshaonian_tob,6,6,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+kangaroo_r18-en,0,,christmas kangaroo,,en,en_male_valentino_uranus_bigtts,en_male_valentino_uranus_bigtts,6,6,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+kangaroo_r18-es,0,,christmas kangaroo,,en,en_male_valentino_uranus_bigtts,en_male_valentino_uranus_bigtts,6,6,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_elder_r14-zh,0,,sheng dan lao jing ling,,cn,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_elder_r14-en,0,,christmas elf elder,,en,en_male_father-christmas_uranus_bigtts,en_male_father-christmas_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+elf_elder_r14-es,0,,christmas elf elder,,en,es_male_dani_uranus_bigtts,es_male_dani_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r11-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r11-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r11-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r13-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r13-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r13-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r16-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r16-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r16-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r19-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r19-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r19-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r20-zh,0,,sheng dan xiao ai ren,,cn,zh_male_liufei_uranus_bigtts,zh_male_liufei_uranus_bigtts,-6,-6,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r20-en,0,,christmas gnome,,en,en_male_joker_uranus_bigtts,en_male_joker_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+gnome_r20-es,0,,christmas gnome,,en,en_male_godfather_uranus_bigtts,en_male_godfather_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r31-zh,0,,ku lou guai,,cn,zh_male_shaonianzixin_uranus_bigtts,zh_male_shaonianzixin_uranus_bigtts,6,6,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r31-en,0,,skeleton,,en,en_male_tim_uranus_bigtts,en_male_tim_uranus_bigtts,6,6,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r31-es,0,,skeleton,,en,en_male_tim_uranus_bigtts,en_male_tim_uranus_bigtts,6,6,2,2,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r32-zh,0,,ku lou guai,,cn,ICL_uranus_zh_male_qingyisugan_tob,ICL_uranus_zh_male_qingyisugan_tob,2,2,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r32-en,0,,skeleton,,en,ICL_uranus_en_male_ethan_tob,ICL_uranus_en_male_ethan_tob,0,0,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+skeleton_r32-es,0,,skeleton,,en,en_male_diyuwenrounan_uranus_bigtts,en_male_diyuwenrounan_uranus_bigtts,4,4,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r33-zh,0,,sheng dan xiao xiong,,cn,zh_male_qingcang_uranus_bigtts,zh_male_qingcang_uranus_bigtts,-10,-10,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r33-en,0,,christmas bear,,en,en_male_michael_uranus_bigtts,en_male_michael_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+bear_r33-es,0,,christmas bear,,en,en_male_marcus_uranus_bigtts,en_male_marcus_uranus_bigtts,-6,-6,-1,-1,volc+edge 腿都命中，pitch/fx 一致,一致
+dachshund_r34-zh,0,,sheng dan xiao gou,,cn,zh_male_shaonianzixin_uranus_bigtts,zh_male_shaonianzixin_uranus_bigtts,10,10,0,0,volc+edge 腿都命中，pitch/fx 一致,一致
+dachshund_r34-en,0,,christmas puppy,,en,en_male_motivational-coach_uranus_bigtts,en_male_motivational-coach_uranus_bigtts,10,10,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+dachshund_r34-es,0,,christmas puppy,,en,en_male_tim_uranus_bigtts,en_male_tim_uranus_bigtts,12,12,1,1,volc+edge 腿都命中，pitch/fx 一致,一致
+broom_r35-zh,0,,mo fa sao ba,,cn,zh_female_meilinvyou_uranus_bigtts,zh_female_meilinvyou_uranus_bigtts,-8,-8,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致
+broom_r35-en,0,,magic broom,,en,en_female_jane_uranus_bigtts,en_female_jane_uranus_bigtts,-8,-8,-3,-3,volc+edge 腿都命中，pitch/fx 一致,一致
+broom_r35-es,0,,magic broom,,en,en_female_wenrouzhishijieshuonv_uranus_bigtts,en_female_wenrouzhishijieshuonv_uranus_bigtts,-8,-8,-2,-2,volc+edge 腿都命中，pitch/fx 一致,一致

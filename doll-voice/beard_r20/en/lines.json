@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Beard - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, fluffy and muffled as if wrapped in cotton, with a chuckling hum; about 3-5 s per clip, 'purr' for the muffled voice. SKU beard_r20: this pack is for the six hanging gnome ornaments with glowing yellow cone bodies.",
+  "boot": "Purr. I am the Christmas beard. Come here.",
+  "wake": "Purr... right here, all soft and warm.",
+  "nose_1": "Careful, my nose is lost inside my beard.",
+  "nose_long": "No one can see my nose under all this hair.",
+  "hat_1": "My tall hat is knitted in red and white.",
+  "belly_1": "My body is a yellow cone that glows.",
+  "belly_2": "Six gnomes hang here, each with a warm light.",
+  "belly_3": "Rub my glowing tummy and the light comes on.",
+  "belly_4": "He he, that tickles, my light blinks twice.",
+  "neck_1": "My beard hangs down over my glowing body.",
+  "hand_1": "Hold me, my light is warm and yellow.",
+  "hand_2": "I have no hands, but my glow says hello.",
+  "foot_1": "Under the light there are two small boots.",
+  "foot_2": "My boots hang still, because I am a decoration.",
+  "head_1": "Pat my head, my pointed hat bends over.",
+  "head_2": "Touch my hat, it is soft and full of wool."
+}

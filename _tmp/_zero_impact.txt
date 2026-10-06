@@ -1,0 +1,18 @@
+path                                                                   size  mtime                md5                              vs before
+esp-spot/example/xiaozhi_wakeword_up/build/xiaozhi.bin              2326832  2026-09-28 13:46:47  d980b0cb8d758297505e16daa302e036 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/build-en/xiaozhi.bin           2948240  2026-09-28 13:47:36  958ca9a071b5dd287a5ada6a3f5d0987 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/build-console/xiaozhi.bin      2300512  2026-09-28 23:23:41  d5517c2a739dc7630db5ea2a0cb06953 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/build-console-en/xiaozhi.bin    2922016  2026-09-28 13:49:13  df07d6c35c0ada80f7f597c06f256bb9 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/build-test/xiaozhi.bin         2300752  2026-09-28 22:29:26  fabcaa9f374efc420f2ea07e72d02d57 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/build-test-s2/xiaozhi.bin      2300896  2026-09-29 15:59:15  567ac1ecd7ced29d5b41357404ef28ed -
+esp-spot/example/xiaozhi_wakeword_up/build-test-s3/xiaozhi.bin      2301008  2026-09-29 15:40:09  7d9c1d8bf0057f4e154fb88bd804ac0d -
+esp-spot/example/xiaozhi_wakeword_up/build-test-s4/xiaozhi.bin      2301008  2026-09-29 15:53:42  0cea8d08c26f6884d12fff57c4313389 -
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig                       102237  2026-09-28 13:26:26  df579923c6a6272e626bdb68e68f73f5 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.en                    102237  2026-09-28 13:35:33  8cd97ecbcc6e1113a744532ba9e72551 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console               102236  2026-09-26 22:41:55  d4beaa3f9d27d67b87cef1ed27988f9e UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console-en            102236  2026-09-26 22:26:39  01c96c2c72c823f926e21fd4a75f38f4 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console-test          102274  2026-09-28 22:18:55  8e6eb412d2029fbf1791f34468633948 UNCHANGED (size+mtime+md5 match)
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console-test-s2       102514  2026-09-29 15:17:53  c3da323bd51c1baf236bb1ff2f8e83bb -
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console-test-s3       102512  2026-09-29 15:28:08  81331c26926698aa40496c50ec170dcb -
+esp-spot/example/xiaozhi_wakeword_up/sdkconfig.console-test-s4       102511  2026-09-29 15:41:19  36376b7de9fc677e878c43b9ea8441eb -
+esp-spot/example/xiaozhi_wakeword_up/dependencies.lock                26340  2026-09-21 22:25:06  94d8123c209e5236dd081c5faedbf4be UNCHANGED (size+mtime+md5 match)

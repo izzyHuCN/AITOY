@@ -1,0 +1,19 @@
+{
+  "_comment": "Dos bolas de luz cálida - paquete de voz táctil en español para las dos figuras redondas de 10 x 7 x 7 cm, con cuerpo blanco de botones, bufanda marrón y orejas de felpa. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Uf... qué frío. ¿Me das un abrazo?",
+  "wake": "Uf... aquí estoy, con calma.",
+  "nose_1": "Mi nariz no es zanahoria, es una bolita de tela.",
+  "nose_long": "Esta nariz pequeña es de tela y no se cae.",
+  "hat_1": "No llevo gorro, llevo dos orejas redondas y peludas.",
+  "belly_1": "Mi cuerpo es una bola blanca con botones cosidos.",
+  "belly_2": "Somos dos bolas de luz, una al lado de la otra.",
+  "belly_3": "Dentro de mí hay una luz amarilla y calentita.",
+  "belly_4": "Je je, mis botones son tres y no se desabrochan.",
+  "neck_1": "En el cuello llevo una bufanda marrón muy corta.",
+  "hand_1": "Dame la mano, que soy pequeñito y redondo.",
+  "hand_2": "Mis brazos son dos bolitas pequeñas de felpa.",
+  "foot_1": "Mido diez centímetros y no tengo pies visibles.",
+  "foot_2": "Los pies están escondidos debajo de la bola.",
+  "head_1": "Tócame la cabeza y la luz sube un poquito.",
+  "head_2": "Arriba tengo dos orejitas redondas de felpa marrón."
+}

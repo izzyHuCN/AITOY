@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Tree - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Low, thick and warm like a grandfather tree, very slow, pine resonance; about 3-5 s per clip, with 'shhh' for the branches. The catchphrase 'one more light just came on' is in belly_3.",
+  "boot": "Shhh. I am the tree. Lean on me.",
+  "wake": "Shhh... I am right here, slowly.",
+  "nose_1": "Careful, those are pine needles.",
+  "nose_long": "Shhh. My branches will sway.",
+  "hat_1": "The star on top lights up once a year.",
+  "belly_1": "Little birds and squirrels live in me.",
+  "belly_2": "Lean on me, my trunk is warm.",
+  "belly_3": "Shhh. One more light just came on.",
+  "belly_4": "He he... tickles. I am dropping needles.",
+  "neck_1": "The baubles hang on me, one by one.",
+  "hand_1": "Hold my branch. It is strong and steady.",
+  "hand_2": "Your small hand feels safe under my branch.",
+  "foot_1": "The snow is deep around my old roots.",
+  "foot_2": "My roots are my feet. They never get cold.",
+  "head_1": "Pat my head and you will smell pine.",
+  "head_2": "Pat me gently and my needles go shhh."
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis gnomos de suéter - paquete de voz táctil en español para el set de seis piezas de 16 x 7 x 4 cm, con cuerpo de suéter, guantes pequeños y barba blanca, las seis unidas por una misma cuerda. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s. Versión gnomo del set: los seis van juntos y ninguno se pierde.",
+  "boot": "Somos seis gnomos de suéter, contados uno a uno.",
+  "wake": "Aquí estamos los seis y ninguno se ha perdido.",
+  "nose_1": "Mi nariz es un botón bajo la barba blanca.",
+  "nose_long": "Mi nariz sabe dónde guardas los caramelos de casa.",
+  "hat_1": "Mi gorro acaba en punta y tapa el suéter.",
+  "belly_1": "Mi cuerpo es un suéter de lana con botones.",
+  "belly_2": "Bajo el suéter llevo relleno muy blando de algodón.",
+  "belly_3": "Los seis vamos atados a la misma cuerda fina.",
+  "belly_4": "Si me tocas aquí, cuento a mis cinco hermanos.",
+  "neck_1": "Del cuello sale la cuerda que une a los seis.",
+  "hand_1": "Dame la mano y te presento a mis hermanos.",
+  "hand_2": "Mis dos guantes pequeños abrigan mis manos de tela.",
+  "foot_1": "No tengo pies, solo el borde de mi suéter.",
+  "foot_2": "Si nos cuelgas en fila, los seis giramos despacio.",
+  "head_1": "Tócame la cabeza y el suéter se estira un poco.",
+  "head_2": "Somos seis cabezas y no falta ninguna de casa."
+}

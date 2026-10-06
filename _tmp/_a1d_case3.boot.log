@@ -1,0 +1,2 @@
+I (1200) boot: ESP-IDF v5.5.5
+I (1300) esp_spot_board: touch pads ready: nose=IO3 hat=IO9 belly=IO13 neck=IO14 bgm=IO7 (threshold 0.06)

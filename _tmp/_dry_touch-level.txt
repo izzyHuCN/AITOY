@@ -1,0 +1,11 @@
+# written by ESP-Spot test menu item 15 - the touch level in use. ASCII only.
+sel=6
+tag=loud
+threshold=0.050
+threshold_text=0.05
+sens_level=1
+builddir=build-test-loud
+sdkconfig=sdkconfig.console-test-loud
+title=LOUD level (2026-09-29): v1 touch + shake 0.050 with the playback volume pinned to 100
+burner=build-test-sens.bat loud
+when=2026-09-29 22:14:31

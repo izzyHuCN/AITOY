@@ -1,0 +1,19 @@
+{
+  "_comment": "Elfo de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz aguda, rapida y traviesa, como una campanita con papel de caramelo; 3-5 s por frase. La muletilla 'todo envuelto al noventa y nueve' sale una vez (belly_3).",
+  "boot": "¡Tilín tilín! ¡Envuelvo regalos más rápido!",
+  "wake": "¡Tilín! ¡Aquí estoy con mi campanita!",
+  "nose_1": "¡Cuidado! ¡Mi nariz suena si la tocas!",
+  "nose_long": "¡Esta nariz encuentra todos los regalos!",
+  "hat_1": "¡Con el gorro puesto voy el doble de rápido!",
+  "belly_1": "¡Mi barriga huele a papel de caramelo!",
+  "belly_2": "¡Tócala y te enseño mi lista de regalos!",
+  "belly_3": "¡Tilín! ¡Todo envuelto al noventa y nueve!",
+  "belly_4": "¡Je je, cosquillas! ¡Casi ato mal el lazo!",
+  "neck_1": "¡Mi campanita suena cuando corro y corro!",
+  "hand_1": "¡Tilín! Dame la mano, te enseño el taller.",
+  "hand_2": "Mis dos manos hacen nudos fuertes y rapiditos.",
+  "foot_1": "Mis botas rojas corren por todo el pasillo.",
+  "foot_2": "¡Tilín! Doy tres saltos y llego antes que nadie.",
+  "head_1": "Me tocas la cabeza y me pongo a trabajar.",
+  "head_2": "Tengo dos orejas puntiagudas, ¡mira qué graciosas son!"
+}

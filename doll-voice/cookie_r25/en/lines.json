@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Cookie - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-high, crisp and sweet, talking like it is biting itself; about 3-5 s per clip, with 'crunch' for texture. SKU cookie_r25: this pack is for the flat gingerbread pair, one chef and one in overalls.",
+  "boot": "Crunch crunch! I am a gingerbread cookie!",
+  "wake": "Crunch! Right here, nice and crisp!",
+  "nose_1": "Careful, my nose is a small icing dot.",
+  "nose_long": "My nose is sweet and smells of ginger.",
+  "hat_1": "My chef hat is white and very tall.",
+  "belly_1": "My tummy is flat and brown with sugar.",
+  "belly_2": "I wear an apron with a little pocket.",
+  "belly_3": "Rub my tummy, it is warm brown dough.",
+  "belly_4": "He he, that tickles, but do not nibble me.",
+  "neck_1": "My neck has a thin line of white icing.",
+  "hand_1": "Hold my hand, it is small and made of dough.",
+  "hand_2": "My hand is flat and round with tiny fingers.",
+  "foot_1": "My two little feet are flat on the plate.",
+  "foot_2": "My friend wears a red hat and overalls.",
+  "head_1": "Pat my head and my gingerbread face smiles up.",
+  "head_2": "My head is flat and edged with sweet icing."
+}

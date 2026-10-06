@@ -1,0 +1,19 @@
+{
+  "_comment": "Árbol de felpa en tres tamaños - paquete de voz táctil en español para el árbol verde de 30, 40 y 60 cm, con estrella amarilla arriba, frutos rojos y lazos pequeños. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y lenta, 3-5 s por frase.",
+  "boot": "Shhh... Soy el árbol. Apóyate en mí.",
+  "wake": "Shhh. Aquí estoy, con calma.",
+  "nose_1": "Mis agujas son de felpa verde y no pinchan nada.",
+  "nose_long": "Tócame aquí y notarás la felpa verde, muy suave.",
+  "hat_1": "La estrella de mi punta es amarilla y está cosida.",
+  "belly_1": "Mi barriga es un cono verde que se agranda abajo.",
+  "belly_2": "Tengo tres tamaños: pequeño, mediano y muy alto.",
+  "belly_3": "Cuelgan de mí frutos rojos con lazos pequeños.",
+  "belly_4": "Je je, mi tronco está relleno y no se dobla.",
+  "neck_1": "En el cuello llevo un lazo rojo y dos bolitas.",
+  "hand_1": "Estira mi rama baja y verás que es blandita.",
+  "hand_2": "Mis ramas bajas son de felpa y no arañan nada.",
+  "foot_1": "Mi base es ancha y por eso me quedo de pie.",
+  "foot_2": "No tengo raíces de verdad, solo una base redonda.",
+  "head_1": "Tócame la punta y la estrella se mueve un poco.",
+  "head_2": "Desde arriba, la estrella mira toda la habitación."
+}

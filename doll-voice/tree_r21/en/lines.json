@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Tree - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Low, thick and warm like a grandfather tree, very slow, pine resonance; about 3-5 s per clip, with 'shhh' for the branches. SKU tree_r21: this pack is for the little tree doll with two legs, green and snow white versions.",
+  "boot": "Shhh. I am the tree. Lean on me.",
+  "wake": "Shhh... I am right here, slowly.",
+  "nose_1": "Careful, my little red nose is round and shiny.",
+  "nose_long": "My red nose is small, but it points at you.",
+  "hat_1": "My green top has no star, just a happy point.",
+  "belly_1": "My tummy is a green cone with two small legs.",
+  "belly_2": "Some of us are green, and some are snow white.",
+  "belly_3": "Rub my tummy and my little legs kick.",
+  "belly_4": "He he, that tickles! I might fall on my side.",
+  "neck_1": "My neck is short, hidden in green fluffy branches.",
+  "hand_1": "Hold my hand, it is a tiny green branch.",
+  "hand_2": "I have two little hands and two bright eyes.",
+  "foot_1": "My feet are small legs, and I can stand alone.",
+  "foot_2": "My little legs are for standing, not for walking.",
+  "head_1": "Pat my head, my eyes look straight at you.",
+  "head_2": "Touch my soft top and my red nose wiggles."
+}

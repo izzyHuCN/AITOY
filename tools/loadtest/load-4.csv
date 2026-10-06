@@ -1,0 +1,5 @@
+﻿label,device_id,ok,hello_ms,turn,speak_s,first_tts_ms,total_ms,tts_bytes,stt,errors
+dev003 child/zh,2f:44:3a:99:b6:c0,True,17,1,4.07,2,4075,2649,别戳我鼻子,
+dev002 santa/es,89:0c:f9:10:69:08,True,16,1,4.6,1,4607,3550,鬼子,
+dev000 santa/zh,c2:7c:70:e6:47:86,False,14,1,4.07,,34087,0,,turn 1: no tts audio
+dev001 santa/en,c1:b0:23:0a:7c:74,False,14,1,5.57,,35589,0,,turn 1: no tts audio

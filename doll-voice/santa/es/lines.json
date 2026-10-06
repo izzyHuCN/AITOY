@@ -1,0 +1,19 @@
+{
+  "_comment": "Papá Noel - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Presupuesto: 3-5 s por frase, cortas y repetibles.",
+  "boot": "¡Jo jo jo! Ya llegó Papá Noel, pequeñín.",
+  "wake": "¡Aquí estoy, amiguito!",
+  "nose_1": "¡Mi nariz huele las galletas!",
+  "nose_long": "Mi nariz está roja, ¡pero conoce el camino!",
+  "hat_1": "Mi gorro de Navidad escucha todos los deseos.",
+  "belly_1": "Mi barriga lleva galletas para todo el mundo.",
+  "belly_2": "Hace ruido: quiere un muñeco de jengibre.",
+  "belly_3": "Tócame la barriga y tendrás buena suerte.",
+  "belly_4": "Jo jo jo, si me haces cosquillas me río fuerte.",
+  "neck_1": "Aquí cuelga mi campanita. ¡Tin tin!",
+  "hand_1": "Agarra mi mano, pequeñín, que ya casi llegamos.",
+  "hand_2": "Jo jo, esta mano reparte regalos esta noche.",
+  "foot_1": "Estas botas caminan por la nieve toda la noche.",
+  "foot_2": "Se me enfrían los pies, pero la nieve no me para.",
+  "head_1": "¡Jo jo! Me has despeinado toda la cabeza, pequeñín.",
+  "head_2": "Mi cabeza ya es vieja, pero guarda mil historias."
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Osito de Navidad - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Lento y suave, 3-5 s por frase.",
+  "boot": "Mmm, soy el Osito de Navidad. Ven aquí.",
+  "wake": "Aquí estoy. Dame un abrazo.",
+  "nose_1": "Cuidado, acabo de oler galletas de miel.",
+  "nose_long": "Mmm, qué cosquillas. Todavía huele a miel.",
+  "hat_1": "Mi abuela tejió este gorro para mí.",
+  "belly_1": "Mi barriga es blandita, sirve de almohada.",
+  "belly_2": "Grrr. ¿Ya están las galletas?",
+  "belly_3": "Tócame la barriga. ¿Ya tienes calor?",
+  "belly_4": "Je je, si lo repites me duermo.",
+  "neck_1": "Esta bufanda guarda un invierno de calor.",
+  "hand_1": "Dame la mano, que caminamos despacio y sin prisa.",
+  "hand_2": "Mmm, mi mano te da palmaditas muy suaves.",
+  "foot_1": "Mmm, mis patas van lentas en la nieve.",
+  "foot_2": "Muevo los pies despacio y suena la nieve.",
+  "head_1": "Qué rico, me tocas la cabeza muy despacito.",
+  "head_2": "Mis dos orejas redondas oyen la nieve caer."
+}

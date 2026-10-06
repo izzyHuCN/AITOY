@@ -1,0 +1,105 @@
+########## skeleton_r31 zh 16:25:55
+  foot_1       7803 bytes  ”Ô“Ù  2.49s + Œ≤µÊ 0.53s
+  foot_2       8191 bytes  ”Ô“Ù  2.66s + Œ≤µÊ 0.51s
+  head_1       8179 bytes  ”Ô“Ù  2.49s + Œ≤µÊ 0.71s
+  head_2       7063 bytes  ”Ô“Ù  2.17s + Œ≤µÊ 0.64s
+clips=16  total=133241 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## skeleton_r31 en 16:26:28
+  foot_1      13064 bytes  ”Ô“Ù  4.00s + Œ≤µÊ 1.01s
+  foot_2       7608 bytes  ”Ô“Ù  2.32s + Œ≤µÊ 0.71s
+  head_1       9243 bytes  ”Ô“Ù  2.92s + Œ≤µÊ 0.68s
+  head_2      13601 bytes  ”Ô“Ù  4.30s + Œ≤µÊ 0.81s
+clips=16  total=183807 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## skeleton_r31 es 16:27:00
+  foot_1       7445 bytes  ”Ô“Ù  1.90s + Œ≤µÊ 1.13s
+  foot_2       8429 bytes  ”Ô“Ù  2.38s + Œ≤µÊ 1.00s
+  head_1       9281 bytes  ”Ô“Ù  2.61s + Œ≤µÊ 0.77s
+  head_2       9381 bytes  ”Ô“Ù  2.76s + Œ≤µÊ 1.04s
+clips=16  total=138288 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## skeleton_r32 zh 16:27:36
+  [œÏ∂»≤π≥•] head_1 -20.6 °˙ -18.0 LUFS
+  head_1       7852 bytes  ”Ô“Ù  2.39s + Œ≤µÊ 0.81s
+  [œÏ∂»≤π≥•] head_2 -21.9 °˙ -18.5 LUFS
+  head_2       7668 bytes  ”Ô“Ù  2.38s + Œ≤µÊ 0.83s
+clips=16  total=128574 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## skeleton_r32 en 16:28:12
+  foot_1       9568 bytes  ”Ô“Ù  3.17s + Œ≤µÊ 0.84s
+  foot_2      11558 bytes  ”Ô“Ù  3.86s + Œ≤µÊ 0.95s
+  head_1      10579 bytes  ”Ô“Ù  3.42s + Œ≤µÊ 0.99s
+  head_2       9764 bytes  ”Ô“Ù  3.15s + Œ≤µÊ 0.85s
+clips=16  total=171558 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## skeleton_r32 es 16:28:50
+  foot_1       8907 bytes  ”Ô“Ù  2.82s + Œ≤µÊ 0.69s
+  foot_2       7018 bytes  ”Ô“Ù  2.09s + Œ≤µÊ 0.77s
+  head_1       7972 bytes  ”Ô“Ù  2.58s + Œ≤µÊ 0.66s
+  head_2      10108 bytes  ”Ô“Ù  3.08s + Œ≤µÊ 0.82s
+clips=16  total=147600 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## bear_r33 zh 16:29:24
+  foot_1      11526 bytes  ”Ô“Ù  3.53s + Œ≤µÊ 1.08s
+  foot_2      11463 bytes  ”Ô“Ù  3.64s + Œ≤µÊ 0.97s
+  head_1      12927 bytes  ”Ô“Ù  4.20s + Œ≤µÊ 1.11s
+  head_2      10942 bytes  ”Ô“Ù  3.40s + Œ≤µÊ 0.91s
+clips=16  total=176431 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## bear_r33 en 16:30:01
+  foot_2       8013 bytes  ”Ô“Ù  2.28s + Œ≤µÊ 0.80s
+  [œÏ∂»≤π≥•] head_1 -20.4 °˙ -20.6 LUFS
+  head_1       6816 bytes  ”Ô“Ù  2.06s + Œ≤µÊ 0.61s
+  head_2      10129 bytes  ”Ô“Ù  3.01s + Œ≤µÊ 0.80s
+clips=16  total=144557 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## bear_r33 es 16:30:31
+  foot_1      13854 bytes  ”Ô“Ù  4.40s + Œ≤µÊ 0.91s
+  foot_2      11099 bytes  ”Ô“Ù  3.29s + Œ≤µÊ 0.92s
+  head_1       9276 bytes  ”Ô“Ù  2.78s + Œ≤µÊ 0.82s
+  head_2      11563 bytes  ”Ô“Ù  3.68s + Œ≤µÊ 0.72s
+clips=16  total=182099 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## dachshund_r34 zh 16:31:04
+  foot_1       7581 bytes  ”Ô“Ù  2.41s + Œ≤µÊ 0.53s
+  foot_2       7889 bytes  ”Ô“Ù  2.52s + Œ≤µÊ 0.56s
+  head_1       8389 bytes  ”Ô“Ù  2.77s + Œ≤µÊ 0.52s
+  head_2       9109 bytes  ”Ô“Ù  2.93s + Œ≤µÊ 0.53s
+clips=16  total=130699 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## dachshund_r34 en 16:31:38
+  foot_1       9431 bytes  ”Ô“Ù  2.47s + Œ≤µÊ 1.24s
+  foot_2       8468 bytes  ”Ô“Ù  2.58s + Œ≤µÊ 0.71s
+  head_1       9216 bytes  ”Ô“Ù  2.78s + Œ≤µÊ 0.93s
+  head_2       9878 bytes  ”Ô“Ù  2.33s + Œ≤µÊ 1.58s
+clips=16  total=163784 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## dachshund_r34 es 16:32:10
+  foot_1       8021 bytes  ”Ô“Ù  2.49s + Œ≤µÊ 0.81s
+  foot_2       6037 bytes  ”Ô“Ù  1.70s + Œ≤µÊ 0.82s
+  head_1       7055 bytes  ”Ô“Ù  2.04s + Œ≤µÊ 1.01s
+  head_2       8269 bytes  ”Ô“Ù  2.55s + Œ≤µÊ 0.71s
+clips=16  total=127303 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## broom_r35 zh 16:32:38
+  foot_1       9864 bytes  ”Ô“Ù  3.05s + Œ≤µÊ 1.05s
+  foot_2      13091 bytes  ”Ô“Ù  4.17s + Œ≤µÊ 1.04s
+  head_1      13845 bytes  ”Ô“Ù  4.48s + Œ≤µÊ 0.93s
+  head_2      13508 bytes  ”Ô“Ù  4.18s + Œ≤µÊ 1.03s
+clips=16  total=209697 bytes  over_6s=2
+tail_bad=0  pad=0.50s
+########## broom_r35 en 16:33:17
+  foot_1      10138 bytes  ”Ô“Ù  3.15s + Œ≤µÊ 0.76s
+  foot_2      10776 bytes  ”Ô“Ù  3.23s + Œ≤µÊ 0.88s
+  head_1      10067 bytes  ”Ô“Ù  3.03s + Œ≤µÊ 0.88s
+  head_2      10837 bytes  ”Ô“Ù  3.16s + Œ≤µÊ 0.95s
+clips=16  total=174309 bytes  over_6s=0
+tail_bad=0  pad=0.50s
+########## broom_r35 es 16:33:50
+  foot_2       8341 bytes  ”Ô“Ù  2.39s + Œ≤µÊ 0.82s
+  [œÏ∂»≤π≥•] head_1 -21.6 °˙ -18.4 LUFS
+  head_1       8853 bytes  ”Ô“Ù  2.82s + Œ≤µÊ 0.69s
+  head_2      11444 bytes  ”Ô“Ù  3.68s + Œ≤µÊ 0.62s
+clips=16  total=161679 bytes  over_6s=0
+tail_bad=0  pad=0.50s

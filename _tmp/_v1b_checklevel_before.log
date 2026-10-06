@@ -1,0 +1,38 @@
+  [OK]   真源：5 个档位，编号不重复
+  [OK]   真源：tag 不重复
+  [OK]   build-test-sens.bat：档位 v1 的 5 个 set 与真源一致
+  [OK]   build-test-sens.bat：档位 v2 的 5 个 set 与真源一致
+  [OK]   build-test-sens.bat：档位 v2s 的 5 个 set 与真源一致
+  [OK]   build-test-sens.bat：档位 base 的 5 个 set 与真源一致
+  [OK]   build-test-sens.bat：档位 loud 的 5 个 set 与真源一致
+  [OK]   sdkconfig.console-test-v1：THRESHOLD_MILLI=50
+  [OK]   sdkconfig.console-test-v1：SENS_LEVEL=7
+  [OK]   sdkconfig.console-test-v1：摇晃阈值 PUSH_THRESHOLD_MG=200（与 build-test-sens.bat 的 PUSHMG 一致）
+  [OK]   sdkconfig.console-test-v2：THRESHOLD_MILLI=35
+  [OK]   sdkconfig.console-test-v2：SENS_LEVEL=5
+  [OK]   sdkconfig.console-test-v2：摇晃阈值 PUSH_THRESHOLD_MG=300（与 build-test-sens.bat 的 PUSHMG 一致）
+  [OK]   sdkconfig.console-test-v2s：THRESHOLD_MILLI=20
+  [OK]   sdkconfig.console-test-v2s：SENS_LEVEL=6
+  [OK]   sdkconfig.console-test-v2s：摇晃阈值 PUSH_THRESHOLD_MG=300（与 build-test-sens.bat 的 PUSHMG 一致）
+  [OK]   sdkconfig.console-test-v0：THRESHOLD_MILLI=60
+  [OK]   sdkconfig.console-test-v0：SENS_LEVEL=0
+  [OK]   sdkconfig.console-test-v0：摇晃阈值 150 / 回退 150（= 不降敏，与 build-test-sens.bat 的 PUSHMG=150 一致）
+  [OK]   sdkconfig.console-test-loud：THRESHOLD_MILLI=50
+  [OK]   sdkconfig.console-test-loud：SENS_LEVEL=1
+  [OK]   sdkconfig.console-test-loud：摇晃阈值 PUSH_THRESHOLD_MG=200（与 build-test-sens.bat 的 PUSHMG 一致）
+  [OK]   读数固件：kLevels[] 里有 0.050（档 v1）
+  [OK]   读数固件：kLevels[] 里有 0.035（档 v2）
+  [OK]   读数固件：kLevels[] 里有 0.020（档 v2s）
+  [OK]   读数固件：kLevels[] 里有 0.060（档 base）
+  [OK]   读数固件：kLevels[] 里有 0.050（档 loud）
+         （读数固件候选列：0.060 / 0.050 / 0.035 / 0.015 / 0.008 / 0.020）
+  [OK]   测试菜单引用 tools\touch-levels.txt（档位真源）
+  [OK]   测试菜单写/读 C:\AITOY\_tmp\touch-level.txt（第 15 项写、第 16 项读）
+  [OK]   build-test-v1\xiaozhi.bin：有 threshold=0.05 与 sens level 7
+  [OK]   build-test-v2\xiaozhi.bin：有 threshold=0.035 与 sens level 5
+  [OK]   build-test-v2s\xiaozhi.bin：有 threshold=0.02 与 sens level 6
+  [OK]   build-test-v0\xiaozhi.bin：有 threshold=0.06 与 sens level 0
+  [skip] 档位 loud：build-test-loud\xiaozhi.bin 不在（没编过，跳过）
+  [OK]   _tmp\touch-level.txt（第 15 项选的档）与真源一致：tag=v1 threshold=0.050 sens=7
+
+[OK] 档位真源与菜单、build-test-sens.bat、sdkconfig、读数固件全部一致。

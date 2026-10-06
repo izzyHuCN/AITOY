@@ -1,0 +1,4 @@
+echo   （容差 0.001；自定义档没有档位号可比，所以按数值判），并把 motion desense 那行抄进记录（A1d）。
+@@@@@
+echo   （容差 0.001；自定义档没有档位号可比，所以按数值判），并把 motion desense 与
+echo   audio volume（第 1 层播放音量 0~100 的实测值）那两行抄进记录（A1d，只记录、不参与 PASS/FAIL）。

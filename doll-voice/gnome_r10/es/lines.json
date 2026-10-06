@@ -1,0 +1,19 @@
+{
+  "_comment": "Gnomo guardián de la puerta - paquete de voz táctil en español para la figura de 33 x 15 x 20 cm, con gorro alto de rayas, barba blanca que tapa la cara y bastón de esquí para probar la nieve. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s.",
+  "boot": "Soy el gnomo de la puerta, con mi bastón.",
+  "wake": "Aquí estoy, junto a la puerta, con mi bastón.",
+  "nose_1": "Mi nariz no se ve, la barba la tapa.",
+  "nose_long": "Mi nariz pequeñita huele la nieve y el azúcar.",
+  "hat_1": "Mi gorro de rayas es un cono muy alto.",
+  "belly_1": "Mi barriga es blanda y guarda muy bien el calor.",
+  "belly_2": "Con el bastón toco la nieve blanda al andar.",
+  "belly_3": "De noche vigilo la puerta sin hacer casi ruido.",
+  "belly_4": "Si me haces cosquillas, se me cae el bastón.",
+  "neck_1": "En el cuello llevo un pañuelo grueso y viejo.",
+  "hand_1": "Dame la mano y andamos juntos con mi bastón.",
+  "hand_2": "Mis dos manos agarran el bastón con mucha calma.",
+  "foot_1": "Mis botitas pisan la nieve blanda de la puerta.",
+  "foot_2": "Doy pasitos muy cortos y el bastón me guía.",
+  "head_1": "Tócame la cabeza y mi gorro alto se mueve.",
+  "head_2": "Bajo el gorro guardo el mapa de la nieve."
+}

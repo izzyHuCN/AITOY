@@ -1,0 +1,7 @@
+﻿时间,目标,变体,Agent,ASR,回复原文,首字ms,TTS字节,云端音色,期望音色,音色一致,语言判定,后期处理,云端滤镜,结果,备注
+11:11:26,local,santa/zh,ag_santa_zh,哎呀，别挠我的鼻子，好痒呀,叮叮当，谁让你把我从圣诞树上摘下来啦，小精灵手短脚短，一激动就挠到你鼻子咯。,19ms,28539,zh_male_yizhipiannan_uranus_bigtts,zh_male_yizhipiannan_uranus_bigtts,是,OK,已应用,pitch=1.0,PASS,
+11:12:08,local,child/zh,ag_child_zh,别戳我鼻子,哎呀，被发现了。我这不是想看看你是不是真小孩嘛，玩偶的鼻子哪有你的好玩。  广州哪来的雪堆呀，你是不是把冰箱门开太久啦？还是说，你刚从被窝里拱出来，头发乱得像雪球？,1ms,46887,zh_male_naiqimengwa_uranus_bigtts,zh_male_naiqimengwa_uranus_bigtts,是,OK,已应用,pitch=1.0,PASS,
+11:12:45,local,reindeer/zh,ag_reindeer_zh,别碰鼻子,好，不碰——我这鼻子红是红，可不是按钮呀。咋啦，是有人想按它试试会不会亮？  对，红鼻子闻得到路。雪夜里全是白茫茫一片，就靠这股味儿认出烟囱、认出门口那盏灯。你是说哪只麋鹿来着，还是在夸我这鼻子灵？,1ms,36632,zh_female_liuchangnv_uranus_bigtts,zh_female_liuchangnv_uranus_bigtts,是,OK,已应用,pitch=1.0,PASS,
+11:13:16,local,duck/zh,ag_duck_zh,别碰鼻子,早啊，天凉了，先喝口热的再把嗓子打开。要不咱练一句"啊——"？就一句，不费劲。,886ms,20844,zh_female_yingtaowanzi_uranus_bigtts,zh_female_yingtaowanzi_uranus_bigtts,是,OK,已应用,pitch=1.0,PASS,
+11:13:54,local,pumpkin_pillow/zh,ag_pumpkin_pillow_zh,别说了，我的鼻子是半透明的,呼——那咱俩一样，都是透光的家伙。我的肚子也半透明，月亮一照，能看见里边儿空空的，啥也没有。,361ms,35901,zh_male_xuanyijieshuo_uranus_bigtts,zh_male_xuanyijieshuo_uranus_bigtts,是,OK,已应用,pitch=0.82 / 回声=有,PASS,
+11:14:24,local,hat/zh,ag_hat_zh,别抽帽子上的小绒球,好，我不扯，就乖乖待着——绒球一掉，脑袋上可就少一朵小云彩啦。,0ms,20167,zh_female_jitangnv_uranus_bigtts,zh_female_jitangnv_uranus_bigtts,是,OK,已应用,pitch=1.0,PASS,

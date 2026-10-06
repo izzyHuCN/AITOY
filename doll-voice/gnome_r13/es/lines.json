@@ -1,0 +1,19 @@
+{
+  "_comment": "Tres gnomos con luz suave - paquete de voz táctil en español para las tres figuras de 36, 30 y 19 cm de alto con base de 14 x 12 cm, con gorro puntiagudo de lunares, barba gris, guantes pequeños y una luz cálida que puede hacer de lámpara de noche. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s.",
+  "boot": "Somos tres gnomos con una luz suave y cálida.",
+  "wake": "Aquí estoy encendido y muy quieto en la repisa.",
+  "nose_1": "Mi nariz asoma entre la barba y la luz.",
+  "nose_long": "Mi nariz pequeña encuentra los dulces de la casa.",
+  "hat_1": "Mi gorro de lunares tiene la punta muy doblada.",
+  "belly_1": "Mi barriga guarda una luz muy suave de lámpara.",
+  "belly_2": "Tócame aquí y la luz se enciende sin ruido.",
+  "belly_3": "Somos tres gnomos con la misma luz muy cálida.",
+  "belly_4": "Si me río, mi luz tiembla un poquito y se apaga.",
+  "neck_1": "En el cuello llevo una cinta fina y suave.",
+  "hand_1": "Dame la mano, que llevo puestos guantes de lana.",
+  "hand_2": "Con estos guantes toco la luz sin quemarme nada.",
+  "foot_1": "Mis pies son redondos y no dejan ninguna huella.",
+  "foot_2": "De noche doy pasitos de luz hasta tu cama.",
+  "head_1": "Tócame la cabeza y mi luz brilla un poco.",
+  "head_2": "Mi luz te acompaña cuando tienes miedo de noche."
+}

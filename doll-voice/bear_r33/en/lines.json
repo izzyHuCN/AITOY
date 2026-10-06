@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Bear - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). SKU bear_r33: the royal guard - green uniform, gold epaulettes, tall black hat, black boots; stands his post straight, commands ringing out ('Atten-tion!', 'Report!'), and a very soft heart underneath. boot and wake are the family-standard bear lines, word for word; the other 14 lines are rewritten for this doll, 45 characters or fewer each, and none of them repeats the baseline or r08. About 3-5 s per clip.",
+  "boot": "Mmm, I am the Christmas Bear. Come here.",
+  "wake": "Right here. Come and have a hug.",
+  "nose_1": "My nose is round, like a black bean.",
+  "nose_long": "Report! Do not poke my nose on duty.",
+  "hat_1": "This tall hat is a royal guard's hat.",
+  "belly_1": "My gold buttons are polished and bright.",
+  "belly_2": "Belt pulled tight, that is the smart look.",
+  "belly_3": "Chest up on guard. A pat will not melt me.",
+  "belly_4": "Atten-tion! A guard does not giggle. Stop!",
+  "neck_1": "Gold epaulettes on my shoulders. Honour.",
+  "hand_1": "Atten-tion! A salute for you. At ease!",
+  "hand_2": "A handshake, yes, but mind the password.",
+  "foot_1": "Black boots, polished shiny every day.",
+  "foot_2": "At the change of guard I take two steps.",
+  "head_1": "Pat my head, but keep my hat straight.",
+  "head_2": "I love children. I sneak a smile on duty."
+}

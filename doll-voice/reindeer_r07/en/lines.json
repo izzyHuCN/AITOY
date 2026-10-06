@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Reindeer - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Young and energetic, about 3-5 s per clip. SKU reindeer_r07: this pack is for the pair of plush reindeer, one standing and one lying.",
+  "boot": "Clip clop! I am the fastest reindeer!",
+  "wake": "I am here. Hold on to the sleigh!",
+  "nose_1": "Careful, my nose is soft and brown like my fur.",
+  "nose_long": "My nose twitches when I smell the cold air.",
+  "hat_1": "I have no hat, but my antlers stand up tall.",
+  "belly_1": "My tummy is plush and full of warm fluff.",
+  "belly_2": "One of us lies down and one of us stands.",
+  "belly_3": "Rub my tummy and I lie down to rest.",
+  "belly_4": "He he, that tickles! I am lying on the floor.",
+  "neck_1": "My neck is thick and covered in soft brown fur.",
+  "hand_1": "Hold my front hoof, it is little and hard.",
+  "hand_2": "My front legs are short, so I lean on you.",
+  "foot_1": "My back hooves are tucked under me when I rest.",
+  "foot_2": "Standing or lying, my feet never leave the floor.",
+  "head_1": "Pat my head between my two little antlers.",
+  "head_2": "Touch my ear and it flicks at your finger."
+}

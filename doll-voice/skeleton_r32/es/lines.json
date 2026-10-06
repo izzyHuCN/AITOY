@@ -1,0 +1,19 @@
+{
+  "_comment": "Esqueleto caballero (r32): paquete de voz táctil en español para el muñeco con chaqueta de rayas, pajarita de murciélago y sombrero negro. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). boot y wake van palabra por palabra como en la familia skeleton; las otras 14 frases son de esta versión (galán elegante: cumplidos, baile y carcajada '¡ja, ja—!', sin pasarse de la raya) y no se repiten con las de skeleton ni skeleton_r24. Frases cortas, 3-5 s por frase.",
+  "boot": "Clic... Soy el esqueleto. Feliz Navidad.",
+  "wake": "Clic... aquí estoy. No te asustes.",
+  "nose_1": "Mi nariz está pintada, con estilo.",
+  "nose_long": "Despacio, esta cara vale mucho.",
+  "hat_1": "Sombrero elegante, no es de Navidad.",
+  "belly_1": "Mi chaqueta va bien abotonada, mira.",
+  "belly_2": "Traje a rayas, hecho para el baile.",
+  "belly_3": "No toques, ¡me río a carcajadas!",
+  "belly_4": "¡Ja, ja—! Perdón, se me escapó.",
+  "neck_1": "Mi pajarita es de murciélago, ¿elegante?",
+  "hand_1": "Dame la mano, ¿bailamos un giro?",
+  "hand_2": "Practicaba pasos de baile, no te rías.",
+  "foot_1": "Mis zapatos brillan, ¿los ves?",
+  "foot_2": "Mira mis pasos de caballero fino.",
+  "head_1": "Puedes tocarme, no me despeines.",
+  "head_2": "Con sombrero brillo, sin él aún más."
+}

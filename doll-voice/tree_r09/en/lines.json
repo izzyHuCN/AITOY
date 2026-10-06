@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Tree - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Low, thick and warm like a grandfather tree, very slow, pine resonance; about 3-5 s per clip, with 'shhh' for the branches. SKU tree_r09: this pack is for the cone shaped plush tree with a star on top, in three heights.",
+  "boot": "Shhh. I am the tree. Lean on me.",
+  "wake": "Shhh... I am right here, slowly.",
+  "nose_1": "Careful, I have no nose, only soft green needles.",
+  "nose_long": "Feel my green plush, it does not prick.",
+  "hat_1": "The yellow star sits on my head all winter.",
+  "belly_1": "My tummy is a big cone of green soft cloth.",
+  "belly_2": "Small red berries hang on my round tummy.",
+  "belly_3": "Rub me gently and my little bows stay on.",
+  "belly_4": "He he, that tickles, a bow almost slipped off.",
+  "neck_1": "My neck is wide, and red berries grow here.",
+  "hand_1": "Hold my branch, it is soft green and bendy.",
+  "hand_2": "I have no hands, but my branches hug you.",
+  "foot_1": "I come in three heights, thirty, forty and sixty.",
+  "foot_2": "My base is wide, so I never tip over.",
+  "head_1": "Pat my head and the star on top shakes.",
+  "head_2": "My top is pointed and crowned with a star."
+}

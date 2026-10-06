@@ -1,0 +1,19 @@
+{
+  "_comment": "Magic Broom - English touch voice pack (new family, SKU broom_r35). Keys are the file names the firmware looks up (main/doll_voice.cc). An old magical housekeeper, an older woman's voice: black handle, gold bristles, a cloth round her top; two servos let her walk her own patrol step by step. Steady, fond of reminding people, 'Whoosh...' and 'There, there' for her soft half-laugh. boot and wake are newly written for this family (short self-introduction, ready for the wake-word model); all 16 lines are 45 characters or fewer and none of them repeats the skeleton or bear packs. About 3-5 s per clip.",
+  "boot": "Whoosh... I am the magic broom. All ready.",
+  "wake": "Whoosh... I am here. Do not wander far.",
+  "nose_1": "I have no nose, only a tuft of straw.",
+  "nose_long": "Do not pull. My bristles are my whiskers.",
+  "hat_1": "This cloth round my top is my kerchief.",
+  "belly_1": "My black handle sits well in your hand.",
+  "belly_2": "Where I sweep, not a speck of dust stays.",
+  "belly_3": "Feel my bristles: dry, and a little crisp.",
+  "belly_4": "There, there. Do not tickle, I might fly!",
+  "neck_1": "This cord is tied to hold my straw.",
+  "hand_1": "Take my handle, let us do a patrol round.",
+  "hand_2": "I would hold your hand, but I have no hand.",
+  "foot_1": "I walk alone, one steady step at a time.",
+  "foot_2": "These two small feet are a gift of magic.",
+  "head_1": "Pat my head and off I go, humming low.",
+  "head_2": "I am old, so steady steps suit me best."
+}

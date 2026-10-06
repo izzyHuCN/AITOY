@@ -1,0 +1,81 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260926221014
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role pumpkin_pillow -Lang en -Line console
+进程 ID: 21672
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+  准备一组：pumpkin_pillow / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-pumpkin_pillow-en-20260926-221014.log
+============================================================
+
+[1/4] 固件已是 console-en，跳过（不必重刷）
+
+[2/4] 烧资源包 -> pumpkin_pillow/en（约 1 分钟，会看到写入百分比）
+      | Hard resetting via RTS pin...
+      |
+      | [OK] 资源包已写入 pumpkin_pillow / en
+      |      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+      [OK] 资源包已烧（含唤醒词与 10 段触摸语音）
+
+[3/4] 绑定 -> ag_pumpkin_pillow_en（目标：local）
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+      [OK] 已切换（影响 1 行，回读=ag_pumpkin_pillow_en；缓存已清；唤醒一次即生效）
+
+============================================================
+  全套体验卡：Halloween Ghost · en（pumpkin_pillow）
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「halloween ghost」    （设备端显示名：Halloween Ghost）
+     应听到本地应答: I am here, cool and gentle.
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     鼻子 IO3 点一下 : Careful, my nose is see-through.
+     鼻子 IO3 长按   : Whoo, that tickled right through me.
+     帽子 IO9        : My old hat tilts when the wind blows.
+     肚子 IO13 连摸 4 次会换 4 句:
+       1) No tummy here, just drifting cotton.
+       2) Rumble... that is me copying your tummy.
+       3) Feel that? A little patch of cool air.
+       4) He he, do that again and I hide in the curtain.
+     脖子 IO14       : My scarf is the only warm thing I own.
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（halloween 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       Tell me a Halloween story.
+       I would like a jack-o'-lantern this year, what do you think?
+       What is your name?
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [OK] 全部完成 —— 按上面的体验卡 ①->④ 走一遍即可
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260926221104
+**********************

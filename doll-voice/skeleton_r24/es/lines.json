@@ -1,0 +1,19 @@
+{
+  "_comment": "Cojín de calavera - paquete de voz táctil en español para el cojín de 20 cm y 0,15 kg con forma de huevo, color hueso, cara de calavera, costillas bordadas y manos y pies pequeños. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Clic... Soy el esqueleto. Feliz Navidad.",
+  "wake": "Clic... aquí estoy. No te asustes.",
+  "nose_1": "¿Mi nariz? No está, pero te saludo igual.",
+  "nose_long": "Sin nariz no estornudo, así que no te preocupes.",
+  "hat_1": "No llevo gorro, pero mi cráneo es suave al tacto.",
+  "belly_1": "Mi barriga es color hueso y tiene costillas bordadas.",
+  "belly_2": "Tócame la barriga y cuento mis costillas contigo.",
+  "belly_3": "Soy un cojín con forma de huevo muy grande.",
+  "belly_4": "Las cosquillas me hacen temblar todas las costillas.",
+  "neck_1": "Mi cuello es cortísimo, casi no se me ve.",
+  "hand_1": "Dame la mano, que tengo dedos de hilo.",
+  "hand_2": "Estas manos son pequeñas y no dan miedo.",
+  "foot_1": "Abajo tengo dos pies pequeñitos y muy blandos.",
+  "foot_2": "Mis pies no caminan, se quedan en el sofá.",
+  "head_1": "Tócame la cabeza y te sonrío sin asustarte.",
+  "head_2": "Mi cara de calavera sonríe y tiene dos ojos."
+}

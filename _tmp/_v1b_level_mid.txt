@@ -1,0 +1,13 @@
+# written by ESP-Spot test menu item 15 - the touch level in use. ASCII only.
+sel=7
+tag=v1b
+threshold=0.050
+threshold_text=0.05
+sens_level=9
+builddir=build-test-v1b
+sdkconfig=sdkconfig.console-test-v1b
+title=FINAL (2026-09-29 late night, default of item 15): touch 0.050 (= v1, "just right") + shake only a little above stock + playback volume 100
+volume=100
+volume_pin=1
+burner=build-test-sens.bat v1b
+when=2026-09-29 23:02:42

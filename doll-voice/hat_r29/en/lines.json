@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Hat - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-high, soft with a bright edge, quick, ends going up, like a little bell hopping; about 3-5 s per clip. SKU hat_r29: this pack is for the six hanging wool hats with a soft light, the hat side of the ornament set.",
+  "boot": "Jingle! Pop me on and your ears stay warm!",
+  "wake": "Jingle! I am right here, nice and snug!",
+  "nose_1": "Careful, the pompom on my top will bump you.",
+  "nose_long": "Stroke my wool and I lean down toward you.",
+  "hat_1": "I am only a hat, no face and no body.",
+  "belly_1": "I have no tummy, I am made of wool.",
+  "belly_2": "Six little hats are hanging in a row.",
+  "belly_3": "Rub my wool and a warm light comes on.",
+  "belly_4": "He he, that tickles, I am tipping sideways.",
+  "neck_1": "There is no neck here, only a long red stripe.",
+  "hand_1": "Pick me up and my soft wool hugs you.",
+  "hand_2": "I have no hands, but I can be carried.",
+  "foot_1": "No feet at all, just a loop and a pompom.",
+  "foot_2": "Below me is nothing. I swing all day long.",
+  "head_1": "Pat me on top and my pompom bounces.",
+  "head_2": "Touch my wool and I sway like a little bell."
+}

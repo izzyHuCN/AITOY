@@ -1,0 +1,62 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260926164719
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/AITOY/tools/loadtest/prep-group.ps1 -Role pumpkin_monster -Lang en -Line console -SkipPack
+进程 ID: 13012
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+  准备一组：pumpkin_monster / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-pumpkin_monster-en-20260926-164718.log
+============================================================
+
+[1/4] 固件已是 console-en，跳过（不必重刷）
+
+[2/4] -SkipPack：不再烧包
+
+[3/4] 绑定 -> ag_pumpkin_monster_en（目标：local）
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+      [OK] 已切换（影响 0 行，回读=ag_pumpkin_monster_en；缓存已清；唤醒一次即生效）
+
+[4/4] 本组验收卡：
+      唤醒词（说这个）: pumpkin monster   期望显示名: Pumpkin Monster
+      唤醒应答应听到: Hey! I am here. Want a riddle?
+      摸nose_1: Do not poke my nose! I sneeze pumpkin seeds.
+      摸nose_long: Ha choo! I told you about the seeds.
+      摸hat_1 : Touch my stem, it catches laughter.
+      摸belly_1: There is a candle in my tummy, so I glow.
+      摸belly_2: Rumble. I would like to eat a joke.
+      摸belly_3: Tickle me and I turn into a plain pumpkin.
+      摸belly_4: He he he, my teeth are wobbling!
+      摸neck_1: Three sweets for the brave ones.
+      云端对话 3 句:
+        Tell me a Christmas story.
+        I would like a puzzle this year. What do you think?
+        What is your name?
+
+      判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10
+            ③唤醒词有本地应答 ④4 个触摸点各自出声 ⑤3 句对话：语言对、口吻像该角色
+
+============================================================
+  [OK] 全部完成，可以开始摸 / 说话了（唤醒词见下面那张卡）
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260926164723
+**********************

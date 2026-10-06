@@ -1,0 +1,19 @@
+{
+  "_comment": "Arbolito con piernas - paquete de voz táctil en español para el árbol de peluche de 22 x 9 cm con piernas, ojos y nariz roja, en versión verde y versión blanca de nieve. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Shhh... Soy el árbol. Apóyate en mí.",
+  "wake": "Shhh. Aquí estoy, con calma.",
+  "nose_1": "Mi nariz roja es una bolita de fieltro muy suave.",
+  "nose_long": "Tengo nariz roja y dos ojos negros muy redondos.",
+  "hat_1": "Arriba llevo una estrella pequeña y muy brillante.",
+  "belly_1": "Mi barriga es verde y tiene forma de cono.",
+  "belly_2": "Soy bajito y me cabe en la palma de la mano.",
+  "belly_3": "Hay dos versiónes de mí: una verde y una blanca.",
+  "belly_4": "Je je, la nieve de mi versión blanca no se derrite.",
+  "neck_1": "En el cuello llevo un lazo rojo muy pequeñito.",
+  "hand_1": "Dame la mano, que tengo brazos cortos y gorditos.",
+  "hand_2": "Con estas manos de tela saludo a los invitados.",
+  "foot_1": "Tengo dos piernas y puedo estar de pie solito.",
+  "foot_2": "Mis pies son dos bolsas pequeñas de color verde.",
+  "head_1": "Tócame la cabeza y muevo los ojos de un lado.",
+  "head_2": "Mis ojos son de plástico y brillan con la luz."
+}

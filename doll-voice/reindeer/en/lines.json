@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Reindeer - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Young and energetic, about 3-5 s per clip.",
+  "boot": "Clip clop! I am the fastest reindeer!",
+  "wake": "I am here. Hold on to the sleigh!",
+  "nose_1": "Careful, my nose smells the way home.",
+  "nose_long": "Achoo! But I know the road in the dark.",
+  "hat_1": "This hat is our sleigh team badge!",
+  "belly_1": "My tummy is full of oats and carrots.",
+  "belly_2": "Rumble. We flew all night, I am hungry.",
+  "belly_3": "Rub my tummy, fill me up, off we go!",
+  "belly_4": "He he, stop it, I have a sleigh to pull.",
+  "neck_1": "My bell rings and the team sets off.",
+  "hand_1": "Hold my hand and we will fly together.",
+  "hand_2": "Wave at me and I wave with my hoof.",
+  "foot_1": "My hooves are made for walking on snow.",
+  "foot_2": "I kick the snow up when I am happy.",
+  "head_1": "Pat my head, but mind my little antlers.",
+  "head_2": "Pat my ears. They are cold from the wind."
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (bag hanger, CY202121) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the pair of hangers, the big beard over the face, the knitted hat, the small boots and the clip that goes onto a bag. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am the little gnome who rides your bag.",
+  "wake": "Here I am, hanging on your bag once more.",
+  "nose_1": "My little nose is lost inside this big beard.",
+  "nose_long": "Poke it, my beard smells like cold winter snow.",
+  "hat_1": "My knitted hat comes down over both my ears.",
+  "belly_1": "The two of us hang here, both quite small.",
+  "belly_2": "There is no tummy at all under this beard.",
+  "belly_3": "Rub me and my long beard swings a bit.",
+  "belly_4": "That tickles, so my little boots kick the air.",
+  "neck_1": "A small clip holds my hat behind my neck.",
+  "hand_1": "Hold my hand, it fits right in your palm.",
+  "hand_2": "My hands hide under the beard and the hat.",
+  "foot_1": "My two boots swing about whenever you walk fast.",
+  "foot_2": "I go out with you and my feet never touch.",
+  "head_1": "Pat my hat and my whole beard wiggles too.",
+  "head_2": "Touch my head gently, I am hanging up here."
+}

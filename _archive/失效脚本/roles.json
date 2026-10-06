@@ -1,0 +1,52 @@
+{
+  "_comment": "每个角色的语音参数。变声靠 rate（语速）与 pitch（音高，ffmpeg 变调因子，1.0=不变）。这份表在接入火山/豆包 TTS 之前先用 Windows 系统语音出样；接上云端 TTS 后只需把 voice 换成云音色、pitch/rate 归零，其余流程不变。",
+  "santa": {
+    "name": "圣诞老人",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": -2,
+    "pitch": 0.80
+  },
+  "child": {
+    "name": "圣诞小孩",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": 1,
+    "pitch": 1.25
+  },
+  "bear": {
+    "name": "圣诞小熊",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": -3,
+    "pitch": 0.75
+  },
+  "reindeer": {
+    "name": "圣诞麋鹿",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": 0,
+    "pitch": 1.10
+  },
+  "duck": {
+    "name": "圣诞鸭子",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": 2,
+    "pitch": 1.30
+  },
+  "pumpkin_pillow": {
+    "name": "万圣幽灵",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": -1,
+    "pitch": 0.95
+  },
+  "pumpkin_monster": {
+    "name": "万圣南瓜怪",
+    "voice_zh": "Microsoft Huihui Desktop",
+    "voice_en": "Microsoft Zira Desktop",
+    "rate": -2,
+    "pitch": 0.70
+  }
+}

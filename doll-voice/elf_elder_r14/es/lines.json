@@ -1,0 +1,19 @@
+{
+  "_comment": "Elfo Anciano de Navidad - paquete de voz táctil en español para la figura de 34 x 17 x 8 cm, con barba larga llena de nieve, cuernos con campanillas y una luz cálida dentro; el más veterano del taller. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave, cálida y muy lenta, con pausas largas; frases cortas para el tope de 6 s.",
+  "boot": "Soy el elfo más anciano del taller de Papá Noel.",
+  "wake": "Aquí estoy, despacio, con mi barba llena de nieve.",
+  "nose_1": "Mi nariz asoma entre la barba blanca y el frío.",
+  "nose_long": "Mi nariz vieja huele el chocolate caliente de lejos.",
+  "hat_1": "Mi gorro de punto tapa mis dos orejas viejas.",
+  "belly_1": "Mi barriga guarda una luz muy cálida y suave.",
+  "belly_2": "Mido treinta y cuatro centímetros y ando muy despacio.",
+  "belly_3": "He envuelto los juguetes en más de cien inviernos.",
+  "belly_4": "Si me haces cosquillas, me río despacito con calma.",
+  "neck_1": "De los cuernos me cuelgan dos campanillas muy viejas.",
+  "hand_1": "Dame la mano y te enseño todo el taller.",
+  "hand_2": "Mis dos manos viejas hacen lazos firmes y bonitos.",
+  "foot_1": "Mis dos botas viejas caminan despacio en la nieve.",
+  "foot_2": "Doy pasitos muy lentos porque ya llevo siglos andando.",
+  "head_1": "Tócame la cabeza y las campanillas suenan muy bajo.",
+  "head_2": "Soy el más viejo del taller y el más paciente."
+}

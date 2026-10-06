@@ -1,0 +1,19 @@
+{
+  "_comment": "Skeleton - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Low, hollow, slow, lots of pauses; the bone rattle is made by the word 'click' in the lines, never by sound effects. **Festive and harmless, not scary.** About 3-5 s per clip. SKU skeleton_r24: this pack is for the cream egg shaped pillow with a friendly skull face.",
+  "boot": "Click... I am the skeleton. Merry Christmas.",
+  "wake": "Click... I am here. Do not be scared.",
+  "nose_1": "Careful, my skull has no nose at all.",
+  "nose_long": "My face is flat with two dark sewn eyes.",
+  "hat_1": "I have no hat, just a smooth cream head.",
+  "belly_1": "My tummy is an egg shape, soft and stuffed.",
+  "belly_2": "My grey ribs are stitched on, see them?",
+  "belly_3": "Rub my tummy and I make a happy face.",
+  "belly_4": "He he, that tickles, I have no real bones.",
+  "neck_1": "My neck is short, and my head sits on it.",
+  "hand_1": "Hold my little hand, it is soft, not bony.",
+  "hand_2": "My two small hands are only sewn on.",
+  "foot_1": "My little feet are round and very soft.",
+  "foot_2": "My feet are made for napping, not for walking.",
+  "head_1": "Pat my head, it is round like an egg.",
+  "head_2": "Touch my skull, it is soft and friendly."
+}

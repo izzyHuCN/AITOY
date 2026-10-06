@@ -1,0 +1,366 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260928122845
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role tree -Lang en -Line console
+进程 ID: 25156
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+  准备一组：tree / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-tree-en-20260928-122845.log
+============================================================
+
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/   -> 自建智控台 8002（火山音色）
+      voice pack: 10/10 clips present；3 bgm track(s)
+      板上当前一套：圣诞兔子·zh（唤醒词 sheng dan tu zi）
+      固件音素化语言（推断）：cn   <- 命令词全部音素化通过（0 条 invalid）-> 固件语言 == 包语言 cn
+      [需重刷] 实测固件唤醒语言 = cn，本项要 en（console-en）
+[1/4] 烧固件 -> console-en
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。
+      | Writing at 0x00000000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00020000... (0 %)
+      | Writing at 0x0002ba95... (1 %)
+      | Writing at 0x00039a16... (2 %)
+      | Writing at 0x0004545a... (3 %)
+      | Writing at 0x0004d617... (4 %)
+      | Writing at 0x00051985... (5 %)
+      | Writing at 0x00055ca8... (6 %)
+      | Writing at 0x0005a461... (7 %)
+      | Writing at 0x00062908... (8 %)
+      | Writing at 0x0007543a... (9 %)
+      | Writing at 0x0007baa6... (10 %)
+      | Writing at 0x000826a3... (11 %)
+      | Writing at 0x00089238... (12 %)
+      | Writing at 0x00090247... (12 %)
+      | Writing at 0x00096df8... (13 %)
+      | Writing at 0x0009dae3... (14 %)
+      | Writing at 0x000a4846... (15 %)
+      | Writing at 0x000ab2f3... (16 %)
+      | Writing at 0x000b1f8b... (17 %)
+      | Writing at 0x000b8bcb... (18 %)
+      | Writing at 0x000bf843... (19 %)
+      | Writing at 0x000c6827... (20 %)
+      | Writing at 0x000cd475... (21 %)
+      | Writing at 0x000d3f75... (22 %)
+      | Writing at 0x000daa10... (23 %)
+      | Writing at 0x000e05ef... (24 %)
+      | Writing at 0x000e603b... (25 %)
+      | Writing at 0x000ebb13... (25 %)
+      | Writing at 0x000f15dd... (26 %)
+      | Writing at 0x000f6f96... (27 %)
+      | Writing at 0x000fcd3f... (28 %)
+      | Writing at 0x00103e8d... (29 %)
+      | Writing at 0x0010a1bc... (30 %)
+      | Writing at 0x0010f0b5... (31 %)
+      | Writing at 0x00113ee9... (32 %)
+      | Writing at 0x001192c4... (33 %)
+      | Writing at 0x0012061b... (34 %)
+      | Writing at 0x0012a97e... (35 %)
+      | Writing at 0x00134135... (36 %)
+      | Writing at 0x0013dd66... (37 %)
+      | Writing at 0x0014522c... (37 %)
+      | Writing at 0x0014af40... (38 %)
+      | Writing at 0x001513fc... (39 %)
+      | Writing at 0x00157a19... (40 %)
+      | Writing at 0x0015df2a... (41 %)
+      | Writing at 0x00163f13... (42 %)
+      | Writing at 0x00169b3d... (43 %)
+      | Writing at 0x0016ec5a... (44 %)
+      | Writing at 0x00173c53... (45 %)
+      | Writing at 0x001789fd... (46 %)
+      | Writing at 0x0017dbbc... (47 %)
+      | Writing at 0x001828c8... (48 %)
+      | Writing at 0x00188056... (49 %)
+      | Writing at 0x0018cf51... (50 %)
+      | Writing at 0x0019241f... (50 %)
+      | Writing at 0x001987da... (51 %)
+      | Writing at 0x0019ecab... (52 %)
+      | Writing at 0x001a444c... (53 %)
+      | Writing at 0x001a9a1e... (54 %)
+      | Writing at 0x001af3da... (55 %)
+      | Writing at 0x001b4f6f... (56 %)
+      | Writing at 0x001bb1b0... (57 %)
+      | Writing at 0x001c112d... (58 %)
+      | Writing at 0x001c8039... (59 %)
+      | Writing at 0x001df204... (60 %)
+      | Writing at 0x001eac54... (61 %)
+      | Writing at 0x001f40e5... (62 %)
+      | Writing at 0x001f9788... (62 %)
+      | Writing at 0x001ff5e2... (63 %)
+      | Writing at 0x00205363... (64 %)
+      | Writing at 0x0020a405... (65 %)
+      | Writing at 0x0020f832... (66 %)
+      | Writing at 0x00214ac3... (67 %)
+      | Writing at 0x00219eb3... (68 %)
+      | Writing at 0x00220331... (69 %)
+      | Writing at 0x00225d52... (70 %)
+      | Writing at 0x0022b1c0... (71 %)
+      | Writing at 0x002305c4... (72 %)
+      | Writing at 0x00235bab... (73 %)
+      | Writing at 0x0023b227... (74 %)
+      | Writing at 0x0024034f... (75 %)
+      | Writing at 0x00245545... (75 %)
+      | Writing at 0x0024a9f3... (76 %)
+      | Writing at 0x00250190... (77 %)
+      | Writing at 0x002556ec... (78 %)
+      | Writing at 0x0025aaa4... (79 %)
+      | Writing at 0x0025ffb8... (80 %)
+      | Writing at 0x00265ae3... (81 %)
+      | Writing at 0x0026ba2c... (82 %)
+      | Writing at 0x00270c5b... (83 %)
+      | Writing at 0x00275d61... (84 %)
+      | Writing at 0x0027ce40... (85 %)
+      | Writing at 0x00284714... (86 %)
+      | Writing at 0x0028c211... (87 %)
+      | Writing at 0x0029408e... (87 %)
+      | Writing at 0x0029a345... (88 %)
+      | Writing at 0x0029fade... (89 %)
+      | Writing at 0x002a56d8... (90 %)
+      | Writing at 0x002ab0c2... (91 %)
+      | Writing at 0x002b0ab0... (92 %)
+      | Writing at 0x002bcc8f... (93 %)
+      | Writing at 0x002c351f... (94 %)
+      | Writing at 0x002c8848... (95 %)
+      | Writing at 0x002ce3ca... (96 %)
+      | Writing at 0x002d60b6... (97 %)
+      | Writing at 0x002dc907... (98 %)
+      | Writing at 0x002e2768... (99 %)
+      | Writing at 0x002e8d18... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00008000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x0000d000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00800000... (0 %)
+      | Writing at 0x0080673c... (1 %)
+      | Writing at 0x0080b08c... (2 %)
+      | Writing at 0x0080f71a... (2 %)
+      | Writing at 0x00813ce6... (3 %)
+      | Writing at 0x008196b5... (4 %)
+      | Writing at 0x0081eb14... (5 %)
+      | Writing at 0x00823f56... (5 %)
+      | Writing at 0x008292b2... (6 %)
+      | Writing at 0x0082e35e... (7 %)
+      | Writing at 0x008330eb... (7 %)
+      | Writing at 0x00837c44... (8 %)
+      | Writing at 0x0083d003... (9 %)
+      | Writing at 0x0084260d... (10 %)
+      | Writing at 0x00847a36... (10 %)
+      | Writing at 0x0084c975... (11 %)
+      | Writing at 0x0085167c... (12 %)
+      | Writing at 0x008567da... (12 %)
+      | Writing at 0x0085b9fa... (13 %)
+      | Writing at 0x00860fb6... (14 %)
+      | Writing at 0x00866109... (15 %)
+      | Writing at 0x0086a944... (15 %)
+      | Writing at 0x0086f3e9... (16 %)
+      | Writing at 0x00874480... (17 %)
+      | Writing at 0x0087941e... (17 %)
+      | Writing at 0x0087e47b... (18 %)
+      | Writing at 0x0088312c... (19 %)
+      | Writing at 0x0088804d... (20 %)
+      | Writing at 0x0088d017... (20 %)
+      | Writing at 0x0089222e... (21 %)
+      | Writing at 0x00897706... (22 %)
+      | Writing at 0x0089c867... (23 %)
+      | Writing at 0x008a1595... (23 %)
+      | Writing at 0x008a6296... (24 %)
+      | Writing at 0x008aafe7... (25 %)
+      | Writing at 0x008afb64... (25 %)
+      | Writing at 0x008b4609... (26 %)
+      | Writing at 0x008b902a... (27 %)
+      | Writing at 0x008bdd8f... (28 %)
+      | Writing at 0x008c32fe... (28 %)
+      | Writing at 0x008c840b... (29 %)
+      | Writing at 0x008cd1f0... (30 %)
+      | Writing at 0x008d19c9... (30 %)
+      | Writing at 0x008d62c2... (31 %)
+      | Writing at 0x008db234... (32 %)
+      | Writing at 0x008dfc49... (33 %)
+      | Writing at 0x008e4601... (33 %)
+      | Writing at 0x008e974e... (34 %)
+      | Writing at 0x008ee599... (35 %)
+      | Writing at 0x008f33c1... (35 %)
+      | Writing at 0x008f83e3... (36 %)
+      | Writing at 0x008fd2b6... (37 %)
+      | Writing at 0x009021c3... (38 %)
+      | Writing at 0x00906ae9... (38 %)
+      | Writing at 0x0090b36c... (39 %)
+      | Writing at 0x0091108d... (40 %)
+      | Writing at 0x00916a60... (41 %)
+      | Writing at 0x0091c41a... (41 %)
+      | Writing at 0x00921df6... (42 %)
+      | Writing at 0x00927763... (43 %)
+      | Writing at 0x0092d194... (43 %)
+      | Writing at 0x009329ca... (44 %)
+      | Writing at 0x009383e7... (45 %)
+      | Writing at 0x0093d67a... (46 %)
+      | Writing at 0x00942443... (46 %)
+      | Writing at 0x0094791d... (47 %)
+      | Writing at 0x0094c850... (48 %)
+      | Writing at 0x0095138e... (48 %)
+      | Writing at 0x00955edc... (49 %)
+      | Writing at 0x0095ade9... (50 %)
+      | Writing at 0x0095fef0... (51 %)
+      | Writing at 0x00964cd7... (51 %)
+      | Writing at 0x00969ce2... (52 %)
+      | Writing at 0x0096ecbd... (53 %)
+      | Writing at 0x00973838... (53 %)
+      | Writing at 0x009784a4... (54 %)
+      | Writing at 0x0097d1b5... (55 %)
+      | Writing at 0x00981db1... (56 %)
+      | Writing at 0x00986a59... (56 %)
+      | Writing at 0x0098b336... (57 %)
+      | Writing at 0x0098fa5f... (58 %)
+      | Writing at 0x009941eb... (58 %)
+      | Writing at 0x00998c24... (59 %)
+      | Writing at 0x0099db83... (60 %)
+      | Writing at 0x009a2a4e... (61 %)
+      | Writing at 0x009a7a46... (61 %)
+      | Writing at 0x009acfb4... (62 %)
+      | Writing at 0x009b30de... (63 %)
+      | Writing at 0x009ba8fe... (64 %)
+      | Writing at 0x009c25ce... (64 %)
+      | Writing at 0x009ca17a... (65 %)
+      | Writing at 0x009d1e86... (66 %)
+      | Writing at 0x009d7085... (66 %)
+      | Writing at 0x009db90b... (67 %)
+      | Writing at 0x009e132d... (68 %)
+      | Writing at 0x009e6428... (69 %)
+      | Writing at 0x009eb8ae... (69 %)
+      | Writing at 0x009f0832... (70 %)
+      | Writing at 0x009f52b1... (71 %)
+      | Writing at 0x009f9d9c... (71 %)
+      | Writing at 0x009febbe... (72 %)
+      | Writing at 0x00a03cf2... (73 %)
+      | Writing at 0x00a08e23... (74 %)
+      | Writing at 0x00a0ded1... (74 %)
+      | Writing at 0x00a12f3c... (75 %)
+      | Writing at 0x00a17f7c... (76 %)
+      | Writing at 0x00a1d03f... (76 %)
+      | Writing at 0x00a22155... (77 %)
+      | Writing at 0x00a2723e... (78 %)
+      | Writing at 0x00a2c135... (79 %)
+      | Writing at 0x00a30fce... (79 %)
+      | Writing at 0x00a35dcf... (80 %)
+      | Writing at 0x00a3aa1c... (81 %)
+      | Writing at 0x00a3fd6b... (82 %)
+      | Writing at 0x00a44a16... (82 %)
+      | Writing at 0x00a49f7a... (83 %)
+      | Writing at 0x00a4f255... (84 %)
+      | Writing at 0x00a539fb... (84 %)
+      | Writing at 0x00a580fd... (85 %)
+      | Writing at 0x00a5dad7... (86 %)
+      | Writing at 0x00a62b76... (87 %)
+      | Writing at 0x00a676fb... (87 %)
+      | Writing at 0x00a6c426... (88 %)
+      | Writing at 0x00a7144a... (89 %)
+      | Writing at 0x00a7675a... (89 %)
+      | Writing at 0x00a7b6ee... (90 %)
+      | Writing at 0x00a80706... (91 %)
+      | Writing at 0x00a851c1... (92 %)
+      | Writing at 0x00a89b43... (92 %)
+      | Writing at 0x00a8e6ee... (93 %)
+      | Writing at 0x00a935b9... (94 %)
+      | Writing at 0x00a987a6... (94 %)
+      | Writing at 0x00a9f888... (95 %)
+      | Writing at 0x00aa5418... (96 %)
+      | Writing at 0x00aa959a... (97 %)
+      | Writing at 0x00aad8e3... (97 %)
+      | Writing at 0x00ab1aff... (98 %)
+      | Writing at 0x00ab5c8d... (99 %)
+      | Writing at 0x00ab9fba... (100 %)
+      | Hash of data verified.
+      | Leaving...
+      | [OK] 已烧录：英文唤醒 + 智控台线路
+      [提示] 固件刷完，再抓一次日志实测确认（约 25 秒）…
+      [OK] 固件已刷并实测确认：console-en（日志：C:\AITOY\_serial-prep-verify-20260928-123026.log）
+      [OK] 固件含 BGM 触摸点（二进制里有 bgm=IO）
+
+[2/4] 烧资源包 -> tree/en（约 1 分钟，会看到写入百分比；烧完自动切云端绑定）
+      | Leaving...
+      | Hard resetting via RTS pin...
+      |
+      | [OK] 资源包已写入 tree / en
+      |
+      | ------------------------------------------------------------
+      |   自动对齐云端绑定（本地身份 与 云端人设 必须同一套）
+      | ------------------------------------------------------------
+      |   [OK] 云端绑定 = ag_tree_en（已回读确认）
+      |        身份卡：本地=Christmas Tree·en ｜ 云端=ag_tree_en ｜ 唤醒词=christmas tree
+      |        提示：唤醒一次即生效；若听感不对先跑菜单第 13 项 -> 7 对齐自检。
+      |      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+      [OK] 资源包已烧（含唤醒词与 10 段触摸语音）
+
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+[3/4] 绑定 -> ag_tree_en（目标：local）
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+      [OK] 已切换（影响 0 行，回读=ag_tree_en；缓存已清；唤醒一次即生效）
+           身份卡：本地=Christmas Tree·en ｜ 云端=ag_tree_en ｜ 唤醒词=christmas tree
+
+============================================================
+  全套体验卡：Christmas Tree · en（tree）
+  身份卡：本地=Christmas Tree·en ｜ 云端=ag_tree_en ｜ 唤醒词=christmas tree
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「christmas tree」    （设备端显示名：Christmas Tree）
+     应听到本地应答: Shhh... I am right here, slowly.
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     鼻子 IO3 点一下 : Careful, those are pine needles.
+     鼻子 IO3 长按   : Shhh. My branches will sway.
+     帽子 IO9        : The star on top lights up once a year.
+     肚子 IO13 连摸 4 次会换 4 句:
+       1) Little birds and squirrels live in me.
+       2) Lean on me, my trunk is warm.
+       3) Shhh. One more light just came on.
+       4) He he... tickles. I am dropping needles.
+     脖子 IO14       : The baubles hang on me, one by one.
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（christmas 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       Tell me a Christmas story.
+       I would like a puzzle this year, what do you think?
+       What is your name?
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [OK] 全部完成 —— 按上面的体验卡 ①->④ 走一遍即可
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260928123137
+**********************

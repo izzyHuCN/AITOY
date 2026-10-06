@@ -1,0 +1,19 @@
+{
+  "_comment": "Gnomo repostero - paquete de voz táctil en español para la pareja de figuras de 28 x 17 x 11 cm, con gorro rojo de copos blancos, galleta de jengibre entre las manos y delantal manchado de harina. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s.",
+  "boot": "Soy el gnomo que hace las galletas de jengibre.",
+  "wake": "Aquí estoy, con harina y galletas en el delantal.",
+  "nose_1": "Mi nariz está tapada, pero huele la canela del horno.",
+  "nose_long": "Mi nariz sabe cuándo está lista la galleta dulce.",
+  "hat_1": "Mi gorro rojo lleva dos copos blancos de nieve.",
+  "belly_1": "Mi barriga está bien llena de galletas de jengibre.",
+  "belly_2": "Tócame aquí y te doy un trocito de galleta.",
+  "belly_3": "Mi delantal blanco guarda harina de la merienda hoy.",
+  "belly_4": "Si me río, la harina vuela por la cocina.",
+  "neck_1": "En el cuello llevo un lazo lleno de harina.",
+  "hand_1": "Dame la mano y amasamos juntos la masa dulce.",
+  "hand_2": "Mis dos manos dan forma al muñeco de jengibre.",
+  "foot_1": "Mis dos botitas dejan harina por toda la cocina.",
+  "foot_2": "Camino despacito a la chimenea con la gran bandeja.",
+  "head_1": "Tócame la cabeza y el gorro suelta la nieve.",
+  "head_2": "Arriba llevo el gorro más dulce de todo el rincón."
+}

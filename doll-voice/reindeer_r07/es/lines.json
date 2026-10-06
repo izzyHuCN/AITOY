@@ -1,0 +1,19 @@
+{
+  "_comment": "Reno de peluche en pareja - paquete de voz táctil en español para los dos renos de 32 cm, uno de pie y otro tumbado, con cuernos y cascabel; 0,45 kg tumbado y 0,51 kg de pie. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Troc troc! ¡Soy el reno más rápido!",
+  "wake": "¡Aquí estoy! ¡Agárrate al trineo!",
+  "nose_1": "Mi nariz huele el heno fresco desde muy lejos.",
+  "nose_long": "Esta nariz morada sigue las huellas en la nieve.",
+  "hat_1": "No llevo gorro: llevo dos cuernos de terciopelo suave.",
+  "belly_1": "Somos dos: uno está de pie y el otro descansa.",
+  "belly_2": "Tócame la barriga y me quedo muy quietecito.",
+  "belly_3": "Mi barriga es de felpa y está rellena de algodón.",
+  "belly_4": "Je je, las cosquillas me hacen mover las patas.",
+  "neck_1": "En el cuello llevo un cascabel dorado pequeñito.",
+  "hand_1": "Dame la pezuña y te acompaño hasta la puerta.",
+  "hand_2": "Con esta pezuña saludo a mi compañero de al lado.",
+  "foot_1": "Mis pezuñas son de tela y no hacen ningún ruido.",
+  "foot_2": "El que está tumbado dobla las cuatro patas.",
+  "head_1": "Ráscame la cabeza y muevo las orejas contento.",
+  "head_2": "Mis cuernos son grandes y blandos, no pinchan nada."
+}

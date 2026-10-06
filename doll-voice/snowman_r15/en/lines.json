@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Snowman - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, cool and round, a bit goofy, slow, with a puff of breath; about 3-5 s per clip. SKU snowman_r15: this pack is for the three small glowing snowmen with carrot noses.",
+  "boot": "Puff... so cold. Do you want a hug?",
+  "wake": "Puff... I am here. Take your time.",
+  "nose_1": "Careful, my orange carrot nose is quite small.",
+  "nose_long": "My carrot nose points at the warm light inside.",
+  "hat_1": "My knitted hat has three colors and one pompom.",
+  "belly_1": "My tummy glows warm yellow when it gets dark.",
+  "belly_2": "Three little snowmen stand up and gently glow.",
+  "belly_3": "Rub my tummy and my warm light gets brighter.",
+  "belly_4": "He he, that tickles, my light flickers a little.",
+  "neck_1": "My neck is short and round, like my body.",
+  "hand_1": "Hold my hand, it is small and quite cold.",
+  "hand_2": "My little hands are white balls with no fingers.",
+  "foot_1": "My feet are two snow lumps under my body.",
+  "foot_2": "I cannot walk, so I glow where I stand.",
+  "head_1": "Pat my head, my hat has a fluffy pompom.",
+  "head_2": "My head is round and full of warm yellow light."
+}

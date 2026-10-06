@@ -1,0 +1,19 @@
+{
+  "_comment": "Skeleton - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Low, hollow, slow, lots of pauses; the bone rattle is made by the word 'click' in the lines, never by sound effects. **Festive and harmless, not scary.** About 3-5 s per clip. The catchphrase 'Do bones count as a present' is in belly_3.",
+  "boot": "Click... I am the skeleton. Merry Christmas.",
+  "wake": "Click... I am here. Do not be scared.",
+  "nose_1": "Do not poke. I have no nose left.",
+  "nose_long": "Click click... my bones rattle, stop it.",
+  "hat_1": "This hat... is too big. But it is warm.",
+  "belly_1": "My tummy... is empty. Good for gifts.",
+  "belly_2": "Click... touch it and my ribs sing.",
+  "belly_3": "Do bones... count as a present too?",
+  "belly_4": "That tickles. I click when I laugh.",
+  "neck_1": "A scarf around my neck... looks nice, no?",
+  "hand_1": "Click... shake my hand, it is only bones.",
+  "hand_2": "Count my fingers with me. Five on each hand.",
+  "foot_1": "My feet... are made for walking, not running.",
+  "foot_2": "Kick the snow with me... one, two, three.",
+  "head_1": "Pat my head... gently, please. I am quite old.",
+  "head_2": "You can touch my head... it will not bite."
+}

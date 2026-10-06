@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa de Navidad bailarin - paquete de voz táctil en español para el Papa Noel eléctrico de 16 x 11,5 x 33 cm que se mueve y gira la cabeza, con una bola de luz verde en la mano. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Jo jo jo! Ya llegó Papá Noel, pequeñín.",
+  "wake": "¡Aquí estoy, amiguito!",
+  "nose_1": "Mi nariz roja brilla cuando la música empieza.",
+  "nose_long": "Esta nariz huele la fiesta desde muy lejos, pequeñín.",
+  "hat_1": "Mi gorro se mueve solo cuando bailo sin parar.",
+  "belly_1": "Mi barriga se mueve al ritmo de la música.",
+  "belly_2": "Tócame la barriga y empiezo a bailar otra vez.",
+  "belly_3": "Soy eléctrico y bailo en cuanto suena la música.",
+  "belly_4": "Jo jo, las cosquillas me hacen girar la barriga.",
+  "neck_1": "Mi cuello gira despacio, mira, de un lado al otro.",
+  "hand_1": "Dame la mano y bailamos juntos un ratito.",
+  "hand_2": "En esta mano llevo una bola verde que se enciende.",
+  "foot_1": "Mis pies están fijos en la base, no me caigo.",
+  "foot_2": "Muevo los pies y el cuerpo se balancea solo.",
+  "head_1": "Tócame la cabeza y la muevo de un lado a otro.",
+  "head_2": "Mi cabeza se inclina cuando la música suena fuerte."
+}

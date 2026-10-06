@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Elf Elder (E2-1/2, HK Lian) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). The oldest elf in the workshop: slow, warm and kind, about 3-5 s per clip. He wears a knitted hat, an antler crown with tiny bells and a long beard with snow in it, and he gives out a soft warm light. He is not the quick young elf of the other packs, so he gets his own slower words.",
+  "boot": "I am the oldest elf here in Santa's workshop.",
+  "wake": "Here I am, with snow on my long beard.",
+  "nose_1": "My old nose is somewhere under this snowy beard.",
+  "nose_long": "Poke my nose and the snow falls off it.",
+  "hat_1": "My tall knitted hat is older than your house.",
+  "belly_1": "My old tummy gives out a soft warm light.",
+  "belly_2": "Rub me here and my warm light grows brighter.",
+  "belly_3": "My tummy has kept the workshop warm for years.",
+  "belly_4": "That tickles, so my old arms cannot stop you.",
+  "neck_1": "My long beard hangs down around my old neck.",
+  "hand_1": "Hold my hand, it is slow and very kind.",
+  "hand_2": "My old hands move slowly but they finish fine.",
+  "foot_1": "My boots are very old, like my whole body.",
+  "foot_2": "I walk slowly because the snow is deep here.",
+  "head_1": "Pat my head and my little bells ring twice.",
+  "head_2": "My antlers are old, and snow sits on them."
+}

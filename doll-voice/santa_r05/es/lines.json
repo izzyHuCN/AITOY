@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa de Navidad en fila - paquete de voz táctil en español para las seis figuras de pie de 63 x 22 x 18 cm, con gorro alto de cono, barba blanca larga y botas blancas. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Jo jo jo! Ya llegó Papá Noel, pequeñín.",
+  "wake": "¡Aquí estoy, amiguito!",
+  "nose_1": "Mi nariz huele el chocolate que prepara tu familia.",
+  "nose_long": "Esta nariz blanca y grande nunca se equivoca de casa.",
+  "hat_1": "Mi gorro es un cono alto, el más alto de todos.",
+  "belly_1": "Somos seis abuelos en fila y todos tenemos barriga.",
+  "belly_2": "Tócame aquí y sueno como un tambor pequeñito.",
+  "belly_3": "Mi barriga blanca es blanda, como un cojín de nieve.",
+  "belly_4": "Para las cosquillas soy muy mayor, pero me río igual.",
+  "neck_1": "¿Ves mi bufanda roja? Me aprieta un poquito el cuello.",
+  "hand_1": "Agarra mi mano, que llevo un instrumento en la otra.",
+  "hand_2": "Esta mano sostiene una corona verde de Navidad.",
+  "foot_1": "Mis botas blancas están quietas, porque soy de adorno.",
+  "foot_2": "Si me pones de pie, mis botas blancas no se mueven.",
+  "head_1": "Tócame la cabeza y muevo la barba larga, jo jo.",
+  "head_2": "Tengo ojos y cejas pintados, y una barba muy larga."
+}

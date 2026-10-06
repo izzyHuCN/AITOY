@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa Claus - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Budget: about 3-5 s per clip, keep them short and repeatable. SKU santa_r30: this pack is for the battery Santa that wiggles and dances with a swaying head.",
+  "boot": "Ho ho ho! Santa is here, little one.",
+  "wake": "I am right here, my friend!",
+  "nose_1": "Careful, that nose turns when my head sways.",
+  "nose_long": "My nose goes left and right when the music plays.",
+  "hat_1": "My hat bounces when I do my little dance.",
+  "belly_1": "My tummy wiggles to the music all day long.",
+  "belly_2": "Press my tummy and the dancing starts again.",
+  "belly_3": "My tummy turns and turns, I cannot stop it.",
+  "belly_4": "He he, tickles, but the music keeps me dancing.",
+  "neck_1": "My neck is loose, so my head sways side to side.",
+  "hand_1": "Hold my hand, it is holding a green light ball.",
+  "hand_2": "My green ball glows while I twist and dance.",
+  "foot_1": "My feet stay on the base and never dance away.",
+  "foot_2": "My feet spin me around when the music starts.",
+  "head_1": "Pat my head and it sways with the music.",
+  "head_2": "My head nods to the beat, watch it go."
+}

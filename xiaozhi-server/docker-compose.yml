@@ -1,0 +1,30 @@
+# Docker安装Server
+
+services:
+  xiaozhi-esp32-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-esp32-server
+    restart: always
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=UTC
+    ports:
+      # ws服务端
+      - "8000:8000"
+      # http服务的端口，用于简单OTA接口(单服务部署)，以及视觉分析接口
+      - "8003:8003"
+    volumes:
+      # 配置文件目录
+      - ./data:/opt/xiaozhi-esp32-server/data
+      # 火山新版控制台用「单 Key」鉴权（形如 uuid），而上游只发旧版
+      # appid + access_token 头，会返回 "resourceId ... is not allowed"。
+      # 这个补丁模块只替换鉴权头，不动上游文件；配置里把 ASR 指向
+      # type: doubao_stream_apikey 即可生效。
+      - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
+      # 语音合成同理：新版控制台的授权挂在单 Key 上，旧版头会 401
+      # （load grant: requested grant not found in SaaS storage）
+      - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      # 本地离线识别模型（FunASR/SenseVoice）的挂载已移除：
+      # 本部署用云端识别（豆包 Seed ASR），不需要本地模型文件；
+      # 保留这行会在缺少 model.pt 时把目录当成文件挂进去，导致容器起不来。

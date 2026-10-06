@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Bear - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and soft, about 3-5 s per clip. SKU bear_r08: this pack is for the soft teddy bear with a Christmas hat and a striped scarf.",
+  "boot": "Mmm, I am the Christmas Bear. Come here.",
+  "wake": "Right here. Come and have a hug.",
+  "nose_1": "Careful, my nose is a soft brown button.",
+  "nose_long": "My nose finds honey even in the winter snow.",
+  "hat_1": "My little Christmas hat sits on one ear.",
+  "belly_1": "My tummy is cream colored and very round.",
+  "belly_2": "My tummy is fluffy, not like a real bear.",
+  "belly_3": "Rub my tummy and I hug you back.",
+  "belly_4": "He he, my round tummy shakes when I laugh.",
+  "neck_1": "My striped scarf wraps twice around my neck.",
+  "hand_1": "Hold my paw, my fur is light and soft.",
+  "hand_2": "My paw is happy when your fingers hold it.",
+  "foot_1": "My feet are round and padded, like two pillows.",
+  "foot_2": "My feet sit flat, I am a sitting teddy.",
+  "head_1": "Pat my head and my round ears wiggle.",
+  "head_2": "Touch my cheek, it is soft light brown fur."
+}

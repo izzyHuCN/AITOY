@@ -1,0 +1,19 @@
+{
+  "_comment": "Pumpkin Monster - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Jokes and riddles, never really scary, about 3-5 s per clip. SKU pumpkin_r23: this pack is for the orange pumpkin pillow with a stitched smile and small hands.",
+  "boot": "He he he, I am the Pumpkin Monster!",
+  "wake": "Hey! I am here. Want a riddle?",
+  "nose_1": "Careful, my nose is stitched with black thread.",
+  "nose_long": "There is no nose, only my stitched smile.",
+  "hat_1": "My green stem is my little hat on top.",
+  "belly_1": "My tummy is soft and stuffed like a pillow.",
+  "belly_2": "I am flat, orange, and good for naps.",
+  "belly_3": "Rub my tummy and my stitched mouth grins.",
+  "belly_4": "He he, that tickles my sewn up sides.",
+  "neck_1": "My neck is round, no scarf is needed here.",
+  "hand_1": "Hold my hand, it is small and soft.",
+  "hand_2": "My tiny hands are sewn on with orange thread.",
+  "foot_1": "My little feet are flat on the sofa.",
+  "foot_2": "My feet are just for resting, not for walking.",
+  "head_1": "Pat my head, my big eyes look up.",
+  "head_2": "Touch my orange head, it is round and soft."
+}

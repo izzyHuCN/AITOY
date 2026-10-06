@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis colgantes de gnomo con cuerpo de luz amarilla - paquete de voz táctil en español para el set de seis piezas de 16 x 7 x 7 cm, con gorro, barba blanca y cuerpo de cono. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Purr... Soy la barba de Navidad. Ven.",
+  "wake": "Purr... aquí estoy, suave y calentito.",
+  "nose_1": "Asomo la nariz entre el gorro y la barba.",
+  "nose_long": "Mi nariz es redonda, pequeña y de color claro.",
+  "hat_1": "Mi gorro es alto y la punta se dobla hacia atrás.",
+  "belly_1": "Mi cuerpo es un cono amarillo que brilla por dentro.",
+  "belly_2": "Somos seis y todos tenemos el cuerpo amarillo.",
+  "belly_3": "Tócame el cuerpo y la luz amarilla se enciende.",
+  "belly_4": "Je je, la barba blanca tapa la mitad del cono.",
+  "neck_1": "Del cuello cuelga un hilo para el árbol o la puerta.",
+  "hand_1": "Pon tu mano en mi barba y siente el algodón.",
+  "hand_2": "No tengo manos propias, pero me sujetas tú.",
+  "foot_1": "Sin pies, cuelgo y giro despacito en el aire.",
+  "foot_2": "Si me dejas apoyado, mi cono se queda recto.",
+  "head_1": "Tócame la cabeza y la luz sube hasta el gorro.",
+  "head_2": "Mi cabeza es un gorro y debajo una barba blanca."
+}

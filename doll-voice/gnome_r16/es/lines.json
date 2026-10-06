@@ -1,0 +1,19 @@
+{
+  "_comment": "Dos gnomos colgantes - paquete de voz táctil en español para los dos colgantes de 23 x 15 cm, con gorro de punto, barba grande que tapa la cara y botitas, pensados para ir colgados de la mochila. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s.",
+  "boot": "Somos dos gnomos colgantes y vamos a la calle.",
+  "wake": "Aquí estamos ya los dos, colgados de tu mochila.",
+  "nose_1": "Mi nariz no se ve, la barba la cubre.",
+  "nose_long": "Aun sin ver nada, mi nariz encuentra el camino.",
+  "hat_1": "Mi gorro de punto lleva un pompón muy pequeño.",
+  "belly_1": "Bajo la barba solo hay tela blanda y algodón.",
+  "belly_2": "Los dos somos colgantes y vamos juntos de paseo.",
+  "belly_3": "Tócame aquí despacio y verás que soy muy blandito.",
+  "belly_4": "Si me aprietas un poco, mi barba se mueve.",
+  "neck_1": "Del cuello me cuelga un hilo para tu mochila.",
+  "hand_1": "Agárrame bien la mano y salimos a la calle.",
+  "hand_2": "No tengo manos, pero me llevas en la mochila.",
+  "foot_1": "Mis dos botitas cuelgan y no tocan el suelo.",
+  "foot_2": "En la calle doy pataditas al aire mientras ando.",
+  "head_1": "Tócame la cabeza y el gorro se hunde un poco.",
+  "head_2": "Con el gorro puesto salgo aunque haga mucho frío."
+}

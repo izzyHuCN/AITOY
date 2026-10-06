@@ -1,0 +1,10 @@
+
+REM  ---- 播放音量（三层音量旋钮里的第 1 层，0~100 那个数）-----------------
+REM  除 loud 档外，每个档位都是 70 / pin=0：70 = 生产现值，也是 config.h 与
+REM  Kconfig（ESP_SPOT_OUTPUT_VOLUME）的缺省 —— 四个生产 sdkconfig 里没有这两个
+REM  符号，走 fallback，行为与以前一个字节都不差。loud 档在它自己的块里覆盖成
+REM  100 / 1。自检 5/5 拿这两个数去 bin 里 grep "volume default=<n> pin=<0|1>"，
+REM  所以"loud 其实没拉满"这种事编出来就会被拦下。（第 2 层 = codec/功放模拟
+REM  基准，第 3 层 = 音频文件自身的 -18 LUFS，都不在本脚本里动。）
+set VOLUME=70
+set VOLPIN=0

@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Elf - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Bright, quick and cheeky, like a bell plus candy wrapper; about 3-5 s per clip. SKU elf_r12: this pack is for the two elf dolls with very long legs.",
+  "boot": "Jingle! I wrap gifts faster than anyone!",
+  "wake": "Jingle! Here I am, bell and all!",
+  "nose_1": "Careful, my nose is small but smells cocoa.",
+  "nose_long": "My nose reaches up when I stand on my long legs.",
+  "hat_1": "My hat is checkered, just like my jacket.",
+  "belly_1": "My tummy is small and covered by a checkered vest.",
+  "belly_2": "Rub my tummy and I dance on my very long legs.",
+  "belly_3": "Two elves stand here in very long stockings.",
+  "belly_4": "He he, that tickles! Mind my long legs, please.",
+  "neck_1": "My neck is short, but my legs are very long.",
+  "hand_1": "Hold my little hand, it loves to wave at you.",
+  "hand_2": "My fingers are tiny, but they hold candy canes.",
+  "foot_1": "My long legs end in green stockings and shoes.",
+  "foot_2": "My feet are far below my head, all the way down.",
+  "head_1": "Pat my head, my two pointy ears stick out.",
+  "head_2": "My big eyes look up at you when you pat me."
+}

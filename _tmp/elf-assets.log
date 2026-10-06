@@ -1,0 +1,213 @@
+============================================================
+  烧录资源包: elf / zh
+  文件: C:\AITOY\doll-voice\packs\elf-zh-assets.bin
+  分区: assets @ 0x800000  (串口 COM5)
+  板子: d0:cf:13:31:64:4c（显式指定）
+  烧完自动把云端绑定切到: ag_elf_zh
+============================================================
+Activating ESP-IDF 5.5
+Setting IDF_PATH to 'C:\AITOY\esp-idf-5.5'.
+* Checking python version ... 3.11.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... cmd.exe
+* Detecting outdated tools in system ... Found tools that are not used by active ESP-IDF version.
+For removing old versions of cmake, esp-clang, esp-clangd, esp-rom-elfs, esp32ulp-elf, idf-driver, idf-python-wheels, openocd-esp32, riscv32-esp-elf, riscv32-esp-elf-gdb, xtensa-esp-elf, xtensa-esp-elf-gdb use command 'python.exe 
+C:\AITOY\esp-idf-5.5\tools\idf_tools.py uninstall'
+To free up even more space, remove installation packages of those tools.
+Use option python.exe C:\AITOY\esp-idf-5.5\tools\idf_tools.py uninstall --remove-archives.
+
+Done You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+  串口: COM5  —— 开始写入资源分区（约 1 分钟，不要拔线）
+esptool.py v4.12.0
+Serial port COM5
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: d0:cf:13:31:64:4c
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00800000 to 0x00af2fff...
+Compressed 3090688 bytes to 2545221...
+Writing at 0x00800000... (0 %)
+Writing at 0x008064b8... (1 %)
+Writing at 0x0080a935... (1 %)
+Writing at 0x0080ec53... (2 %)
+Writing at 0x00812f69... (3 %)
+Writing at 0x00818831... (3 %)
+Writing at 0x0081d38b... (4 %)
+Writing at 0x00822507... (5 %)
+Writing at 0x0082765a... (5 %)
+Writing at 0x0082c79d... (6 %)
+Writing at 0x00831451... (7 %)
+Writing at 0x00835eea... (7 %)
+Writing at 0x0083af72... (8 %)
+Writing at 0x0083fec3... (8 %)
+Writing at 0x0084531d... (9 %)
+Writing at 0x0084a422... (10 %)
+Writing at 0x0084ee7c... (10 %)
+Writing at 0x00853a8f... (11 %)
+Writing at 0x008586ea... (12 %)
+Writing at 0x0085d685... (12 %)
+Writing at 0x008627a4... (13 %)
+Writing at 0x0086708f... (14 %)
+Writing at 0x0086bf20... (14 %)
+Writing at 0x00870eab... (15 %)
+Writing at 0x008760a9... (16 %)
+Writing at 0x0087ac7e... (16 %)
+Writing at 0x0087f567... (17 %)
+Writing at 0x0088434d... (17 %)
+Writing at 0x008893a9... (18 %)
+Writing at 0x0088e98e... (19 %)
+Writing at 0x00894852... (19 %)
+Writing at 0x00898f3b... (20 %)
+Writing at 0x0089d758... (21 %)
+Writing at 0x008a2318... (21 %)
+Writing at 0x008a70ef... (22 %)
+Writing at 0x008abf4d... (23 %)
+Writing at 0x008b0e07... (23 %)
+Writing at 0x008b5c26... (24 %)
+Writing at 0x008baa57... (25 %)
+Writing at 0x008bfd6a... (25 %)
+Writing at 0x008c4835... (26 %)
+Writing at 0x008c8ffd... (26 %)
+Writing at 0x008cd7f7... (27 %)
+Writing at 0x008d2074... (28 %)
+Writing at 0x008d7a4b... (28 %)
+Writing at 0x008dcb7f... (29 %)
+Writing at 0x008e194a... (30 %)
+Writing at 0x008e6872... (30 %)
+Writing at 0x008eb39b... (31 %)
+Writing at 0x008effb2... (32 %)
+Writing at 0x008f4600... (32 %)
+Writing at 0x008f8c6e... (33 %)
+Writing at 0x008fd3db... (33 %)
+Writing at 0x00901aa2... (34 %)
+Writing at 0x009064e7... (35 %)
+Writing at 0x0090b946... (35 %)
+Writing at 0x00911372... (36 %)
+Writing at 0x00916ddd... (37 %)
+Writing at 0x0091c836... (37 %)
+Writing at 0x0092223a... (38 %)
+Writing at 0x00927c1c... (39 %)
+Writing at 0x0092d69b... (39 %)
+Writing at 0x00932549... (40 %)
+Writing at 0x00937266... (41 %)
+Writing at 0x0093c2c3... (41 %)
+Writing at 0x00940bb7... (42 %)
+Writing at 0x00945387... (42 %)
+Writing at 0x0094a2f8... (43 %)
+Writing at 0x0094f47d... (44 %)
+Writing at 0x00954a1a... (44 %)
+Writing at 0x00959924... (45 %)
+Writing at 0x0095e7f1... (46 %)
+Writing at 0x00962e57... (46 %)
+Writing at 0x009676a3... (47 %)
+Writing at 0x0096c345... (48 %)
+Writing at 0x009713df... (48 %)
+Writing at 0x0097613a... (49 %)
+Writing at 0x0097b10f... (50 %)
+Writing at 0x0097f9ce... (50 %)
+Writing at 0x009840b7... (51 %)
+Writing at 0x00988513... (51 %)
+Writing at 0x0098ca7c... (52 %)
+Writing at 0x009913ac... (53 %)
+Writing at 0x00995dfb... (53 %)
+Writing at 0x0099ac07... (54 %)
+Writing at 0x0099fd5a... (55 %)
+Writing at 0x009a4ca4... (55 %)
+Writing at 0x009ae206... (56 %)
+Writing at 0x009b7b9c... (57 %)
+Writing at 0x009c19fa... (57 %)
+Writing at 0x009c9c07... (58 %)
+Writing at 0x009ce981... (58 %)
+Writing at 0x009d3dfe... (59 %)
+Writing at 0x009d9039... (60 %)
+Writing at 0x009ddad1... (60 %)
+Writing at 0x009e2491... (61 %)
+Writing at 0x009e6f77... (62 %)
+Writing at 0x009ebc47... (62 %)
+Writing at 0x009f0b29... (63 %)
+Writing at 0x009f52e3... (64 %)
+Writing at 0x009f9897... (64 %)
+Writing at 0x009fde88... (65 %)
+Writing at 0x00a024ea... (66 %)
+Writing at 0x00a06aac... (66 %)
+Writing at 0x00a0b05b... (67 %)
+Writing at 0x00a0f64e... (67 %)
+Writing at 0x00a13cd8... (68 %)
+Writing at 0x00a1830e... (69 %)
+Writing at 0x00a1cfec... (69 %)
+Writing at 0x00a21df0... (70 %)
+Writing at 0x00a26d52... (71 %)
+Writing at 0x00a2bcdf... (71 %)
+Writing at 0x00a309a8... (72 %)
+Writing at 0x00a35d5e... (73 %)
+Writing at 0x00a3abfd... (73 %)
+Writing at 0x00a3f303... (74 %)
+Writing at 0x00a43c28... (75 %)
+Writing at 0x00a48c32... (75 %)
+Writing at 0x00a4ddcf... (76 %)
+Writing at 0x00a52d0d... (76 %)
+Writing at 0x00a578d8... (77 %)
+Writing at 0x00a5c2c9... (78 %)
+Writing at 0x00a60fd5... (78 %)
+Writing at 0x00a65f91... (79 %)
+Writing at 0x00a6a624... (80 %)
+Writing at 0x00a6ed1e... (80 %)
+Writing at 0x00a73ae1... (81 %)
+Writing at 0x00a788be... (82 %)
+Writing at 0x00a7db4f... (82 %)
+Writing at 0x00a82e34... (83 %)
+Writing at 0x00a8846a... (83 %)
+Writing at 0x00a8fe3d... (84 %)
+Writing at 0x00a93f63... (85 %)
+Writing at 0x00a9813f... (85 %)
+Writing at 0x00a9c18d... (86 %)
+Writing at 0x00aa01cd... (87 %)
+Writing at 0x00aa420e... (87 %)
+Writing at 0x00aa824f... (88 %)
+Writing at 0x00aac294... (89 %)
+Writing at 0x00ab02f5... (89 %)
+Writing at 0x00ab434e... (90 %)
+Writing at 0x00ab83a2... (91 %)
+Writing at 0x00abc3ee... (91 %)
+Writing at 0x00ac0460... (92 %)
+Writing at 0x00ac44c8... (92 %)
+Writing at 0x00ac850c... (93 %)
+Writing at 0x00acc546... (94 %)
+Writing at 0x00ad0592... (94 %)
+Writing at 0x00ad45d5... (95 %)
+Writing at 0x00ad8620... (96 %)
+Writing at 0x00adc74f... (96 %)
+Writing at 0x00ae098a... (97 %)
+Writing at 0x00ae4b6b... (98 %)
+Writing at 0x00ae8db6... (98 %)
+Writing at 0x00aecfb1... (99 %)
+Writing at 0x00af120e... (100 %)
+Wrote 3090688 bytes (2545221 compressed) at 0x00800000 in 24.0 seconds (effective 1028.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+
+[OK] 资源包已写入 elf / zh
+
+------------------------------------------------------------
+  自动对齐云端绑定（本地身份 与 云端人设 必须同一套）
+------------------------------------------------------------
+  板子 MAC：d0:cf:13:31:64:4c   （d0:cf:13:31:64:4c（显式指定））
+  [OK] 云端绑定 = ag_elf_zh（已回读确认）
+       身份卡：本地=圣诞精灵·zh ｜ 云端=ag_elf_zh ｜ 唤醒词=sheng dan jing ling
+       提示：唤醒一次即生效；若听感不对先跑菜单第 13 项 -> 7 对齐自检。
+     接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+EXIT=0

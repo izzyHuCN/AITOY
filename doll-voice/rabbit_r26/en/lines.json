@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Rabbit - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). High and soft, bouncing rhythm, short sentences, light breathing; about 3-5 s per clip. SKU rabbit_r26: this pack is for the two glowing bunnies holding painted eggs.",
+  "boot": "Hop hop! I am the rabbit. Biscuits?",
+  "wake": "Hop! Here I am, all bouncy!",
+  "nose_1": "Careful, my little nose is soft and pink.",
+  "nose_long": "My nose twitches when the spring flowers come out.",
+  "hat_1": "I have no hat, but two long ears.",
+  "belly_1": "My tummy glows with a warm yellow light.",
+  "belly_2": "I hold a painted egg against my tummy.",
+  "belly_3": "Rub my tummy and my soft glow gets brighter.",
+  "belly_4": "He he, that tickles! Do not wake the egg.",
+  "neck_1": "I wear a little skirt with tiny flowers.",
+  "hand_1": "Hold my paw, it is holding a bright egg.",
+  "hand_2": "My soft paws are wrapped around the egg.",
+  "foot_1": "My feet are small and sit on a shelf.",
+  "foot_2": "Two of us stand here, glowing in the dark.",
+  "head_1": "Pat my head and my long ears bend down.",
+  "head_2": "My ears are tall, taller than my round head."
+}

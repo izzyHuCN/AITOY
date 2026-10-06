@@ -1,0 +1,741 @@
+============================================================
+  串口监视器 COM8   关键字会高亮   按 Ctrl+C 退出
+  日志同时写入：C:\AITOY\_serial-20261004-163651.log
+============================================================
+>>> I (1036810) WifiConfigurationAp: SSID: Symbo-Launchpad, RSSI: -3I (1101470) SystemInfo: free sram: 160099 minimal sram: 88988
+>>> E (1104660) WifiConfigurationAp: Failed to connect to WiFi Symbo-Launchpad
+    I (1105300) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (1106090) wifi:state: run -> init (0xf00)
+>>> I (1106100) wifi:new:<6,0>, old:<6,2>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1106100) wifi:new:<6,2>, old:<6,0>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1106100) wifi:state: init -> auth (0xb0)
+>>> I (1106110) wifi:state: auth -> assoc (0x0)
+>>> I (1106110) wifi:state: assoc -> run (0x10)
+    I (1107290) DnsServer: Sending DNS response to 192.168.4.1
+    I (1109640) DnsServer: Sending DNS response to 192.168.4.1
+    I (1109640) DnsServer: Sending DNS response to 192.168.4.1
+    I (1111470) SystemInfo: free sram: 159823 minimal sram: 88988
+>>> I (1115120) wifi:state: run -> init (0xf00)
+>>> I (1115130) wifi:new:<6,0>, old:<6,2>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+    I (1118150) DnsServer: Sending DNS response to 192.168.4.1
+    W (1118160) httpd_parse: parse_block: incomplete (0/26) with parser error = 16
+    W (1118160) httpd_txrx: httpd_resp_send_err: 400 Bad Request - Bad request syntax
+    I (1118330) DnsServer: Sending DNS response to 192.168.4.1
+    I (1120010) DnsServer: Sending DNS response to 192.168.4.1
+    I (1120020) DnsServer: Sending DNS response to 192.168.4.1
+    I (1121470) SystemInfo: free sram: 160515 minimal sram: 88988
+    I (1123390) DnsServer: Sending DNS response to 192.168.4.1
+    I (1123390) DnsServer: Sending DNS response to 192.168.4.1
+    W (1123850) httpd_uri: httpd_uri: URI '/mmtls/56fa5d03' not found
+    W (1123850) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (1131470) SystemInfo: free sram: 160515 minimal sram: 88988
+    I (1139900) DnsServer: Sending DNS response to 192.168.4.1
+    I (1139900) DnsServer: Sending DNS response to 192.168.4.1
+    I (1141470) SystemInfo: free sram: 161363 minimal sram: 88988
+    I (1143380) DnsServer: Sending DNS response to 192.168.4.1
+    I (1143380) DnsServer: Sending DNS response to 192.168.4.1
+>>> W (1147100) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+>>> I (1147100) WifiConfigurationAp: Connecting to WiFi Symbo-Launchpad
+    I (1149440) esp_spot_s3: IMU push detected, direction=X+
+>>> I (1149940) wifi:new:<6,2>, old:<6,0>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1149940) wifi:state: init -> auth (0xb0)
+>>> I (1149950) wifi:state: auth -> assoc (0x0)
+>>> I (1149950) wifi:state: assoc -> run (0x10)
+    I (1151470) SystemInfo: free sram: 161263 minimal sram: 88988
+>>> E (1157110) WifiConfigurationAp: Failed to connect to WiFi Symbo-Launchpad
+>>> I (1157260) wifi:state: run -> init (0xf00)
+>>> I (1157270) wifi:new:<6,0>, old:<6,2>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1157270) wifi:new:<6,2>, old:<6,0>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1157270) wifi:state: init -> auth (0xb0)
+>>> I (1157280) wifi:state: auth -> assoc (0x0)
+>>> I (1157280) wifi:state: assoc -> run (0x10)
+    I (1157690) DnsServer: Sending DNS response to 192.168.4.1
+    I (1158230) DnsServer: Sending DNS response to 192.168.4.1
+    I (1158240) DnsServer: Sending DNS response to 192.168.4.1
+    I (1158250) DnsServer: Sending DNS response to 192.168.4.1
+    I (1158250) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (1158340) wifi:station: 96:e7:59:34:a9:31 join, AID=2, bgn, 20
+>>> I (1158340) WifiConfigurationAp: Station 96:e7:59:34:a9:31 joined, AID=2
+>>> I (1158370) wifi:<ba-add>idx:3 (ifx:1, 96:e7:59:34:a9:31), tid:0, ssn:0, winSize:64
+    I (1159660) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.4
+    I (1161450) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161450) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161450) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161470) SystemInfo: free sram: 160863 minimal sram: 88988
+    I (1161930) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161930) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161930) DnsServer: Sending DNS response to 192.168.4.1
+    I (1161940) DnsServer: Sending DNS response to 192.168.4.1
+    I (1164020) DnsServer: Sending DNS response to 192.168.4.1
+    I (1164030) DnsServer: Sending DNS response to 192.168.4.1
+    W (1165010) httpd_txrx: httpd_sock_err: error in recv : 104
+>>> I (1165380) WifiConfigurationAp: SSID: Symbo-Launchpad, RSSI: -33, Authmode: 4
+>>> I (1165380) WifiConfigurationAp: SSID: ChinaNet-phYq, RSSI: -64, Authmode: 4
+>>> I (1165380) WifiConfigurationAp: SSID: 34110059宽带, RSSI: -66, Authmode: 4
+>>> I (1165390) WifiConfigurationAp: SSID: 灭亡迅雷站, RSSI: -72, Authmode: 3
+>>> I (1165400) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -72, Authmode: 3
+>>> I (1165400) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -77, Authmode: 3
+>>> I (1165410) WifiConfigurationAp: SSID: GDUFE, RSSI: -82, Authmode: 0
+>>> I (1165420) WifiConfigurationAp: SSID: SETUP, RSSI: -83, Authmode: 0
+>>> I (1165420) WifiConfigurationAp: SSID: PSBC-GZYZ, RSSI: -84, Authmode: 0
+>>> I (1165430) WifiConfigurationAp: SSID: MT7628_AP, RSSI: -87, Authmode: 0
+>>> I (1165430) WifiConfigurationAp: SSID: ChinaNet-VYiU, RSSI: -88, Authmode: 4
+>>> I (1165440) WifiConfigurationAp: SSID: CMCC-DWmu, RSSI: -88, Authmode: 4
+>>> I (1166310) wifi:state: run -> init (0xf00)
+>>> I (1166320) wifi:new:<6,0>, old:<6,2>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1170630) WifiConfigurationAp: SSID: Symbo-Launchpad, RSSI: -33, Authmode: 4
+>>> I (1170630) WifiConfigurationAp: SSID: ChinaNet-phYq, RSSI: -64, Authmode: 4
+>>> I (1170640) WifiConfigurationAp: SSID: 34110059宽带, RSSI: -66, Authmode: 4
+>>> I (1170640) WifiConfigurationAp: SSID: 灭亡迅雷站, RSSI: -72, Authmode: 3
+>>> I (1170650) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -72, Authmode: 3
+>>> I (1170660) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -77, Authmode: 3
+>>> I (1170660) WifiConfigurationAp: SSID: GDUFE, RSSI: -82, Authmode: 0
+>>> I (1170670) WifiConfigurationAp: SSID: SETUP, RSSI: -83, Authmode: 0
+>>> I (1170670) WifiConfigurationAp: SSID: PSBC-GZYZ, RSSI: -84, Authmode: 0
+>>> I (1170680) WifiConfigurationAp: SSID: MT7628_AP, RSSI: -87, Authmode: 0
+>>> I (1170690) WifiConfigurationAp: SSID: ChinaNet-VYiU, RSSI: -88, Authmode: 4
+>>> I (1170690) WifiConfigurationAp: SSID: CMCC-DWmu, RSSI: -88, Authmode: 4
+    I (1171470) SystemInfo: free sram: 160927 minimal sram: 87200
+    I (1171470) DnsServer: Sending DNS response to 192.168.4.1
+    I (1171470) DnsServer: Sending DNS response to 192.168.4.1
+>>> W (1174090) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+>>> I (1174090) WifiConfigurationAp: Connecting to WiFi Symbo-Launchpad
+>>> I (1176920) wifi:new:<6,2>, old:<6,0>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1176920) wifi:state: init -> auth (0xb0)
+>>> I (1176970) wifi:state: auth -> assoc (0x0)
+>>> I (1176980) wifi:state: assoc -> run (0x10)
+    I (1180290) DnsServer: Sending DNS response to 192.168.4.1
+    I (1181470) SystemInfo: free sram: 159915 minimal sram: 87200
+    I (1183380) DnsServer: Sending DNS response to 192.168.4.1
+    I (1183380) DnsServer: Sending DNS response to 192.168.4.1
+>>> E (1184090) WifiConfigurationAp: Failed to connect to WiFi Symbo-Launchpad
+>>> I (1184350) wifi:state: run -> init (0xf00)
+>>> I (1184360) wifi:new:<6,0>, old:<6,2>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1184360) wifi:new:<6,2>, old:<6,0>, ap:<6,0>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (1184360) wifi:state: init -> auth (0xb0)
+>>> I (1184370) wifi:state: auth -> assoc (0x0)
+>>> I (1184380) wifi:state: assoc -> run (0x10)
+    I (1186300) DnsServer: Sending DNS response to 192.168.4.1
+    I (1186380) DnsServer: Sending DNS response to 192.168.4.1
+    I (1187680) esp_spot_s3: IMU push detected, direction=X-
+    I (1187690) DnsServer: Sending DNS response to 192.168.4.1
+    I (1190100) DnsServer: Sending DNS response to 192.168.4.1
+>>> E (1190270) wifi:sta is connecting, cannot stop scan process
+>>> E (1190270) wifi:sta is connecting, cannot set config
+>>> led: esp_err_t 0x3006 (ESP_ERR_WIFI_STATE) at 0x4205180d
+>>> file: "./managed_components/78__esp-wifi-connect/wifi_configuration_ap.cc" line 700
+>>> func: bool WifiConfigurationAp::ConnectToWifi(const std::string&, const std::string&)
+>>> expression: esp_wifi_set_config(WIFI_IF_STA, &wifi_config)
+    abort() was called at PC 0x40383353 on core 0
+    Backtrace: 0x40383395:0x3fcda490 0x4038335d:0x3fcda4b0 0x4038a3e2:0x3fcda4d0 0x40383353:0x3fcda540 0x4205180d:0x3fcda570 0x42051e8b:0x3fcda650 0x420e07cd:0x3fcda6a0 0x420e1014:0x3fcda6e0 0x420dfbec:0x3fcda790 0x420dee88:0x3fcda7b0 0x42175306:0x3fcda7d0 0x420df0aa:0x3fcda7f0
+    ELF file SHA256: 22b61e0e3
+    Rebooting...
+    ESP-ROM:esp32s3-20210327
+    Build:Mar 27 2021
+    rst:0xc (RTC_SW_CPU_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+>>> Saved PC:0x40383509
+    SPIWP:0xee
+    mode:DIO, clock div:1
+    load:0x3fce2820,len:0x4c8
+    load:0x403c8700,len:0xc3c
+    load:0x403cb700,len:0x2d88
+    entry 0x403c8908
+    I (34) octal_psram: vendor id    : 0x0d (AP)
+    I (34) octal_psram: dev id       : 0x02 (generation 3)
+    I (34) octal_psram: density      : 0x03 (64 Mbit)
+    I (36) octal_psram: good-die     : 0x01 (Pass)
+    I (40) octal_psram: Latency      : 0x01 (Fixed)
+    I (44) octal_psram: VCC          : 0x01 (3V)
+    I (48) octal_psram: SRF          : 0x01 (Fast Refresh)
+    I (53) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+    I (58) octal_psram: BurstLen     : 0x01 (32 Byte)
+    I (62) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+    I (67) octal_psram: DriveStrength: 0x00 (1/1)
+    I (71) MSPI Timing: Enter psram timing tuning
+    I (76) esp_psram: Found 8MB PSRAM device
+    I (79) esp_psram: Speed: 80MHz
+    I (82) cpu_start: Multicore app
+    I (96) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+    I (97) cpu_start: Pro cpu start user code
+    I (97) cpu_start: cpu freq: 240000000 Hz
+    I (98) app_init: Application information:
+    I (102) app_init: Project name:     xiaozhi
+    I (106) app_init: App version:      2.0.5
+    I (110) app_init: Compile time:     Oct  4 2026 16:07:52
+    I (115) app_init: ELF file SHA256:  22b61e0e3...
+    I (119) app_init: ESP-IDF:          166f1168-dirty
+    I (123) efuse_init: Min chip rev:     v0.0
+    I (127) efuse_init: Max chip rev:     v0.99 
+    I (131) efuse_init: Chip rev:         v0.2
+    I (135) heap_init: Initializing. RAM available for dynamic allocation:
+    I (141) heap_init: At 3FCAC350 len 0003D3C0 (244 KiB): RAM
+    I (147) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+    I (152) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+    I (157) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+    I (162) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+    I (169) spi_flash: detected chip: gd
+    I (172) spi_flash: flash io: qio
+    W (175) spi_flash: Detected size(32768k) larger than the size in the binary image header(16384k). Using the size in the binary image header.
+    W (188) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+    I (197) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+    I (203) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+    I (210) main_task: Started on CPU0
+    I (210) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+    I (220) main_task: Calling app_main()
+    I (240) Board: UUID=d76d9e01-fe70-4fe3-81ff-09321be000ac SKU=esp-spot
+    I (240) button: IoT Button Version: 4.1.7
+    I (240) esp_spot_s3: ADC Curve Fitting calibration succeeded
+    E (250) i2c.master: this port has not been initialized, please initialize it first
+    I (260) i2c_bus: i2c0 bus inited
+    I (260) i2c_bus: I2C Bus V2 Config Succeed, Version: 1.5.2
+    I (360) BMI2_ESP32: Creating I2C device with address 0x68
+    I (360) BMI2_ESP32: I2C device created successfully
+    I (560) BMI2_ESP32: Detected FreeRTOS tick rate: 100 Hz
+    I (1110) bmi270_api: BMI270 sensor created successfully
+    I (1110) esp_spot_s3: BMI220 initialized (software motion detection)
+    W (1110) esp_spot_s3: motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200
+    W (1120) esp_spot_s3: motion desense (real values): push=0.180g hold=45ms gyro_gate=58dps shake=1.90g peaks=3 shake_cd=700ms wake_cd=1200ms
+    I (1240) esp_spot_s3: software push/pull detection ready (BMI220)
+    I (1240) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 5 channels
+    I (1240) touch_lowlevel: User configured sample period: 11 ms
+    I (1240) touch_lowlevel: Touch sensor lowlevel started
+    W (1250) esp_spot_s3: touch sensitivity: threshold=0.050 milli=50 (sens level 9): 0.050 charge_times=234 sample_period_ms=11ms
+    W (1260) esp_spot_s3: touch filter: on (blank 300ms, debounce 3, cooldown 500ms, burst 250ms, playing-guard)
+    I (1270) button_touch: Touch Button Version: 0.1.1
+    I (1270) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1280) touch_fsm: Control command 0
+    I (1280) button_touch: Touch Button Version: 0.1.1
+    I (1290) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1290) touch_fsm: Control command 0
+    I (1290) button_touch: Touch Button Version: 0.1.1
+    I (1300) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1300) touch_fsm: Control command 0
+    I (1310) button_touch: Touch Button Version: 0.1.1
+    I (1310) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1320) touch_fsm: Control command 0
+    I (1320) button_touch: Touch Button Version: 0.1.1
+    I (1330) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1330) touch_fsm: Control command 0
+    W (1330) esp_spot_s3: touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hand(2) IO14=foot(2) bgm=IO7 (threshold 0.05), bgm=hold2s
+    W (1350) esp_spot_s3: Deep sleep disabled (CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=0) - test build
+    I (1350) Application: STATE: starting
+    W (1360) Display: Role:system
+    W (1360) Display:      esp-spot/2.0.5
+    W (1360) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+    I (1370) Es8311AudioCodec: Duplex channels created
+    I (1380) ES8311: Work in Slave mode
+    I (1390) Es8311AudioCodec: Es8311AudioCodec initialized
+    I (1390) AudioCodec: audio volume: 100 / 100 (codec gain -3.6dB, source pinned) volume default=100 pin=1
+    I (1390) AudioCodec: Set input enable to true
+    I (1400) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (1400) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (1410) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (1420) I2S_IF: STD Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (1440) Adev_Codec: Open codec device OK
+    I (1440) AudioCodec: Set output enable to true
+    I (1440) AudioCodec: Audio codec started
+    I (1440) Application: STATE: configuring
+    I (1440) DnsServer: Starting DNS server
+    I (1450) pp: pp rom version: e7ae62f
+    I (1450) net80211: net80211 rom version: e7ae62f
+>>> I (1460) wifi:wifi driver task: 3fcd6b70, prio:23, stack:6144, core=0
+>>> I (1480) wifi:wifi firmware version: 37b1c0d
+>>> I (1480) wifi:wifi certification version: v7.0
+>>> I (1480) wifi:config NVS flash: enabled
+>>> I (1480) wifi:config nano formatting: enabled
+>>> I (1480) wifi:Init data frame dynamic rx buffer num: 6
+>>> I (1490) wifi:Init dynamic rx mgmt buffer num: 5
+>>> I (1490) wifi:Init management short buffer num: 32
+>>> I (1490) wifi:Init dynamic tx buffer num: 32
+>>> I (1500) wifi:Init static tx FG buffer num: 2
+>>> I (1500) wifi:Init static rx buffer size: 1600
+>>> I (1510) wifi:Init static rx buffer num: 3
+>>> I (1510) wifi:Init dynamic rx buffer num: 6
+    I (1510) touch_fsm: Channel 13: Baseline found: 11149
+    I (1520) touch_fsm: Channel 9: Baseline found: 10367
+    I (1520) touch_fsm: Channel 3: Baseline found: 10611
+    I (1530) touch_fsm: Channel 7: Baseline found: 8868
+    I (1530) touch_fsm: Channel 14: Baseline found: 10989
+>>> I (1540) wifi_init: rx ba win: 3
+>>> I (1540) wifi_init: accept mbox: 6
+>>> I (1540) wifi_init: tcpip mbox: 16
+>>> I (1550) wifi_init: udp mbox: 6
+>>> I (1550) wifi_init: tcp mbox: 6
+>>> I (1550) wifi_init: tcp tx win: 5760
+>>> I (1560) wifi_init: tcp rx win: 5760
+>>> I (1560) wifi_init: tcp mss: 1440
+>>> I (1570) wifi:Set ps type: 0, coexist: 0
+    I (1570) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+>>> I (1610) wifi:mode : sta (d0:cf:13:31:65:38) + softAP (d0:cf:13:31:65:39)
+>>> I (1610) wifi:enable tsf
+>>> I (1610) wifi:Total power save buffer number: 16
+>>> I (1610) wifi:Init max length of beacon: 752/752
+>>> I (1610) wifi:Init max length of beacon: 752/752
+>>> I (1620) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
+>>> I (1620) WifiConfigurationAp: Access Point started with SSID Xiaozhi-6539
+>>> I (1630) WifiConfigurationAp: Web server started
+    W (3140) Application: Alert [gear] 配网模式: 手机连接热点 Xiaozhi-6539，浏览器访问 http://192.168.4.1
+    W (3140) Display: SetStatus: 配网模式
+    W (3140) Display: SetEmotion: gear
+    W (3140) Display: Role:system
+    W (3140) Display:      手机连接热点 Xiaozhi-6539，浏览器访问 http://192.168.4.1
+    I (3150) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (4130) touch_fsm: Channel 13: Baseline found: 11146
+    I (4130) touch_fsm: Channel 3: Baseline found: 10541
+    I (4140) touch_fsm: Channel 9: Baseline found: 10318
+    I (4150) touch_fsm: Channel 7: Baseline found: 8835
+    I (4150) touch_fsm: Channel 14: Baseline found: 10986
+    I (5440) Assets: The storage free size is 22400 KB
+    I (5440) Assets: The partition size is 8192 KB
+    I (5590) Assets: The checksum calculation time is 149 ms
+    I (5590) DollVoice: greeting boot.ogg skipped, doll is busy
+    I (11440) SystemInfo: free sram: 163343 minimal sram: 94324
+>>> I (12200) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0
+>>> I (12200) wifi:station: 4a:1b:b1:54:1a:4e join, AID=1, bgn, 20
+>>> I (12200) WifiConfigurationAp: Station 4a:1b:b1:54:1a:4e joined, AID=1
+>>> I (12460) wifi:<ba-add>idx:2 (ifx:1, 4a:1b:b1:54:1a:4e), tid:0, ssn:0, winSize:64
+    I (12490) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
+    I (12680) DnsServer: Sending DNS response to 192.168.4.1
+    I (12820) DnsServer: Sending DNS response to 192.168.4.1
+    I (12870) DnsServer: Sending DNS response to 192.168.4.1
+    I (13100) DnsServer: Sending DNS response to 192.168.4.1
+    I (13250) DnsServer: Sending DNS response to 192.168.4.1
+    I (13330) DnsServer: Sending DNS response to 192.168.4.1
+    I (13360) DnsServer: Sending DNS response to 192.168.4.1
+    W (13360) httpd_uri: httpd_uri: URI '/mmtls/2ce990c2' not found
+    W (13360) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+>>> I (13390) WifiConfigurationAp: SSID: Symbo-Launchpad, RSSI: -31, Authmode: 4
+>>> I (13400) WifiConfigurationAp: SSID: midea_fc_0513, RSSI: -56, Authmode: 0
+>>> I (13400) WifiConfigurationAp: SSID: 34110059宽带, RSSI: -68, Authmode: 4
+>>> I (13400) WifiConfigurationAp: SSID: PSBC-GZYZ, RSSI: -75, Authmode: 0
+>>> I (13410) WifiConfigurationAp: SSID: 灭亡迅雷站, RSSI: -76, Authmode: 3
+>>> I (13420) WifiConfigurationAp: SSID: ChinaNet-phYq, RSSI: -81, Authmode: 4
+>>> I (13420) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -81, Authmode: 3
+>>> I (13430) WifiConfigurationAp: SSID: 拓胜文化, RSSI: -81, Authmode: 3
+>>> I (13440) WifiConfigurationAp: SSID: CMCC-DWmu, RSSI: -87, Authmode: 4
+>>> I (13440) WifiConfigurationAp: SSID: MT7628_AP, RSSI: -87, Authmode: 0
+>>> I (13450) WifiConfigurationAp: SSID: yuanse, RSSI: -90, Authmode: 4
+    W (13460) httpd_uri: httpd_uri: URI '/favicon.ico' not found
+    W (13460) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (13630) DnsServer: Sending DNS response to 192.168.4.1
+    I (13640) DnsServer: Sending DNS response to 192.168.4.1
+    I (13760) DnsServer: Sending DNS response to 192.168.4.1
+    I (13770) DnsServer: Sending DNS response to 192.168.4.1
+    I (13770) DnsServer: Sending DNS response to 192.168.4.1
+    I (14370) esp_spot_s3: IMU push detected, direction=X+
+    I (14740) DnsServer: Sending DNS response to 192.168.4.1
+    I (15440) AudioCodec: Set input enable to false
+    I (15800) DnsServer: Sending DNS response to 192.168.4.1
+    I (15820) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (16520) WifiConfigurationAp: Connecting to WiFi Symbo-Launchpad
+    I (17850) DnsServer: Sending DNS response to 192.168.4.1
+    I (18150) DnsServer: Sending DNS response to 192.168.4.1
+>>> E (19360) WifiConfigurationAp: Failed to connect to WiFi Symbo-Launchpad
+    W (19360) httpd_uri: httpd_uri: URI '/q' not found
+    W (19360) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (19360) DnsServer: Sending DNS response to 192.168.4.1
+    W (19410) httpd_parse: parse_block: incomplete (0/128) with parser error = 16
+    W (19410) httpd_txrx: httpd_resp_send_err: 400 Bad Request - Bad request syntax
+    W (19420) httpd_uri: httpd_uri: URI '/mmtls/404ddd74' not found
+    W (19420) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (19470) DnsServer: Sending DNS response to 192.168.4.1
+    I (20440) AudioCodec: Set output enable to false
+    I (21440) SystemInfo: free sram: 161479 minimal sram: 90980
+    I (22830) DnsServer: Sending DNS response to 192.168.4.1
+    I (22830) DnsServer: Sending DNS response to 192.168.4.1
+    I (22830) DnsServer: Sending DNS response to 192.168.4.1
+    W (22850) httpd_txrx: httpd_sock_err: error in send : 104
+    W (22850) httpd_txrx: httpd_sock_err: error in recv : 104
+    W (22860) httpd_txrx: httpd_sock_err: error in send : 104
+    W (22870) httpd_txrx: httpd_sock_err: error in send : 104
+    W (22870) httpd_txrx: httpd_sock_err: error in recv : 104
+    W (22870) httpd_txrx: httpd_sock_err: error in recv : 104
+    I (25830) DnsServer: Sending DNS response to 192.168.4.1
+>>> W (26080) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+>>> I (26090) WifiConfigurationAp: Connecting to WiFi Symbo-Launchpad
+    I (27420) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (28980) wifi:primary chan differ, old=1, new=6, start CSA timer
+    I (29200) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (29460) wifi:switch to channel 6
+>>> I (29460) wifi:ap channel adjust o:1,1 n:6,2
+>>> I (29460) wifi:new:<6,2>, old:<1,0>, ap:<6,2>, sta:<0,0>, prof:1, snd_ch_cfg:0x0
+>>> I (29470) wifi:state: init -> auth (0xb0)
+>>> I (29470) wifi:state: auth -> assoc (0x0)
+>>> I (29480) wifi:state: assoc -> run (0x10)
+>>> I (29490) wifi:connected with Symbo-Launchpad, aid = 4, channel 6, 40D, bssid = 20:6b:e7:5a:a1:89
+>>> I (29490) wifi:security: WPA2-PSK, phy: bgn, rssi: -33, cipher(pairwise:0x3, group:0x3), pmf:0
+>>> I (29560) wifi:pm start, type: 0
+>>> I (29560) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+>>> I (29560) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+>>> I (29570) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+>>> I (29570) WifiConfigurationAp: Connected to WiFi Symbo-Launchpad
+>>> I (29580) wifi:state: run -> init (0x0)
+>>> I (29590) wifi:pm stop, total sleep time: lu us / lu us
+>>> I (29590) wifi:new:<6,0>, old:<6,2>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (29590) WifiConfigurationAp: Save SSID Symbo-Launchpad 15
+    W (29600) httpd_uri: httpd_uri: URI '/mmtls/6f386fe9' not found
+    W (29600) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (31440) SystemInfo: free sram: 161403 minimal sram: 88972
+    W (31440) httpd_uri: httpd_uri: URI '/mmtls/26d12f55' not found
+    W (31450) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI
+    I (31630) DnsServer: Sending DNS response to 192.168.4.1
+>>> I (32720) WifiConfigurationAp: Rebooting...
+>>> I (33120) wifi:station: 4a:1b:b1:54:1a:4e leave, AID = 1, reason = 2, bss_flags is 33721459, bss:0x3c22eb50
+>>> I (33120) wifi:<ba-del>idx:2, tid:0
+>>> I (33120) wifi:new:<6,2>, old:<6,0>, ap:<6,2>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (33130) WifiConfigurationAp: Station 4a:1b:b1:54:1a:4e left, AID=1
+>>> I (33180) wifi:flush txq
+>>> I (33180) wifi:stop sw txq
+>>> I (33180) wifi:lmac stop hw txq
+    ESP-ROM:esp32s3-20210327
+    Build:Mar 27 2021
+    rst:0xc (RTC_SW_CPU_RST),boot:0x2b (SPI_FAST_FLASH_BOOT)
+>>> Saved PC:0x40383509
+    SPIWP:0xee
+    mode:DIO, clock div:1
+    load:0x3fce2820,len:0x4c8
+    load:0x403c8700,len:0xc3c
+    load:0x403cb700,len:0x2d88
+    entry 0x403c8908
+    I (34) octal_psram: vendor id    : 0x0d (AP)
+    I (34) octal_psram: dev id       : 0x02 (generation 3)
+    I (34) octal_psram: density      : 0x03 (64 Mbit)
+    I (36) octal_psram: good-die     : 0x01 (Pass)
+    I (40) octal_psram: Latency      : 0x01 (Fixed)
+    I (44) octal_psram: VCC          : 0x01 (3V)
+    I (48) octal_psram: SRF          : 0x01 (Fast Refresh)
+    I (53) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+    I (58) octal_psram: BurstLen     : 0x01 (32 Byte)
+    I (62) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+    I (67) octal_psram: DriveStrength: 0x00 (1/1)
+    I (71) MSPI Timing: Enter psram timing tuning
+    I (76) esp_psram: Found 8MB PSRAM device
+    I (79) esp_psram: Speed: 80MHz
+    I (82) cpu_start: Multicore app
+    I (96) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+    I (97) cpu_start: Pro cpu start user code
+    I (97) cpu_start: cpu freq: 240000000 Hz
+    I (98) app_init: Application information:
+    I (102) app_init: Project name:     xiaozhi
+    I (106) app_init: App version:      2.0.5
+    I (110) app_init: Compile time:     Oct  4 2026 16:07:52
+    I (115) app_init: ELF file SHA256:  22b61e0e3...
+    I (119) app_init: ESP-IDF:          166f1168-dirty
+    I (123) efuse_init: Min chip rev:     v0.0
+    I (127) efuse_init: Max chip rev:     v0.99 
+    I (131) efuse_init: Chip rev:         v0.2
+    I (135) heap_init: Initializing. RAM available for dynamic allocation:
+    I (141) heap_init: At 3FCAC350 len 0003D3C0 (244 KiB): RAM
+    I (147) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+    I (152) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+    I (157) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+    I (162) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+    I (169) spi_flash: detected chip: gd
+    I (172) spi_flash: flash io: qio
+    W (175) spi_flash: Detected size(32768k) larger than the size in the binary image header(16384k). Using the size in the binary image header.
+    W (188) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+    I (197) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+    I (203) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+    I (210) main_task: Started on CPU0
+    I (210) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+    I (220) main_task: Calling app_main()
+    I (250) Board: UUID=d76d9e01-fe70-4fe3-81ff-09321be000ac SKU=esp-spot
+    I (250) button: IoT Button Version: 4.1.7
+    I (250) esp_spot_s3: ADC Curve Fitting calibration succeeded
+    E (250) i2c.master: this port has not been initialized, please initialize it first
+    I (260) i2c_bus: i2c0 bus inited
+    I (260) i2c_bus: I2C Bus V2 Config Succeed, Version: 1.5.2
+    I (370) BMI2_ESP32: Creating I2C device with address 0x68
+    I (370) BMI2_ESP32: I2C device created successfully
+    I (570) BMI2_ESP32: Detected FreeRTOS tick rate: 100 Hz
+    I (1120) bmi270_api: BMI270 sensor created successfully
+    I (1120) esp_spot_s3: BMI220 initialized (software motion detection)
+    W (1120) esp_spot_s3: motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200
+    W (1130) esp_spot_s3: motion desense (real values): push=0.180g hold=45ms gyro_gate=58dps shake=1.90g peaks=3 shake_cd=700ms wake_cd=1200ms
+    I (1250) esp_spot_s3: software push/pull detection ready (BMI220)
+    I (1250) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 5 channels
+    I (1250) touch_lowlevel: User configured sample period: 11 ms
+    I (1250) touch_lowlevel: Touch sensor lowlevel started
+    W (1260) esp_spot_s3: touch sensitivity: threshold=0.050 milli=50 (sens level 9): 0.050 charge_times=234 sample_period_ms=11ms
+    W (1270) esp_spot_s3: touch filter: on (blank 300ms, debounce 3, cooldown 500ms, burst 250ms, playing-guard)
+    I (1280) button_touch: Touch Button Version: 0.1.1
+    I (1280) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1290) touch_fsm: Control command 0
+    I (1290) button_touch: Touch Button Version: 0.1.1
+    I (1300) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1300) touch_fsm: Control command 0
+    I (1300) button_touch: Touch Button Version: 0.1.1
+    I (1310) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1310) touch_fsm: Control command 0
+    I (1320) button_touch: Touch Button Version: 0.1.1
+    I (1320) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1330) touch_fsm: Control command 0
+    I (1330) button_touch: Touch Button Version: 0.1.1
+    I (1340) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+    I (1340) touch_fsm: Control command 0
+    W (1340) esp_spot_s3: touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hand(2) IO14=foot(2) bgm=IO7 (threshold 0.05), bgm=hold2s
+    W (1360) esp_spot_s3: Deep sleep disabled (CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=0) - test build
+    I (1370) Application: STATE: starting
+    W (1370) Display: Role:system
+    W (1370) Display:      esp-spot/2.0.5
+    W (1380) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+    I (1380) Es8311AudioCodec: Duplex channels created
+    I (1390) ES8311: Work in Slave mode
+    I (1400) Es8311AudioCodec: Es8311AudioCodec initialized
+    I (1400) AudioCodec: audio volume: 100 / 100 (codec gain -3.6dB, source pinned) volume default=100 pin=1
+    I (1400) AudioCodec: Set input enable to true
+    I (1410) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (1410) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (1420) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (1430) I2S_IF: STD Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (1450) Adev_Codec: Open codec device OK
+    I (1450) AudioCodec: Set output enable to true
+    I (1450) AudioCodec: Audio codec started
+    I (1450) pp: pp rom version: e7ae62f
+    I (1450) net80211: net80211 rom version: e7ae62f
+>>> I (1470) wifi:wifi driver task: 3fcd57b0, prio:23, stack:6144, core=0
+>>> I (1470) wifi:wifi firmware version: 37b1c0d
+>>> I (1470) wifi:wifi certification version: v7.0
+>>> I (1470) wifi:config NVS flash: disabled
+>>> I (1480) wifi:config nano formatting: enabled
+>>> I (1480) wifi:Init data frame dynamic rx buffer num: 6
+>>> I (1480) wifi:Init dynamic rx mgmt buffer num: 5
+>>> I (1490) wifi:Init management short buffer num: 32
+>>> I (1490) wifi:Init dynamic tx buffer num: 32
+>>> I (1500) wifi:Init static tx FG buffer num: 2
+>>> I (1500) wifi:Init static rx buffer size: 1600
+>>> I (1510) wifi:Init static rx buffer num: 3
+>>> I (1510) wifi:Init dynamic rx buffer num: 6
+    I (1510) touch_fsm: Channel 9: Baseline found: 10369
+    I (1520) touch_fsm: Channel 3: Baseline found: 10604
+    I (1520) touch_fsm: Channel 13: Baseline found: 11157
+    I (1530) touch_fsm: Channel 14: Baseline found: 11002
+>>> I (1530) wifi_init: rx ba win: 3
+>>> I (1530) wifi_init: accept mbox: 6
+    I (1540) touch_fsm: Channel 7: Baseline found: 8862
+>>> I (1540) wifi_init: tcpip mbox: 16
+>>> I (1550) wifi_init: udp mbox: 6
+>>> I (1550) wifi_init: tcp mbox: 6
+>>> I (1550) wifi_init: tcp tx win: 5760
+>>> I (1550) wifi_init: tcp rx win: 5760
+>>> I (1560) wifi_init: tcp mss: 1440
+    I (1560) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+>>> I (1610) wifi:mode : sta (d0:cf:13:31:65:38)
+>>> I (1610) wifi:enable tsf
+    W (1610) Display: ShowNotification: 正在扫描 Wi-Fi...
+>>> I (4020) WifiStation: Found AP: Symbo-Launchpad, BSSID: 20:6b:e7:5a:a1:89, RSSI: -32, Channel: 6, Authmode: 4
+    W (4020) Display: ShowNotification: 连接 Symbo-Launchpad...
+>>> W (4020) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+    I (4450) Assets: The storage free size is 22400 KB
+    I (4450) Assets: The partition size is 8192 KB
+    I (4600) Assets: The checksum calculation time is 149 ms
+    I (4600) DollVoice: greeting boot.ogg skipped, doll is busy
+>>> I (4690) wifi:new:<6,2>, old:<1,0>, ap:<255,255>, sta:<6,2>, prof:1, snd_ch_cfg:0x0
+>>> I (4690) wifi:state: init -> auth (0xb0)
+>>> I (4690) wifi:state: auth -> assoc (0x0)
+>>> I (4700) wifi:state: assoc -> run (0x10)
+>>> I (4720) wifi:connected with Symbo-Launchpad, aid = 4, channel 6, 40D, bssid = 20:6b:e7:5a:a1:89
+>>> I (4730) wifi:security: WPA2-PSK, phy: bgn, rssi: -32, cipher(pairwise:0x3, group:0x3), pmf:0
+>>> I (4730) wifi:pm start, type: 1
+>>> I (4730) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+>>> I (4740) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+>>> I (4760) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+>>> I (5290) wifi:<ba-add>idx:0 (ifx:0, 20:6b:e7:5a:a1:89), tid:0, ssn:0, winSize:64
+>>> I (6300) esp_netif_handlers: sta ip: 192.168.0.139, mask: 255.255.255.0, gw: 192.168.0.1
+>>> I (6300) WifiStation: Got IP: 192.168.0.139
+    W (6300) Display: ShowNotification: 已连接 Symbo-Launchpad
+    create static modelsI (6300) MODEL_LOADER: Successfully load srmodels
+    I (6310) Assets: Refreshing display theme...
+    I (6310) DollVoice: voice pack: 10/16 clips present
+    W (6320) Display: Role:system
+    W (6320) Display:      
+    W (6320) Display: SetEmotion: microchip_ai
+    I (6330) Application: OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/
+    I (6330) Application: STATE: activating
+    W (6340) Display: SetStatus: 正在检查圣诞新装备...
+    I (6340) Ota: Current version: 2.0.5
+>>> I (6380) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (7210) HttpClient: HTTP connection closed
+    I (7210) Ota: No mqtt section found !
+    I (7220) Ota: Current is the latest version
+    I (7220) Ota: Running partition: ota_0
+    W (7220) Display: SetStatus: 激活设备
+    W (7220) Application: Alert [link] 激活设备: http://xiaozhi.server.com
+    188807
+    W (7230) Display: SetStatus: 激活设备
+    W (7230) Display: SetEmotion: link
+    W (7240) Display: Role:system
+    W (7240) Display:      http://xiaozhi.server.com
+    188807
+    I (7240) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (9320) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (10340) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (11360) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (12380) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (12540) touch_fsm: Channel 7: Baseline found: 8856
+    I (12540) touch_fsm: Channel 13: Baseline found: 11154
+    I (13400) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (14420) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (15450) AudioCodec: Set input enable to false
+    I (15450) SystemInfo: free sram: 168159 minimal sram: 99568
+    I (15560) Application: Activating... 1/10
+>>> I (15570) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (15710) HttpClient: HTTP connection closed
+    I (16550) touch_fsm: Channel 9: Baseline found: 10342
+    I (16570) touch_fsm: Channel 14: Baseline found: 10929
+    I (17750) touch_fsm: Channel 13: Baseline found: 11175
+    I (17830) touch_fsm: Channel 7: Baseline found: 8808
+    I (17830) touch_fsm: Channel 9: Baseline found: 10387
+    I (17850) touch_fsm: Channel 14: Baseline found: 11007
+    I (17860) touch_fsm: Channel 3: Baseline found: 10610
+    I (18710) Application: Activating... 2/10
+>>> I (18710) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (18740) HttpClient: HTTP connection closed
+    I (21740) Application: Activating... 3/10
+>>> I (21740) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (21790) HttpClient: HTTP connection closed
+    I (24790) Application: Activating... 4/10
+>>> I (24800) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (24830) HttpClient: HTTP connection closed
+    I (25450) SystemInfo: free sram: 172607 minimal sram: 95396
+    I (27830) Application: Activating... 5/10
+>>> I (27990) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (28100) HttpClient: HTTP connection closed
+    I (31100) Application: Activating... 6/10
+>>> I (31110) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (31180) EspTcp: TCP receive failed: -1
+>>> I (31180) HttpClient: HTTP connection closed
+    I (33450) AudioCodec: Set output enable to false
+    I (34180) Application: Activating... 7/10
+>>> I (34180) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (34220) EspTcp: TCP receive failed: -1
+>>> I (34220) HttpClient: HTTP connection closed
+    I (35450) SystemInfo: free sram: 172127 minimal sram: 95396
+    I (37220) Application: Activating... 8/10
+>>> I (37220) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (37280) HttpClient: HTTP connection closed
+    I (40280) Application: Activating... 9/10
+>>> I (40280) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (40330) HttpClient: HTTP connection closed
+    I (43330) Application: Activating... 10/10
+>>> I (43330) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (43380) EspTcp: TCP receive failed: -1
+>>> I (43380) HttpClient: HTTP connection closed
+    I (45450) SystemInfo: free sram: 171951 minimal sram: 95396
+    W (46380) Display: SetStatus: 正在检查圣诞新装备...
+    I (46380) Ota: Current version: 2.0.5
+>>> I (46400) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (46610) HttpClient: HTTP connection closed
+    I (46610) Ota: No mqtt section found !
+    I (46610) Ota: Current is the latest version
+    I (46610) Ota: Running partition: ota_0
+    W (46620) Display: SetStatus: 激活设备
+    W (46620) Application: Alert [link] 激活设备: http://xiaozhi.server.com
+    188807
+    W (46630) Display: SetStatus: 激活设备
+    W (46630) Display: SetEmotion: link
+    W (46630) Display: Role:system
+    W (46640) Display:      http://xiaozhi.server.com
+    188807
+    I (46640) AudioCodec: Set output enable to true
+    E (46650) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+    E (46650) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+    I (46660) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (46670) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (46670) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (46680) I2S_IF: STD Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (46700) Adev_Codec: Open codec device OK
+    I (46700) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (48850) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (49870) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (50890) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (51910) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (52930) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (53950) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (55090) Application: Activating... 1/10
+>>> I (55090) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (55210) HttpClient: HTTP connection closed
+    I (55450) SystemInfo: free sram: 168003 minimal sram: 94652
+    I (58210) Application: Activating... 2/10
+>>> I (58210) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (58260) EspTcp: TCP receive failed: -1
+>>> I (58260) HttpClient: HTTP connection closed
+    I (61260) Application: Activating... 3/10
+>>> I (61270) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (61350) HttpClient: HTTP connection closed
+    I (64350) Application: Activating... 4/10
+>>> I (64360) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (64410) HttpClient: HTTP connection closed
+    I (65450) SystemInfo: free sram: 171671 minimal sram: 94652
+    I (67410) Application: Activating... 5/10
+>>> I (67420) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (67490) HttpClient: HTTP connection closed
+    I (70490) Application: Activating... 6/10
+>>> I (70490) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (70520) HttpClient: HTTP connection closed
+    I (73530) Application: Activating... 7/10
+>>> I (73530) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (73590) HttpClient: HTTP connection closed
+    I (73640) AudioCodec: Set output enable to false
+    I (75450) SystemInfo: free sram: 171671 minimal sram: 94652
+    I (76590) Application: Activating... 8/10
+>>> I (76600) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (76630) EspTcp: TCP receive failed: -1
+>>> I (76630) HttpClient: HTTP connection closed
+    I (79630) Application: Activating... 9/10
+>>> I (79640) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (79680) HttpClient: HTTP connection closed
+    I (82680) Application: Activating... 10/10
+>>> I (82680) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (82710) HttpClient: HTTP connection closed
+    I (85450) SystemInfo: free sram: 171459 minimal sram: 94652
+    W (85710) Display: SetStatus: 正在检查圣诞新装备...
+    I (85710) Ota: Current version: 2.0.5
+>>> I (85720) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (85810) HttpClient: HTTP connection closed
+    I (85810) Ota: No mqtt section found !
+    I (85810) Ota: Current is the latest version
+    I (85810) Ota: Running partition: ota_0
+    W (85810) Display: SetStatus: 激活设备
+    W (85820) Application: Alert [link] 激活设备: http://xiaozhi.server.com
+    188807
+    W (85820) Display: SetStatus: 激活设备
+    W (85830) Display: SetEmotion: link
+    W (85830) Display: Role:system
+    W (85830) Display:      http://xiaozhi.server.com
+    188807
+    I (85840) AudioCodec: Set output enable to true
+    E (85840) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+    E (85850) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+    I (85860) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (85860) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (85870) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+    I (85870) I2S_IF: STD Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:1
+    I (85900) Adev_Codec: Open codec device OK
+    I (85900) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (88040) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (89060) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (90080) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (91100) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (92120) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (93140) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+    I (94280) Application: Activating... 1/10
+>>> I (94290) HttpClient: Established new connection to 192.168.0.104:8002
+>>> E (94410) EspTcp: TCP receive failed: -1
+>>> I (94410) HttpClient: HTTP connection closed
+    I (95450) SystemInfo: free sram: 168839 minimal sram: 93636
+    I (97410) Application: Activating... 2/10
+>>> I (97420) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (97450) HttpClient: HTTP connection closed
+    I (100450) Application: Activating... 3/10
+>>> I (100450) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (100490) HttpClient: HTTP connection closed
+    I (103500) Application: Activating... 4/10
+>>> I (103500) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (103530) HttpClient: HTTP connection closed
+    I (105450) SystemInfo: free sram: 171179 minimal sram: 93636
+    I (106530) Application: Activating... 5/10
+>>> I (106540) HttpClient: Established new connection to 192.168.0.104:8002
+>>> I (106570) HttpClient: HTTP connection closed
+
+[完成] 日志已存：C:\AITOY\_serial-20261004-163651.log

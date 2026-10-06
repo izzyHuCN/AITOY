@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa Claus - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Budget: about 3-5 s per clip, keep them short and repeatable. SKU santa_r27: this pack is for the three seated Santas riding a green sleigh.",
+  "boot": "Ho ho ho! Santa is here, little one.",
+  "wake": "I am right here, my friend!",
+  "nose_1": "Careful, my nose gets cold on the sleigh ride.",
+  "nose_long": "My nose smells pine branches around the sleigh.",
+  "hat_1": "This knitted hat is warmer than my old red one.",
+  "belly_1": "Three of us sit together in one big green sleigh.",
+  "belly_2": "My tummy rests on the sleigh, very comfortable.",
+  "belly_3": "Rub my tummy and I lean back in the sleigh.",
+  "belly_4": "He he, that tickles, I might slide off the seat.",
+  "neck_1": "Behind my neck hangs a wreath of soft pine.",
+  "hand_1": "Hold my hand, we are sitting in a green sleigh.",
+  "hand_2": "My hand pats the sleigh when I am happy.",
+  "foot_1": "My boots stick out over the front of the sleigh.",
+  "foot_2": "My feet do not walk, the sleigh does the work.",
+  "head_1": "Pat my head, this knitted hat is very soft.",
+  "head_2": "Touch my hat and the pompom nods at you."
+}

@@ -1,0 +1,262 @@
+I (2377587) touch_cal:   IO3-nose   14373  15292   -6.06% | 9   ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40377b92
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40045abc
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+I (24) boot: ESP-IDF 166f1168-dirty 2nd stage bootloader
+I (24) boot: compile time Sep 29 2026 15:16:23
+I (25) boot: chip revision: v0.2
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (29) boot.esp32s3: SPI Mode       : DIO
+I (33) boot.esp32s3: SPI Flash Size : 2MB
+I (37) boot: Partition Table:
+I (39) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (52) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (65) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0ba40h ( 47680) map
+I (81) esp_image: segment 1: paddr=0001ba68 vaddr=3fc92600 size=02f10h ( 12048) load
+I (84) esp_image: segment 2: paddr=0001e980 vaddr=40374000 size=01698h (  5784) load
+I (89) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1b268h (111208) map
+I (115) esp_image: segment 4: paddr=0003b290 vaddr=40375698 size=0cea4h ( 52900) load
+I (127) esp_image: segment 5: paddr=0004813c vaddr=50000000 size=00020h (    32) load
+I (133) boot: Loaded app from partition at offset 0x10000
+I (140) cpu_start: Multicore app
+I (149) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (150) cpu_start: Pro cpu start user code
+I (150) cpu_start: cpu freq: 160000000 Hz
+I (151) app_init: Application information:
+I (155) app_init: Project name:     simple_touch
+I (159) app_init: App version:      39892fe-dirty
+I (164) app_init: Compile time:     Sep 29 2026 15:14:09
+I (169) app_init: ELF file SHA256:  6b336bad7...
+I (173) app_init: ESP-IDF:          166f1168-dirty
+I (177) efuse_init: Min chip rev:     v0.0
+I (181) efuse_init: Max chip rev:     v0.99 
+I (185) efuse_init: Chip rev:         v0.2
+I (189) heap_init: Initializing. RAM available for dynamic allocation:
+I (195) heap_init: At 3FC95F68 len 000537A8 (333 KiB): RAM
+I (201) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (206) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (211) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (217) spi_flash: detected chip: gd
+I (219) spi_flash: flash io: dio
+W (222) spi_flash: Detected size(32768k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+W (235) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+I (244) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (250) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (257) main_task: Started on CPU0
+I (257) main_task: Calling app_main()
+I (267) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 5 channels
+I (267) touch_lowlevel: Using default sample period: 11 ms (channels <= 8: 11ms, channels > 8: 17ms)
+I (277) touch_lowlevel: Touch sensor lowlevel started
+I (287) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+I (287) touch_fsm: Control command 0
+I (297) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+I (297) touch_fsm: Control command 0
+I (297) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+I (307) touch_fsm: Control command 0
+I (307) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+I (317) touch_fsm: Control command 0
+I (317) touch_cal: ================================================================
+I (327) touch_cal:  触摸标定读数：5 个通道 + 4 个候选阈值同时判定
+I (337) touch_cal:  板子在毛绒里的状态 = 娃娃实际状态：把玩偶装好、铜片贴好再读。
+I (347) touch_cal:  先静放 30 秒再动手：基线要收敛（base 列不再缓慢漂移）。
+I (347) touch_cal: ================================================================
+I (357) touch_cal: ----------------------------------------------------------------
+I (367) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (377) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (387) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (387) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (387) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (397) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (407) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (417) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (427) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (437) main_task: Returned from app_main()
+I (1437) touch_cal:   IO3-nose   14366  14370   +0.03% | .          .          .          .         
+I (1437) touch_cal:   IO9-hat    17851  17867   -0.03% | .          .          .          .         
+I (1437) touch_cal:   IO13-hand  11675  11676   +0.02% | .          .          .          .         
+I (1447) touch_cal:   IO14-foot  11548  11550   +0.03% | .          .          .          .         
+I (1457) touch_cal:   IO7-music  13439  13448   +0.01% | .          .          .          .         
+I (2467) touch_cal:   IO3-nose   14372  14370   +0.00% | .          .          .          .         
+I (2467) touch_cal:   IO9-hat    17852  17867   -0.22% | .          .          .          .         
+I (2467) touch_cal:   IO13-hand  11668  11676   -0.03% | .          .          .          .         
+I (2477) touch_cal:   IO14-foot  11542  11550   +0.02% | .          .          .          .         
+I (2487) touch_cal:   IO7-music  13439  13448   -0.01% | .          .          .          .         
+I (3497) touch_fsm: Channel 3: Baseline found: 14374
+I (3497) touch_fsm: Channel 9: Baseline found: 17861
+I (3497) touch_fsm: Channel 13: Baseline found: 11678
+I (3497) touch_fsm: Channel 14: Baseline found: 11553
+I (3497) touch_fsm: Channel 7: Baseline found: 13449
+I (3507) touch_fsm: Channel 3: Baseline found: 14374
+I (3507) touch_fsm: Channel 9: Baseline found: 17861
+I (3517) touch_fsm: Channel 13: Baseline found: 11678
+I (3517) touch_fsm: Channel 14: Baseline found: 11553
+I (3527) touch_fsm: Channel 7: Baseline found: 13449
+I (3527) touch_fsm: Channel 3: Baseline found: 14374
+I (3537) touch_fsm: Channel 9: Baseline found: 17861
+I (3537) touch_fsm: Channel 13: Baseline found: 11678
+I (3547) touch_fsm: Channel 14: Baseline found: 11553
+I (3547) touch_fsm: Channel 7: Baseline found: 13449
+I (3547) touch_fsm: Channel 3: Baseline found: 14374
+I (3557) touch_fsm: Channel 13: Baseline found: 11678
+I (3557) touch_fsm: Channel 14: Baseline found: 11553
+I (3567) touch_fsm: Channel 7: Baseline found: 13449
+I (3567) touch_cal:   IO3-nose   14378  14370   -0.01% | .          .          .          .         
+I (3577) touch_cal:   IO9-hat    17831  17867   -0.10% | .          .          .          .         
+I (3587) touch_cal:   IO13-hand  11675  11676   -0.03% | .          .          .          .         
+I (3597) touch_cal:   IO14-foot  11545  11550   -0.02% | .          .          .          .         
+I (3607) touch_cal:   IO7-music  13450  13448   +0.02% | .          .          .          .         
+I (4617) touch_cal:   IO3-nose   13725  14360   -1.75% | .          .          .          .         
+I (4617) touch_cal:   IO9-hat    17430  17860   -0.68% | .          .          .          .         
+I (4617) touch_cal:   IO13-hand  11671  11676   -0.03% | .          .          .          .         
+I (4627) touch_cal:   IO14-foot  11545  11550   -0.03% | .          .          .          .         
+I (4637) touch_cal:   IO7-music  12738  13437   -1.06% | .          .          .          .         
+I (5647) touch_cal:   IO3-nose   13624  14348   -5.12% | .          .          .          .         
+I (5647) touch_cal:   IO9-hat    16778  17842   -5.92% | .          .          .          .         
+I (5647) touch_cal:   IO13-hand  11671  11676   -0.05% | .          .          .          .         
+I (5657) touch_cal:   IO14-foot  11545  11550   +0.00% | .          .          .          .         
+I (5667) touch_cal:   IO7-music  13134  13432   -2.29% | .          .          .          .         
+I (6677) touch_cal:   IO3-nose   13815  14340   -3.74% | .          .          .          .         
+I (6677) touch_cal:   IO9-hat    16375  17818   -8.51% | .          .          .          .         
+I (6677) touch_cal:   IO13-hand  11669  11676   -0.05% | .          .          .          .         
+I (6687) touch_cal:   IO14-foot  11546  11550   -0.06% | .          .          .          .         
+I (6697) touch_cal:   IO7-music  13043  13426   -2.67% | .          .          .          .         
+I (7707) touch_cal:   IO3-nose   14366  14340   -0.53% | .          .          .          .         
+I (7707) touch_cal:   IO9-hat    16014  17788   -9.75% | .          .          .          .         
+I (7707) touch_cal:   IO13-hand  11666  11676   -0.07% | .          .          .          .         
+I (7717) touch_cal:   IO14-foot  11544  11550   -0.05% | .          .          .          .         
+I (7727) touch_cal:   IO7-music  13959  13434   +3.00% | .          .          .          .         
+I (8737) touch_cal:   IO3-nose   14593  14344   +1.65% | .          .          .          .         
+I (8737) touch_cal:   IO9-hat    16369  17765   -7.90% | .          .          .          .         
+I (8737) touch_cal:   IO13-hand  11669  11676   -0.09% | .          .          .          .         
+I (8747) touch_cal:   IO14-foot  11542  11550   -0.10% | .          .          .          .         
+I (8757) touch_cal:   IO7-music  14015  13443   +4.36% | .          .          .          .         
+I (9767) touch_fsm: Channel 7: Baseline found: 13831
+I (9767) touch_cal:   IO3-nose   14735  14350   +2.29% | .          .          .          .         
+I (9767) touch_cal:   IO9-hat    16680  17747   -6.92% | .          .          .          .         
+I (9777) touch_cal:   IO13-hand  11668  11676   -0.07% | .          .          .          .         
+I (9787) touch_cal:   IO14-foot  11543  11550   -0.07% | .          .          .          .         
+I (9787) touch_cal:   IO7-music  13963  13451   +3.66% | .          .          .          .         
+I (10797) touch_fsm: Channel 3: Baseline found: 14587
+I (10797) touch_fsm: Channel 7: Baseline found: 14025
+I (10797) touch_cal: ----------------------------------------------------------------
+I (10797) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (10807) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (10817) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (10817) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (10827) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (10837) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (10837) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (10847) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (10857) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (10867) touch_cal:   IO3-nose   14679  14355   +1.83% | .          .          .          .         
+I (10877) touch_cal:   IO9-hat    17051  17736   -3.74% | .          .          .          .         
+I (10887) touch_cal:   IO13-hand  11670  11676   -0.09% | .          .          .          .         
+I (10897) touch_cal:   IO14-foot  11542  11550   -0.06% | .          .          .          .         
+I (10907) touch_cal:   IO7-music  13938  13459   +3.58% | .          .          .          .         
+I (11917) touch_cal:   IO3-nose   15424  14372   +7.29% | .          .          .          .         
+I (11917) touch_cal:   IO9-hat    16806  17721   -4.08% | .          .          .          .         
+I (11917) touch_cal:   IO13-hand  11672  11676   -0.03% | .          .          .          .         
+I (11927) touch_cal:   IO14-foot  11546  11550   -0.02% | .          .          .          .         
+I (11937) touch_cal:   IO7-music  14000  13468   +3.85% | .          .          .          .         
+I (12947) touch_fsm: Channel 9: Baseline found: 17075
+I (12947) touch_cal:   IO3-nose   15549  14391   +8.01% | .          .          .          .         
+I (12947) touch_cal:   IO9-hat    16905  17708   -4.51% | .          .          .          .         
+I (12957) touch_cal:   IO13-hand  11667  11676   -0.03% | .          .          .          .         
+I (12967) touch_cal:   IO14-foot  11545  11550   -0.04% | .          .          .          .         
+I (12977) touch_cal:   IO7-music  13984  13476   +3.81% | .          .          .          .         
+W (13977) touch_cal: [触发] L1=0.060(现产) IO9-hat    阈值=0.060  该点累计第 1 次
+W (13977) touch_cal: [触发] L3=0.015       IO9-hat    阈值=0.015  该点累计第 1 次
+W (13977) touch_cal: [触发] L3=0.015       IO14-foot  阈值=0.015  该点累计第 1 次
+W (13987) touch_cal: [触发] L4=0.008       IO14-foot  阈值=0.008  该点累计第 1 次
+I (13997) touch_cal:   IO3-nose   14281  14390   -1.49% | .          .          .          .         
+I (14007) touch_cal:   IO9-hat    19146  17708   +3.26% | *1         .          *1         .         
+I (14007) touch_cal:   IO13-hand  11682  11676   +0.47% | .          .          .          .         
+I (14017) touch_cal:   IO14-foot  11645  11550   +1.42% | .          .          *1         *1        
+I (14027) touch_cal:   IO7-music  13701  13479   +0.17% | .          .          .          .         
+I (15037) touch_cal:   IO3-nose   14238  14388   -1.07% | .          .          .          .         
+I (15037) touch_cal:   IO9-hat    17835  17710   +0.75% | 1          .          1          .         
+I (15037) touch_cal:   IO13-hand  11670  11676   -0.03% | .          .          .          .         
+I (15047) touch_cal:   IO14-foot  11549  11550   -0.02% | .          .          1          1         
+I (15057) touch_cal:   IO7-music  13747  13483   +1.83% | .          .          .          .         
+I (16067) touch_fsm: Channel 3: Baseline found: 14177
+I (16067) touch_cal:   IO3-nose   14225  14386   -1.17% | .          .          .          .         
+I (16067) touch_cal:   IO9-hat    17856  17712   +0.75% | 1          .          1          .         
+I (16077) touch_cal:   IO13-hand  11673  11676   -0.04% | .          .          .          .         
+I (16087) touch_cal:   IO14-foot  11547  11550   -0.03% | .          .          1          1         
+I (16097) touch_cal:   IO7-music  13760  13487   +1.99% | .          .          .          .         
+I (17097) touch_fsm: Channel 7: Baseline found: 13749
+I (17097) touch_fsm: Channel 9: Baseline found: 17829
+I (17097) touch_fsm: Channel 7: Baseline found: 13744
+I (17097) touch_fsm: Channel 3: Baseline found: 14232
+I (17097) touch_fsm: Channel 7: Baseline found: 13744
+I (17107) touch_fsm: Channel 3: Baseline found: 14232
+I (17107) touch_fsm: Channel 7: Baseline found: 13737
+I (17117) touch_cal:   IO3-nose   14212  14384   -1.16% | .          .          .          .         
+I (17127) touch_cal:   IO9-hat    17803  17713   +0.54% | 1          .          1          .         
+I (17137) touch_cal:   IO13-hand  11668  11676   -0.09% | .          .          .          .         
+I (17137) touch_cal:   IO14-foot  11547  11550   -0.03% | .          .          1          1         
+I (17147) touch_cal:   IO7-music  13743  13491   +1.82% | .          .          .          .         
+I (18157) touch_cal:   IO3-nose   14362  14384   -0.40% | .          .          .          .         
+I (18157) touch_cal:   IO9-hat    17763  17713   +0.37% | 1          .          1          .         
+I (18157) touch_cal:   IO13-hand  11674  11676   -0.05% | .          .          .          .         
+I (18167) touch_cal:   IO14-foot  11548  11550   -0.03% | .          .          1          1         
+I (18177) touch_cal:   IO7-music  13750  13495   +1.95% | .          .          .          .         
+I (19187) touch_cal:   IO3-nose   14206  14382   -1.15% | .          .          .          .         
+I (19187) touch_cal:   IO9-hat    17795  17714   +0.46% | 1          .          1          .         
+I (19187) touch_cal:   IO13-hand  11673  11676   -0.03% | .          .          .          .         
+I (19197) touch_cal:   IO14-foot  11551  11550   -0.03% | .          .          1          1         
+I (19207) touch_cal:   IO7-music  13749  13499   +1.94% | .          .          .          .         
+I (20217) touch_cal:   IO3-nose   14195  14379   -1.28% | .          .          .          .         
+I (20217) touch_cal:   IO9-hat    17775  17715   +0.55% | 1          .          1          .         
+I (20217) touch_cal:   IO13-hand  11668  11676   -0.05% | .          .          .          .         
+I (20227) touch_cal:   IO14-foot  11551  11550   -0.03% | .          .          1          1         
+I (20237) touch_cal:   IO7-music  13763  13503   +1.84% | .          .          .          .         
+W (21247) touch_cal: [触发] L3=0.015       IO7-music  阈值=0.015  该点累计第 1 次
+W (21247) touch_cal: [触发] L4=0.008       IO7-music  阈值=0.008  该点累计第 1 次
+I (21247) touch_cal: ----------------------------------------------------------------
+I (21257) touch_cal: 候选阈值（变化率 = (当前值-静止值)/静止值，达到阈值就算摸到）:
+I (21267) touch_cal:   L1=0.060=6.0%  生产基线（隔毛绒摸不动的那个）
+I (21277) touch_cal:   L2=0.035=3.5%  build-test-s2
+I (21277) touch_cal:   L3=0.015=1.5%  build-test-s3
+I (21277) touch_cal:   L4=0.008=0.8%  build-test-s4（接近「靠近就触发」）
+I (21287) touch_cal: 怎么算过: 隔毛绒按压/手靠近时 delta% >= 阈值的 3~5 倍，
+I (21297) touch_cal:           没人时波动 < 阈值的一半，且 L4 那列不乱亮。
+I (21307) touch_cal: 列里 *N = 该档现在就是「摸到」状态（累计第 N 次），. = 没摸到。
+I (21317) touch_cal:   pad         raw    base   delta% | L1=0.060(现产) L2=0.035  L3=0.015  L4=0.008 
+I (21327) touch_cal:   IO3-nose   14201  14377   -1.24% | .          .          .          .         
+I (21337) touch_cal:   IO9-hat    17927  17718   +1.17% | 1          .          1          .         
+I (21347) touch_cal:   IO13-hand  11669  11676   -0.04% | .          .          .          .         
+I (21347) touch_cal:   IO14-foot  11547  11550   -0.04% | .          .          1          1         
+I (21357) touch_cal:   IO7-music  14164  13503   +4.96% | .          .          *1         *1        
+I (22367) touch_cal:   IO3-nose   14217  14375   -1.16% | .          .          .          .         
+I (22367) touch_cal:   IO9-hat    17794  17719   +0.34% | 1          .          1          .         
+I (22367) touch_cal:   IO13-hand  11676  11676   -0.03% | .          .          .          .         
+I (22377) touch_cal:   IO14-foot  11547  11550   -0.04% | .          .          1          1         
+I (22387) touch_cal:   IO7-music  13766  13507   +1.89% | .          .          1          1         
+I (23397) touch_cal:   IO3-nose   14234  14373   -0.99% | .          .          .          .         
+I (23397) touch_cal:   IO9-hat    17834  17720   +0.61% | 1          .          1          .         
+I (23397) touch_cal:   IO13-hand  11666  11676   -0.01% | .          .          .          .         
+I (23407) touch_cal:   IO14-foot  11543  11550   -0.03% | .          .          1          1         
+I (23417) touch_cal:   IO7-music  13762  13511   +1.84% | .          .          1          1         
+I (24427) touch_cal:   IO3-nose   14226  14371   -0.92% | .          .          .          .         
+I (24427) touch_cal:   IO9-hat    17838  17721   +0.60% | 1          .          1          .         
+I (24427) touch_cal:   IO13-hand  11672  11676   +0.00% | .          .          .          .         
+I (24437) touch_cal:   IO14-foot  11546  11550   +0.01% | .          .          1          1         
+I (24447) touch_cal:   IO7-music  13765  13515   +1.92% | .          .          1          1         

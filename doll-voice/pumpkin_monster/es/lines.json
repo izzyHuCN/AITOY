@@ -1,0 +1,19 @@
+{
+  "_comment": "Monstruo Calabaza - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Chistes y acertijos, nunca da miedo, 3-5 s por frase.",
+  "boot": "Je je je, ¡soy el Monstruo Calabaza!",
+  "wake": "¡Eh! Aquí estoy. ¿Un acertijo?",
+  "nose_1": "¡No me toques la nariz! Estornudo pipas.",
+  "nose_long": "¡Achís! Te lo dije: pipas de calabaza.",
+  "hat_1": "Toca mi rabito, capta las risas.",
+  "belly_1": "Dentro tengo una vela, por eso brillo.",
+  "belly_2": "Grrr. Quiero comer un chiste.",
+  "belly_3": "Hazme cosquillas y soy una calabaza normal.",
+  "belly_4": "¡Je je je, se me mueven los dientes!",
+  "neck_1": "Tres caramelos para los valientes.",
+  "hand_1": "¡Je je! Dame la mano, no te voy a morder.",
+  "hand_2": "¡Je je! Estas manitas asustan solo un poquito.",
+  "foot_1": "Mis pies hacen ruido cuando camino de noche.",
+  "foot_2": "¡Muevo los pies y bailo la danza del susto!",
+  "head_1": "¡Je je! Mi cabeza es dura como una calabaza.",
+  "head_2": "Si me rascas la cabeza, pienso un chiste."
+}

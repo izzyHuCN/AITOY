@@ -1,0 +1,13 @@
+# written by ESP-Spot test menu item 15 - the touch level in use. ASCII only.
+# tag=custom = the threshold was typed by the user (choice 4), not from the table.
+sel=4
+tag=custom
+threshold=0.050
+threshold_text=0.050
+threshold_milli=50
+sens_level=8
+builddir=build-test-custom
+sdkconfig=sdkconfig.console-test-custom
+title=custom threshold typed in item 15 (v1 sdkconfig, touch threshold replaced)
+burner=build-test-sens.bat custom
+when=2026-09-29 21:30:00

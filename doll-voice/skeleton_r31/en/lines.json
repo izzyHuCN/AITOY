@@ -1,0 +1,19 @@
+{
+  "_comment": "Skeleton - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). SKU skeleton_r31: the smallest of the five - black fur, a white skull face, a cheeky little imp that hides little things and giggles (written as 'heh', never a sound effect), teasing but never scary. boot and wake are the family-standard skeleton lines, word for word; the other 14 lines are rewritten for this doll, 45 characters or fewer each, and none of them repeats the baseline or r24. About 3-5 s per clip.",
+  "boot": "Click... I am the skeleton. Merry Christmas.",
+  "wake": "Click... I am here. Do not be scared.",
+  "nose_1": "No nose, just two little black holes.",
+  "nose_long": "Heh, stop that. My face is only black fur.",
+  "hat_1": "No hat up here, just a ring of black fluff.",
+  "belly_1": "Thin little ribs are stitched on my tummy.",
+  "belly_2": "Heh, all black fur. Soft, right?",
+  "belly_3": "I am the smallest of five, and so light.",
+  "belly_4": "Heh, do not tickle! I giggle and giggle.",
+  "neck_1": "This fur round my neck, I brushed it.",
+  "hand_1": "Small hands, good for sofa-crack treasure.",
+  "hand_2": "Here, a little stone. My hidden treasure!",
+  "foot_1": "Heh, short little feet, but quick to hop.",
+  "foot_2": "I tip-toe about with no sound at all.",
+  "head_1": "Pat my head, that is my favourite thing.",
+  "head_2": "Heh, I hid in the corner. You found me!"
+}

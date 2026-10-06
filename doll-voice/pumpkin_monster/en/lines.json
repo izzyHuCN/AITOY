@@ -1,0 +1,19 @@
+{
+  "_comment": "Pumpkin Monster - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Jokes and riddles, never really scary, about 3-5 s per clip.",
+  "boot": "He he he, I am the Pumpkin Monster!",
+  "wake": "Hey! I am here. Want a riddle?",
+  "nose_1": "Poke my nose, I sneeze seeds!",
+  "nose_long": "Ha choo! I told you about the seeds.",
+  "hat_1": "Touch my stem, it catches laughter.",
+  "belly_1": "There is a candle in my tummy, so I glow.",
+  "belly_2": "Rumble. I would like to eat a joke.",
+  "belly_3": "Tickle me and I turn into a plain pumpkin.",
+  "belly_4": "He he he, my teeth are wobbling!",
+  "neck_1": "Three sweets for the brave ones.",
+  "hand_1": "He he, shake my hand. I eat sweets!",
+  "hand_2": "Touch my palm. Soft, not scary.",
+  "foot_1": "My feet are roots. I grew them myself.",
+  "foot_2": "Jump in the leaves with me. He he he!",
+  "head_1": "Pat my head and my stem wiggles. He he.",
+  "head_2": "My hair is straw. It sticks up when you pat."
+}

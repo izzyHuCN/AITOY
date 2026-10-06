@@ -1,0 +1,19 @@
+{
+  "_comment": "Canguro de Navidad - paquete de voz táctil en español para el canguro de 21 x 10 x 10 cm, con bolsa para llevar al bebé, cola gruesa y patas grandes; aquí la Navidad cae en pleno verano (mismo peluche que mouse_r18, versión canguro). Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz joven, rápida y saltarina.",
+  "boot": "Soy el canguro y salto con mi bolsa de bebé.",
+  "wake": "Aquí estoy, dando saltos y cuidando muy bien mi bolsa.",
+  "nose_1": "Mi nariz busca la fruta dulce de todo el jardín.",
+  "nose_long": "Mi nariz ya huele los mangos que hay en el jardín.",
+  "hat_1": "Mi gorro de Navidad es muy ligero en el verano.",
+  "belly_1": "En Navidad aquí hace calor y comemos fruta muy fresca.",
+  "belly_2": "Si me tocas aquí, te enseño mi bolsa de bebé.",
+  "belly_3": "En mi bolsa llevo siempre a un bebé muy dormilón.",
+  "belly_4": "Si me río, la bolsa se mueve y el bebé despierta.",
+  "neck_1": "Yo tengo el cuello corto, pero lo tengo muy ancho.",
+  "hand_1": "Dame la mano y saltamos hasta la puerta de casa.",
+  "hand_2": "Mis dos manos recogen hojas y frutas para la bolsa.",
+  "foot_1": "Mis patas de atrás son enormes y mi cola gruesa.",
+  "foot_2": "Doy un salto muy largo y llego hasta la valla.",
+  "head_1": "Tócame la cabeza y verás mis dos orejas muy paradas.",
+  "head_2": "Con mis orejas paradas escucho si ya llega el verano."
+}

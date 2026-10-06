@@ -1,0 +1,136 @@
+I (28400) SystemInfo: free sram: 162055 minimal sram: 39812
+I (36710) DollVoice: local clip finished -> upstream resumed
+I (38880) esp_spot_s3: touch: nose_1.ogg
+I (38880) DollVoice: touch takes over from state 5
+I (38880) Application: Abort speaking
+I (38880) Application: STATE: idle
+I (38880) DollVoice: local clip playing -> upstream muted
+W (38880) Display: SetStatus: 待命中
+I (38890) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+W (38890) Display: SetEmotion: neutral
+I (39100) esp_spot_s3: IMU push detected, direction=X-
+I (39100) esp_spot_s3: touch: nose_1.ogg
+I (39100) AudioService: local audio cancelled, dropping the rest of this clip
+I (39100) DollVoice: play nose_1.ogg (13207 bytes)
+I (39100) DollVoice: local clip finished -> upstream resumed
+I (39110) DollVoice: local clip playing -> upstream muted
+I (39120) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (39160) esp_spot_s3: touch: nose_1.ogg
+I (39160) AudioService: local audio cancelled, dropping the rest of this clip
+I (39160) DollVoice: play nose_1.ogg (13207 bytes)
+I (39160) DollVoice: local clip finished -> upstream resumed
+I (39170) DollVoice: local clip playing -> upstream muted
+I (39170) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (39200) Application: Wake word detected: ҉up
+I (39260) CustomWakeWord: Encode wake word opus 9 packets in 62 ms
+I (39260) Application: STATE: listening
+W (39260) Display: SetStatus: 圣诞精灵在听...
+W (39260) Display: SetEmotion: neutral
+I (39270) AudioService: local audio cancelled, dropping the rest of this clip
+I (39270) DollVoice: play nose_1.ogg (13207 bytes)
+I (39280) DollVoice: local clip finished -> upstream resumed
+I (39280) DollVoice: local clip playing -> upstream muted
+I (39290) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (39840) DollVoice: play wake.ogg (6736 bytes)
+I (42110) esp_spot_s3: touch: nose_1.ogg
+I (42110) DollVoice: touch takes over from state 5
+I (42110) Application: Abort speaking
+I (42110) Application: STATE: idle
+W (42120) Display: SetStatus: 待命中
+I (42120) DollVoice: local clip finished -> upstream resumed
+W (42120) Display: SetEmotion: neutral
+I (42120) DollVoice: local clip playing -> upstream muted
+I (42130) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (44640) DollVoice: play nose_1.ogg (13207 bytes)
+I (46670) esp_spot_s3: touch: hat_1.ogg
+I (46680) DollVoice: local clip finished -> upstream resumed
+I (46680) DollVoice: local clip playing -> upstream muted
+I (46680) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (47190) esp_spot_s3: touch: hat_1.ogg
+I (47190) AudioService: local audio cancelled, dropping the rest of this clip
+I (47190) DollVoice: play hat_1.ogg (17114 bytes)
+I (47200) DollVoice: local clip finished -> upstream resumed
+I (47200) DollVoice: local clip playing -> upstream muted
+I (47210) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (51240) DollVoice: play hat_1.ogg (17114 bytes)
+I (51400) SystemInfo: free sram: 137495 minimal sram: 39812
+I (53320) esp_spot_s3: touch: hand 1
+I (53340) DollVoice: local clip finished -> upstream resumed
+I (53340) DollVoice: local clip playing -> upstream muted
+I (53340) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (55800) DollVoice: play hand_1.ogg (13066 bytes)
+I (58340) DollVoice: local clip finished -> upstream resumed
+I (58340) esp_spot_s3: touch: foot 1
+I (58340) DollVoice: local clip playing -> upstream muted
+I (58340) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (58640) esp_spot_s3: touch: foot 2
+I (58640) AudioService: local audio cancelled, dropping the rest of this clip
+I (58640) DollVoice: play foot_1.ogg (13502 bytes)
+I (58640) DollVoice: local clip finished -> upstream resumed
+I (58650) DollVoice: local clip playing -> upstream muted
+I (58650) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (58720) esp_spot_s3: touch: foot 3
+I (58720) AudioService: local audio cancelled, dropping the rest of this clip
+I (58720) DollVoice: play foot_2.ogg (12340 bytes)
+I (58720) DollVoice: local clip finished -> upstream resumed
+I (58730) DollVoice: local clip playing -> upstream muted
+I (58730) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (61400) SystemInfo: free sram: 137255 minimal sram: 39812
+I (61500) DollVoice: play foot_1.ogg (13502 bytes)
+I (63570) esp_spot_s3: touch: bgm pad
+I (63570) DollVoice: bgm bgm_1.ogg requested (track 1/3; the player task streams it)
+I (63580) DollVoice: local clip finished -> upstream resumed
+I (63580) DollVoice: local clip playing -> upstream muted
+I (63580) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (68940) esp_spot_s3: IMU push detected, direction=X-
+I (69040) Application: Wake word detected: ҉up
+I (69510) CustomWakeWord: Encode wake word opus 66 packets in 475 ms
+I (69510) Application: STATE: listening
+W (69510) Display: SetStatus: 圣诞精灵在听...
+W (69520) Display: SetEmotion: neutral
+I (69520) AudioService: local audio cancelled, dropping the rest of this clip
+I (69530) DollVoice: play bgm_1.ogg (89784 bytes)
+I (69530) DollVoice: local clip finished -> upstream resumed
+I (69540) DollVoice: local clip playing -> upstream muted
+I (69540) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (70140) DollVoice: play wake.ogg (6736 bytes)
+I (72680) DollVoice: local clip finished -> upstream resumed
+I (79400) SystemInfo: free sram: 144915 minimal sram: 39812
+I (88700) AudioCodec: Set output enable to false
+I (89400) SystemInfo: free sram: 144939 minimal sram: 39812
+I (96460) Application: >> 讲一个圣诞故事吧
+W (96460) Display: Role:user
+W (96470) Display:      讲一个圣诞故事吧
+I (96470) Application: STATE: speaking
+W (96470) Display: SetStatus: 圣诞精灵在说...
+W (97520) Display: SetEmotion: happy
+I (98110) Application: <<  好呀，你坐稳了，我给你讲一个平安夜的小故事。那天雪下得特别大，老木匠在窗台上发现一只冻得发抖的旧袜子，会说话，小声念叨着：今年的礼物，少了一件。老木匠翻了翻他的工具箱，翻出一枚早就磨得发亮的小铃铛，把它塞进了袜子里。要接着听后面铃铛去哪儿了吗？
+W (98130) Display: Role:assistant
+W (98140) Display:       好呀，你坐稳了，我给你讲一个平安夜的小故事。那天雪下得特别大，老木匠在窗台上发现一只冻得发抖的旧袜子，会说话，小声念叨着：今年的礼物，少了一件。老木匠翻了翻他的工具箱，翻出一枚早就磨得发亮的小铃铛，把它塞进了袜子里。要接着听后面铃铛去哪儿了吗？
+I (98150) AudioCodec: Set output enable to true
+I (106400) SystemInfo: free sram: 144279 minimal sram: 39812
+I (112150) AudioCodec: Set input enable to false
+I (116400) SystemInfo: free sram: 144503 minimal sram: 39812
+I (119190) esp_spot_s3: touch: nose_1.ogg
+I (119190) DollVoice: touch takes over from state 6
+I (119190) Application: Abort speaking
+I (119190) DollVoice: local clip playing -> upstream muted
+I (119200) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (119200) Application: STATE: listening
+W (119210) Display: SetStatus: 圣诞精灵在听...
+W (119210) Display: SetEmotion: neutral
+I (119220) DollVoice: play nose_1.ogg (13207 bytes)
+I (119340) AudioCodec: Set input enable to true
+E (119480) EspTcp: TCP receive failed: -1
+I (119480) WS: Websocket disconnected
+I (119480) wifi:Set ps type: 1, coexist: 0
+
+W (119480) Display: Role:system
+W (119480) Display:      
+I (119480) Application: STATE: idle
+W (119490) Display: SetStatus: 待命中
+W (119490) Display: SetEmotion: neutral
+I (120650) esp_spot_s3: touch: nose_1.ogg
+I (120660) DollVoice: local clip finished -> upstream resumed
+I (120660) DollVoice: local clip playing -> upstream muted
+I (120660) AudioService: OpusHead: version=1, channels=1, sample_rate=16000

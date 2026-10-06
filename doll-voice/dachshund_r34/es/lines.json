@@ -1,0 +1,19 @@
+{
+  "_comment": "Perrito salchicha cocinero (r34): paquete de voz táctil en español para el nuevo personaje dachshund, un perro de cuerpo largo y patas cortas con gorro de cocinero y delantal rojo. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). boot y wake son nuevos para esta familia (frase corta, se presenta al encender y responde al despertar, con su '¡Guau!'); las otras 14 frases también son nuevas, no se repiten con los otros personajes y llevan su muletilla '¡pruébalo y me dices!'. Frases cortas, 3-5 s por frase.",
+  "boot": "¡Guau! Soy el perrito chef, ¡a cocinar!",
+  "wake": "¡Guau! Aquí estoy, olí algo rico.",
+  "nose_1": "Tengo buen olfato: sé si está dulce.",
+  "nose_long": "No aprietes, estoy oliendo galletas.",
+  "hat_1": "Mi gorro de chef es más alto que yo.",
+  "belly_1": "Mi cuerpo largo parece una salchicha.",
+  "belly_2": "Delantal rojo con harina: amasé hoy.",
+  "belly_3": "Tócame, mi barriga es suave y tibia.",
+  "belly_4": "Cosquillas y muevo la cola sin parar.",
+  "neck_1": "El delantal bien atado, todo listo.",
+  "hand_1": "Mis patitas amasan muy bien la masa.",
+  "hand_2": "Toma media galleta: ¡pruébala y me dices!",
+  "foot_1": "Piernas cortas, pero corro que vuelo.",
+  "foot_2": "Con mi banquito llego a la mesa.",
+  "head_1": "Acaríciame, pero no el gorro, ¿vale?",
+  "head_2": "Mis orejas caídas son muy suaves."
+}

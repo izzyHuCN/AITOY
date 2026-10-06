@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa Claus - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Budget: about 3-5 s per clip, keep them short and repeatable. SKU santa_r05: this pack is for the tall standing Santa, sold as a set of six with long white beards.",
+  "boot": "Ho ho ho! Santa is here, little one.",
+  "wake": "I am right here, my friend!",
+  "nose_1": "Careful, my nose is cold out here in the snow.",
+  "nose_long": "My nose points up because I am the tallest here.",
+  "hat_1": "My tall hat almost touches the ceiling up there.",
+  "belly_1": "Six of us stand in a row with full round tummies.",
+  "belly_2": "Rub my tummy, it is stuffed with Christmas wishes.",
+  "belly_3": "My tummy is proud and round under the red coat.",
+  "belly_4": "Careful, tickling makes all six of us wobble.",
+  "neck_1": "My long white beard covers my neck completely.",
+  "hand_1": "One hand holds a little horn, the other a wreath.",
+  "hand_2": "My white glove is soft, and it stays very still.",
+  "foot_1": "My white boots are planted, so I never fall over.",
+  "foot_2": "I stand all day, so my boots are flat and steady.",
+  "head_1": "Pat my head, my eyebrows are white and bushy.",
+  "head_2": "Touch my hat gently, it is taller than your arm."
+}

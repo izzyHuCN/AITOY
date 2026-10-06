@@ -1,0 +1,68 @@
+===== santa =====
+tag            : santa
+baseline       : C:\AITOY\_tmp\_baseline_bins\santa.bin 2302448 9213c6d07479b67e1475fb083794a7b28f2f96cbe07cb14611d44e8ddf4f0cad
+rebuilt        : C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-santa\xiaozhi.bin 2302448 d38ea2aea79ab97accfd9c5654180a14d72a50028a69827b3a28aeb9103411bb
+diff bytes     : 75
+diff ranges    :
+   [0x70,0x72) 2 bytes  -> app_desc.time
+   [0x73,0x75) 2 bytes  -> app_desc.time
+   [0x77,0x78) 1 bytes  -> app_desc.time
+   [0x80,0x83) 3 bytes  -> app_desc.date
+   [0x84,0x86) 2 bytes  -> app_desc.date
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321CF,0x2321F0) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== bear_teddy =====
+tag            : bear_teddy
+baseline       : C:\AITOY\_tmp\_baseline_bins\bear_teddy.bin 2302464 6f4b4ea981a7ab1be6e45a27ab3344dd4cb3a8487abbcd0bd99028317c4653cc
+rebuilt        : C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-bear_teddy\xiaozhi.bin 2302464 8e233657272a8503dc2acd8d8742e7e6d359f50d3d0cf5b6099c1ece8d9be53c
+diff bytes     : 75
+diff ranges    :
+   [0x70,0x72) 2 bytes  -> app_desc.time
+   [0x73,0x75) 2 bytes  -> app_desc.time
+   [0x76,0x77) 1 bytes  -> app_desc.time
+   [0x80,0x83) 3 bytes  -> app_desc.date
+   [0x84,0x86) 2 bytes  -> app_desc.date
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x232200) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== elf =====
+tag            : elf
+baseline       : C:\AITOY\_tmp\_baseline_bins\elf.bin 2302464 85a01f939c28a73d753adf4c6513074e62c106f030cf063b28db116603fface3
+rebuilt        : C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-elf\xiaozhi.bin 2302464 0f4e88c0c7602f437956ca6554004e528bee6e7c3c063ed2052ba72a714fa55e
+diff bytes     : 71
+diff ranges    :
+   [0x70,0x72) 2 bytes  -> app_desc.time
+   [0x73,0x75) 2 bytes  -> app_desc.time
+   [0x76,0x78) 2 bytes  -> app_desc.time
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x232200) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0
+===== cookie_r25_bgm =====
+tag            : cookie_r25_bgm
+baseline       : C:\AITOY\_tmp\_baseline_bins\cookie_r25_bgm.bin 2302464 8d36c6ccd217bfaae7db6c727ddabdf486103c186f5d359043f49a6775594ef7
+rebuilt        : C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-cookie_r25_bgm\xiaozhi.bin 2302464 59dc3ad12578ef397af570bdd1281e057fd5af40debed8971aaba9ad2e435641
+diff bytes     : 70
+diff ranges    :
+   [0x71,0x72) 1 bytes  -> app_desc.time
+   [0x73,0x75) 2 bytes  -> app_desc.time
+   [0x76,0x78) 2 bytes  -> app_desc.time
+   [0xB0,0xD0) 32 bytes  -> app_desc.app_elf_sha256
+   [0x2321DF,0x232200) 33 bytes  -> image_checksum+sha256(derived)
+outside volatile fields: 0 bytes
+tail digest   : new image[:-32] sha256 == last32 ? True | baseline ? True
+tail cksum    : 0xEF xor segdata == bin[-33] ?  new True | baseline True
+masked equal   : True (把基线 time/date/elf-sha256/末尾镜像 sha256 归一化后与基线逐字节相同)
+EXIT=0

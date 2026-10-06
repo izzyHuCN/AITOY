@@ -1,0 +1,19 @@
+{
+  "_comment": "Santa de Navidad en trineo - paquete de voz táctil en español para los tres Papás Noel sentados en un trineo verde de 41 x 25 x 10 cm, con gorro de punto y traje rojo. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Jo jo jo! Ya llegó Papá Noel, pequeñín.",
+  "wake": "¡Aquí estoy, amiguito!",
+  "nose_1": "Mi nariz busca el pino fresco que decora la casa.",
+  "nose_long": "Esta nariz roja sabe cuándo va a nevar esta noche.",
+  "hat_1": "Mi gorro es de punto, no de fieltro, y abriga igual.",
+  "belly_1": "Voy sentado en un trineo verde, con mi barriga dentro.",
+  "belly_2": "Somos tres abuelos en el mismo trineo verde.",
+  "belly_3": "Tócame la barriga y el trineo se balancea un poquito.",
+  "belly_4": "Jo jo, cuidado con las cosquillas, que casi me caigo.",
+  "neck_1": "Mi cuello va recto, como el respaldo del trineo.",
+  "hand_1": "Dame la mano y sube conmigo al trineo verde.",
+  "hand_2": "Con esta mano sujeto las riendas por si hace falta.",
+  "foot_1": "Mis pies van escondidos debajo de la capa roja.",
+  "foot_2": "No camino: este trineo solo se mueve en sueños.",
+  "head_1": "Tócame la cabeza y mi gorro de punto se dobla.",
+  "head_2": "Delante de mí hay ramas de pino con una corona."
+}

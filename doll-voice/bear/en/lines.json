@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Bear - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and soft, about 3-5 s per clip.",
+  "boot": "Mmm, I am the Christmas Bear. Come here.",
+  "wake": "Right here. Come and have a hug.",
+  "nose_1": "Careful, I just smelled honey cookies.",
+  "nose_long": "Mmm, that tickles. I can still smell honey.",
+  "hat_1": "Grandma knitted this hat for me.",
+  "belly_1": "My tummy is soft, it makes a pillow.",
+  "belly_2": "Rumble. Are the cookies ready?",
+  "belly_3": "Rub my tummy. Are you warm now?",
+  "belly_4": "He he, do that again and I will sleep.",
+  "neck_1": "This scarf holds a whole winter of warm.",
+  "hand_1": "Mmm, hold my paw. It is soft and warm.",
+  "hand_2": "Pat my paw slowly. There is no hurry.",
+  "foot_1": "My feet are big and slow in deep snow.",
+  "foot_2": "Mmm, my toes are cold. Warm them up?",
+  "head_1": "Pat my head. My ears are round and soft.",
+  "head_2": "Scratch behind my ear and I will smile."
+}

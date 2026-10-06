@@ -1,0 +1,19 @@
+{
+  "_comment": "Esqueleto duendecillo de pelo negro (r31): paquete de voz táctil en español para el muñeco más pequeño de los cinco, de pelo negro y cara de calavera blanca. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). boot y wake van palabra por palabra como en la familia skeleton; las otras 14 frases se reescribieron para esta versión (duendecillo travieso que esconde cositas, se ríe con 'je, je' y nunca asusta) y no se repiten con las de skeleton ni skeleton_r24. Frases cortas, 3-5 s por frase.",
+  "boot": "Clic... Soy el esqueleto. Feliz Navidad.",
+  "wake": "Clic... aquí estoy. No te asustes.",
+  "nose_1": "No tengo nariz: solo dos agujeritos.",
+  "nose_long": "No aprietes, mi cara es de pelo negro.",
+  "hat_1": "Sin gorro, solo un anillo de pelusa.",
+  "belly_1": "En la barriga llevo costillas bordadas.",
+  "belly_2": "Todo mi pelo negro es suave, ¿verdad?",
+  "belly_3": "Soy el más pequeño y peso poquísimo.",
+  "belly_4": "¡Je, je! No me rasques, qué cosquillas.",
+  "neck_1": "Este pelo del cuello lo peino yo.",
+  "hand_1": "Manos chicas: busco tesoros en el sofá.",
+  "hand_2": "Toma, una piedrita: mi tesoro escondido.",
+  "foot_1": "Patas cortas, pero salto muy rápido.",
+  "foot_2": "Camino de puntillas, sin hacer ruido.",
+  "head_1": "¡Je, je! Me encanta que me acaricies.",
+  "head_2": "Me escondí en un rincón, ¿me hallaste?"
+}

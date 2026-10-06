@@ -1,0 +1,3 @@
+-std=gnu++17
+-fno-rtti
+-fno-exceptions

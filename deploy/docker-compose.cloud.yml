@@ -1,0 +1,83 @@
+# 云端用的 4 容器编排（与本地 `xiaozhi-server\docker-compose.full.yml` 内容一致，
+# 差别只有：时区写法、Vosk 模型只挂子目录、注释按云端场景）
+#
+# 用法（在 /opt/xiaozhi/）：
+#   docker compose -f docker-compose.full.yml up -d
+#
+# 端口（测试期直连，正式化后前面加 nginx+TLS，只开 443）：
+#   8000 设备语音通道（WebSocket）
+#   8002 智控台（含设备签到/OTA —— 娃娃必须能访问它！）
+#   8003 视觉/OTA 辅助接口
+services:
+  xiaozhi-esp32-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-esp32-server
+    restart: always
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "8000:8000"
+      - "8003:8003"
+    volumes:
+      - ./data:/opt/xiaozhi-esp32-server/data
+      # 离线西语 Vosk 模型：只挂这一个子目录。整目录挂 ./models 会盖掉镜像自带的
+      # Silero VAD 模型（models/snakers4_silero-vad/...），容器会崩溃重启。
+      - ./models/vosk-model-small-es-0.42:/opt/xiaozhi-esp32-server/models/vosk-model-small-es-0.42
+      # 火山新版控制台「单 Key」鉴权补丁（上游只发旧版头，会 401/not allowed）
+      - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
+      - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      # 让"对话的声音"与"触摸的本地语音包"完全一致：同一条 ffmpeg 后期链
+      # （aecho 回声 + rubberband 变调 + loudnorm -18 LUFS）。配方表 patches/voice_fx.json，
+      # 键是 (voice, rate)，与 doll-voice\voices.json 一一对应。
+      - ./patches/edge_tts_postprocess.py:/opt/xiaozhi-esp32-server/core/providers/tts/edge.py:ro
+      - ./patches/voice_fx.json:/opt/xiaozhi-esp32-server/patches/voice_fx.json:ro
+    depends_on:
+      - xiaozhi-esp32-server-db
+      - xiaozhi-esp32-server-redis
+
+  xiaozhi-esp32-server-web:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:web_latest
+    container_name: xiaozhi-esp32-server-web
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+      - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://xiaozhi-esp32-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+      - SPRING_DATASOURCE_DRUID_USERNAME=root
+      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - SPRING_DATA_REDIS_HOST=xiaozhi-esp32-server-redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw}
+    ports:
+      # 娃娃要访问它做签到；测试期直连。正式化后改成 127.0.0.1:8002 并让 nginx 转发 /xiaozhi/
+      - "8002:8002"
+    volumes:
+      - ./uploadfile:/uploadfile
+    depends_on:
+      - xiaozhi-esp32-server-db
+      - xiaozhi-esp32-server-redis
+
+  xiaozhi-esp32-server-db:
+    image: mysql:8.0
+    container_name: xiaozhi-esp32-server-db
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - MYSQL_DATABASE=${AITOY_DB_NAME:-xiaozhi_esp32_server}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./mysql/data:/var/lib/mysql      # 千万别 docker compose down -v（会删卷）
+    # 不映射到宿主机：数据库只在 Docker 内网
+
+  xiaozhi-esp32-server-redis:
+    image: redis:7-alpine
+    container_name: xiaozhi-esp32-server-redis
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw} --appendonly no
+    volumes:
+      - ./redis/data:/data
+    # 不映射到宿主机

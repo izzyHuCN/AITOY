@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Rabbit - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). High and soft, bouncing rhythm, short sentences, light breathing; about 3-5 s per clip. The catchphrase 'Save me a carrot biscuit' is in belly_2 only.",
+  "boot": "Hop hop! I am the rabbit. Biscuits?",
+  "wake": "Hop! Here I am, all bouncy!",
+  "nose_1": "Do not poke it, it sniffs biscuits!",
+  "nose_long": "Hop hop! My nose tingles, I will sneeze!",
+  "hat_1": "My long ears are bulging in this hat.",
+  "belly_1": "My tummy is rumbling for something sweet.",
+  "belly_2": "Hop hop! Save me a carrot biscuit!",
+  "belly_3": "Rub it and I jump even higher!",
+  "belly_4": "He he, that tickles! Not the tummy!",
+  "neck_1": "A little bell on my neck goes ding!",
+  "hand_1": "Hold my paw. It is tiny and very soft.",
+  "hand_2": "My paw wiggles when I am happy. Feel it?",
+  "foot_1": "My big feet leave little prints in the snow.",
+  "foot_2": "Hop hop, my feet are cold, but I still jump!",
+  "head_1": "Pat my head between my two long ears.",
+  "head_2": "My ears are very soft. Touch them gently."
+}

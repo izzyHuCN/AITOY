@@ -1,0 +1,89 @@
+# 完整版自建部署：智控台（Java）+ MySQL + Redis + Python 语音服务
+#
+# 为什么要完整版：单服务版里所有设备共用 .config.yaml 里的那一段 prompt，
+# 做不到"一玩偶一人设"。配上 manager-api 后，每个设备在连接时按 device-id
+# 向智控台换取自己的智能体（人设/音色/模型偏好），这才是量产形态。
+#
+# 用法：
+#   切到完整版：docker compose -f docker-compose.full.yml up -d
+#   回退单服务：docker compose -f docker-compose.yml up -d --remove-orphans
+#   看日志    ：docker logs -f xiaozhi-esp32-server-web
+#
+# 安全：MySQL/Redis 只在 Docker 内网（不映射到宿主机）；智控台 8002 只绑 127.0.0.1
+version: '3'
+services:
+  xiaozhi-esp32-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-esp32-server
+    restart: always
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "8000:8000"          # 设备语音通道（WebSocket）
+      - "8003:8003"          # OTA + 视觉接口
+    volumes:
+      - ./data:/opt/xiaozhi-esp32-server/data
+      # Local offline ASR model (Spanish Vosk). Mount ONLY this subfolder:
+      # mounting the whole ./models over the image's models/ would hide the
+      # Silero VAD model that ships inside the image and the server would
+      # crash on startup with "Load model ... silero_vad.onnx failed".
+      - ./models/vosk-model-small-es-0.42:/opt/xiaozhi-esp32-server/models/vosk-model-small-es-0.42
+      - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
+      - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      # 让"对话的声音"与"触摸的本地语音包"完全一致：
+      #   火山腿（现役）—— PCM 流式回声（复刻 ffmpeg aecho）+ 火山原生 pitch，见 aitoy_tts_fx.py
+      #   EdgeTTS 腿（回滚）—— 同一条 ffmpeg 后期链（aecho + rubberband + loudnorm -18 LUFS）
+      # 配方表 patches/voice_fx.json，键是 (音色, 语速)，由 doll-voice\make-voice-fx.py 从
+      # doll-voice\voices.json **自动派生**（改矩阵后跑一遍它即可，别再手工同步）。
+      - ./patches/aitoy_tts_fx.py:/opt/xiaozhi-esp32-server/core/providers/tts/aitoy_tts_fx.py:ro
+      - ./patches/edge_tts_postprocess.py:/opt/xiaozhi-esp32-server/core/providers/tts/edge.py:ro
+      - ./patches/voice_fx.json:/opt/xiaozhi-esp32-server/patches/voice_fx.json:ro
+    depends_on:
+      - xiaozhi-esp32-server-db
+      - xiaozhi-esp32-server-redis
+
+  xiaozhi-esp32-server-web:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:web_latest
+    container_name: xiaozhi-esp32-server-web
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+      - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://xiaozhi-esp32-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+      - SPRING_DATASOURCE_DRUID_USERNAME=root
+      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - SPRING_DATA_REDIS_HOST=xiaozhi-esp32-server-redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw}
+    ports:
+      # 智控台（含设备 OTA 接口）——完整版模式下设备的签到/取地址由智控台负责，
+      # 所以娃娃必须能访问它，故绑到所有网卡（仅局域网；上云时前面要加 nginx+TLS+鉴权）
+      - "8002:8002"
+    volumes:
+      - ./uploadfile:/uploadfile
+    depends_on:
+      - xiaozhi-esp32-server-db
+      - xiaozhi-esp32-server-redis
+
+  xiaozhi-esp32-server-db:
+    image: mysql:8.0
+    container_name: xiaozhi-esp32-server-db
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - MYSQL_DATABASE=${AITOY_DB_NAME:-xiaozhi_esp32_server}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./mysql/data:/var/lib/mysql      # 千万别用 docker compose down -v！
+
+  xiaozhi-esp32-server-redis:
+    image: redis:7-alpine
+    container_name: xiaozhi-esp32-server-redis
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw} --appendonly no
+    volumes:
+      - ./redis/data:/data

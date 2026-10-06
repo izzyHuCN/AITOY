@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (glowing night light, CY202315) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the three standing figures, the dotted cone hat, the grey fur beard, the tiny gloves and the soft warm light. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am the little gnome who glows at night.",
+  "wake": "Here I am, a small light in the corner.",
+  "nose_1": "My nose hides deep under this grey furry beard.",
+  "nose_long": "Poke it and my warm light flickers just once.",
+  "hat_1": "My tall pointed hat is covered in little dots.",
+  "belly_1": "My tummy is the place where my light lives.",
+  "belly_2": "The three of us stand here and glow together.",
+  "belly_3": "Rub my tummy and the whole night feels safer.",
+  "belly_4": "That tickles, so my glow wobbles like a candle.",
+  "neck_1": "My beard goes grey and soft around my neck.",
+  "hand_1": "Hold my little glove, it is soft and warm.",
+  "hand_2": "My gloves are tiny but they hold the light.",
+  "foot_1": "I stand on a shelf, so my feet stay still.",
+  "foot_2": "My boots are tiny and never leave the shelf.",
+  "head_1": "Pat my head and my dots shine in the dark.",
+  "head_2": "Touch my hat gently, I am a night light."
+}

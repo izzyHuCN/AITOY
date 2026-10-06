@@ -1,0 +1,86 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260928091345
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role tree -Lang en -Line console
+进程 ID: 11312
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+  准备一组：tree / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-tree-en-20260928-091345.log
+============================================================
+
+[1/4] 固件已是 console-en，跳过（不必重刷）
+      [OK] 固件含 BGM 触摸点（二进制里有 bgm=IO）
+
+[2/4] 烧资源包 -> tree/en（约 1 分钟，会看到写入百分比）
+      | Hard resetting via RTS pin...
+      |
+      | [OK] 资源包已写入 tree / en
+      |      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+      [OK] 资源包已烧（含唤醒词与 10 段触摸语音）
+
+[3/4] 绑定 -> ag_tree_en（目标：local）
+docker.exe : failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is corr
+ect and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (failed to conne...file specified.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+      [失败] 绑定没生效（影响 0 行，回读=''）
+             检查这个 MAC 是否在 ai_device 表里：d0:cf:13:31:64:4c
+
+============================================================
+  全套体验卡：Christmas Tree · en（tree）
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「christmas tree」    （设备端显示名：Christmas Tree）
+     应听到本地应答: Shhh... I am right here, slowly.
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     鼻子 IO3 点一下 : Careful, those are pine needles.
+     鼻子 IO3 长按   : Shhh. My branches will sway.
+     帽子 IO9        : The star on top lights up once a year.
+     肚子 IO13 连摸 4 次会换 4 句:
+       1) Little birds and squirrels live in me.
+       2) Lean on me, my trunk is warm.
+       3) Shhh. One more light just came on.
+       4) He he... tickles. I am dropping needles.
+     脖子 IO14       : The baubles hang on me, one by one.
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（christmas 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       Tell me a Christmas story.
+       I would like a puzzle this year, what do you think?
+       What is your name?
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [失败] 有步骤没成功：云端绑定
+  日志：C:\AITOY\tools\loadtest\logs\prep-tree-en-20260928-091345.log
+  常见原因：板子在深睡（敲板子/按 KEY 后重跑）、服务器没起（先跑菜单第 8 项）
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260928091435
+**********************

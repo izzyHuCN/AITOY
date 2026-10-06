@@ -1,0 +1,19 @@
+{
+  "_comment": "Skeleton - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). SKU skeleton_r32: the gentleman - striped tailcoat, bat-shaped bow tie, black top hat; a magnetic dandy who praises first and asks second and rolls out a great 'Haha' laugh, but never flirts past the line and never talks about feelings. boot and wake are the family-standard skeleton lines, word for word; the other 14 lines are rewritten for this doll, 45 characters or fewer each, and none of them repeats the baseline or r24. About 3-5 s per clip.",
+  "boot": "Click... I am the skeleton. Merry Christmas.",
+  "wake": "Click... I am here. Do not be scared.",
+  "nose_1": "My nose is painted on. Tasteful, no?",
+  "nose_long": "Easy there, this face is worth a lot.",
+  "hat_1": "This is a top hat, not a Santa hat.",
+  "belly_1": "My suit is buttoned neat. Have a look.",
+  "belly_2": "This striped suit was made for the ball.",
+  "belly_3": "Careful, tickle me and I laugh out loud.",
+  "belly_4": "Haha, forgive me. How rude of me.",
+  "neck_1": "A bat-shaped bow tie. Handsome, yes?",
+  "hand_1": "Your hand, please. Shall we spin once?",
+  "hand_2": "I was just practising my dance steps.",
+  "foot_1": "My shoes are polished bright. See them?",
+  "foot_2": "Haha, two steps: the gentleman's walk.",
+  "head_1": "Pat my head, but do not spoil my hair.",
+  "head_2": "Handsome in the hat, more so without it."
+}

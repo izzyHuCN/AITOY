@@ -1,0 +1,19 @@
+{
+  "_comment": "Tres muñecos de nieve luminosos - paquete de voz táctil en español para los muñecos de 21 x 11 x 11 cm, con nariz de zanahoria y gorro de punto de tres colores con pompón. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Uf... qué frío. ¿Me das un abrazo?",
+  "wake": "Uf... aquí estoy, con calma.",
+  "nose_1": "Mi nariz naranja es una zanahoria de tela.",
+  "nose_long": "Esta nariz puntiaguda es naranja y muy blandita.",
+  "hat_1": "Mi gorro de punto tiene rayas de tres colores.",
+  "belly_1": "Somos tres amigos y todos llevamos luz dentro.",
+  "belly_2": "¿Ves la luz? Está dentro de mi barriga redonda.",
+  "belly_3": "Tócame y la luz se enciende dentro de la barriga.",
+  "belly_4": "Je je, la luz de mi barriga no quema nada.",
+  "neck_1": "En el cuello llevo una bufanda corta de lana.",
+  "hand_1": "Dame la mano y la luz se pone más fuerte.",
+  "hand_2": "Mis manitas son pequeñas y de color blanco.",
+  "foot_1": "Mis pies son redondos y me mantienen de pie.",
+  "foot_2": "Tengo los pies pequeños y estoy de pie sin moverme.",
+  "head_1": "Tócame la cabeza y el pompón se hunde un poco.",
+  "head_2": "Mi gorro tiene tres rayas y un pompón arriba."
+}

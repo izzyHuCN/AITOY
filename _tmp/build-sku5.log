@@ -1,0 +1,90 @@
+##### skeleton_r31 zh
+pack  skeleton_r31/zh  wake='ku lou guai'  display='骷髅怪'  model=cn  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r31\bgm）
+  OK    3078444 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r31-zh-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### skeleton_r31 en
+pack  skeleton_r31/en  wake='skeleton'  display='Skeleton'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r31\bgm）
+  OK    3208748 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r31-en-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### skeleton_r31 es
+pack  skeleton_r31/es  wake='skeleton'  display='Esqueleto'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r31\bgm）
+  OK    3163230 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r31-es-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### skeleton_r32 zh
+pack  skeleton_r32/zh  wake='ku lou guai'  display='骷髅怪'  model=cn  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r32\bgm）
+  OK    3073777 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r32-zh-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### skeleton_r32 en
+pack  skeleton_r32/en  wake='skeleton'  display='Skeleton'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r32\bgm）
+  OK    3196499 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r32-en-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### skeleton_r32 es
+pack  skeleton_r32/es  wake='skeleton'  display='Esqueleto'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\skeleton_r32\bgm）
+  OK    3172542 bytes  ->  C:\AITOY\doll-voice\packs\skeleton_r32-es-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### bear_r33 zh
+pack  bear_r33/zh  wake='sheng dan xiao xiong'  display='圣诞小熊'  model=cn  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\bear_r33\bgm）
+  OK    3128058 bytes  ->  C:\AITOY\doll-voice\packs\bear_r33-zh-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### bear_r33 en
+pack  bear_r33/en  wake='christmas bear'  display='Christmas Bear'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\bear_r33\bgm）
+  OK    3175922 bytes  ->  C:\AITOY\doll-voice\packs\bear_r33-en-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### bear_r33 es
+pack  bear_r33/es  wake='christmas bear'  display='Osito de Navidad'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\bear_r33\bgm）
+  OK    3213466 bytes  ->  C:\AITOY\doll-voice\packs\bear_r33-es-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### dachshund_r34 zh
+pack  dachshund_r34/zh  wake='sheng dan xiao gou'  display='圣诞小狗'  model=cn  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\dachshund_r34\bgm）
+  OK    3082473 bytes  ->  C:\AITOY\doll-voice\packs\dachshund_r34-zh-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### dachshund_r34 en
+pack  dachshund_r34/en  wake='christmas puppy'  display='Christmas Pup'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\dachshund_r34\bgm）
+  OK    3195298 bytes  ->  C:\AITOY\doll-voice\packs\dachshund_r34-en-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### dachshund_r34 es
+pack  dachshund_r34/es  wake='christmas puppy'  display='Perrito de Navidad'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\dachshund_r34\bgm）
+  OK    3158822 bytes  ->  C:\AITOY\doll-voice\packs\dachshund_r34-es-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### broom_r35 zh
+pack  broom_r35/zh  wake='mo fa sao ba'  display='魔法扫把'  model=cn  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\broom_r35\bgm）
+  OK    3154904 bytes  ->  C:\AITOY\doll-voice\packs\broom_r35-zh-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### broom_r35 en
+pack  broom_r35/en  wake='magic broom'  display='Magic Broom'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\broom_r35\bgm）
+  OK    3199256 bytes  ->  C:\AITOY\doll-voice\packs\broom_r35-en-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app
+##### broom_r35 es
+pack  broom_r35/es  wake='magic broom'  display='Escoba Mágica'  model=en  threshold=30
+  python: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe
+  bgm: 并入 3 首（C:\AITOY\doll-voice\broom_r35\bgm）
+  OK    3186629 bytes  ->  C:\AITOY\doll-voice\packs\broom_r35-es-assets.bin
+  next: flash this image to the assets partition of a doll that already runs the app

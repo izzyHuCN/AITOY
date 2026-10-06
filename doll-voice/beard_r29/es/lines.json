@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis colgantes de gorro y barba, versión barba - paquete de voz táctil en español para el set de seis piezas de 20 x 15 x 10 cm, sin cuerpo ni ojos. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "Purr... Soy la barba de Navidad. Ven.",
+  "wake": "Purr... aquí estoy, suave y calentito.",
+  "nose_1": "No hay nariz, pero la barba blanca lo llena todo.",
+  "nose_long": "Con la barba tapando la cara, la nariz no se ve.",
+  "hat_1": "Mi gorro rojo es grande y muy suave al tacto.",
+  "belly_1": "No tengo cuerpo: solo gorro, barba y un poco de tela.",
+  "belly_2": "Somos seis piezas iguales con la barba muy larga.",
+  "belly_3": "Cada uno mide veinte centímetros y es ligerito.",
+  "belly_4": "Je je, mi barba es más larga que todo mi cuerpo.",
+  "neck_1": "Del cuello sale un hilo fuerte para colgarme.",
+  "hand_1": "Pon tu mano dentro y toca la barba de algodón.",
+  "hand_2": "No tengo manos, pero tú me agarras sin apretar.",
+  "foot_1": "No hay pies debajo: solo el borde de la barba.",
+  "foot_2": "Colgado del árbol, mis pies no tocan nada.",
+  "head_1": "Tócame la cabeza y el gorro se hunde un poquito.",
+  "head_2": "Mi cabeza es sobre todo gorro, rojo y blandito."
+}

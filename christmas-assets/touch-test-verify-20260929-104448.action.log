@@ -1,0 +1,5 @@
+I (25150) AudioService: OpusHead: version=1, channels=1, sample_I (41390) SystemInfo: free sram: 157939 minimal sram: 82536
+I (50390) AudioCodec: Set output enable to false
+I (51390) SystemInfo: free sram: 158871 minimal sram: 82536
+I (61390) SystemInfo: free sram: 158871 minimal sram: 82536
+I (71390) SystemInfo: free sram: 158871 minimal sram: 82536

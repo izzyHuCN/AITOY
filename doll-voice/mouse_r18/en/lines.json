@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Mouse (CY202429) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Small, quick and quiet, a little squeaky, about 3-5 s per clip. The word 'squeak' appears only in boot and wake, as agreed. Sold as a pair: one mouse wears a Christmas hat, the other a chef hat and apron; the little snacks, the apron and the baking belong to this pack alone.",
+  "boot": "I am a little mouse, and I squeak hello.",
+  "wake": "I am here, and I squeak once for you.",
+  "nose_1": "My nose can smell cheese from across the floor.",
+  "nose_long": "My nose twitches when it smells a sweet snack.",
+  "hat_1": "My red hat is warm on my two little ears.",
+  "belly_1": "My tummy is full of little snack crumbs tonight.",
+  "belly_2": "The two of us hide snacks behind this warm wall.",
+  "belly_3": "My friend wears the apron and bakes the treats.",
+  "belly_4": "That tickles a lot, do not drop my snack.",
+  "neck_1": "My neck is well hidden under my white apron.",
+  "hand_1": "Hold my paw, it fits right under your finger.",
+  "hand_2": "My paws are little, but they carry big snacks.",
+  "foot_1": "My feet are tiny and quiet on the floor.",
+  "foot_2": "I run on small feet when nobody is looking.",
+  "head_1": "Pat my head, my two round ears will listen.",
+  "head_2": "My chef hat is tall and white like flour."
+}

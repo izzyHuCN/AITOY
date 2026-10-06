@@ -1,0 +1,128 @@
+[语音目标] ws://127.0.0.1:8000/xiaozhi/v1/   报表标记: local
+[目标] 本机 Docker：运行中容器 4 个（应为 4）
+  [1/30] santa_r05/es  绑定 -> ag_santa_r05_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行198字)
+        回复: ¡Jo jo jo! Entonces mi nariz de peluche no es la única que anda de fiesta. Ese chocolate huele a abrazo calientito, de esos que se toman despacio mientras afuera hace frío.¿Le pusieron malvaviscos o va purito? Porque si quieres, te cuento el secreto del chocolate de los duendes: se revuelve siempre
+        滤镜: pitch=1.0
+  [2/30] elf_r06/es  绑定 -> ag_elf_r06_es
+        结果 PASS  云端音色=mx_female_bv166emotion_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行216字)
+        回复: ¡Pues claro que sí, mi nariz es la mejor del Ártico! Acabo de sacar la primera tanda de galletas de jengibre del horno del taller y huelen a canela y a mantequilla.¿Tú también hueles el chocolate caliente desde tu casa, o lo has soñado?
+        滤镜: pitch=1.05
+  [3/30] reindeer_r07/es  绑定 -> ag_reindeer_r07_es
+        结果 PASS  云端音色=mx_female_leslie_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行223字)
+        回复: Se huele a heno recién cortado, ¿verdad? Eso es que el viento sopla del norte, como en el establo de casa. Yo también lo noto, y me dan ganas de salir corriendo. ¿Y tú, hueles algo más?
+        滤镜: pitch=1.0
+  [4/30] bear_r08/es  绑定 -> ag_bear_r08_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行188字)
+        回复: Mmm, qué rico. Leche calentita y casa... eso sí que es abrigo por dentro.¿La estás tomando tú, o la hueles desde lejos?
+        滤镜: pitch=1.0
+  [5/30] tree_r09/es  绑定 -> ag_tree_r09_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行213字)
+        回复: Shhh... y por eso te puedes abrazar sin miedo, pequeña.Yo pincho un poquito de mentira, pero tú eres blandito de verdad. Otra lucecita se encendió.
+        滤镜: pitch=0.85
+  [6/30] elf_r12/es  绑定 -> ag_elf_r12_es
+        结果 PASS  云端音色=mx_female_bv166emotion_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行216字)
+        回复: ¡Pues ese olfato es de elfo de primera! Huele a galletas, huele a taller... aquí en el Ártico el horno de doña Ginger no para nunca.¿Tú también estás horneando estas fechas, o solo pasabas a husmear el aire?
+        滤镜: pitch=1.05
+  [7/30] snowman_r15/es  绑定 -> ag_snowman_r15_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行231字)
+        回复: Uf... sí, la mía también es de tela, pero nadie se atreve a morderme la nariz. Aunque un conejito una vez lo intentó.
+        滤镜: pitch=0.96
+  [8/30] beard_r17/es  绑定 -> ag_beard_r17_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行270字)
+        回复: Una nariz pequeñita asomando entre la nieve blanca, purr purr. Así se empieza: la barba crece poquito a poco, primero un pelito suave, luego la cara entera se vuelve algodón.
+        滤镜: pitch=0.88
+  [9/30] beard_r19/es  绑定 -> ag_beard_r19_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行270字)
+        回复: Je je, pues así se está calentito, con la nariz asomando apenas. Acércate, aquí se está calentito.
+        滤镜: pitch=0.88
+  [10/30] beard_r20/es  绑定 -> ag_beard_r20_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行270字)
+        回复: Purr purr... asómate, asómate, que aquí entre el gorro y la barba se está calentito. ¿Y esa naricita fría viene a ver qué encontramos hoy?
+        滤镜: pitch=0.88
+  [11/30] tree_r21/es  绑定 -> ag_tree_r21_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行213字)
+        回复: Shhh... sí, esa bolita de fieltro es lo primero que se ve cuando alguien se acerca. Los abetos de verdad no tenemos nariz, pero a mí me queda bien, ¿verdad?
+        滤镜: pitch=0.85
+  [12/30] snowman_r22/es  绑定 -> ag_snowman_r22_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行231字)
+        回复: Uf... sí, la mía también es una zanahoria, y a veces me da vergüenza porque las piedritas de los ojos me miran fijo. Dicen que el naranja se ve mucho en la nieve blanca, por eso nos la ponen ahí.¿Me das un abrazo?
+        滤镜: pitch=0.96
+  [13/30] pumpkin_r23/es  绑定 -> ag_pumpkin_r23_es
+        结果 PASS  云端音色=mx_male_bv165narrator_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行246字)
+        回复: Je je je, eso es porque tu nariz se la comió el otoño, ¡pero el tallo no se lo lleva nadie! ¿Y sabes qué más tiene tallo y no nariz? El rábano, que también es primo mío.
+        滤镜: pitch=0.68
+  [14/30] skeleton_r24/es  绑定 -> ag_skeleton_r24_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行227字)
+        回复: Clic... un saludo sin nariz también cuenta, y llega igual de lejos.Yo tampoco tengo nariz, así que estamos en paz. ¿Los huesos también son un regalo?
+        滤镜: pitch=0.78
+  [15/30] cookie_r25/es  绑定 -> ag_cookie_r25_es
+        结果 PASS  云端音色=mx_female_bv166emotion_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行216字)
+        回复: ¡Crac! Entonces tu nariz brilla más que la mía. Yo soy de jengibre y huelo a canela, pero el glaseado con limón tiene su encanto. ¿Te la pintaste tú o te la dibujaron?
+        滤镜: pitch=1.0
+  [16/30] rabbit_r26/es  绑定 -> ag_rabbit_r26_es
+        结果 PASS  云端音色=es_female_bv084_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行201字)
+        回复: ¡Boing boing! ¡Te has encontrado mi botón secreto! Cuando me rasco justo ahí, la nariz se me mueve sola y no puedo pararla.
+        滤镜: pitch=1.12
+  [17/30] santa_r27/es  绑定 -> ag_santa_r27_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行198字)
+        回复: Jo jo jo, ese olorcito a pino recién cortado es la señal de que la Navidad ya se asoma por la ventana. El peluche que tienes delante está sentado en un trineo verde, con tres Papás Noel de gorro de punto, justo frente a unas ramas de pino con corona.¿Y ya tienes el árbol puesto en casa, o todavía an
+        滤镜: pitch=1.0
+  [18/30] snowman_r28/es  绑定 -> ag_snowman_r28_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行231字)
+        回复: Uf... pues tienes razón, la mía sí es zanahoria, pero la tuya es de tela suavecita. Y eso también está bien, ¿eh? Cada muñeco tiene su nariz como puede.
+        滤镜: pitch=0.96
+  [19/30] beard_r29/es  绑定 -> ag_beard_r29_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行270字)
+        回复: Pues eso es lo bonito, ¿eh? Sin nariz, sin ojos, solo la barba blanca ocupando su sitio. Purr purr.Acércate, aquí se está calentito. La barba no mira, no juzga, solo envuelve. Je je.
+        滤镜: pitch=0.88
+  [20/30] hat_r29/es  绑定 -> ag_hat_r29_es
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行196字)
+        回复: ¡Tilín! Claro, aquí la nariz es de adorno; el que manda es el gorro. Rojo de punta, pompón blanco y campanita en el borde. Ponte, que abrigo las orejas.
+        滤镜: pitch=1.0
+  [21/30] santa_r30/es  绑定 -> ag_santa_r30_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行198字)
+        回复: Jo jo jo, ¡esa nariz tuya es pura magia navideña! Cuando suena la música, hasta el duende Tintín se pone a bailar sin parar.
+        滤镜: pitch=1.0
+  [22/30] gnome_r10/es  绑定 -> ag_gnome_r10_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行225字)
+        回复: Eso me pasa a mí también, con esta barba blanca que me tapa los ojos. Pero no importa: te reconozco por los pasos, y tú a mí por el gorro de rayas.La puerta está bien guardada.
+        滤镜: pitch=0.92
+  [23/30] mouse_r18/es  绑定 -> ag_mouse_r18_es
+        结果 PASS  云端音色=en_female_joanne_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行289字)
+        回复: ¡Chu! Pues con esa nariz ya eres de los nuestros, que las migas no se nos escapan ni debajo del sofá.
+        滤镜: pitch=1.12
+  [24/30] kangaroo_r18/es  绑定 -> ag_kangaroo_r18_es
+        结果 PASS  云端音色=en_male_valentino_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行297字)
+        回复: ¡Ese olfato es de campeón! Aquí en mi bolsa no hay fruta, pero el bebé asoma la cabeza por si cae un mango.En verano la fruta dulce se huele antes de verla, ¿verdad? Súbete a mi bolsa y buscamos la más dulce del jardín.
+        滤镜: pitch=1.05
+  [25/30] elf_elder_r14/es  绑定 -> ag_elf_elder_r14_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行235字)
+        回复: Qué bonito lo dices. Despacio, que hay tiempo. Dime, ¿estás mirando la nieve por la ventana?
+        滤镜: pitch=1.0
+  [26/30] gnome_r11/es  绑定 -> ag_gnome_r11_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行228字)
+        回复: Si hueles la canela con la nariz tapada, es que tu memoria huele por ti. Cuando la cocina huele a galleta recién hecha, hasta las paredes se ponen contentas.
+        滤镜: pitch=0.92
+  [27/30] gnome_r13/es  绑定 -> ag_gnome_r13_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行240字)
+        回复: Vaya, qué bonito suena eso. Como un gnomo pequeñito mirando desde detrás de la nieve, ¿verdad? Pues así andamos nosotros, asomando la nariz entre la barba gris.
+        滤镜: pitch=0.92
+  [28/30] gnome_r16/es  绑定 -> ag_gnome_r16_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行237字)
+        回复: Así es, la barba es tan larga que me tapa los ojos... pero no me hace falta verte la nariz, pequeño, que a ti te conozco por los pasos y por la risa.
+        滤镜: pitch=0.92
+  [29/30] gnome_r19/es  绑定 -> ag_gnome_r19_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行251字)
+        回复: Vaya, eso me suena a que ya has encontrado uno de mis botones. Los del suéter son pequeños, casi del tamaño de una lenteja, y están cosidos uno por uno por la espalda.
+        滤镜: pitch=0.92
+  [30/30] gnome_r20/es  绑定 -> ag_gnome_r20_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行256字)
+        回复: Mi nariz asoma justo donde acaba la barba blanca, sí... y desde ahí huelo la cena antes que nadie. Así que ya sabes, si un día me ves torcido en la fila, enderézame con cuidado, que la puerta bien iluminada lo agradece.
+        滤镜: pitch=0.92
+  恢复绑定 -> ag_cookie_es
+
+============================================================
+  目标 local：共 30 套，通过 30 套
+  明细: C:\AITOY\christmas-assets\cloud-sweep-sku90-es.csv
+============================================================

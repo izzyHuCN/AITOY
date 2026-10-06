@@ -1,0 +1,6 @@
+﻿时间,角色,语言,自动_语音包,自动_唤醒词,唤醒应答,触摸语音,云端对话,备注,日志
+10:17:51,santa,en,OK,OK,F,O,F,唤醒词唤醒的是西班牙语，云端对话也是西班牙语,santa-en.log
+20:41:28,santa,zh,OK,FAIL(固件语言不匹配),O,O,O,,santa-zh.log
+20:43:59,santa,en,OK,OK,O,O,O,,santa-en.log
+20:48:09,santa,es,OK,OK,O,O,O,,santa-es.log
+20:53:40,duck,en,OK,OK,O,O,O,,duck-en.log

@@ -1,0 +1,38 @@
+{
+  "_comment": "Per-variant voice spec for make-pack-tts.ps1 (edge-tts engine). rate is percent for edge-tts, pitch is a rubberband factor (1.0 = unchanged) applied with formant=shifted. wake/wake_display/lang_code describe the on-device wake word: lang_code cn or en selects the MultiNet model (there is no Spanish MultiNet model, so es variants run the en model). 2026-09-26 全量重选：能不改调就不改（pitch=1.0，云端天然同声）；角色感依赖变调的槽位（南瓜怪 0.68 / 鸭子 1.28 / 小孩 0.88,1.18 / 幽灵 0.82,0.9）在 xiaozhi-server\\patches\\voice_fx.json 里有一一对应的配方，云端会跑**同一条 ffmpeg 滤镜链**。改这里必须同步改那个文件。",
+  "santa": {
+    "zh": { "voice": "zh-CN-YunjianNeural", "rate": -6, "pitch": 1.0, "name": "圣诞老人", "wake": "sheng dan lao ren", "wake_display": "圣诞老人", "lang_code": "cn" },
+    "en": { "voice": "en-GB-RyanNeural", "rate": -6, "pitch": 1.0, "name": "Santa Claus", "wake": "santa claus", "wake_display": "Santa Claus", "lang_code": "en" },
+    "es": { "voice": "es-ES-AlvaroNeural", "rate": -6, "pitch": 1.0, "name": "Papá Noel", "wake": "santa claus", "wake_display": "Papá Noel", "lang_code": "en" }
+  },
+  "child": {
+    "zh": { "voice": "zh-CN-YunxiaNeural", "rate": 0, "pitch": 1.0, "name": "圣诞小孩", "wake": "sheng dan xiao hai", "wake_display": "圣诞小孩", "lang_code": "cn" },
+    "en": { "voice": "en-US-AnaNeural", "rate": 0, "pitch": 0.88, "name": "Christmas Kid", "wake": "christmas kid", "wake_display": "Christmas Kid", "lang_code": "en" },
+    "es": { "voice": "es-MX-DaliaNeural", "rate": 0, "pitch": 1.18, "name": "Niño de Navidad", "wake": "christmas kid", "wake_display": "Niño de Navidad", "lang_code": "en" }
+  },
+  "bear": {
+    "zh": { "voice": "zh-CN-YunxiNeural", "rate": -8, "pitch": 1.0, "name": "圣诞小熊", "wake": "sheng dan xiao xiong", "wake_display": "圣诞小熊", "lang_code": "cn" },
+    "en": { "voice": "en-US-BrianNeural", "rate": -6, "pitch": 1.0, "name": "Christmas Bear", "wake": "christmas bear", "wake_display": "Christmas Bear", "lang_code": "en" },
+    "es": { "voice": "es-MX-JorgeNeural", "rate": -6, "pitch": 1.0, "name": "Osito de Navidad", "wake": "christmas bear", "wake_display": "Osito de Navidad", "lang_code": "en" }
+  },
+  "reindeer": {
+    "zh": { "voice": "zh-CN-XiaoxiaoNeural", "rate": 2, "pitch": 1.0, "name": "圣诞麋鹿", "wake": "sheng dan mi lu", "wake_display": "圣诞麋鹿", "lang_code": "cn" },
+    "en": { "voice": "en-US-AriaNeural", "rate": 6, "pitch": 1.0, "name": "Christmas Reindeer", "wake": "christmas deer", "wake_display": "Christmas Reindeer", "lang_code": "en" },
+    "es": { "voice": "es-MX-DaliaNeural", "rate": 6, "pitch": 1.0, "name": "Reno de Navidad", "wake": "christmas deer", "wake_display": "Reno de Navidad", "lang_code": "en" }
+  },
+  "duck": {
+    "zh": { "voice": "zh-CN-YunxiaNeural", "rate": 8, "pitch": 1.0, "name": "圣诞鸭子", "wake": "sheng dan ya zi", "wake_display": "圣诞鸭子", "lang_code": "cn" },
+    "en": { "voice": "en-US-JennyNeural", "rate": 12, "pitch": 1.28, "name": "Christmas Duck", "wake": "christmas duck", "wake_display": "Christmas Duck", "lang_code": "en" },
+    "es": { "voice": "es-MX-DaliaNeural", "rate": 12, "pitch": 1.28, "name": "Patito de Navidad", "wake": "christmas duck", "wake_display": "Patito de Navidad", "lang_code": "en" }
+  },
+  "pumpkin_pillow": {
+    "zh": { "voice": "zh-CN-XiaoyiNeural", "rate": -24, "pitch": 0.82, "name": "万圣幽灵", "wake": "wan sheng you ling", "wake_display": "万圣幽灵", "lang_code": "cn" },
+    "en": { "voice": "en-US-AriaNeural", "rate": -20, "pitch": 0.9, "name": "Halloween Ghost", "wake": "halloween ghost", "wake_display": "Halloween Ghost", "lang_code": "en" },
+    "es": { "voice": "es-MX-DaliaNeural", "rate": -20, "pitch": 0.9, "name": "Fantasma de Halloween", "wake": "halloween ghost", "wake_display": "Fantasma de Halloween", "lang_code": "en" }
+  },
+  "pumpkin_monster": {
+    "zh": { "voice": "zh-CN-YunjianNeural", "rate": -7, "pitch": 0.68, "name": "南瓜怪", "wake": "nan gua guai", "wake_display": "南瓜怪", "lang_code": "cn" },
+    "en": { "voice": "en-US-GuyNeural", "rate": -7, "pitch": 0.68, "name": "Pumpkin Monster", "wake": "pumpkin monster", "wake_display": "Pumpkin Monster", "lang_code": "en" },
+    "es": { "voice": "es-MX-JorgeNeural", "rate": -7, "pitch": 0.68, "name": "Monstruo Calabaza", "wake": "pumpkin monster", "wake_display": "Monstruo Calabaza", "lang_code": "en" }
+  }
+}

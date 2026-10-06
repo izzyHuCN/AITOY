@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (door guard, CY202212) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the door, the tall striped cone hat, the white beard over the face and the ski pole that taps the snow. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am the little gnome who guards your door.",
+  "wake": "Here I am, by the door with my pole.",
+  "nose_1": "My nose is under the beard, but it works.",
+  "nose_long": "Poke my nose and the beard tickles you back.",
+  "hat_1": "My tall hat has stripes all the way up.",
+  "belly_1": "My tummy is small and full of soft wool.",
+  "belly_2": "Pat me here and I lean on my pole.",
+  "belly_3": "I keep one little sweet hidden behind my beard.",
+  "belly_4": "That tickles my tummy, I almost dropped my pole.",
+  "neck_1": "My beard grows down past my neck, all white.",
+  "hand_1": "Hold my hand, it is warm under the wool.",
+  "hand_2": "My hand is small, but it holds the pole.",
+  "foot_1": "My boots are deep in the snow by the door.",
+  "foot_2": "My pole taps the snow to test it first.",
+  "head_1": "Pat my hat, the stripes go round and round.",
+  "head_2": "Under this hat my ears are small and warm."
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Osito de Navidad de 30 cm - paquete de voz táctil en español para el oso de color beis claro con gorro de Navidad rojo y bufanda a rayas. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Lento y suave, 3-5 s por frase.",
+  "boot": "Mmm, soy el Osito de Navidad. Ven aquí.",
+  "wake": "Aquí estoy. Dame un abrazo.",
+  "nose_1": "Mi nariz redonda huele la leche calentita de casa.",
+  "nose_long": "Esta nariz pequeña es de color claro y muy suave.",
+  "hat_1": "Mi gorro de Navidad es rojo con un borde blanco.",
+  "belly_1": "Mi barriga es color crema, como un panecillo.",
+  "belly_2": "Tócame la barriga despacio, que soy muy cosquilloso.",
+  "belly_3": "Con esta barriga tan ancha doy abrazos muy largos.",
+  "belly_4": "Je je, si me río la barriga sube y baja.",
+  "neck_1": "Mi bufanda a rayas me da dos vueltas al cuello.",
+  "hand_1": "Dame la mano y te acompaño hasta la ventana.",
+  "hand_2": "Mis patas delanteras son mullidas y muy suaves.",
+  "foot_1": "Mis patas son cortas y por eso ando despacito.",
+  "foot_2": "Tengo los pies de color claro y con mucho pelo.",
+  "head_1": "Tócame la cabeza y cierro los ojos un ratito.",
+  "head_2": "Arriba tengo dos orejitas de color marrón claro."
+}

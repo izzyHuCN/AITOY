@@ -1,0 +1,121 @@
+I (99) app_init: Application information:
+I (1520) wifi:mode : sta (d0:cf:13:31:64:4c)
+I (1520) wifi:enable tsf
+I (1520) touch_fsm: Channel 14: Baseline found: 11043
+W (1520) Display: ShowNotification: 正在扫描 Wi-Fi...
+I (3930) WifiStation: Found AP: Symbo-Launchpad, BSSID: 20:6b:e7:5a:a1:89, RSSI: -32, Channel: 11, Authmode: 4
+W (3930) Display: ShowNotification: 连接 Symbo-Launchpad...
+W (3930) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (4380) Assets: The storage free size is 22400 KB
+I (4380) Assets: The partition size is 8192 KB
+I (4530) Assets: The checksum calculation time is 149 ms
+I (4530) DollVoice: greeting boot.ogg skipped, doll is busy
+I (5200) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0
+I (5200) wifi:state: init -> auth (0xb0)
+I (5200) wifi:state: auth -> assoc (0x0)
+I (5210) wifi:state: assoc -> run (0x10)
+I (5220) wifi:connected with Symbo-Launchpad, aid = 1, channel 11, 40D, bssid = 20:6b:e7:5a:a1:89
+I (5220) wifi:security: WPA2-PSK, phy: bgn, rssi: -32, cipher(pairwise:0x3, group:0x3), pmf:0
+I (5230) wifi:pm start, type: 1
+
+I (5230) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (5240) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (5270) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+I (5270) wifi:<ba-add>idx:0 (ifx:0, 20:6b:e7:5a:a1:89), tid:0, ssn:0, winSize:64
+I (6290) esp_netif_handlers: sta ip: 192.168.0.101, mask: 255.255.255.0, gw: 192.168.0.1
+I (6290) WifiStation: Got IP: 192.168.0.101
+W (6290) Display: ShowNotification: 已连接 Symbo-Launchpad
+create static modelsI (6290) MODEL_LOADER: Successfully load srmodels
+I (6300) Assets: Refreshing display theme...
+I (6300) DollVoice: voice pack: 10/10 clips present
+W (6310) Display: Role:system
+W (6310) Display:      
+W (6310) Display: SetEmotion: microchip_ai
+I (6320) Application: OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/
+I (6320) Application: STATE: activating
+W (6330) Display: SetStatus: 正在检查圣诞新装备...
+I (6330) Ota: Current version: 2.0.5
+I (6410) HttpClient: Established new connection to 192.168.0.104:8002
+I (6450) HttpClient: HTTP connection closed
+I (6450) Ota: No mqtt section found !
+W (6450) Ota: No firmware section found!
+I (6450) Ota: Running partition: ota_0
+W (6450) Display: SetStatus: 正在连线圣诞老人...
+I (6460) MCP: Add tool: self.get_device_status
+I (6460) MCP: Add tool: self.audio_speaker.set_volume
+I (6470) MCP: Add tool: self.get_system_info [user]
+I (6470) MCP: Add tool: self.reboot [user]
+I (6470) MCP: Add tool: self.upgrade_firmware [user]
+I (6480) MCP: Add tool: self.assets.set_download_url [user]
+I (6480) SystemInfo: free sram: 169831 minimal sram: 98500
+I (6490) Application: STATE: idle
+W (6490) Display: SetStatus: 待命中
+W (6500) Display: SetEmotion: neutral
+I (6500) CustomWakeWord: Command: wan sheng you ling, Text: 万圣幽灵, Action: wake
+Build fst from commands.
+Quantized MultiNet7:rnnt_ctc_2.0, name:mn7_cn, (Nov 11 2025 10:37:06)
+Quantized MultiNet7 search method: 2, time out:3.0 s
+set det threshold to 0.300000
+Build fst from commands.
+1 active speech commands:
+Command 1: wan sheng you ling
+W (7620) Display: ShowNotification: 圣诞版 2.0.5
+W (7620) Display: Role:system
+W (7620) Display:      
+I (7620) main_task: Returned from app_main()
+I (8330) esp_spot_s3: IMU push detected, direction=X+
+I (8430) Application: STATE: connecting
+W (8430) Display: SetStatus: 连接中...
+W (8430) Display: SetEmotion: neutral
+W (8430) Display: Role:system
+W (8430) Display:      
+I (8430) WS: Connecting to websocket server: ws://192.168.0.104:8000/xiaozhi/v1/ with version: 1
+I (8600) CustomWakeWord: Encode wake word opus 27 packets in 170 ms
+I (8970) WS: Session ID: 75854a48-c20d-4947-810f-b052d9e8f397
+I (8970) SleepTimer: Sleep timer disabled
+I (8970) wifi:Set ps type: 0, coexist: 0
+
+I (8970) Application: Wake word detected: ҉up
+I (8980) Application: STATE: listening
+W (8980) Display: SetStatus: 圣诞精灵在听...
+W (8980) Display: SetEmotion: neutral
+I (8990) AFE: AFE Version: (1MIC_V250121)
+I (8990) AFE: Input PCM Config: total 1 channels(1 microphone, 0 playback), sample rate:16000
+I (9000) AFE: AFE Pipeline: [input] -> |VAD(WebRTC)| -> [output]
+I (9000) AfeAudioProcessor: Audio communication task started, feed size: 512 fetch size: 512
+I (9000) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (10570) DollVoice: play wake.ogg (9837 bytes)
+I (10630) Application: >> 我在这
+W (10640) Display: Role:user
+W (10640) Display:      我在这
+I (10640) Application: STATE: speaking
+W (10640) Display: SetStatus: 圣诞精灵在说...
+W (11280) Display: SetEmotion: happy
+I (14210) Application: << 呼——我听见啦
+W (14210) Display: Role:assistant
+W (14210) Display:      呼——我听见啦
+I (17690) Application: << 我就在窗帘后面飘着呢
+W (17690) Display: Role:assistant
+W (17690) Display:      我就在窗帘后面飘着呢
+I (20380) SystemInfo: free sram: 148751 minimal sram: 39716
+I (21900) Application: << 今天怎么啦，想让我陪你待一会儿吗？
+W (21900) Display: Role:assistant
+W (21900) Display:      今天怎么啦，想让我陪你待一会儿吗？
+I (26380) AudioCodec: Set input enable to false
+I (27650) Application: STATE: listening
+W (27650) Display: SetStatus: 圣诞精灵在听...
+W (27650) Display: SetEmotion: neutral
+I (27770) AudioCodec: Set input enable to true
+I (29240) Application: >> 他
+W (29240) Display: Role:user
+W (29240) Display:      他
+I (29240) Application: STATE: speaking
+W (29240) Display: SetStatus: 圣诞精灵在说...
+W (29680) Display: SetEmotion: thinking
+I (31200) Application: << 呼？
+W (31200) Display: Role:assistant
+W (31200) Display:      呼？
+I (32230) touch_fsm: Channel 14: Baseline found: 11035
+I (33520) Application: << 就一个字，我没抓稳
+W (33520) Display: Role:assistant
+W (33520) Display:      就一个字，我没抓稳

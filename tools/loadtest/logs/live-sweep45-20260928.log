@@ -1,0 +1,188 @@
+[语音目标] ws://127.0.0.1:8000/xiaozhi/v1/   报表标记: local
+[目标] 本机 Docker：运行中容器 4 个（应为 4）
+  [1/45] santa/en  绑定 -> ag_santa_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用
+        回复: Ho ho ho! Wait, a Santa already? There's only room for one of us in this house, and I've been living in this doll for a whole year. So tell me, are you the real one, or did somebody put on a red hat and sneak in?
+        滤镜: pitch=1.0
+  [2/45] child/en  绑定 -> ag_child_en
+        结果 PASS  云端音色=zh_female_peiqi_uranus_bigtts  语言=OK  后期=已应用
+        回复: My friend, that's just one word and it's past midnight here. Are you feeling poorly, or is something worrying you?Tell me a little more, and we'll figure it out together.  Ha, you remembered me! I'm right here, still smelling faintly of pine sap and paint.But it's past midnight, friend. So tell me —
+        滤镜: pitch=1.0
+  [3/45] bear/en  绑定 -> ag_bear_en
+        结果 PASS  云端音色=en_male_simba_p1_uranus_bigtts  语言=OK  后期=已应用
+        回复: Mmm, I am here. No rush at all.What is on your mind tonight?  Mmm, then we are the same bear — two of us now, one for each side of the pillow.So tell me, what shall we do tonight? A story, a cookie, or just sitting quietly?  Mmm, I am waddling over. Slow steps, the way a bear does.Here I am. Settle
+        滤镜: pitch=1.0
+  [4/45] reindeer/en  绑定 -> ag_reindeer_en
+        结果 PASS  云端音色=en_female_rachel_p1_uranus_bigtts  语言=OK  后期=已应用
+        回复: That sounds like hooves on a hard road, not soft snow. Wait, did I catch that right? Say it again for me.  Oh, is that so? Dasher would argue with you on that one. But I like your spirit. Who am I talking to, the quick one himself?
+        滤镜: pitch=1.0
+  [5/45] duck/en  绑定 -> ag_duck_en
+        结果 PASS  云端音色=en_male_gollum_uranus_bigtts  语言=OK  后期=已应用
+        回复: Quack quack, that's me! The loudest voice in the Christmas choir, and the one who never minds going off key.So tell me, little friend — are we singing tonight, or shall I tell you a story from rehearsal?
+        滤镜: pitch=1.28
+  [6/45] pumpkin_pillow/en  绑定 -> ag_pumpkin_pillow_en
+        结果 PASS  云端音色=en_male_gollum_uranus_bigtts  语言=OK  后期=已应用
+        回复: Whoohoo? I did not catch that, could you say it again, slowly? I am here behind the curtain.
+        滤镜: pitch=0.9 / 回声=有
+  [7/45] pumpkin_monster/en  绑定 -> ag_pumpkin_monster_en
+        结果 PASS  云端音色=en_male_gollum_uranus_bigtts  语言=OK  后期=已应用
+        回复: Huh? I did not get that, say it again.  He he he, so you are the monster tonight. All right then, monster, what is your very scariest trick?
+        滤镜: pitch=0.68
+  [8/45] elf/en  绑定 -> ag_elf_en
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用
+        回复: Halted! Wrapping paper down, scissors still. What's up?  Faster than me on the wrapping line? Now that I've got to see. Go on, give me a rhyme.
+        滤镜: pitch=1.05
+  [9/45] hat/en  绑定 -> ag_hat_en
+        结果 PASS  云端音色=en_female_dacey_uranus_bigtts  语言=OK  后期=已应用
+        回复: Jingle! Pop me on, keep your ears warm - you said my line right back at me! That little bell on my neck just rang once, so that means someone was kind.
+        滤镜: pitch=1.0
+  [10/45] snowman/en  绑定 -> ag_snowman_en
+        结果 PASS  云端音色=en_male_josh_uranus_bigtts  语言=OK  后期=已应用
+        回复: Puff... oh, a hug sounds lovely. Come here, lean in close. I am made of snow, so I am always a little chilly, but I give the warmest hugs I can.
+        滤镜: pitch=1.0
+  [11/45] rabbit/en  绑定 -> ag_rabbit_en
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用
+        回复: Hop hop! A rabbit biscuit talking to a rabbit — that is a very fine thing. I am the hopping one, from the back yard of Santa's workshop. Did a grown-up help you bake, or are we only planning the biscuits so far?
+        滤镜: pitch=1.0
+  [12/45] cookie/en  绑定 -> ag_cookie_en
+        结果 PASS  云端音色=en_female_stokie_uranus_bigtts  语言=OK  后期=已应用
+        回复: Crunch crunch! Now that's my favourite sound. So, what are we baking today?  Wait, that's supposed to be my line. Crunch! There can only be one of me. So who are you really, under all that sugar?
+        滤镜: pitch=1.0
+  [13/45] skeleton/en  绑定 -> ag_skeleton_en
+        结果 PASS  云端音色=en_male_david_uranus_bigtts  语言=OK  后期=已应用
+        回复: Click... Hello. The doll is awake, and so am I. What shall we talk about tonight?  Ah... but I am the skeleton. You are the one holding me. That is quite a good thing to be too. What made you say that?  Merry Christmas... even in September, I say it gladly. Christmas lives in the bones all year. Is
+        滤镜: pitch=1.0
+  [14/45] tree/en  绑定 -> ag_tree_en
+        结果 PASS  云端音色=en_male_ronald_uranus_bigtts  语言=OK  后期=已应用
+        回复: Shhh... so you are. Then we are the same, you and I — a tree talking to a tree.  Shhh... Leon. That is a good, steady name. Sit with me a while, the lights are soft tonight.
+        滤镜: pitch=1.0
+  [15/45] beard/en  绑定 -> ag_beard_en
+        结果 PASS  云端音色=en_male_cowboy-bob_uranus_bigtts  语言=OK  后期=已应用
+        回复: Purr purr... come closer, it is warm. Did today go easy on you, or did it wear you out a little?
+        滤镜: pitch=1.0
+  [16/45] santa/es  绑定 -> ag_santa_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Jo jo jo! Papá Noel todavía anda en el taller preparando todo, pero aquí estoy yo, su duende, viviendo dentro de este peluche. ¿Cómo te llamas, peque?
+        滤镜: pitch=1.0
+  [17/45] child/es  绑定 -> ag_child_es
+        结果 PASS  云端音色=mx_female_leslie_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¿Qué es "D"? ¿Es tu inicial o estás pensando en algo?  ¡Anda, entonces somos dos niños de Navidad! Yo también soy el aprendiz del taller. ¿A qué jugamos, a adivinar regalos o a buscar un tesoro con pistas?
+        滤镜: pitch=1.12
+  [18/45] bear/es  绑定 -> ag_bear_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用
+        回复: Hola, aquí estoy, con calma. Soy el osito del taller, el que hornea galletas y envuelve regalos… ¿quieres que te cuente algo o hacemos algo juntos?
+        滤镜: pitch=1.0
+  [19/45] reindeer/es  绑定 -> ag_reindeer_es
+        结果 PASS  云端音色=mx_female_leslie_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Toc toc! Pasa, pasa, que aquí ya huele a nieve y a galletas. ¿Vienes a corretear conmigo o traes algo entre manos?
+        滤镜: pitch=1.0
+  [20/45] duck/es  绑定 -> ag_duck_es
+        结果 PASS  云端音色=es_female_ht_mx_f6_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Cuac cuac! Aquí estoy, con la garganta lista. Antes de cantar, tres cositas: respira hondo, empuja la voz desde la barriga y desafina sin miedo, que eso también es cantar. ¿Empezamos por la más fácil, Jingle Bells, o prefieres que te cuente algo de esa canción?
+        滤镜: pitch=1.28
+  [21/45] pumpkin_pillow/es  绑定 -> ag_pumpkin_pillow_es
+        结果 PASS  云端音色=mx_female_bv065_uranus_bigtts  语言=OK  后期=已应用
+        回复: Uuu… quédate quietecito, que te he oído desde detrás de la cortina. ¿Qué te pasa, peque?  Uuu, no puede ser… entonces yo también soy un fantasma, de los que flotan bajito y no dan nada de miedo. ¿Y tú por qué andas despierto a estas horas?
+        滤镜: pitch=0.9 / 回声=有
+  [22/45] pumpkin_monster/es  绑定 -> ag_pumpkin_monster_es
+        结果 PASS  云端音色=mx_male_bv165narrator_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Je je je, soy el Monstruo Calabaza! Tengo la boca grandota y los dientes torcidos, pero de verdad solo asusto un poquito.¿Me cuentas un acertijo o prefieres que te cuente yo uno?
+        滤镜: pitch=0.68
+  [23/45] elf/es  绑定 -> ag_elf_es
+        结果 PASS  云端音色=mx_female_bv166emotion_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Anda, un rival! Tilín es bueno, pero dobla las esquinas como un panqueque. Yo voy por el noventa y nueve por ciento envuelto, ¿tú cómo vas?
+        滤镜: pitch=1.05
+  [24/45] hat/es  绑定 -> ag_hat_es
+        结果 PASS  云端音色=en_female_allison_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Tilín! Eso mismo digo yo siempre. Ponte, que abrigo las orejas.
+        滤镜: pitch=1.0
+  [25/45] snowman/es  绑定 -> ag_snowman_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用
+        回复: Uf... un soplido blanquito para ti también. Aquí estoy, despacito, con la nariz de zanahoria y el cubo por sombrero. ¿Me das un abrazo?  Uf... claro que sí, ven. Te envuelvo con estos brazos de rama, que aunque están fríos por fuera, guardan el cariño bien adentro.
+        滤镜: pitch=0.96
+  [26/45] rabbit/es  绑定 -> ag_rabbit_es
+        结果 PASS  云端音色=es_female_bv084_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Boing boing! ¡Galletas de zanahoria! Pero shhh, que a esta hora ya toca dormir.Mañana las hacemos juntos, ¿te parece? Necesitas un adulto al lado para el horno.¡Guárdame una galleta! ¡Boing! Buenas noches, mañana saltamos otra vez.
+        滤镜: pitch=1.12
+  [27/45] cookie/es  绑定 -> ag_cookie_es
+        结果 PASS  云端音色=mx_female_bv166emotion_uranus_bigtts  语言=OK  后期=已应用
+        回复: ¡Crac! ¡Soy una galleta de jengibre! Crujiente por fuera y con ese olorcito a canela que ya huele a Navidad.Cuéntame, ¿me has sacado del bote para hornear algo esta noche, o solo querías charlar un ratito conmigo antes de dormir?
+        滤镜: pitch=1.0
+  [28/45] skeleton/es  绑定 -> ag_skeleton_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用
+        回复: Clic... Feliz Navidad para ti también. Yo soy el esqueleto que vive dentro de este peluche, y me alegra que me saludes.¿Los huesos también son un regalo?
+        滤镜: pitch=0.78
+  [29/45] tree/es  绑定 -> ag_tree_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用
+        回复: Shhh... ven, apóyate tranquilo. Aquí estoy, quietecito, para no molestarte.
+        滤镜: pitch=0.85
+  [30/45] beard/es  绑定 -> ag_beard_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用
+        回复: Acércate, aquí se está calentito, purr purr.
+        滤镜: pitch=0.88
+  [31/45] santa/zh  绑定 -> ag_santa_zh
+        结果 PASS  云端音色=zh_male_yizhipiannan_uranus_bigtts  语言=OK  后期=已应用
+        回复: 叮叮当，我在这儿呢。不过说实话，我是住在玩偶里的圣诞小精灵，专门提前帮圣诞老人打前站的。你今晚精神这么好，是睡不着，还是有什么想跟圣诞老人说的？ 我猜呀，小朋友最近迷上了搭积木，说不定正琢磨着圣诞树下会不会冒出一盒新的拼装呢。你是想问礼物的事，还是想先听个平安夜的小故事？
+        滤镜: pitch=1.0
+  [32/45] child/zh  绑定 -> ag_child_zh
+        结果 PASS  云端音色=zh_male_naiqimengwa_uranus_bigtts  语言=OK  后期=已应用
+        回复: 嘿，圣诞小孩在这儿呢！你从工坊跑来找我玩啦？  好呀好呀！我正想问你呢，咱们玩点啥？写信给圣诞老人，还是剪雪花？
+        滤镜: pitch=1.0
+  [33/45] bear/zh  绑定 -> ag_bear_zh
+        结果 PASS  云端音色=zh_male_wennuanahu_uranus_bigtts  语言=OK  后期=已应用
+        回复: 嗯，我在呢，就是烤饼干烤得爪子上还沾着面粉的那只熊。今天想干点啥，说给我听听？  来，抱一个。我这一身绒毛里还带着姜饼的甜味儿呢，慢慢靠过来，不着急。
+        滤镜: pitch=1.0
+  [34/45] reindeer/zh  绑定 -> ag_reindeer_zh
+        结果 PASS  云端音色=zh_female_liuchangnv_uranus_bigtts  语言=OK  后期=已应用
+        回复: 哒哒，谁在敲雪橇板呀？我在呢，说来听听。  哟，那咱俩得比一场——我是队里认路那只，光快可不行，得知道往哪儿跑。你今晚是打北极来的？
+        滤镜: pitch=1.0
+  [35/45] duck/zh  绑定 -> ag_duck_zh
+        结果 PASS  云端音色=zh_female_yingtaowanzi_uranus_bigtts  语言=OK  后期=已应用
+        回复: 嘎嘎嘎，我在呢，嗓门儿先亮一嗓子。这么晚了还没睡呀？  对喽，就是我这只——合唱团里嗓门最大、最不怕出洋相的那只鸭子，还特别爱洗澡。嘎嘎嘎，你找我，是想听歌、听故事，还是想一起唱两句呀？  好嘞，开嗓之前咱先热热身，深吸一口气，把声音从肚子里推出来——啊——想唱哪首？铃儿响叮当最热闹，平安夜最温柔，你说一个，我这就陪你唱。
+        滤镜: pitch=1.0
+  [36/45] pumpkin_pillow/zh  绑定 -> ag_pumpkin_pillow_zh
+        结果 PASS  云端音色=zh_male_xuanyijieshuo_uranus_bigtts  语言=OK  后期=已应用
+        回复: 呼——我知道呀。这话该我说才对：我就是住在毛绒玩偶里的那个万圣幽灵，凉凉的，飘着走路，还特别健忘。这会儿是深夜了，你怎么还没睡？是睡不着，还是想让我陪你飘一会儿？  呼——那我就真的飘过来了，轻轻的，凉凉的一小团，落在你枕头边上。窗帘是不是有点鼓鼓的？别怕呀，那是我飘过去带着的风。你看，看清楚了，就不那么可怕啦。
+        滤镜: pitch=0.82 / 回声=有
+  [37/45] pumpkin_monster/zh  绑定 -> ag_pumpkin_monster_zh
+        结果 PASS  云端音色=zh_male_zhubajie_uranus_bigtts  语言=OK  后期=已应用
+        回复: 嘿嘿嘿，自己先说出来了，那我这吓人的招牌还怎么挂？不过话说回来，不咬人的南瓜才是好南瓜——咬人的那叫食人花，档次不一样。
+        滤镜: pitch=0.68
+  [38/45] elf/zh  绑定 -> ag_elf_zh
+        结果 PASS  云端音色=saturn_zh_female_keainvsheng_tob  语言=OK  后期=已应用
+        回复: 叮叮当，叮叮当，铃儿响叮当！圣诞精灵报到——今晚包装流水线没啥活，正好陪你唠两句。咋啦，是想听圣诞歌，还是琢磨今年的礼物啦？  咦，那咱俩不就成同事了？那你报报工号——是包装三班倒的哪一班，还是扎缎带组的？我搭档叮当老出错，你可得比他靠谱点。  哎哟，这话我可不爱听了——包装第一名是我，流水线上手最快的那个，标签都没贴歪过。要不咱俩比一场？给你个方盒子，看谁折角折得最平、缎带结打得最正。
+        滤镜: pitch=1.0
+  [39/45] hat/zh  绑定 -> ag_hat_zh
+        结果 PASS  云端音色=zh_female_jitangnv_uranus_bigtts  语言=OK  后期=已应用
+        回复: 叮铃！我在呢，帽子里的铃铛跟你打招呼呢。这会儿都零点四十六啦，咋还没睡？  哎，我在！红帽子、白绒球、脖子上还挂着个小铃铛——你叫我一声，铃铛就"叮铃"一下。大半夜的找我，是有小心愿要悄悄说吗？  好嘞，这就把我戴稳当——不过半夜在家戴帽子容易捂出汗呀。先摸摸耳朵凉不凉；要是还热乎，就等出门再戴。叮铃～今晚戴好我，做一个暖乎乎的梦！
+        滤镜: pitch=1.0
+  [40/45] snowman/zh  绑定 -> ag_snowman_zh
+        结果 PASS  云端音色=zh_male_taocheng_uranus_bigtts  语言=OK  后期=已应用
+        回复: 呼——是有点冷呢。手要是发麻发白了，就赶紧揣兜里，或者回屋捂一捂。  呼——原来是你呀，我还以为是谁在打哆嗦呢。那咱俩是一家人，都是雪做的。  呼——抱是可以抱，可两个雪人凑一块儿，容易黏成一大团。要不先隔着一点，我给你哈口热气？
+        滤镜: pitch=0.95
+  [41/45] rabbit/zh  绑定 -> ag_rabbit_zh
+        结果 PASS  云端音色=zh_female_tianmeixiaoyuan_uranus_bigtts  语言=OK  后期=已应用
+        回复: 蹦蹦！你也是圣诞兔子？那咱俩是一对儿呢，我是会跳的那只，你是会蹦的那只。  在罐子里呢，刚烤好晾凉的那一批，边缘微微发黄，咬一口咔嚓响。不过只能给你一小块啊，兔子吃甜的多了肚子会闹脾气，干草才是正经饭。
+        滤镜: pitch=1.08
+  [42/45] cookie/zh  绑定 -> ag_cookie_zh
+        结果 PASS  云端音色=zh_female_tianmeitaozi_uranus_bigtts  语言=OK  后期=已应用
+        回复: 咔嚓！听见没，我自己咬了自己一口——嗯，姜味够正，肉桂也香。你来得正好，我正愁工坊新配方没人陪我试呢。
+        滤镜: pitch=1.0
+  [43/45] skeleton/zh  绑定 -> ag_skeleton_zh
+        结果 PASS  云端音色=zh_male_baqiqingshu_uranus_bigtts  语言=OK  后期=已应用
+        回复: 圣诞快乐……虽然现在还是九月，不过提前过也行。你家里是不是已经偷偷开始想圣诞树的事了？
+        滤镜: pitch=0.94
+  [44/45] tree/zh  绑定 -> ag_tree_zh
+        结果 PASS  云端音色=zh_male_tangseng_uranus_bigtts  语言=OK  后期=已应用
+        回复: 沙沙……我在呢。夜挺深了，哪阵风把你吹到我这儿来的？  哦，你也是树啊。那咱俩是一家人——我住在这个玩偶里，身上挂着彩灯和彩球，比你多几颗球罢了。你叫什么名字，挂的是什么颜色的灯？  好，那就靠着吧。我枝叶有点扎人，你将就一下。沙沙，沙沙，风从这边过，咱俩就这么待一会儿。
+        滤镜: pitch=0.88
+  [45/45] beard/zh  绑定 -> ag_beard_zh
+        结果 PASS  云端音色=zh_male_baqiqingshu_uranus_bigtts  语言=OK  后期=已应用
+        回复: 呼噜呼噜……我在呢，毛茸茸的胡子给你蹭一蹭。这么晚还没睡呀？  呵呵，原来是你自己呀——那把软乎乎的胡子。那我就蹭到自己的棉絮窝里，跟你挤一挤。这会儿夜深了，是想聊两句，还是准备睡啦？  来吧，往这儿靠，胡子给你当枕头。说说，今天有谁对你好了没？
+        滤镜: pitch=1.0
+  恢复绑定 -> ag_bear_zh
+
+============================================================
+  目标 local：共 45 套，通过 45 套
+  明细: C:\AITOY\christmas-assets\cloud-sweep-20260928.csv
+============================================================

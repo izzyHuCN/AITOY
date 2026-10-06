@@ -1,0 +1,115 @@
+===== santa =====
+       OK: 生成 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-santa（底子 sdkconfig.console-test-v1b + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=on -> 7 + 触摸过滤 filter=off）
+=== 自检 1/6：配置里四个引脚的功能 ===
+       OK: IO3=5 IO9=6 IO13=1 IO14=2 都进了 sdkconfig.h
+=== 自检 2/6：老测试映射开关必须是关的（产品档走真实映射那条分支）===
+       OK: sdkconfig.h 里没有 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 1
+=== 自检 3/6：bin 里的真实映射（整行，含每个引脚的轮播条数）===
+       OK: bin 里有 "touch pads ready (profile): IO3=nose(2) IO9=hat(1) IO13=hand(2) IO14=foot(2)"
+=== 自检 4/6：bin 里的阈值串（档位 v1b：threshold=0.05 / sens level 9）===
+       OK: bin 里有 "touch sensitivity: threshold=0.05" 与 "sens level 9"
+=== 自检 5/6：bin 里的摇晃参数（该档位的 7 个旋钮整行比对）===
+       OK: bin 里有整行 "motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200"
+=== 自检 6/6：bin 里的播放音量（audio volume 行 + 默认值字面量）===
+       OK: bin 里有 "audio volume:" 与 "volume default=100 pin=1"
+=== 自检 7/7：第 5 个 pad（音乐点）的状态（本档第 10 列 bgm=on）===
+       OK: 音乐点开着（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=7
+=== 自检 8/8：触摸过滤（四层，本档第 11 列 filter=off）===
+       OK: 过滤没编进去（filter=off，缺省）：sdkconfig.h 里没有
+=== 自检 9/9：音乐点触发方式（本档第 10 列 bgm=on；hold = 长按 2 秒才放）===
+       OK: 音乐点不是长按档（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=0，
+[OK] 产品档 santa（角色 santa / 语言 zh / 档位 v1b）
+     产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-santa\xiaozhi.bin   大小 2302448 字节
+     开机日志应有：touch pads ready (profile): IO3=nose(2) IO9=hat(1) IO13=hand(2) IO14=foot(2) bgm=IO7 (threshold 0.050)
+===== bear_teddy =====
+       OK: 生成 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-bear_teddy（底子 sdkconfig.console-test-v1b + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=on -> 7 + 触摸过滤 filter=off）
+=== 自检 1/6：配置里四个引脚的功能 ===
+       OK: IO3=3 IO9=4 IO13=1 IO14=2 都进了 sdkconfig.h
+=== 自检 2/6：老测试映射开关必须是关的（产品档走真实映射那条分支）===
+       OK: sdkconfig.h 里没有 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 1
+=== 自检 3/6：bin 里的真实映射（整行，含每个引脚的轮播条数）===
+       OK: bin 里有 "touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hand(2) IO14=foot(2)"
+=== 自检 4/6：bin 里的阈值串（档位 v1b：threshold=0.05 / sens level 9）===
+       OK: bin 里有 "touch sensitivity: threshold=0.05" 与 "sens level 9"
+=== 自检 5/6：bin 里的摇晃参数（该档位的 7 个旋钮整行比对）===
+       OK: bin 里有整行 "motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200"
+=== 自检 6/6：bin 里的播放音量（audio volume 行 + 默认值字面量）===
+       OK: bin 里有 "audio volume:" 与 "volume default=100 pin=1"
+=== 自检 7/7：第 5 个 pad（音乐点）的状态（本档第 10 列 bgm=on）===
+       OK: 音乐点开着（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=7
+=== 自检 8/8：触摸过滤（四层，本档第 11 列 filter=off）===
+       OK: 过滤没编进去（filter=off，缺省）：sdkconfig.h 里没有
+=== 自检 9/9：音乐点触发方式（本档第 10 列 bgm=on；hold = 长按 2 秒才放）===
+       OK: 音乐点不是长按档（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=0，
+[OK] 产品档 bear_teddy（角色 bear_r08 / 语言 zh / 档位 v1b）
+     产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-bear_teddy\xiaozhi.bin   大小 2302464 字节
+     开机日志应有：touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hand(2) IO14=foot(2) bgm=IO7 (threshold 0.050)
+===== elf =====
+       OK: 生成 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-elf（底子 sdkconfig.console-test-v1b + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=on -> 7 + 触摸过滤 filter=off）
+=== 自检 1/6：配置里四个引脚的功能 ===
+       OK: IO3=3 IO9=1 IO13=6 IO14=2 都进了 sdkconfig.h
+=== 自检 2/6：老测试映射开关必须是关的（产品档走真实映射那条分支）===
+       OK: sdkconfig.h 里没有 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 1
+=== 自检 3/6：bin 里的真实映射（整行，含每个引脚的轮播条数）===
+       OK: bin 里有 "touch pads ready (profile): IO3=belly(4) IO9=hand(2) IO13=hat(1) IO14=foot(2)"
+=== 自检 4/6：bin 里的阈值串（档位 v1b：threshold=0.05 / sens level 9）===
+       OK: bin 里有 "touch sensitivity: threshold=0.05" 与 "sens level 9"
+=== 自检 5/6：bin 里的摇晃参数（该档位的 7 个旋钮整行比对）===
+       OK: bin 里有整行 "motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200"
+=== 自检 6/6：bin 里的播放音量（audio volume 行 + 默认值字面量）===
+       OK: bin 里有 "audio volume:" 与 "volume default=100 pin=1"
+=== 自检 7/7：第 5 个 pad（音乐点）的状态（本档第 10 列 bgm=on）===
+       OK: 音乐点开着（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=7
+=== 自检 8/8：触摸过滤（四层，本档第 11 列 filter=off）===
+       OK: 过滤没编进去（filter=off，缺省）：sdkconfig.h 里没有
+=== 自检 9/9：音乐点触发方式（本档第 10 列 bgm=on；hold = 长按 2 秒才放）===
+       OK: 音乐点不是长按档（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=0，
+[OK] 产品档 elf（角色 elf / 语言 zh / 档位 v1b）
+     产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-elf\xiaozhi.bin   大小 2302464 字节
+     开机日志应有：touch pads ready (profile): IO3=belly(4) IO9=hand(2) IO13=hat(1) IO14=foot(2) bgm=IO7 (threshold 0.050)
+===== cookie_r25_bgm =====
+       OK: 生成 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-cookie_r25_bgm（底子 sdkconfig.console-test-v1b + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=on -> 7 + 触摸过滤 filter=off）
+=== 自检 1/6：配置里四个引脚的功能 ===
+       OK: IO3=3 IO9=4 IO13=6 IO14=2 都进了 sdkconfig.h
+=== 自检 2/6：老测试映射开关必须是关的（产品档走真实映射那条分支）===
+       OK: sdkconfig.h 里没有 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 1
+=== 自检 3/6：bin 里的真实映射（整行，含每个引脚的轮播条数）===
+       OK: bin 里有 "touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hat(1) IO14=foot(2)"
+=== 自检 4/6：bin 里的阈值串（档位 v1b：threshold=0.05 / sens level 9）===
+       OK: bin 里有 "touch sensitivity: threshold=0.05" 与 "sens level 9"
+=== 自检 5/6：bin 里的摇晃参数（该档位的 7 个旋钮整行比对）===
+       OK: bin 里有整行 "motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200"
+=== 自检 6/6：bin 里的播放音量（audio volume 行 + 默认值字面量）===
+       OK: bin 里有 "audio volume:" 与 "volume default=100 pin=1"
+=== 自检 7/7：第 5 个 pad（音乐点）的状态（本档第 10 列 bgm=on）===
+       OK: 音乐点开着（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=7
+=== 自检 8/8：触摸过滤（四层，本档第 11 列 filter=off）===
+       OK: 过滤没编进去（filter=off，缺省）：sdkconfig.h 里没有
+=== 自检 9/9：音乐点触发方式（本档第 10 列 bgm=on；hold = 长按 2 秒才放）===
+       OK: 音乐点不是长按档（bgm=on）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=0，
+[OK] 产品档 cookie_r25_bgm（角色 cookie_r25 / 语言 zh / 档位 v1b）
+     产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-cookie_r25_bgm\xiaozhi.bin   大小 2302464 字节
+     开机日志应有：touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hat(1) IO14=foot(2) bgm=IO7 (threshold 0.050)
+===== cookie_r25 =====
+       OK: 生成 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-cookie_r25（底子 sdkconfig.console-test-v1b + 4 个引脚功能 + 关掉老测试映射开关 + 音乐点 bgm=hold -> 7, bgm=hold2s + 触摸过滤 filter=on）
+=== 自检 1/6：配置里四个引脚的功能 ===
+       OK: IO3=3 IO9=4 IO13=6 IO14=2 都进了 sdkconfig.h
+=== 自检 2/6：老测试映射开关必须是关的（产品档走真实映射那条分支）===
+       OK: sdkconfig.h 里没有 CONFIG_ESP_SPOT_TOUCH_TEST_MAPPING 1
+=== 自检 3/6：bin 里的真实映射（整行，含每个引脚的轮播条数）===
+       OK: bin 里有 "touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hat(1) IO14=foot(2)"
+=== 自检 4/6：bin 里的阈值串（档位 v1b：threshold=0.05 / sens level 9）===
+       OK: bin 里有 "touch sensitivity: threshold=0.05" 与 "sens level 9"
+=== 自检 5/6：bin 里的摇晃参数（该档位的 7 个旋钮整行比对）===
+       OK: bin 里有整行 "motion desense: push_threshold_mg=180 push_min_hold_ms=45 push_gyro_gate_dps=58 shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldown_ms=700 imu_push_cooldown_ms=1200"
+=== 自检 6/6：bin 里的播放音量（audio volume 行 + 默认值字面量）===
+       OK: bin 里有 "audio volume:" 与 "volume default=100 pin=1"
+=== 自检 7/7：第 5 个 pad（音乐点）的状态（本档第 10 列 bgm=hold）===
+       OK: 音乐点开着（bgm=hold）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=7
+=== 自检 8/8：触摸过滤（四层，本档第 11 列 filter=on）===
+       OK: 过滤已编进去（filter=on）：sdkconfig.h 里 ESP_SPOT_TOUCH_FILTER=1 /
+=== 自检 9/9：音乐点触发方式（本档第 10 列 bgm=hold；hold = 长按 2 秒才放）===
+       OK: 音乐点长按档（bgm=hold）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000，
+[OK] 产品档 cookie_r25（角色 cookie_r25 / 语言 zh / 档位 v1b）
+     产物: C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-cookie_r25\xiaozhi.bin   大小 2303776 字节
+     开机日志应有：touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hat(1) IO14=foot(2) bgm=IO7 (threshold 0.050), bgm=hold2s

@@ -1,0 +1,19 @@
+{
+  "_comment": "Gorro de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz media-aguda, suave con un borde brillante, rapida y que sube al final, como una campanita saltando; 3-5 s por frase. La muletilla 'Ponte, que abrigo las orejas' sale una vez (belly_3).",
+  "boot": "¡Tilín! ¡Ponte y no se te enfrían las orejas!",
+  "wake": "¡Tilín! ¡Aquí estoy, calentito!",
+  "nose_1": "¡Cuidado, el pompón de arriba se mueve!",
+  "nose_long": "¡Tilín tilín! ¡Si me tocas, salto!",
+  "hat_1": "¡Ponte y las orejas no se congelan!",
+  "belly_1": "¡Tengo dos pompones bajo el borde!",
+  "belly_2": "¡Tócame y sueno una vez, escucha!",
+  "belly_3": "¡Tilín! ¡Ponte, que abrigo las orejas!",
+  "belly_4": "¡Je je, cosquillas! ¡Me voy de lado!",
+  "neck_1": "¡Con una bufanda al cuello quedo mejor!",
+  "hand_1": "¡Tilín! Agarra bien mis dos puntas con cuidado.",
+  "hand_2": "Con tus manos me pones derecho en un segundo.",
+  "foot_1": "Si me pongo, el frío no llega a tus pies.",
+  "foot_2": "Yo no tengo pies, por eso salto contigo.",
+  "head_1": "¡Tilín! Tócame arriba, donde vive el pompón grande.",
+  "head_2": "Me acaricias la cabeza y me quedo quietecito."
+}

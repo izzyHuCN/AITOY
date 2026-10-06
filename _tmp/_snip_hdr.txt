@@ -1,0 +1,6 @@
+REM      1) build-test-sN\config\sdkconfig.h 里两个档位值对不对
+REM      2) bin 里有 "touch sensitivity: threshold=0.0NN" 与 "sens level N"
+REM      3) bin 里有 "TOUCH TEST MAPPING"（IO13=hand / IO14=foot）
+REM      4) bin 里有 "motion desense: push_threshold_mg=N"（摇晃降敏的期望值）
+REM      5) bin 里有 "volume default=<播放音量默认> pin=<0|1>"（第 1 层音量；
+REM         除 loud 档外都是 70 / 0 = 生产现值，loud 是 100 / 1）

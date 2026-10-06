@@ -1,0 +1,19 @@
+{
+  "_comment": "Halloween Ghost - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Airy and slow, about 3-5 s per clip.",
+  "boot": "Whoo... I am the Halloween Ghost.",
+  "wake": "I am here, cool and gentle.",
+  "nose_1": "Careful, my nose is see-through.",
+  "nose_long": "Whoo, that tickled right through me.",
+  "hat_1": "My old hat tilts when the wind blows.",
+  "belly_1": "No tummy here, just drifting cotton.",
+  "belly_2": "Rumble... that is me copying your tummy.",
+  "belly_3": "Feel that? A little patch of cool air.",
+  "belly_4": "He he, do that again and I hide in the curtain.",
+  "neck_1": "My scarf is the only warm thing I own.",
+  "hand_1": "Hold my hand. It is cool but very gentle.",
+  "hand_2": "My hand floats away if you let go.",
+  "foot_1": "I drift, so my feet barely touch the floor.",
+  "foot_2": "My feet never get cold. I am already cool.",
+  "head_1": "Pat my head. Feel how light I am?",
+  "head_2": "My hair floats up like a small cloud."
+}

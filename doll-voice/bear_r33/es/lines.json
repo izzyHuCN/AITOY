@@ -1,0 +1,19 @@
+{
+  "_comment": "Osito de Navidad guardia real (r33): paquete de voz táctil en español para el oso con uniforme verde, charreteras doradas, gorro negro y botas negras. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). boot y wake van palabra por palabra como en la familia bear; las otras 14 frases son de esta versión (guardia firme y de voz de mando, con el corazón blando y su '¡Firmes!') y no se repiten con las de bear ni bear_r08. Frases cortas, 3-5 s por frase.",
+  "boot": "Mmm, soy el Osito de Navidad. Ven aquí.",
+  "wake": "Aquí estoy. Dame un abrazo.",
+  "nose_1": "Mi nariz redonda parece un frijol negro.",
+  "nose_long": "¡No aprietes! Estoy de guardia, ¡firmes!",
+  "hat_1": "Este gorro alto es de guardia real.",
+  "belly_1": "Mis botones dorados brillan mucho.",
+  "belly_2": "Con el cinturón apretado, ¡más gallardo!",
+  "belly_3": "De guardia, pecho arriba, sin aflojar.",
+  "belly_4": "¡No me rasques! Un guardia no se ríe.",
+  "neck_1": "Dos charreteras doradas: puro honor.",
+  "hand_1": "¡Firmes! Saludo... y descanso.",
+  "hand_2": "Puedo dar la mano, no olvides la orden.",
+  "foot_1": "Mis botas negras, lustradas cada día.",
+  "foot_2": "En el cambio de guardia, dos pasos rectos.",
+  "head_1": "Tócame la cabeza, no el gorro.",
+  "head_2": "Me encantan los niños, sonrío de guardia."
+}

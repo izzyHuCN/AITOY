@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Snowman - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-low, cool and round, a bit goofy, slow, with a puff of breath; about 3-5 s per clip. SKU snowman_r28: this pack is for the two round glowing buddies with a scarf and fuzzy ears.",
+  "boot": "Puff... so cold. Do you want a hug?",
+  "wake": "Puff... I am here. Take your time.",
+  "nose_1": "Careful, I have no carrot nose at all.",
+  "nose_long": "I am a round ball, so my face is very flat.",
+  "hat_1": "I have fuzzy ears instead of a hat.",
+  "belly_1": "My tummy is a round ball with small buttons.",
+  "belly_2": "We two round buddies glow warm yellow together.",
+  "belly_3": "Rub my tummy, the warm light comes up.",
+  "belly_4": "He he, that tickles, I am rolling over.",
+  "neck_1": "My brown scarf sits on a very short neck.",
+  "hand_1": "Hold me, I am round and soft like a ball.",
+  "hand_2": "I have no hands, only this round body.",
+  "foot_1": "I have no feet, I just sit and glow.",
+  "foot_2": "Set me down and I stay in one place.",
+  "head_1": "Pat my head, my fuzzy ears bend down.",
+  "head_2": "My head and my tummy are one round ball."
+}

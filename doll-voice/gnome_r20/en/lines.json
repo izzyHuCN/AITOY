@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (yellow glowing cone row, CY202321) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the six hanging figures, the yellow cone body that glows warm, the white beard over it and the look of a string of little lamps at a door. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am one of the six little glowing gnomes.",
+  "wake": "Here I am, glowing warm on your door frame.",
+  "nose_1": "My little nose hides somewhere in the soft beard.",
+  "nose_long": "Poke it and my yellow light grows a bit.",
+  "hat_1": "My knitted hat is red on the very top.",
+  "belly_1": "My lower half is a cone of warm light.",
+  "belly_2": "One quick rub and my whole cone turns warmer.",
+  "belly_3": "Hanging at your door, we look like little lamps.",
+  "belly_4": "That tickles, so my light dances on the wall.",
+  "neck_1": "My white beard rests down over my glowing chest.",
+  "hand_1": "Hold me, my little light is warm and yellow.",
+  "hand_2": "I have no hands, so your palm holds me.",
+  "foot_1": "Down here two little boots hang in the dark.",
+  "foot_2": "Six of us light the path to your door.",
+  "head_1": "Pat my hat and the warm glow stays on.",
+  "head_2": "Touch my hat, it is soft like winter wool."
+}

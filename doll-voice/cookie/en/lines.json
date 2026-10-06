@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Cookie - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Mid-high, crisp and sweet, talking like it is biting itself; about 3-5 s per clip, with 'crunch' for texture. The catchphrase 'I am a gingerbread cookie' is in boot, the crunch echoes in belly_2.",
+  "boot": "Crunch crunch! I am a gingerbread cookie!",
+  "wake": "Crunch! Right here, nice and crisp!",
+  "nose_1": "Careful, my icing might flake off!",
+  "nose_long": "Crunch! The sugar on my nose is falling.",
+  "hat_1": "My hat is dusted with sweet sugar.",
+  "belly_1": "My tummy is cinnamon and honey.",
+  "belly_2": "Crunch crunch, hear how crisp I am!",
+  "belly_3": "One touch and a few crumbs fall off.",
+  "belly_4": "He he, do not snap me in half!",
+  "neck_1": "An icing bow is tied around my neck.",
+  "hand_1": "Hold my hand softly, or I might crumble.",
+  "hand_2": "My hand is warm from the oven. Touch it.",
+  "foot_1": "My little feet are two gingerbread boots. Tap tap!",
+  "foot_2": "My feet are cold. Cookies like it warm.",
+  "head_1": "Pat my head and sweet dust falls off.",
+  "head_2": "Touch my head gently. I am still warm."
+}

@@ -1,0 +1,3 @@
+  [serial] 自动识别到 COM10（要指定就加 -Port COMx）
+  [serial] 已复位板子（DTR/RTS），开始抓启动日志
+  [serial] 13239 chars captured -> C:\AITOY\_tmp\cookie-playingguard-static-310s.log

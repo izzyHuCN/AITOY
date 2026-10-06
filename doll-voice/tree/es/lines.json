@@ -1,0 +1,19 @@
+{
+  "_comment": "Arbol de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave, gruesa y calida como un abuelo arbol, muy lenta, con resonancia de pino; 3-5 s por frase, con 'shhh' para las ramas. La muletilla esta en belly_3.",
+  "boot": "Shhh... Soy el árbol. Apóyate en mí.",
+  "wake": "Shhh. Aquí estoy, con calma.",
+  "nose_1": "Cuidado, son agujas de pino.",
+  "nose_long": "Shhh. Mis ramas se mueven.",
+  "hat_1": "La estrella de arriba brilla una vez.",
+  "belly_1": "Viven pájaros en mí.",
+  "belly_2": "Apóyate, mi tronco está caliente.",
+  "belly_3": "Shhh... otra lucecita se encendió.",
+  "belly_4": "Je je. Suelto agujas.",
+  "neck_1": "Las bolas cuelgan de mí, una a una.",
+  "hand_1": "Shhh... mis ramas te dan la mano despacio.",
+  "hand_2": "Toca esta rama, la nieve la dejó fría.",
+  "foot_1": "Shhh... mis raíces duermen en la nieve.",
+  "foot_2": "Shhh... no puedo caminar, pero muevo mis ramas.",
+  "head_1": "Shhh... la estrella vive arriba, en mi cabeza.",
+  "head_2": "Shhh... mis agujas susurran cuando me acaricias suave."
+}

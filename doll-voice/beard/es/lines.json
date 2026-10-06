@@ -1,0 +1,19 @@
+{
+  "_comment": "Barba de Navidad - Paquete de voz tactil en espanol. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz media-grave, peluda y apagada, como envuelta en algodon, con una risita; 3-5 s por frase, 'purr' para la voz tapada. La muletilla 'Acercate, aqui se esta calentito' esta en belly_2.",
+  "boot": "Purr... Soy la barba de Navidad. Ven.",
+  "wake": "Purr... aquí estoy, suave y calentito.",
+  "nose_1": "No me rasques, el pelo se levanta.",
+  "nose_long": "Purr purr... qué cosquillas, para.",
+  "hat_1": "El gorro se apoya en mí, perfecto.",
+  "belly_1": "Mi barriga está llena de algodón.",
+  "belly_2": "Acércate, aquí se está calentito.",
+  "belly_3": "Purr purr... suave como una manta.",
+  "belly_4": "Je je... la barba tiembla si me río.",
+  "neck_1": "Mi barba llega hasta aquí abajo.",
+  "hand_1": "Purr... dame la mano, la tengo bien peludita.",
+  "hand_2": "Con mis manos suaves te tapo un ratito.",
+  "foot_1": "Si me pones en el suelo, mis pies no se ven.",
+  "foot_2": "Purr... doy pasitos cortos y me muevo despacio.",
+  "head_1": "Me tocas la cabeza y ronroneo más fuerte.",
+  "head_2": "Purr... arriba tengo pelo suave, acaríciame un poquito."
+}

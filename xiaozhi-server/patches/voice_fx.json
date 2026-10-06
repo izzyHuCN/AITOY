@@ -1,0 +1,1221 @@
+{
+  "_comment": "云端 TTS 后期配方（本文件由 doll-voice\\make-voice-fx.py 从 voices.json 自动派生，别手改）。键 = (火山音色 volc_voice, 火山语速 speech_rate)：火山腿在 PCM 上做流式回声（复刻 ffmpeg aecho）+ 原生 pitch（tts_pitch 百分比 ↔ ±12 半音）；EdgeTTS 腿（回滚用）仍按 (edge voice, rate) 查同一份表。pitch 是本地 rubberband 系数（1.0 = 不变调），云端换算方式见 patches/aitoy_tts_fx.py。",
+  "loudness": -18,
+  "recipes": [
+    {
+      "role": "santa",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_yizhipiannan_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "santa",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "santa",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_father-christmas_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "santa",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-GB-RyanNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "santa",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_dani_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "santa",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-ES-AlvaroNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_naiqimengwa_uranus_bigtts",
+      "rate": 0,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 0,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "zh_female_peiqi_uranus_bigtts",
+      "rate": 0,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": 0,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_female_leslie_uranus_bigtts",
+      "rate": 0,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "child",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 0,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_wennuanahu_uranus_bigtts",
+      "rate": -8,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": -8,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_simba_p1_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-BrianNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_guillem_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "bear",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_liuchangnv_uranus_bigtts",
+      "rate": 2,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 2,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_rachel_p1_uranus_bigtts",
+      "rate": 6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AriaNeural",
+      "rate": 6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_female_leslie_uranus_bigtts",
+      "rate": 6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "reindeer",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_yingtaowanzi_uranus_bigtts",
+      "rate": 8,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 8,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_gollum_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.28,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-JennyNeural",
+      "rate": 12,
+      "pitch": 1.28,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_female_ht_mx_f6_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.28,
+      "fx": ""
+    },
+    {
+      "role": "duck",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 12,
+      "pitch": 1.28,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_xuanyijieshuo_uranus_bigtts",
+      "rate": -24,
+      "pitch": 0.82,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": -24,
+      "pitch": 0.82,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_gollum_uranus_bigtts",
+      "rate": -20,
+      "pitch": 0.9,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AriaNeural",
+      "rate": -20,
+      "pitch": 0.9,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_female_bv065_uranus_bigtts",
+      "rate": -20,
+      "pitch": 0.9,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": -20,
+      "pitch": 0.9,
+      "fx": "aecho=0.8:0.9:200|400|650:0.5|0.35|0.2"
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_zhubajie_uranus_bigtts",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_gollum_uranus_bigtts",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-GuyNeural",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_male_bv165narrator_uranus_bigtts",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -7,
+      "pitch": 0.68,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "saturn_zh_female_keainvsheng_tob",
+      "rate": 12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": 12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_allison_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AriaNeural",
+      "rate": 12,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_female_bv166emotion_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "elf",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 10,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_jitangnv_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_dacey_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-JennyNeural",
+      "rate": 14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_female_allison_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "hat",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_taocheng_uranus_bigtts",
+      "rate": -14,
+      "pitch": 0.95,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": -12,
+      "pitch": 0.95,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_josh_uranus_bigtts",
+      "rate": -14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-ChristopherNeural",
+      "rate": -12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_guillem_uranus_bigtts",
+      "rate": -12,
+      "pitch": 0.96,
+      "fx": ""
+    },
+    {
+      "role": "snowman",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -12,
+      "pitch": 0.96,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_tianmeixiaoyuan_uranus_bigtts",
+      "rate": 14,
+      "pitch": 1.08,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": 16,
+      "pitch": 1.08,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_allison_uranus_bigtts",
+      "rate": 16,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-MichelleNeural",
+      "rate": 16,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_female_bv084_uranus_bigtts",
+      "rate": 16,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "rabbit",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 18,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_tianmeitaozi_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_stokie_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-GB-MaisieNeural",
+      "rate": 14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "mx_female_bv166emotion_uranus_bigtts",
+      "rate": 8,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "cookie",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-ES-ElviraNeural",
+      "rate": 14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_baqiqingshu_uranus_bigtts",
+      "rate": -20,
+      "pitch": 0.94,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunyangNeural",
+      "rate": -26,
+      "pitch": 0.94,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_david_uranus_bigtts",
+      "rate": -20,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-GB-ThomasNeural",
+      "rate": -26,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_dani_uranus_bigtts",
+      "rate": -20,
+      "pitch": 0.78,
+      "fx": ""
+    },
+    {
+      "role": "skeleton",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -26,
+      "pitch": 0.78,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_tangseng_uranus_bigtts",
+      "rate": -8,
+      "pitch": 0.88,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": -16,
+      "pitch": 0.88,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_ronald_uranus_bigtts",
+      "rate": -15,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-GB-RyanNeural",
+      "rate": -16,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_guillem_uranus_bigtts",
+      "rate": -14,
+      "pitch": 0.85,
+      "fx": ""
+    },
+    {
+      "role": "tree",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -18,
+      "pitch": 0.85,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_baqiqingshu_uranus_bigtts",
+      "rate": -12,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": -14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_cowboy-bob_uranus_bigtts",
+      "rate": -14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-BrianNeural",
+      "rate": -14,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "es_male_dani_uranus_bigtts",
+      "rate": -14,
+      "pitch": 0.88,
+      "fx": ""
+    },
+    {
+      "role": "beard",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": -14,
+      "pitch": 0.88,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_liufei_uranus_bigtts",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": -6,
+      "pitch": 1.0,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_joker_uranus_bigtts",
+      "rate": -6,
+      "pitch": 0.93,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-BrianNeural",
+      "rate": -12,
+      "pitch": 0.93,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_male_godfather_uranus_bigtts",
+      "rate": -6,
+      "pitch": 0.92,
+      "fx": ""
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": -6,
+      "pitch": 0.92,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "saturn_zh_female_tiaopigongzhu_tob",
+      "rate": 8,
+      "pitch": 1.06,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 10,
+      "pitch": 1.06,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_adam-imitation_uranus_bigtts",
+      "rate": 8,
+      "pitch": 1.18,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-JennyNeural",
+      "rate": 8,
+      "pitch": 1.18,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_female_joanne_uranus_bigtts",
+      "rate": 8,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": 8,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "saturn_zh_male_shuanglangshaonian_tob",
+      "rate": 6,
+      "pitch": 1.04,
+      "fx": ""
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 6,
+      "pitch": 1.04,
+      "fx": ""
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_valentino_uranus_bigtts",
+      "rate": 6,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": 6,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_shaonianzixin_uranus_bigtts",
+      "rate": 6,
+      "pitch": 1.1,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 4,
+      "pitch": 1.1,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_tim_uranus_bigtts",
+      "rate": 6,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-AnaNeural",
+      "rate": 8,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -20,
+      "pitch": 1.12,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "ICL_uranus_zh_male_qingyisugan_tob",
+      "rate": 2,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": -10,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "ICL_uranus_en_male_ethan_tob",
+      "rate": 0,
+      "pitch": 1.02,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-GB-RyanNeural",
+      "rate": -10,
+      "pitch": 1.02,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_male_diyuwenrounan_uranus_bigtts",
+      "rate": 4,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-ES-AlvaroNeural",
+      "rate": -2,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_qingcang_uranus_bigtts",
+      "rate": -10,
+      "pitch": 0.92,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiNeural",
+      "rate": -9,
+      "pitch": 0.92,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_michael_uranus_bigtts",
+      "rate": -6,
+      "pitch": 0.96,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-BrianNeural",
+      "rate": -8,
+      "pitch": 0.96,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_male_marcus_uranus_bigtts",
+      "rate": -6,
+      "pitch": 0.94,
+      "fx": ""
+    },
+    {
+      "role": "bear_r33",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-JorgeNeural",
+      "rate": -4,
+      "pitch": 0.94,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_male_shaonianzixin_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.02,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": 12,
+      "pitch": 1.02,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_male_motivational-coach_uranus_bigtts",
+      "rate": 10,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-GuyNeural",
+      "rate": 2,
+      "pitch": 1.05,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_male_tim_uranus_bigtts",
+      "rate": 12,
+      "pitch": 1.06,
+      "fx": ""
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-ES-AlvaroNeural",
+      "rate": 2,
+      "pitch": 1.06,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "zh",
+      "leg": "volc",
+      "voice": "zh_female_meilinvyou_uranus_bigtts",
+      "rate": -8,
+      "pitch": 0.9,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "zh",
+      "leg": "edge",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": -10,
+      "pitch": 0.9,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "en",
+      "leg": "volc",
+      "voice": "en_female_jane_uranus_bigtts",
+      "rate": -8,
+      "pitch": 0.85,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "en",
+      "leg": "edge",
+      "voice": "en-US-JennyNeural",
+      "rate": -10,
+      "pitch": 0.85,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "es",
+      "leg": "volc",
+      "voice": "en_female_wenrouzhishijieshuonv_uranus_bigtts",
+      "rate": -8,
+      "pitch": 0.88,
+      "fx": ""
+    },
+    {
+      "role": "broom_r35",
+      "lang": "es",
+      "leg": "edge",
+      "voice": "es-MX-DaliaNeural",
+      "rate": -10,
+      "pitch": 0.88,
+      "fx": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Gnome (gingerbread baker, CY202323) - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Slow and rumbling like a small old man, about 3-5 s per clip. The gnome family shares one world; this set uses only the red hat with snowflake dots, the gingerbread man in the hand, the hearth and the floury apron. No sentence here is reused by the other five gnome SKUs.",
+  "boot": "I am the gnome who bakes by the fire.",
+  "wake": "Here I am, with a little flour on my apron.",
+  "nose_1": "Careful, my little nose is dusty with white flour.",
+  "nose_long": "My nose smells ginger and honey all day long.",
+  "hat_1": "My red hat has little snowflakes all over it.",
+  "belly_1": "My tummy is round from tasting all the dough.",
+  "belly_2": "I hold a gingerbread man here at my tummy.",
+  "belly_3": "The oven is warm and my apron is white.",
+  "belly_4": "Tickle me and white flour flies off my apron.",
+  "neck_1": "My apron string ties here, under my red hat.",
+  "hand_1": "Hold my hand, there is flour on the palm.",
+  "hand_2": "My hands are sticky from the ginger and honey.",
+  "foot_1": "My boots leave white prints on the kitchen floor.",
+  "foot_2": "I stand by the hearth where the bread bakes.",
+  "head_1": "Pat my hat and the snowflakes stay on it.",
+  "head_2": "My ears are warm under this red woollen hat."
+}

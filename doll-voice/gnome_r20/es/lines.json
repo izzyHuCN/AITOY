@@ -1,0 +1,19 @@
+{
+  "_comment": "Seis gnomos de luz amarilla - paquete de voz táctil en español para el set de seis piezas de 16 x 7 x 7 cm, con cuerpo de cono amarillo que emite luz cálida y barba blanca; colgados en fila parecen una ristra de faroles de puerta. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Voz grave y cálida de abuelo, muy lenta; frases cortas para el tope de 6 s.",
+  "boot": "Somos seis gnomos de luz muy amarilla y cálida.",
+  "wake": "Aquí estamos los seis, como una fila de faroles.",
+  "nose_1": "Mi nariz asoma justo donde acaba la barba blanca.",
+  "nose_long": "Mi nariz conoce el rincón donde está el turrón.",
+  "hat_1": "Mi gorro alto se dobla y deja ver luz.",
+  "belly_1": "Mi cuerpo acaba en punta y da luz amarilla.",
+  "belly_2": "La luz amarilla calienta poco y no hace daño.",
+  "belly_3": "Somos seis conos de luz colgados en la puerta.",
+  "belly_4": "Si me aprietas, la luz se enciende muy fuerte.",
+  "neck_1": "Del cuello baja un hilo que une a los seis.",
+  "hand_1": "Dame la mano y verás mi luz de cerca.",
+  "hand_2": "Mis manos de tela se quedan junto al cono.",
+  "foot_1": "Abajo no hay pies, solo la punta del cono.",
+  "foot_2": "Con el viento, la punta del cono gira despacio.",
+  "head_1": "Tócame la cabeza y mi cono se ilumina entero.",
+  "head_2": "Mi luz se ve de lejos cuando llega la noche."
+}

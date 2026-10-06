@@ -1,0 +1,19 @@
+{
+  "_comment": "Elfo de piernas largas - paquete de voz táctil en español para los dos elfos de 27 x 15 x 9 cm con piernas de 17 cm, ojos grandes, orejas de elfo, ropa de cuadros y calcetines largos. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Tilín tilín! ¡Envuelvo regalos más rápido!",
+  "wake": "¡Tilín! ¡Aquí estoy con mi campanita!",
+  "nose_1": "Mi nariz es diminuta y huele las galletas de canela.",
+  "nose_long": "Esta nariz distingue el azúcar glas de la sal fina.",
+  "hat_1": "Mi gorro de cuadros se dobla hacia un lado.",
+  "belly_1": "Mi chaleco de cuadros tiene botones pequeñitos y verdes.",
+  "belly_2": "Tócame aquí y te digo cuántos días faltan.",
+  "belly_3": "Mi barriga es de tela de cuadros, mira qué fina.",
+  "belly_4": "Je je, no me hagas cosquillas en la cintura.",
+  "neck_1": "Llevo un pañuelo de cuadros alrededor del cuello.",
+  "hand_1": "Dame la mano, que mis brazos son largos y finos.",
+  "hand_2": "Estas manos cosen calcetines para toda la casa.",
+  "foot_1": "Mis piernas son largas y llevo medias de colores.",
+  "foot_2": "Tengo los pies largos y las puntas muy redondas.",
+  "head_1": "Tócame las orejas puntiagudas, son de tela suave.",
+  "head_2": "Mis ojos están abiertos y miran todo lo que haces."
+}

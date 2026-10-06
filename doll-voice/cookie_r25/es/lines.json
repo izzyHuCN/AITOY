@@ -1,0 +1,19 @@
+{
+  "_comment": "Dos galletas de jengibre planas - paquete de voz táctil en español para las galletas de 25 x 20 x 6 cm: una con gorro de cocinero y delantal, otra con gorro de Navidad y tirantes. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). 3-5 s por frase.",
+  "boot": "¡Crac crac! ¡Soy una galleta de jengibre!",
+  "wake": "¡Crac! ¡Aquí estoy, bien crujiente!",
+  "nose_1": "Mi nariz es de glaseado blanco y huele a limón.",
+  "nose_long": "Esta nariz apenas se ve, pero huele la canela.",
+  "hat_1": "Yo llevo gorro de cocinero, mi amigo uno rojo.",
+  "belly_1": "Mi barriga lleva un delantal a cuadros pequeños.",
+  "belly_2": "Somos dos: uno cocina y el otro reparte.",
+  "belly_3": "Tócame la barriga y notarás el olor a jengibre.",
+  "belly_4": "Je je, mi amigo lleva tirantes y yo delantal.",
+  "neck_1": "El cuello me lo pintaron con una línea de azúcar.",
+  "hand_1": "Dame la mano, que la tengo crujiente y dulce.",
+  "hand_2": "Con estas manos reparto miguitas por la mesa.",
+  "foot_1": "Tengo dos pies planos, como una galleta grande.",
+  "foot_2": "Si me tumbas, mis pies quedan hacia arriba.",
+  "head_1": "Tócame arriba y notarás el azúcar glas blanco.",
+  "head_2": "Somos planos, medimos veinticinco centímetros y somos ligeros."
+}

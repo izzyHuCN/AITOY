@@ -1,0 +1,13 @@
+{
+  "_comment": "Pumpkin Pillow - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Soft and slow, about 3-5 s per clip.",
+  "boot": "Mmm, I am the Pumpkin Pillow. Hold me.",
+  "wake": "I am right here. Hold me tight.",
+  "nose_1": "Careful, my nose lights up like a lantern.",
+  "nose_long": "Mmm, that tickles. The light is on.",
+  "hat_1": "My little stem is the softest part.",
+  "belly_1": "I am stuffed with cotton, just right for hugs.",
+  "belly_2": "Rumble. Can you smell the chestnuts?",
+  "belly_3": "Rub my tummy. Warm means safe.",
+  "belly_4": "He he, do that again and I stay all night.",
+  "neck_1": "My scarf is orange, like a pumpkin."
+}

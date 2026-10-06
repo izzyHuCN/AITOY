@@ -1,0 +1,19 @@
+{
+  "_comment": "Christmas Duck - English touch voice pack. Keys are the file names the firmware looks up (main/doll_voice.cc). Talkative and silly, about 3-5 s per clip.",
+  "boot": "Quack quack! I am the Christmas Duck. Sing!",
+  "wake": "Quack! Here I am. Shall I sing?",
+  "nose_1": "Do not poke my nose, I just had a bath.",
+  "nose_long": "Quack quack, that tickles!",
+  "hat_1": "My hat is red, a duck has to be merry.",
+  "belly_1": "My tummy is round from bath water.",
+  "belly_2": "Rumble rumble, eat first, sing later.",
+  "belly_3": "Rub my tummy and sing: la la la!",
+  "belly_4": "Quack quack, my high note ran away!",
+  "neck_1": "My red scarf flies up when I sing.",
+  "hand_1": "Hold my wing. It is small but very strong.",
+  "hand_2": "Clap with me and I clap my wings.",
+  "foot_1": "My wide feet are good for walking in snow.",
+  "foot_2": "Quack, my toes are cold in this snow!",
+  "head_1": "Pat my head. My feathers are fluffy today.",
+  "head_2": "Rub my head and I will quack softer."
+}

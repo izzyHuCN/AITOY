@@ -1,0 +1,41 @@
+============================================================
+  玩偶触摸测试：santa·zh + 测试映射固件
+============================================================
+
+  串口：(DRY-RUN: no serial probe)
+  档位：v1（第 1 号）  阈值 0.050  sens level 7  产物 build-test-v1\
+  播放音量：70 / 100（第 1 层；pin=0）
+  档位记录：C:\AITOY\_tmp\touch-level.txt（第 16 项按它验收）
+
+------------------------------------------------------------
+  [1/4] 编译并烧测试固件 build-test-v1\xiaozhi.bin
+------------------------------------------------------------
+  [DRY-RUN] skipping the protected-board gate (find-board-mac.ps1 reads USB)
+  [DRY-RUN] would run: build-test-sens.bat v1 flash   (nothing flashed)
+
+------------------------------------------------------------
+  [2/4] 烧资源包 santa-zh    [3/4] 云端绑定 ag_santa_zh
+------------------------------------------------------------
+  [DRY-RUN] would run: flash-assets.bat santa zh   (no pack flashed, cloud untouched)
+
+------------------------------------------------------------
+  [4/4] 身份卡
+------------------------------------------------------------
+  [DRY-RUN] would run: tools\doll-identity.ps1 -DollRole santa -DollLang zh  (no DB read)
+  [提示] 读不到身份卡 —— 手工跑 tools\doll-identity.ps1 -DollRole santa -DollLang zh 看原因
+  测试映射：hand=IO13 肚子点 ｜ foot=IO14 脖子点 ｜ nose=IO3 鼻子点(短按/长按) ｜ hat=IO9 帽子点 ｜ bgm=IO7 音乐点
+  期望开机日志：TOUCH TEST MAPPING (belly pad IO13 -> hand_1/hand_2, neck pad IO14 -> foot_1/foot_2)
+                touch sensitivity: threshold=0.05 milli=... (sens level 7)
+                audio volume: 70 / 100 (codec gain -3.6dB, source ...) volume default=70 pin=0
+                  (本档第 1 层播放音量 = 70，没有压 NVS：设备里若存过别的值就以存的为准)
+系统找不到指定的文件。
+                   因为比的是数不是文本（自定义档填的数不一定是表里那 6 个之一）
+                motion desense: push_threshold_mg=... (v1b=180 ｜ v1=loud=200 ｜ v2/v2s=300 ｜ base/旧三档=150)
+  摸点顺序（唤醒词 sheng dan lao ren）：
+    IO13 点两下 hand_1/hand_2 - IO14 点两下 foot_1/foot_2 - IO3 点一下 nose_1、长按 nose_long
+    IO9 点一下 hat_1 - IO7 点一下音乐（bgm_1..3 随机）
+
+  [OK] 四步都跑完了：固件=build-test-v1（档位 v1 阈值 0.050），资源包=santa-zh，云端=ag_santa_zh
+       接下来把板子塞进玩偶里，按上面的顺序摸五个点（音量想核对就看第 16 项记录里的 audio volume 行）；
+       串口日志里每摸一下会打一行 touch: hand N / touch: foot N。
+  [DRY-RUN] pause would be here

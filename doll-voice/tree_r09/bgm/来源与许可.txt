@@ -1,0 +1,7 @@
+﻿tree 的背景音乐（触摸专用引脚播放，随机挑一首）
+许可：Pixabay Content License —— 可商用、免署名；不可把原曲当素材转售或再分发。
+素材来自 Pixabay（逐首来源见下），截取版已做掠前奏 + 淡入淡出，本目录为资源包用格式。
+
+bgm_1.ogg  Jingle Bells - Free Music Archive/Pixabay  ——  作者 brolefilmer，Pixabay
+bgm_2.ogg  Christmas Upbeat (Happy New Year Background)  ——  作者 DELOSound，Pixabay
+bgm_3.ogg  Merry Christmas  ——  作者 JoyInSound，Pixabay

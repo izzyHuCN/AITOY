@@ -1,0 +1,19 @@
+{
+  "_comment": "Reno de Navidad - paquete de voz en español para el tactil. Las claves son los nombres de archivo que busca el firmware (main/doll_voice.cc). Joven y rápido, 3-5 s por frase.",
+  "boot": "¡Troc troc! ¡Soy el reno más rápido!",
+  "wake": "¡Aquí estoy! ¡Agárrate al trineo!",
+  "nose_1": "Cuidado, mi nariz huele el camino a casa.",
+  "nose_long": "¡Achís! Pero conozco el camino a oscuras.",
+  "hat_1": "¡Este gorrito es la insignia del equipo!",
+  "belly_1": "Mi barriga está llena de avena.",
+  "belly_2": "Grrr. Volamos toda la noche, tengo hambre.",
+  "belly_3": "Tócame la barriga, ¡y salimos otra vez!",
+  "belly_4": "Je je, ¡para, que tiro del trineo!",
+  "neck_1": "Suena mi campana y sale todo el equipo.",
+  "hand_1": "¡Toma mi pata y vamos al trineo juntos!",
+  "hand_2": "Con la pata toco los cascabeles del trineo.",
+  "foot_1": "Mis cascos dejan marcas en la nieve fría.",
+  "foot_2": "Muevo las cuatro patas, ¡quiero galopar otra vez!",
+  "head_1": "Me tocas la cabeza, ¡justo entre los cuernos!",
+  "head_2": "Si me tocas las orejas, las muevo muy rápido."
+}

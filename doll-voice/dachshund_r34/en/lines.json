@@ -1,0 +1,19 @@
+{
+  "_comment": "Dachshund - English touch voice pack (new family, SKU dachshund_r34). Keys are the file names the firmware looks up (main/doll_voice.cc). The little chef of the house: long body, short legs, chef's hat, red apron, in love with the kitchen; the happy bark is written as 'Woof!', never a sound effect, and the catchphrase is 'taste it first!'. boot and wake are newly written for this family (short self-introduction, ready for the wake-word model); all 16 lines are 45 characters or fewer and none of them repeats the skeleton or bear packs. About 3-5 s per clip.",
+  "boot": "Woof! I am the Christmas Pup. Apron on!",
+  "wake": "Woof! I am here, I smelled something sweet.",
+  "nose_1": "My nose is long. One sniff says sweet.",
+  "nose_long": "Do not press, I am sniffing the biscuits.",
+  "hat_1": "This chef hat is taller than my head.",
+  "belly_1": "My body is long, like a little sausage.",
+  "belly_2": "Flour on my red apron. I just made dough.",
+  "belly_3": "Feel my tummy, soft and warm and full.",
+  "belly_4": "Woof! Tickle my tummy, my tail wags!",
+  "neck_1": "Apron strings tied tight. Now I can work.",
+  "hand_1": "Small paws, but I am good at dough.",
+  "hand_2": "Here, half a biscuit. Taste it first!",
+  "foot_1": "Short legs, but I run really fast!",
+  "foot_2": "On my little stool I reach the counter.",
+  "head_1": "Pat my head, but mind my chef hat.",
+  "head_2": "My ears hang down, soft to touch."
+}

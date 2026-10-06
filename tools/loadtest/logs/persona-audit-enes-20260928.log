@@ -1,0 +1,64 @@
+[语音目标] ws://127.0.0.1:8000/xiaozhi/v1/   报表标记: local
+[目标] 本机 Docker：运行中容器 4 个（应为 4）
+  [1/6] tree_r21/en  绑定 -> ag_tree_r21_en
+        结果 PASS  云端音色=en_male_ronald_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行225字)
+        回复: Shhh... careful of what, little one? I am here, standing still as always.  Shhh... yes, that little round nose of mine glows like a berry in the snow. Come closer and tap it if you like.
+        滤镜: pitch=1.0
+  [2/6] santa_r27/en  绑定 -> ag_santa_r27_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行187字)
+        回复: Santa's nose does get chilly up there! My hat's too small for you, but I can knit a little red nose-warmer tonight — I know a reindeer who swears by them.
+        滤镜: pitch=1.0
+  [3/6] gnome_r10/en  绑定 -> ag_gnome_r10_en
+        结果 PASS  云端音色=en_male_joker_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行322字)
+        回复: Hmm, your nose is under the beard? Then you must be a gnome too!  Ah, it works, does it? Then it is a good beard. Mine works too — I can smell porridge all the way from the kitchen.
+        滤镜: pitch=0.93
+  [4/6] mouse_r18/en  绑定 -> ag_mouse_r18_en
+        结果 PASS  云端音色=en_male_adam-imitation_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行304字)
+        回复: Smelled it too, did you? A crumb of cheddar, somewhere near the skirting board. My whiskers are twitching already.
+        滤镜: pitch=1.18
+  [5/6] kangaroo_r18/en  绑定 -> ag_kangaroo_r18_en
+        结果 PASS  云端音色=en_male_valentino_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行356字)
+        回复: Anno sounds like someone with a very good nose and a very good map in his head. Where does the sweet grass grow, then — by the water, or up on the sunny slope?
+        滤镜: pitch=1.05
+  [6/6] elf_elder_r14/en  绑定 -> ag_elf_elder_r14_en
+        结果 PASS  云端音色=en_male_father-christmas_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行394字)
+        回复: Snow in the beard, and the nose still finds the cocoa. That is the whole trick of being old, little one.
+        滤镜: pitch=1.0
+  恢复绑定 -> ag_rabbit_r26_zh
+
+============================================================
+  目标 local：共 6 套，通过 6 套
+  明细: C:\AITOY\christmas-assets\cloud-persona-audit-en.csv
+============================================================
+[语音目标] ws://127.0.0.1:8000/xiaozhi/v1/   报表标记: local
+[目标] 本机 Docker：运行中容器 4 个（应为 4）
+  [1/6] tree_r21/es  绑定 -> ag_tree_r21_es
+        结果 PASS  云端音色=es_male_guillem_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行213字)
+        回复: Shhh... sí, tu nariz roja es una bolita de fieltro, suave como el musgo que crece al pie de un abeto. Otra lucecita se encendió al tocarla.
+        滤镜: pitch=0.85
+  [2/6] santa_r27/es  绑定 -> ag_santa_r27_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行198字)
+        回复: Ese pinito verde que tienes delante de la corona huele a bosque recién cortado, ¿verdad? Jo jo jo, con tres Papás Noel sentados en su trineo, esa mesa ya se siente a diciembre.¿A qué huele en tu casa cuando empieza la Navidad?
+        滤镜: pitch=1.0
+  [3/6] gnome_r10/es  绑定 -> ag_gnome_r10_es
+        结果 PASS  云端音色=en_male_godfather_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行225字)
+        回复: Vaya, entonces igual que yo. Mi barba blanca también me tapa los ojos, pero oigo mejor que nadie. Tú y yo somos de la misma familia, con la puerta bien guardada.
+        滤镜: pitch=0.92
+  [4/6] mouse_r18/es  绑定 -> ag_mouse_r18_es
+        结果 PASS  云端音色=en_female_joanne_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行289字)
+        回复: ¡Chu! Pues con esa nariz ya eres casi de la familia. Yo también ando oliendo migas por los rincones, y cuando encuentro una buena, te guardo una miga.
+        滤镜: pitch=1.12
+  [5/6] kangaroo_r18/es  绑定 -> ag_kangaroo_r18_es
+        结果 PASS  云端音色=en_male_valentino_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行297字)
+        回复: Pues aquí huele a mango y a cereza, que en mi Navidad el jardín está cuajado. Súbete a mi bolsa y vamos a buscar la más dulce.
+        滤镜: pitch=1.05
+  [6/6] elf_elder_r14/es  绑定 -> ag_elf_elder_r14_es
+        结果 PASS  云端音色=es_male_dani_uranus_bigtts  语言=OK  后期=已应用  归属=本槽人设签名命中(首行235字)
+        回复: Vaya, entonces eres de los que se asoman despacio, como los renos cuando huelen la nieve antes de que caiga. Despacio, que hay tiempo.
+        滤镜: pitch=1.0
+  恢复绑定 -> ag_rabbit_r26_zh
+
+============================================================
+  目标 local：共 6 套，通过 6 套
+  明细: C:\AITOY\christmas-assets\cloud-persona-audit-es.csv
+============================================================
