@@ -19,13 +19,15 @@
 #     2) 退一步：全系统**只有一个** (COM\d+) 设备时就用它（换线/换驱动也认）
 #     3) 其它情况一律不猜：把候选列出来，让人自己显式指定 -Port
 #
-#  为什么要三个来源（**2026-10-06 在本机实测过**，不是推测；当时 5 块板全插着）：
+#  为什么要三个来源（**2026-10-06 在本机实测过**，不是推测）：
 #     来源 1  CIM Win32_PnPEntity   —— 能枚举（219 个设备），但**看不到 USB 串行口**：
 #                                      Name 里带 (COMx) 的 0 个、Caption 也 0 个、VID_303A 0 个
 #     来源 2  CIM Win32_SerialPort  —— **0 个端口**（这台机器上完全空，别信它）
-#     来源 3  Get-PnpDevice -Class Ports —— **8 个端口全在**（COM3~COM10，其中 5 个 VID_303A）
-#     ⇒ 在这台机器上只看来源 1/2 等于瞎的：改动前跑这支脚本会报"系统里一个串口都没有"，
-#       而当时 5 块板就插着。来源 3 走 cfgmgr32、不依赖 WMI，是当前唯一能用的通道。
+#     来源 3  Get-PnpDevice -Class Ports -PresentOnly —— 唯一能用的通道（走 cfgmgr32，不依赖 WMI）
+#     ⇒ 只看来源 1/2 等于瞎的：改动前跑这支脚本会报"系统里一个串口都没有"，而板子就插着。
+#     ⚠️ 来源 3 必须带 -PresentOnly：不加会把**幽灵设备**一起列 —— 2026-10-06 用户现场实测：
+#        只插一块板（65:38）、不带 -PresentOnly 却报出 5 个 VID_303A 串口（COM5/7/8/9/10，
+#        其中只有 COM8 present=True），于是被判成 MULTI_ESP、拒绝自动选口。见 STATUS 铁律 16。
 #     别的机器上前两个来源可能仍然有效（老系统/老驱动），所以三个都留着取并集，别删。
 #     它是 PS 3.0+ 的 PnpDevice 模块 cmdlet，取不到就静默跳过（不改变契约）。
 #     C:\AITOY\list-ports.ps1 与 C:\AITOY\check-com-port.ps1 现在都点源本文件取端口，
@@ -128,9 +130,12 @@ function Get-AitoyComCandidates {
 
     # --- 来源 3：Get-PnpDevice -Class Ports（走 cfgmgr32，不依赖 WMI；WMI 坏掉时的兜底）---
     #     取不到（老系统没 PnpDevice 模块 / 语言模式不允许）就静默跳过，契约不变。
+    #     ⚠️ 必须 -PresentOnly：不加会把**幽灵设备**一起列（Windows 记着以前插过的每个
+    #        端口实例）。2026-10-06 实测：用户只插了一块板（65:38），却报了 5 个
+    #        VID_303A 串口，于是被判成 MULTI_ESP 拒绝自动选口 —— 根因就是这里。
     $src3 = @()
     try {
-        $src3 = @(Get-PnpDevice -Class Ports -ErrorAction Stop)
+        $src3 = @(Get-PnpDevice -Class Ports -PresentOnly -ErrorAction Stop)
         $script:AitoyEnumOk = $true
     } catch { $src3 = @() }
     foreach ($d in $src3) {

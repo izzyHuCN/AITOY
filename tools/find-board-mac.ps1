@@ -31,16 +31,18 @@
 #     认出 0 个 = 没插 / 没枚举出来；认出 2 个以上**不同**的 MAC = 插了两块板 ——
 #     两种都报错，绝不"随便挑一个"（绑错板子比报错更糟）。
 #
-#  两个枚举来源（**2026-10-06 在本机实测过**，5 块板全插着；不是推测）：
+#  两个枚举来源（**2026-10-06 在本机实测过**；不是推测）：
 #     来源 1  CIM Win32_PnPEntity —— 能枚举（219 个设备），但**带 MAC 的一个都没有**：
 #                                    这台机器上这一类等于瞎的，只查它 = exit 1 / stdout 空
-#     来源 2  Get-PnpDevice -Class USB / USBDevice —— 带 MAC 的复合设备**只在这里**：
-#                -Class USB        39 项，其中 VID_303A 5 项、**带 MAC 5 项** ← 真正有用的那条
-#                -Class USBDevice   8 项，VID_303A 5 项、带 MAC 0 项（只有 &MI_02 接口实例）
-#                -Class Ports       8 项，VID_303A 5 项、带 MAC 0 项（只有 &MI_00，末尾是端口路径）
+#     来源 2  Get-PnpDevice -Class USB / USBDevice -PresentOnly —— 带 MAC 的复合设备**只在这里**：
+#                -Class USB      VID_303A 里带 MAC 的是 USB Composite Device（不带 MI_）那几条
+#                -Class USBDevice 只有 &MI_02 接口实例；-Class Ports 只有 &MI_00（末尾是端口路径）
 #             ⇒ 两个来源取并集、按 MAC 去重；Get-PnpDevice 取不到就静默跳过（老系统 PS 2.0）。
-#     实测认出的 5 个 MAC 与 C:\AITOY\测试板台账.md 完全一致
-#     （...63:d4 cookie_r25 / ...64:48 santa_r05 / ...64:4c elf / ...64:f4 bear_r08 / ...65:38 rabbit_r26）。
+#     ⚠️ 必须带 -PresentOnly：不加会把以前插过的板的**幽灵 MAC 设备**一起列。2026-10-06 实测：
+#        只插一块板（65:38）时不加会报 5 个 MAC（...63:d4/64:48/64:4c/64:f4/65:38，
+#        其中只有 65:38 present=True），被当成"多块板挑不出"而拒绝。见 STATUS 铁律 16。
+#     备注：...63:d4 cookie_r25 / ...64:48 santa_r05 / ...64:4c elf / ...64:f4 bear_r08 / ...65:38
+#     是 C:\AITOY\测试板台账.md 里那 5 块板的**身份**，不等于此刻都插着。
 #
 #  MAC 写法一律**宽松进、严格出**：d0:cf:13:31:64:48 / D0-CF-13-31-64-48 / d0cf13316448
 #  都认，一律输出小写冒号分隔那一种（下游 SQL 只用这一种写法）。
@@ -120,11 +122,13 @@ function Get-AitoyBoardMacCandidates {
     } catch { }
 
     # --- 来源 2：Get-PnpDevice -Class USB / USBDevice（走 cfgmgr32，不依赖 WMI）---
-    #     2026-10-06 本机实测：带 MAC 的复合设备**只在这里**（-Class USB 39 项里恰好 5 项带 MAC）；
+    #     2026-10-06 本机实测：带 MAC 的复合设备**只在这里**；
+    #     ⚠️ 必须 -PresentOnly：不加会把以前插过的板的 MAC 设备也算进来（幽灵设备）。
+    #        实测：用户只插一块板（65:38）时，不加会报 5 个 MAC → 被当成"多板挑不出"。
     #     没有 PnpDevice 模块（PS 2.0 / 精简系统）就静默跳过，契约不变。
     foreach ($cls in @('USB', 'USBDevice')) {
         try {
-            foreach ($d in @(Get-PnpDevice -Class $cls -ErrorAction Stop)) {
+            foreach ($d in @(Get-PnpDevice -Class $cls -PresentOnly -ErrorAction Stop)) {
                 [void]$raw.Add([pscustomobject]@{ Dev = [string]$d.InstanceId; Name = [string]$d.FriendlyName; Src = ('pnpdev:' + $cls) })
             }
             $script:AitoyMacEnumOk = $true

@@ -74,9 +74,18 @@ if ($pnp.Count -eq 0) {
     $pnp = @(Get-CimInstance Win32_PnPEntity -ErrorAction SilentlyContinue | Where-Object { [string]$_.Name -match 'COM\d+' })
 }
 if ($pnp.Count -gt 0) {
-    foreach ($d in $pnp) {
+    # ⚠️ 在场 vs 残留：Windows 会记住以前插过的每个端口实例（幽灵设备，present=False）。
+    #    2026-10-06 用户只插一块板却被列成 5 个 VID_303A 串口，就是没分开这两类。
+    $live2  = @($pnp | Where-Object { [string]$_.Status -eq 'OK' })
+    $ghost2 = @($pnp | Where-Object { [string]$_.Status -ne 'OK' })
+    foreach ($d in $live2) {
         $n = if ([string]$d.FriendlyName) { [string]$d.FriendlyName } else { [string]$d.Name }
-        "  " + $n + "   [" + [string]$d.Status + "]"
+        "  [在场] " + $n
+    }
+    if ($ghost2.Count -gt 0) {
+        $gn = @($ghost2 | ForEach-Object { if ([string]$_.FriendlyName) { [string]$_.FriendlyName } else { [string]$_.Name } })
+        "  另有 {0} 个**残留（不在场）**：{1}" -f $ghost2.Count, ($gn -join ', ')
+        "        （Windows 记着以前插过的端口实例；它们不是插着的板子，选口时不算）"
     }
 } else { "  (没有)" }
 
@@ -88,11 +97,23 @@ if ($esp.Count -eq 0) {
              Where-Object { [string]$_.DeviceID -match 'VID_303A' -or [string]$_.Name -match 'Espressif|USB 串行|JTAG' })
 }
 if ($esp.Count -gt 0) {
-    foreach ($d in $esp) {
+    $live3  = @($esp | Where-Object { [string]$_.Status -eq 'OK' })
+    $ghost3 = @($esp | Where-Object { [string]$_.Status -ne 'OK' })
+    foreach ($d in $live3) {
         $n = if ([string]$d.FriendlyName) { [string]$d.FriendlyName } else { [string]$d.Name }
         $id = if ([string]$d.InstanceId) { [string]$d.InstanceId } else { [string]$d.DeviceID }
         $cls = if ([string]$d.Class) { [string]$d.Class } else { '?' }
-        "  [{0,-10}] {1}   [{2}]  {3}" -f $cls, $n, [string]$d.Status, $id
+        "  [在场] [{0,-10}] {1}   [{2}]  {3}" -f $cls, $n, [string]$d.Status, $id
+    }
+    if ($ghost3.Count -gt 0) {
+        "  另有 {0} 个残留（不在场，全部列出）：" -f $ghost3.Count
+        foreach ($d in $ghost3) {
+            $n = if ([string]$d.FriendlyName) { [string]$d.FriendlyName } else { [string]$d.Name }
+            $id = if ([string]$d.InstanceId) { [string]$d.InstanceId } else { [string]$d.DeviceID }
+            $cls = if ([string]$d.Class) { [string]$d.Class } else { '?' }
+            "     [{0,-10}] {1}  {2}" -f $cls, $n, $id
+        }
+        "        （板子深睡时 USB 会整个消失；这里只影响「看着像插了很多块」的观感，选口只看在场）"
     }
     "  （带 MAC 的复合设备只在 -Class USB 里；-Class Ports 是 &MI_00 接口实例，末尾不是 MAC）"
 } else { "  (没有找到 Espressif USB 设备 —— 板子处于深睡或 USB 没插好)" }

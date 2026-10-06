@@ -42,7 +42,7 @@
 | `d0:cf:13:31:63:d4` | cookie_r25（圣诞饼干） | `ag_cookie_r25_zh` | ✅ 一致 |
 | `d0:cf:13:31:65:38` | rabbit_r26（台账） | `ag_skeleton_r31_zh` | ⚠️ 台账滞后：该板已改烧 `skeleton_r31`（骷髅黑毛小鬼），与负责人口述的 5 块一致 |
 
-补充：`Get-PnpDevice -Class Ports` 现在共 8 个串口 —— COM5/7/8/9/10 是 ESP32-S3（`VID_303A&PID_1001`），COM3/4/6 是 CH340（非目标板）。
+补充（2026-10-06 实测修正）：`Get-PnpDevice -Class Ports` **不加 `-PresentOnly` 会把幽灵设备一起列** —— 共列 8 个（COM3~COM10），但当时**只有 1 块板插着**：在场仅 `COM8`（`present=True status=OK`，即 `65:38`），其余 7 个（COM5/7/9/10 的 ESP32-S3 与 COM3/4/6 的 CH340）都是以前插过的残留（`present=False status=Unknown`）。探针已改成 `-PresentOnly`（`tools\find-com-port.ps1`、`tools\find-board-mac.ps1`），`check-com-port.ps1` 的第 2/3 节现在把「在场」与「残留」分开列。上面这张表里 5 块板是**台账身份**，不代表此刻都插着。
 受保护板 = `64:4c`；脚本默认拒绝烧它，需 `AITOY_ALLOW_PROTECTED=1` 才放行。
 
 ## 3. 真源索引（要查什么看哪里）
@@ -185,3 +185,4 @@
 13. **`doll-voice\packs\` 是可再生的，但绝不是垃圾**：它由 `doll-voice\build-pack.ps1`（离线、3.9 秒/包）从 `doll-voice\<角色>\{zh,en,es}\ogg\` + `<角色>\bgm\` + `voices.json` 重新打出。删除/搬迁前**必须问**——2026-10-05 的清理轮把它当"派生物"整批删了 150 个，直接让菜单第 1 项全线报错（见 §4.6）。
 14. **重打资源包后必须跑 `doll-voice\verify-pack-contents.py`**：它逐包比对 `index.json` 的唤醒词/显示名/语言 + 21 文件 / 19 片段 / `OggS` / `srmodels.bin` 与 `voices.json`。**尺寸对不等于内容对**（首轮 136 个包尺寸正常、显示名是乱码，只有这个门能抓出来）。
 15. **别在重打期间手跑打包脚本**：上游 `build_default_assets.py` 的中间产物写死在固定 `%TEMP%\temp_build`，两个槽位并发会互踩成随机 `assets build failed`。`build-pack.ps1` 已给每槽位专属 TEMP，但**同一条链上不要并发**。
+16. **`Get-PnpDevice` 一律带 `-PresentOnly`**：不带会把以前插过的**幽灵设备**（`present=False status=Unknown`）一起列出来，把「只插一块板」误判成「插了 5 块 / 多个候选」。2026-10-06 用户现场实测推翻了我的结论（只插 `65:38` 却报 5 个 VID_303A 串口、5 个 MAC）。CIM 两个来源（`Win32_PnPEntity` / `Win32_SerialPort`）只报在场设备，不受影响。
