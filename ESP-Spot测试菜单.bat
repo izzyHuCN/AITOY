@@ -190,8 +190,9 @@ echo         3 = 只出试听（不烧板子，只生成该角色-语言的火山候选试听包）
 echo.
 echo   [说明] 角色的输入两种都认：编号（a-1-2）或英文名（santa_r05）。
 echo   [产品档] 产品角色（如 skeleton_r31 / broom_r35）会走 tools\touch-profiles.txt 的四触点映射：
-echo            中文线会编/烧对应的产品档固件（build-test-profile.bat，首次约 3~5 分钟）；
-echo            英/西语包还是通用固件（四触点=生产映射）—— 要按产品档验四触点请用中文套。
+echo            自建线会编/烧对应的产品档固件（build-test-profile.bat，zh/en/es 都有，首次约 3~5 分钟）；
+echo            英文/西语走 build-en-^<产品tag^>（只换 4 个 SR 语言键；四触点/阈值/音量/音乐点一字不动）；
+echo            没有产品档行的角色 = 通用固件（四触点=生产映射：IO3=鼻子 / IO9=帽子 / IO13=肚子 / IO14=脖子）。
 call :show_example
 echo   [会做什么] 新窗口里依次：刷固件（若与当前不同）- 刷资源包 - 把设备绑到这个角色 - 打印体验卡
 echo              体验卡按 1 唤醒 / 2 四个触摸点 / 3 音乐点(IO7) / 4 云端对话 走一遍
