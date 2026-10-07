@@ -118,8 +118,8 @@ echo.
 echo   --- 体验 / 验收（最常用）---
 echo    1. 一键准备 + 全套体验  推荐 （选角色+语言：刷固件/资源包/绑定，再按卡摸一遍）
 echo    2. 火山线路体检             （单套跑一轮：引擎/音色/首字延迟/后期状态）
-echo    3. 音色一致性验证           （135 套自动报表，约 10 分钟）
-echo    4. 135 套交付验收            （逐套烧包+抓日志+自动核对，约 30 分钟）
+echo    3. 音色一致性验证           （150 套自动报表，约 10 分钟）
+echo    4. 150 套交付验收            （逐套烧包+抓日志+自动核对，约 30 分钟）
 echo    5. 只烧一套资源包           （约 1 分钟，不重编固件；烧完会自动把云端绑定切到对应智能体）
 echo.
 echo   --- 试听（火山音色 / BGM 音乐）---
@@ -128,9 +128,9 @@ echo    7. 音乐试听：BGM 候选       （打样曲目 + 来源与许可）
 echo.
 echo   --- 服务器 / 素材 ---
 echo    8. 启动自建服务器           （Docker + 4 容器 + 健康检查）
-echo    9. 重建 135 个资源包        （45 角色 x 3 语，含 BGM；改过台词/唤醒词/音乐后）
-echo   10. 重建 135 套语音音频      （45 角色 x 3 语；火山音色；改过 voices.json 后，约 20 分钟）
-echo   11. 生成交付音频包           （135 套 = 45 角色 x 3 语 + mp3 + zip）
+echo    9. 重建 150 个资源包        （50 角色 x 3 语，含 BGM；改过台词/唤醒词/音乐后）
+echo   10. 重建 150 套语音音频      （50 角色 x 3 语；火山音色；改过 voices.json 后，约 20 分钟）
+echo   11. 生成交付音频包           （150 套 = 50 角色 x 3 语 + mp3 + zip）
 echo   12. 音色矩阵：预览 / 同步     （改完 voices.json 后用）
 echo.
 echo   --- 工具 ---
@@ -155,7 +155,7 @@ set /p choice=请输入数字后回车:
 if "%choice%"=="1" goto :prep
 if "%choice%"=="2" goto :volc_check
 if "%choice%"=="3" start "音色一致性验证 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\loadtest\sweep_variants.ps1 -Variants en,es,zh -Clip boot.ogg & if errorlevel 1 (echo. & echo [失败] 有变体没通过 —— 看上面的 FAIL 行与报表) else (echo. & echo [OK] 跑完了，报表在 christmas-assets\cloud-sweep-日期.csv) & pause"
-if "%choice%"=="4" start "135 套交付验收" cmd /c "%HERE%doll-test-21.bat"
+if "%choice%"=="4" start "150 套交付验收" cmd /c "%HERE%doll-test-21.bat"
 if "%choice%"=="5" goto :pack
 if "%choice%"=="6" goto :aud_voc
 if "%choice%"=="7" goto :aud_bgm
@@ -182,13 +182,13 @@ echo ============================================================
 echo.
 echo    1 = 预览差异（-WhatIf，不动数据库）
 echo    2 = 同步到云端（改库 + 清缓存 + 重启容器）
-echo    3 = 一致性预检（135 套，静态不接真机）
+echo    3 = 一致性预检（150 套，静态不接真机）
 echo    0 = 返回主菜单
 echo.
 set /p m=输入数字: 
 if "%m%"=="1" start "音色矩阵预览 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\loadtest\apply-voice-matrix.ps1 -WhatIf & echo. & pause"
 if "%m%"=="2" start "音色矩阵同步 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\loadtest\apply-voice-matrix.ps1 & echo. & pause"
-if "%m%"=="3" start "一致性预检 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\check-consistency.ps1 & if errorlevel 2 (echo. & echo [提示] 本机自建栈没起：先跑菜单第 8 项) else if errorlevel 1 (echo. & echo [失败] 有槽位不一致 —— 看上面的清单与报表) else (echo. & echo [OK] 135 套全部一致) & pause"
+if "%m%"=="3" start "一致性预检 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\check-consistency.ps1 & if errorlevel 2 (echo. & echo [提示] 本机自建栈没起：先跑菜单第 8 项) else if errorlevel 1 (echo. & echo [失败] 有槽位不一致 —— 看上面的清单与报表) else (echo. & echo [OK] 150 套全部一致) & pause"
 goto :menu
 
 :prep
