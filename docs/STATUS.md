@@ -152,6 +152,22 @@
 | **英文产品档固件** | `build-test-profile.bat` 加第 4 个参数 = 语言（`zh` 缺省 / `en` / `es` 按 en 编）：`en` → `sdkconfig.console-en-<tag>` + `build-en-<tag>`，只把 4 个 SR 语言键换成 EN multinet；`prep-group.ps1` 的产品档判定从"仅 console-cn"放开到"所有 console 线"，英文档 `$need = profile-en-<tag>`、构建命令追加语言参数、BGM 预检认 `build-en-<tag>` | 起因：用户 2026-10-06 报"四个触摸点语音与体验卡不一样" —— `bear_r33` 英文包只能配通用 `console-en` 固件 → 四触点退回生产映射（`IO3=nose / IO9=hat / IO13=belly / IO14=neck`）⇒ 肚子摸出 `nose_1`、手摸出 `belly_1..4`、脚摸出 `neck_1`。`tools\touch-profiles.txt` 头注本来就把 `lang` 定义成 zh/en/es，只是 11 行全是 zh |
 | 顺带教训 | 管道被截断后不要信 `$LASTEXITCODE` | `check-com-port.ps1` 因 `\| Select-Object -First 26` 截断而报 exit 1/-1；同一命令 `> $null` 完整跑 = 0 |
 
+### 4.8 2026-10-07 玩偶线改造 B0~B8（按 `docs\计划_2026-10-07_玩偶线改造方案.md` 执行）
+
+| 批次 | 动作 | 证据 |
+| --- | --- | --- |
+| B0 | 冻结基线：根目录 32 个串口日志移入 `_tmp\logs\20261006-root\`、危险清理脚本移入 `_archive\危险脚本_勿运行\`、`.gitignore` 忽略 `_tmp/`；BGM 长按口径统一 1000ms | 提交 `42c8a0b` / `f2ca382`；四门禁全绿 |
+| B1 | 只读产出：《灵敏度总表 150 套》+ 音色台账 + 空闲音色清单 | `docs\灵敏度总表_20261007.csv`；提交 `85734bd` |
+| B2 | 板子自动识别 + 一键烧录 | `tools\board-registry.csv` + `tools\auto-flash.ps1` + 菜单第 17 项；实测 `bear_r33/en` 四步全过；提交 `dbdce91`。2026-10-07 现场再次验：COM8 / `d0:cf:13:31:65:38` / rabbit_r26·zh / 非受保护 ⇒ `-DryRun` 6 步全过 |
+| B3 | 唤醒链路大改：叫名字 → 云端直接接话；摇晃/BOOT 只播本地唤醒词；`audio_service.cc` 本地 clip 播放期不喂唤醒检测 | esp-spot 提交 `ea46a6c`；服务端 4 个补丁（`xiaozhi-server\patches\README.md` 有全表 + md5 + 回滚）；库 4 项（302=20 / 105 / 311 / VAD 0.4+400）；150 包按 0.18 重打 → `check-wake-words.py` + `verify-pack-contents.py` 双绿；父仓提交 `00658ff` |
+| B4 | 打断优先级仲裁：云端 > 触摸 > BGM（云端会话期触摸/BGM 一律抑制，只记日志不抢话） | `doll_voice.h/.cc` 的 `PlaySource` + `IsCloudSessionActive/CurrentSource/StopLocalAudio`；验收脚本 `tools\test-priority.ps1` + 菜单第 18 项；bin 里 3 处 `suppressed: cloud session active`、旧抢占日志 0 处 |
+| B5 | 灵敏度统一：四触点 0.050/sens9/filter-on/3、**BGM 点独立 0.080**（`DOLL_BGM_TOUCH_THRESHOLD` + static_assert + 可 grep 的字面量）、唤醒 0.180、上行麦克风 **36 dB**、通用档模板六键补平；新增门禁 `tools\check-sensitivity.ps1`（七段）+ 菜单第 19 项；全档固件强制重编（en 12/12 ✅、zh 进行中） | esp-spot 提交 `eeae1b9` + 父仓 `738f6f2`；门禁首跑 `PASS 14 / FAIL 4 / SKIP 1`，4 条 FAIL 全是"旧 bin 缺新字面量" |
+| B7 | 皇家卫兵三语「憨憨笨笨」音色：Round 11 试听包 18 候选 → 用户点号（zh 最后一个 / en 倒数第二个 / es 第三个）→ `voices.json` 三行改为 `saturn_zh_male_tiancaitongzhuo_tob` -6/1.00 ・ `ICL_uranus_en_male_noah_tob` -6/0.96 ・ `en_male_fernando-martinez_uranus_bigtts` -8/0.94 | 试听包 `音色试听15_第11轮_bear33_三语憨憨_20261007\`；重录 3 套 + 重打 3 包（3.09/3.24/3.20 MB）+ `verify-pack-contents.py` 150/150 ALL OK + 云端 `apply-voice-matrix.ps1` 同步 3 个智能体；提交 `8bc146a` |
+| 口径变更 | 单次回复上限 `sys_params 105` 12000 → **500 字**（用户 2026-10-07 定）；`<brevity_directive>` 补该硬上限 | 改前真值 `xiaozhi-server\b3-db-before-20261007-160518.json`；提示词补丁新 md5 `2a792cd3fa5dd1547c60bf364e8c21fd`（容器内一致） |
+| B8 | 菜单：第 17/18/19 项 + 口径 135/45 → 150/50（只改活界面）；第 8/14 项从"指向不存在的脚本"改成真实命令；`135套验收清单.md` 归档 `_archive\老文档\`；4 个修复脚本沉淀进 `tools\aitoy-*.py` | 提交 `1dcb031` / `d828e23` / `7be027e`；`check-docs-consistency` 回到 `PASS 4 / FAIL 0 / SKIP 3` |
+| 顺带修的 bug | `doll-voice\regen-all-volc.ps1` 的片段数门槛写死 10（现役 16）⇒ 把所有成功的重录误判 FAIL；菜单入口指向不存在的 `start-server.bat` / `run-test.bat` | 改成 16 后重录 3 套全 OK；菜单改调 `docker compose` / `flash-idf55.bat`+`monitor-idf55.bat` |
+| 顺带教训 | 用 `write` 工具写 `.ps1` **必丢 UTF-8 BOM**，PS 5.1 会把中文按 GBK 解 ⇒ 整份脚本语法崩（`[澶辫触]` 那种乱码）；`.bat` 同理必须按 GBK 写回 | 本轮又踩两次：`_tmp\flash-when-ready-rabbit.ps1`（11 条语法错）与 `ESP-Spot测试菜单.bat`（写成 UTF-8 后 72908 → 84593 字节）—— 都已按铁律 8 修正 |
+
 ## 5. 已知文档滞后（批次 1 用脚本统一治理）
 
 | 文档 | 写的 | 实际 |
