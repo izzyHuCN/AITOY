@@ -1,7 +1,7 @@
 @echo off
 rem Build (incremental) + flash a project with the side-by-side ESP-IDF 5.5.
 rem Unlike build-idf55.bat this does NOT run "idf.py set-target", so the
-rem existing sdkconfig is kept, and unlike run-test.bat it does not open a
+rem existing sdkconfig is kept, and unlike a monitor it does not open a blocking
 rem blocking monitor - use it when you want to flash and then watch the log
 rem yourself.
 rem Usage: flash-idf55.bat <project-dir> [COM port]

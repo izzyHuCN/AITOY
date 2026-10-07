@@ -159,7 +159,7 @@ if "%choice%"=="4" start "150 套交付验收" cmd /c "%HERE%doll-test-21.bat"
 if "%choice%"=="5" goto :pack
 if "%choice%"=="6" goto :aud_voc
 if "%choice%"=="7" goto :aud_bgm
-if "%choice%"=="8" start "启动自建服务器" cmd /c "%HERE%start-server.bat"
+if "%choice%"=="8" start "启动自建服务器" cmd /c "cd /d %HERE%xiaozhi-server && docker compose -f docker-compose.full.yml up -d && docker compose -f docker-compose.full.yml ps & echo. & pause"
 if "%choice%"=="9" start "重建资源包 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%doll-voice\build-all-packs.ps1 & echo. & pause"
 if "%choice%"=="10" start "重建语音音频 看这个窗口" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%doll-voice\regen-all-volc.ps1 & echo. & pause"
 if "%choice%"=="11" start "生成交付音频包" cmd /c "%HERE%make-delivery-all.bat"
@@ -1113,7 +1113,8 @@ exit /b 0
 REM ==================================================================
 REM  第 14 项「触摸读数」：先把「本次档 + 各档阈值」打出来再开读数窗口 ——
 REM  读数表里那几列是固定候选阈值，看错列就会得出相反结论（本次就是为此改的）。
-REM  读数固件仍是 run-test.bat 55 esp-spot\example\simple_touch（一个字没换）。
+REM  读数固件的入口 = flash-idf55.bat + monitor-idf55.bat（两个现成包装器，端口自动识别）；
+REM  以前这里写的 run-test.bat 全盘都不存在 —— 2026-10-07 B8/G8 改掉。
 REM ==================================================================
 :touch_read
 cls
@@ -1147,7 +1148,7 @@ echo   [提醒] 读数表这版是 6 列：L2=0.050 是 v1b/v1（定稿）、L3=0.035 是 v2、L6=
 echo.
 echo   准备好了就回车开始读数（Ctrl+C 取消）。
 pause
-start "触摸读数" cmd /c "%HERE%run-test.bat 55 %HERE%esp-spot\example\simple_touch"
+start "触摸读数" cmd /c "%HERE%flash-idf55.bat %HERE%esp-spot\example\simple_touch !AITOY_PORT! && %HERE%monitor-idf55.bat %HERE%esp-spot\example\simple_touch !AITOY_PORT! & echo. & pause"
 goto :menu
 
 REM ==================================================================

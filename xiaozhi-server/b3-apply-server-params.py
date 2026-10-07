@@ -31,7 +31,7 @@ BACKUP = r"C:\AITOY\xiaozhi-server\b3-db-before.json"
 
 WANT_PARAMS = {
     "302": ("close_connection_no_voice_time", "20"),
-    "105": ("device_max_output_size", "12000"),
+    "105": ("device_max_output_size", "500"),      # 2026-10-07 用户改：单次回复上限 500 字（B3 时是 12000）
     "311": ("enable_websocket_ping", "true"),
 }
 WANT_VAD = {"threshold": 0.4, "min_silence_duration_ms": 400}

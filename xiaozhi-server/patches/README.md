@@ -23,7 +23,7 @@ docker compose -f docker-compose.full.yml up -d xiaozhi-esp32-server   # 只重�
 | --- | --- | --- | --- | --- |
 | `listenMessageHandler.py` | `core/handle/textHandler/listenMessageHandler.py` | `edb8ba4a908711007b6f77a58f2eca35` | `5fd34b55c6d1d2e9586919993cc2430f` | 认得出 150 个玩偶的**展示名**（64 个归一化键）：命中就把设备当成"被叫了名字"，并用**该玩偶的名字**当开场问候（原文只有智控台那 11 个通用助手名，且固定回"嘿，你好呀"） |
 | `aitoy_wake_words.json` | `/opt/xiaozhi-esp32-server/patches/aitoy_wake_words.json` | —（新文件） | `3ee62223eae1187477cefa870dd20735` | 上面那张表：`归一化展示名 -> {zh/en/es: 展示名}`，由 `tools\gen-aitoy-wake-words.py` 从 `doll-voice\voices.json` 生成，**不要手改** |
-| `agent-base-prompt.txt` | `agent-base-prompt.txt`（项目根） | `4cfbf03a588b1547de0cb867160f902a` | `294b66e2453c2bd85fa6a8765fec60c0` | 在 `</core_rules>` 之后插入 `<brevity_directive>`：常规回答 ≤2 句 20 词、被叫名字 ≤12 词一句、长内容只给第一小段。全局模板，150 套人设一起生效 |
+| `agent-base-prompt.txt` | `agent-base-prompt.txt`（项目根） | `4cfbf03a588b1547de0cb867160f902a` | `2a792cd3fa5dd1547c60bf364e8c21fd` | 在 `</core_rules>` 之后插入 `<brevity_directive>`：常规回答 ≤2 句 20 词、被叫名字 ≤12 词一句、长内容只给第一小段、**单次回复硬上限 500 字**（2026-10-07 用户改的口径，与 `sys_params 105` 双保险）。全局模板，150 套人设一起生效 |
 | `receiveAudioHandle.py` | `core/handle/receiveAudioHandle.py` | `c62370dd39ce3d0e6480c953e56896dd` | `414e5a65e9dbd24a2f8b8bc60c7f4882` | 唤醒后 `resume_vad_detection()` 的 `sleep(2)` → `sleep(0.3)`：原来那 2 秒会把孩子叫完名字后的第一句吞掉，表现成"要叫两次才灵" |
 
 ### 改完必须做的三件事
@@ -63,7 +63,7 @@ docker compose -f docker-compose.full.yml up -d xiaozhi-esp32-server   # 只重�
 | 位置 | 改前 | 改后 | 为什么 |
 | --- | --- | --- | --- |
 | `sys_params 302 close_connection_no_voice_time` | 120 | 20 | 说完话 20 秒就收工，省 token 也省电（唤醒一次开一次会话） |
-| `sys_params 105 device_max_output_size` | 0（不限） | 12000 | 云端回复长度硬上限，配合 `brevity_directive` 双保险 |
+| `sys_params 105 device_max_output_size` | 0（不限）→ 12000（B3） | **500**（2026-10-07 用户定：单次回复上限 500 字） | 云端回复长度硬上限，配合 `brevity_directive` 双保险；改前真值见 `b3-db-before-20261007-160518.json` |
 | `sys_params 311 enable_websocket_ping` | false | true | 让服务端主动探活，减少"启动了但连不上" |
 | `ai_model_config id='VAD_SileroVAD'` 的 `config_json` | threshold 0.5 / min_silence 700 | 0.4 / 400 | 云端对话的触发灵敏度调高一点（用户第 3 条：云端这一路偏钝） |
 

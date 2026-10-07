@@ -49,7 +49,8 @@ foreach ($role in $roles) {
             if ("$l" -match "^\s+[a-z0-9_]+\s+\d+ bytes\s+\S+\s+([0-9.]+)s") { $d = [double]$Matches[1]; if ($d -gt $maxSec) { $maxSec = $d } }
             if ("$l" -match "TTS failed|ffmpeg failed|throw|Exception") { $err = "$l".Trim() }
         }
-        $status = if ($code -eq 0 -and $clips -eq 10) { "OK" } else { "FAIL" }
+        # 2026-10-07 修：每套现在是 16 段（2026-09-28 起 10 -> 16），这里还写 10 ⇒ 全部误判 FAIL。
+$status = if ($code -eq 0 -and $clips -eq 16) { "OK" } else { "FAIL" }
         if ($status -eq "FAIL") { [void]$failed.Add($slot) }
 
         [void]$rows.Add([pscustomobject][ordered]@{
