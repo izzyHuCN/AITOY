@@ -1869,8 +1869,8 @@
       "voice": "en-US-AnaNeural",
       "rate": 8,
       "name": "Skeleton · Little Imp",
-      "wake": "skeleton",
-      "wake_display": "Skeleton",
+      "wake": "christmas skeleton",
+      "wake_display": "Christmas Skeleton",
       "lang_code": "en"
     },
     "es": {

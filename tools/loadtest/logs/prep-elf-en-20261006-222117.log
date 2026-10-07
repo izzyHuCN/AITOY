@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261006222117
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role elf -Lang en -Line console
+进程 ID: 24052
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS>TerminatingError(Get-PnpDevice):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop:  CIM 服务器上的 ROOT\cimv2\Win32_PnPEntity 类实例的 CIM 查询: SELECT * FROM Win32_PnPEntity  WHERE ((PNPClass = 'Ports')) AND ((Present = TRUE)) 找不到任何匹配的 Win32_PnPEntity 对象。请验证查询参数，然后重试。”
+
+PS>TerminatingError(Get-PnpDevice):“已停止该运行的命令，因为首选项变量“ErrorActionPreference”或通用参数设置为 Stop:  CIM 服务器上的 ROOT\cimv2\Win32_PnPEntity 类实例的 CIM 查询: SELECT * FROM Win32_PnPEntity  WHERE ((PNPClass = 'Ports')) AND ((Present = TRUE)) 找不到任何匹配的 Win32_PnPEntity 对象。请验证查询参数，然后重试。”
+[失败] 没找到板子 [NO_COM_DEVICE]：另外可用 list-ports.ps1 看端口，或显式指定 -Port COMx
+       原因：系统里一个 (COMx) 设备都没有（枚举本身是成功的，所以是真没有）
+       下一步：插好数据线（不是纯充电线）、确认板子通电；设备管理器里看有没有带感叹号的串口
+       也可以显式指定端口：-Port COMx（不写 -Port 时本脚本才会自动识别）
+       没刷固件、没烧包、没改云端绑定。
+PS>TerminatingError():“系统错误。”
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261006222121
+**********************

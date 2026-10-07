@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261006182527
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role elf -Lang zh -Line console -Port COM8
+进程 ID: 25940
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+  板子 MAC：d0:cf:13:31:65:38（自动识别；要指定就加 -DeviceId）
+============================================================
+  准备一组：elf / zh   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-elf-zh-20261006-182527.log
+============================================================
+
+  产品档：elf（四触点 IO3=belly / IO9=hand / IO13=hat / IO14=foot，档位 v1b）-> 走产品档固件 profile-elf
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/   -> 自建智控台 8002（火山音色）
+      voice pack: 16/16 clips present；3 bgm track(s)
+      固件音素化语言（推断）：推断不出（日志里没有 name:mn7_xx / fst / invalid 行）
+      板上四触点（实测）：touch pads ready (profile): IO3=belly(4) IO9=hat(1) IO13=hand(2) IO14=foot(2)
+      产品档要求：      touch pads ready (profile): IO3=belly(4) IO9=hand(2) IO13=hat(1) IO14=foot(2)
+      [需重刷] 实测固件唤醒语言 = 测不到，本项要 cn（profile-elf）
+[1/4] 烧固件 -> profile-elf
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。

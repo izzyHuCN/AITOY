@@ -748,7 +748,7 @@ for %%A in ("%BUILDDIR%\xiaozhi.bin") do set BINSZ=%%~zA
 set /a FREEB=4128768 - BINSZ
 set /a FREEPCT=FREEB*100/4128768
 echo.
-echo [OK] 产品档 !P_TAG!（角色 !P_ROLE! / 语言 !P_LANG! / 档位 !L_TAG!）
+echo [OK] 产品档 !P_TAG!（角色 !P_ROLE! / 本次固件语言 !PLANG! / 档位 !L_TAG!）
 echo      产物: %BUILDDIR%\xiaozhi.bin   大小 %BINSZ% 字节
 echo      app 分区 0x3f0000 = 4128768 字节，余 %FREEB% 字节 （%FREEPCT%%%）
 echo      开机日志应有：!MAPSTR!!BGM_TAG! (threshold !L_THRESH!)!BGM_HOLD_TAG!!LED_TAG!
@@ -786,7 +786,7 @@ cd /d %XZ%
 echo === flashing 产品档 !P_TAG! to !PORT! ===
 idf.py -DSDKCONFIG="%SDKDST%" -B "%BUILDDIR%" -p !PORT! flash
 if errorlevel 1 ( echo [ERROR] flash failed & exit /b 1 )
-echo [OK] 已烧录：产品档 !P_TAG!（角色 !P_ROLE! / 语言 !P_LANG! / 档位 !L_TAG!）   串口 !PORT!
+echo [OK] 已烧录：产品档 !P_TAG!（角色 !P_ROLE! / 本次固件语言 !PLANG! / 档位 !L_TAG!）   串口 !PORT!
 echo      触摸过滤（第 11 列）：filter=!P_FILTER!
 echo      音乐点（第 10 列）：bgm=!P_BGM!!BGM_HOLD_TAG!
 echo      灯环/状态灯（第 12 列）：led=!P_LED!

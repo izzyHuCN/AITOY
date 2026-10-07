@@ -1,0 +1,570 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261006183119
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role elf -Lang en -Line console -Port COM8
+进程 ID: 19452
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+  板子 MAC：d0:cf:13:31:65:38（自动识别；要指定就加 -DeviceId）
+============================================================
+  准备一组：elf / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-elf-en-20261006-183119.log
+============================================================
+
+  产品档：elf（四触点 IO3=belly / IO9=hand / IO13=hat / IO14=foot，档位 v1b）-> 走产品档固件 profile-en-elf
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/   -> 自建智控台 8002（火山音色）
+      voice pack: 16/16 clips present；3 bgm track(s)
+      板上当前唤醒词：christmas bear（显示名 Christmas Bear）—— 不在 voices.json 里
+      固件音素化语言（推断）：en   <- 命令词全部音素化通过（0 条 invalid）-> 固件语言 == 包语言 en
+      板上四触点（实测）：touch pads ready (profile): IO3=belly(4) IO9=hat(1) IO13=hand(2) IO14=foot(2)
+      产品档要求：      touch pads ready (profile): IO3=belly(4) IO9=hand(2) IO13=hat(1) IO14=foot(2)
+      [需重刷] 四触点映射与目标不符（要 profile-en-elf）
+[1/4] 烧固件 -> profile-en-elf
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。
+      | [18/2286] Linking C static library esp-idf\esp_https_ota\libesp_https_ota.a
+      | [20/2286] Linking C static library esp-idf\esp_http_server\libesp_http_server.a
+      | [26/2286] Linking C static library esp-idf\esp_http_client\libesp_http_client.a
+      | [42/2286] Linking C static library esp-idf\tcp_transport\libtcp_transport.a
+      | [46/2286] Linking C static library esp-idf\esp_adc\libesp_adc.a
+      | [62/2286] Linking C static library esp-idf\esp-tls\libesp-tls.a
+      | [64/2286] Linking C static library esp-idf\http_parser\libhttp_parser.a
+      | [65/2286] Linking C static library esp-idf\driver\libdriver.a
+      | [70/2286] Linking C static library esp-idf\esp_driver_twai\libesp_driver_twai.a
+      | [76/2286] Linking C static library esp-idf\esp_driver_ledc\libesp_driver_ledc.a
+      | [80/2286] Linking C static library esp-idf\esp_driver_i2c\libesp_driver_i2c.a
+      | [82/2286] Linking C static library esp-idf\esp_driver_sdm\libesp_driver_sdm.a
+      | [83/2286] Linking C static library esp-idf\esp_driver_tsens\libesp_driver_tsens.a
+      | [94/2286] Linking C static library esp-idf\esp_driver_rmt\libesp_driver_rmt.a
+      | [96/2286] Linking C static library esp-idf\esp_driver_sdspi\libesp_driver_sdspi.a
+      | [98/2286] Linking C static library esp-idf\esp_driver_sdmmc\libesp_driver_sdmmc.a
+      | [101/2286] Linking C static library esp-idf\sdmmc\libsdmmc.a
+      | [108/2286] Linking C static library esp-idf\esp_driver_i2s\libesp_driver_i2s.a
+      | [117/2286] Linking C static library esp-idf\esp_driver_mcpwm\libesp_driver_mcpwm.a
+      | [123/2286] Linking C static library esp-idf\esp_driver_pcnt\libesp_driver_pcnt.a
+      | [124/2286] Linking C static library esp-idf\esp_gdbstub\libesp_gdbstub.a
+      | [137/2286] Linking C static library esp-idf\esp_driver_spi\libesp_driver_spi.a
+      | [142/2286] Linking C static library esp-idf\esp_wifi\libesp_wifi.a
+      | [230/2286] Linking C static library esp-idf\esp_coex\libesp_coex.a
+      | [244/2286] Linking C static library esp-idf\wpa_supplicant\libwpa_supplicant.a
+      | [332/2286] Linking C static library esp-idf\esp_netif\libesp_netif.a
+      | [357/2286] Linking C static library esp-idf\lwip\liblwip.a
+      | [358/2286] Linking C static library esp-idf\vfs\libvfs.a
+      | [359/2286] Linking C static library esp-idf\esp_vfs_console\libesp_vfs_console.a
+      | [361/2286] Linking C static library esp-idf\esp_driver_usb_serial_jtag\libesp_driver_usb_serial_jtag.a
+      | [368/2286] Linking C static library esp-idf\esp_phy\libesp_phy.a
+      | [399/2286] Linking C static library esp-idf\nvs_flash\libnvs_flash.a
+      | [403/2286] Linking C static library esp-idf\esp_event\libesp_event.a
+      | [405/2286] Linking C static library esp-idf\esp_driver_uart\libesp_driver_uart.a
+      | [407/2286] Linking C static library esp-idf\esp_psram\libesp_psram.a
+      | [411/2286] Linking C static library esp-idf\esp_ringbuf\libesp_ringbuf.a
+      | [421/2286] Linking C static library esp-idf\esp_driver_gptimer\libesp_driver_gptimer.a
+      | [425/2286] Linking C static library esp-idf\esp_timer\libesp_timer.a
+      | [426/2286] Linking C static library esp-idf\cxx\libcxx.a
+      | [433/2286] Linking C static library esp-idf\pthread\libpthread.a
+      | [454/2286] Linking C static library esp-idf\newlib\libnewlib.a
+      | [504/2286] Linking C static library esp-idf\freertos\libfreertos.a
+      | [535/2286] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+      | [544/2286] Linking C static library esp-idf\esp_security\libesp_security.a
+      | [546/2286] Linking C static library esp-idf\soc\libsoc.a
+      | [564/2286] Linking C static library esp-idf\heap\libheap.a
+      | [622/2286] Linking C static library esp-idf\log\liblog.a
+      | [638/2286] Linking C static library esp-idf\hal\libhal.a
+      | [639/2286] Linking C static library esp-idf\esp_rom\libesp_rom.a
+      | [680/2286] Linking C static library esp-idf\esp_common\libesp_common.a
+      | [692/2286] Linking C static library esp-idf\esp_system\libesp_system.a
+      | [712/2286] Linking C static library esp-idf\spi_flash\libspi_flash.a
+      | [720/2286] Linking C static library esp-idf\esp_mm\libesp_mm.a
+      | [731/2286] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+      | [744/2286] Linking C static library esp-idf\efuse\libefuse.a
+      | [745/2286] Linking C static library esp-idf\esp_partition\libesp_partition.a
+      | [752/2286] Linking C static library esp-idf\app_update\libapp_update.a
+      | [758/2286] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+      | [764/2286] Linking C static library esp-idf\esp_app_format\libesp_app_format.a
+      | [782/2286] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedtls.a
+      | [876/2286] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedx509.a
+      | [895/2286] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedcrypto.a
+      | [896/2286] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\p256-m\libp256m.a
+      | [897/2286] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\everest\libeverest.a
+      | [915/2286] Linking C static library esp-idf\mbedtls\libmbedtls.a
+      | [920/2286] Linking C static library esp-idf\esp_pm\libesp_pm.a
+      | [924/2286] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
+      | [929/2286] Linking C static library esp-idf\xtensa\libxtensa.a
+      | [940/2286] Linking C static library esp-idf\esp_driver_touch_sens\libesp_driver_touch_sens.a
+      | [951/2286] Linking C static library esp-idf\json\libjson.a
+      | [975/2286] Linking C static library esp-idf\protobuf-c\libprotobuf-c.a
+      | [976/2286] Linking C static library esp-idf\esp_driver_cam\libesp_driver_cam.a
+      | [979/2286] Linking C static library esp-idf\console\libconsole.a
+      | [982/2286] Linking C static library esp-idf\esp_lcd\libesp_lcd.a
+      | [1006/2286] Linking C static library esp-idf\usb\libusb.a
+      | [1818/2286] Linking C static library esp-idf\espressif__esp_sccb_intf\libespressif__esp_sccb_intf.a
+      | [1880/2286] Linking C static library esp-idf\espressif__touch_sensor_lowlevel\libespressif__touch_sensor_lowlevel.a
+      | [1881/2286] Linking C static library esp-idf\unity\libunity.a
+      | [1888/2286] Linking C static library esp-idf\esp_https_server\libesp_https_server.a
+      | [1889/2286] Linking C static library esp-idf\protocomm\libprotocomm.a
+      | [1907/2286] Linking C static library esp-idf\wear_levelling\libwear_levelling.a
+      | [1913/2286] Linking C static library esp-idf\mqtt\libmqtt.a
+      | [1923/2286] Linking C static library esp-idf\spiffs\libspiffs.a
+      | [1960/2286] Linking C static library esp-idf\78__esp-opus\lib78__esp-opus.a
+      | [1973/2286] Linking C static library esp-idf\lvgl__lvgl\liblvgl__lvgl.a
+      | [2036/2286] Linking C static library esp-idf\espressif__esp_codec_dev\libespressif__esp_codec_dev.a
+      | [2037/2286] Linking C static library esp-idf\espressif__button\libespressif__button.a
+      | [2039/2286] Linking C static library esp-idf\espressif__dl_fft\libespressif__dl_fft.a
+      | [2048/2286] Linking C static library esp-idf\espressif__esp_io_expander\libespressif__esp_io_expander.a
+      | [2050/2286] Linking C static library esp-idf\espressif__esp_lcd_touch\libespressif__esp_lcd_touch.a
+      | [2052/2286] Linking C static library esp-idf\espressif__esp-dsp\libespressif__esp-dsp.a
+      | [2068/2286] Linking C static library esp-idf\espressif__esp_cam_sensor\libespressif__esp_cam_sensor.a
+      | [2070/2286] Linking C static library esp-idf\espressif__usb_host_uvc\libespressif__usb_host_uvc.a
+      | [2078/2286] Linking C static library esp-idf\espressif__knob\libespressif__knob.a
+      | [2088/2286] Linking CXX static library esp-idf\espressif__freetype\output\libfreetype.a
+      | [2112/2286] Linking C static library esp-idf\espressif__touch_button_sensor\libespressif__touch_button_sensor.a
+      | [2114/2286] Linking C static library esp-idf\app_trace\libapp_trace.a
+      | [2115/2286] Linking C static library esp-idf\cmock\libcmock.a
+      | [2116/2286] Linking C static library esp-idf\esp_eth\libesp_eth.a
+      | [2119/2286] Linking C static library esp-idf\esp_hid\libesp_hid.a
+      | [2121/2286] Linking C static library esp-idf\esp_local_ctrl\libesp_local_ctrl.a
+      | [2123/2286] Linking C static library esp-idf\espcoredump\libespcoredump.a
+      | [2124/2286] Linking C static library esp-idf\nvs_sec_provider\libnvs_sec_provider.a
+      | [2125/2286] Linking C static library esp-idf\fatfs\libfatfs.a
+      | [2127/2286] Linking C static library esp-idf\perfmon\libperfmon.a
+      | [2128/2286] Linking C static library esp-idf\rt\librt.a
+      | [2129/2286] Linking C static library esp-idf\touch_element\libtouch_element.a
+      | [2131/2286] Linking C static library esp-idf\wifi_provisioning\libwifi_provisioning.a
+      | [2132/2286] Linking C static library esp-idf\78__esp-opus-encoder\lib78__esp-opus-encoder.a
+      | [2136/2286] Linking C static library esp-idf\78__esp-ml307\lib78__esp-ml307.a
+      | [2138/2286] Linking C static library esp-idf\78__esp-wifi-connect\lib78__esp-wifi-connect.a
+      | [2140/2286] Linking C static library esp-idf\78__esp_lcd_nv3023\lib78__esp_lcd_nv3023.a
+      | [2141/2286] Linking C static library esp-idf\espressif__adc_mic\libespressif__adc_mic.a
+      | [2142/2286] Linking C static library esp-idf\espressif__esp-sr\libespressif__esp-sr.a
+      | [2143/2286] Linking C static library esp-idf\espressif__i2c_bus\libespressif__i2c_bus.a
+      | [2144/2286] Linking C static library esp-idf\espressif__adc_battery_estimation\libespressif__adc_battery_estimation.a
+      | [2145/2286] Linking C static library esp-idf\espressif__esp_io_expander_tca95xx_16bit\libespressif__esp_io_expander_tca95xx_16bit.a
+      | [2147/2286] Linking C static library esp-idf\espressif__esp_io_expander_tca9554\libespressif__esp_io_expander_tca9554.a
+      | [2148/2286] Linking C static library esp-idf\espressif__esp_lcd_axs15231b\libespressif__esp_lcd_axs15231b.a
+      | [2149/2286] Linking C static library esp-idf\espressif__esp_lcd_gc9a01\libespressif__esp_lcd_gc9a01.a
+      | [2150/2286] Linking C static library esp-idf\espressif__esp_lcd_spd2010\libespressif__esp_lcd_spd2010.a
+      | [2151/2286] Linking C static library esp-idf\78__xiaozhi-fonts\lib78__xiaozhi-fonts.a
+      | [2152/2286] Linking C static library esp-idf\espressif__esp_lcd_ili9341\libespressif__esp_lcd_ili9341.a
+      | [2153/2286] Linking C static library esp-idf\espressif__esp_lcd_st7701\libespressif__esp_lcd_st7701.a
+      | [2154/2286] Linking C static library esp-idf\espressif__esp_lcd_st77916\libespressif__esp_lcd_st77916.a
+      | [2155/2286] Linking C static library esp-idf\espressif__esp_lcd_panel_io_additions\libespressif__esp_lcd_panel_io_additions.a
+      | [2156/2286] Linking C static library esp-idf\espressif__esp_lcd_st7796\libespressif__esp_lcd_st7796.a
+      | [2157/2286] Linking C static library esp-idf\espressif__esp_lcd_touch_cst816s\libespressif__esp_lcd_touch_cst816s.a
+      | [2158/2286] Linking C static library esp-idf\espressif__esp_lcd_touch_gt911\libespressif__esp_lcd_touch_gt911.a
+      | [2159/2286] Linking C static library esp-idf\espressif__esp_lcd_touch_ft5x06\libespressif__esp_lcd_touch_ft5x06.a
+      | [2160/2286] Linking C static library esp-idf\espressif__esp_lcd_touch_gt1151\libespressif__esp_lcd_touch_gt1151.a
+      | [2161/2286] Linking C static library esp-idf\espressif__esp_lcd_touch_st7123\libespressif__esp_lcd_touch_st7123.a
+      | [2162/2286] Linking CXX static library esp-idf\espressif__esp_lvgl_port\liblvgl_port_lib.a
+      | [2163/2286] Linking C static library esp-idf\espressif__esp_mmap_assets\libespressif__esp_mmap_assets.a
+      | [2164/2286] Linking C static library esp-idf\tny-robotics__sh1106-esp-idf\libtny-robotics__sh1106-esp-idf.a
+      | [2165/2286] Linking C static library esp-idf\txp666__otto-emoji-gif-component\libtxp666__otto-emoji-gif-component.a
+      | [2166/2286] Linking C static library esp-idf\espressif__led_strip\libespressif__led_strip.a
+      | [2167/2286] Linking C static library esp-idf\espressif__esp_video\libespressif__esp_video.a
+      | [2168/2286] Linking C static library esp-idf\espressif2022__image_player\libespressif2022__image_player.a
+      | [2169/2286] Linking C static library esp-idf\espressif2022__esp_emote_gfx\libespressif2022__esp_emote_gfx.a
+      | [2170/2286] Linking C static library esp-idf\waveshare__esp_lcd_sh8601\libwaveshare__esp_lcd_sh8601.a
+      | [2171/2286] Linking C static library esp-idf\waveshare__esp_lcd_touch_cst9217\libwaveshare__esp_lcd_touch_cst9217.a
+      | [2172/2286] Linking C static library esp-idf\motion_detect\libmotion_detect.a
+      | [2174/2286] Linking C static library esp-idf\touch_button\libtouch_button.a
+      | [2175/2286] Linking C static library esp-idf\wvirgil123__sscma_client\libwvirgil123__sscma_client.a
+      | [26/123] Linking C static library esp-idf\log\liblog.a
+      | [32/123] Linking C static library esp-idf\esp_rom\libesp_rom.a
+      | [42/123] Linking C static library esp-idf\esp_common\libesp_common.a
+      | [44/123] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+      | [46/123] Linking C static library esp-idf\esp_system\libesp_system.a
+      | [63/123] Linking C static library esp-idf\efuse\libefuse.a
+      | [112/123] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+      | [113/123] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+      | [114/123] Linking C static library esp-idf\spi_flash\libspi_flash.a
+      | [115/123] Linking C static library esp-idf\hal\libhal.a
+      | [117/123] Linking C static library esp-idf\micro-ecc\libmicro-ecc.a
+      | [118/123] Linking C static library esp-idf\soc\libsoc.a
+      | [119/123] Linking C static library esp-idf\xtensa\libxtensa.a
+      | [120/123] Linking C static library esp-idf\main\libmain.a
+      | [121/123] Linking C executable bootloader.elf
+      | Successfully created esp32s3 image.
+      | [2281/2286] Linking C static library esp-idf\main\libmain.a
+      | [2284/2286] Linking CXX executable xiaozhi.elf
+      | Successfully created esp32s3 image.
+      | [OK] 产品档 elf（角色 elf / 语言 zh / 档位 v1b）
+      | Writing at 0x00000000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00020000... (0 %)
+      | Writing at 0x0002b81f... (1 %)
+      | Writing at 0x00039865... (2 %)
+      | Writing at 0x00045544... (3 %)
+      | Writing at 0x0004d855... (4 %)
+      | Writing at 0x00051c81... (5 %)
+      | Writing at 0x00055fa1... (6 %)
+      | Writing at 0x0005a68a... (7 %)
+      | Writing at 0x00062334... (8 %)
+      | Writing at 0x000750d0... (9 %)
+      | Writing at 0x0007bb7b... (10 %)
+      | Writing at 0x00082767... (11 %)
+      | Writing at 0x000892fa... (12 %)
+      | Writing at 0x000902d9... (12 %)
+      | Writing at 0x00096e5c... (13 %)
+      | Writing at 0x0009db90... (14 %)
+      | Writing at 0x000a4917... (15 %)
+      | Writing at 0x000ab3bb... (16 %)
+      | Writing at 0x000b2065... (17 %)
+      | Writing at 0x000b8c79... (18 %)
+      | Writing at 0x000bf8d2... (19 %)
+      | Writing at 0x000c689a... (20 %)
+      | Writing at 0x000cd50a... (21 %)
+      | Writing at 0x000d4090... (22 %)
+      | Writing at 0x000dab54... (23 %)
+      | Writing at 0x000e07ae... (24 %)
+      | Writing at 0x000e61fa... (25 %)
+      | Writing at 0x000ebcde... (25 %)
+      | Writing at 0x000f177a... (26 %)
+      | Writing at 0x000f7142... (27 %)
+      | Writing at 0x000fcec9... (28 %)
+      | Writing at 0x00103eb1... (29 %)
+      | Writing at 0x0010a1af... (30 %)
+      | Writing at 0x0010f30a... (31 %)
+      | Writing at 0x0011411d... (32 %)
+      | Writing at 0x001194a0... (33 %)
+      | Writing at 0x0012070e... (34 %)
+      | Writing at 0x0012a769... (35 %)
+      | Writing at 0x00133eda... (36 %)
+      | Writing at 0x0013dfcb... (37 %)
+      | Writing at 0x00145137... (37 %)
+      | Writing at 0x0014ad10... (38 %)
+      | Writing at 0x0015106f... (39 %)
+      | Writing at 0x001578e6... (40 %)
+      | Writing at 0x0015dd6a... (41 %)
+      | Writing at 0x00163ca1... (42 %)
+      | Writing at 0x00169966... (43 %)
+      | Writing at 0x0016eaab... (44 %)
+      | Writing at 0x0017399a... (45 %)
+      | Writing at 0x0017882c... (46 %)
+      | Writing at 0x0017da2b... (47 %)
+      | Writing at 0x00182781... (48 %)
+      | Writing at 0x00187ed0... (49 %)
+      | Writing at 0x0018cc84... (50 %)
+      | Writing at 0x001920a2... (50 %)
+      | Writing at 0x001984e2... (51 %)
+      | Writing at 0x0019ea6b... (52 %)
+      | Writing at 0x001a4261... (53 %)
+      | Writing at 0x001a991a... (54 %)
+      | Writing at 0x001aef70... (55 %)
+      | Writing at 0x001b4dcd... (56 %)
+      | Writing at 0x001baaf0... (57 %)
+      | Writing at 0x001c0d9a... (58 %)
+      | Writing at 0x001c7e69... (59 %)
+      | Writing at 0x001d41a3... (60 %)
+      | Writing at 0x001e9459... (61 %)
+      | Writing at 0x001f3de8... (62 %)
+      | Writing at 0x001f94a2... (62 %)
+      | Writing at 0x001ff116... (63 %)
+      | Writing at 0x00204f47... (64 %)
+      | Writing at 0x0020a1c5... (65 %)
+      | Writing at 0x0020f50a... (66 %)
+      | Writing at 0x00214878... (67 %)
+      | Writing at 0x00219ab6... (68 %)
+      | Writing at 0x0021fe4b... (69 %)
+      | Writing at 0x00225976... (70 %)
+      | Writing at 0x0022ae5d... (71 %)
+      | Writing at 0x0023019e... (72 %)
+      | Writing at 0x002358a4... (73 %)
+      | Writing at 0x0023af4c... (74 %)
+      | Writing at 0x0024016d... (75 %)
+      | Writing at 0x0024531b... (75 %)
+      | Writing at 0x0024a701... (76 %)
+      | Writing at 0x0024fe8b... (77 %)
+      | Writing at 0x002553fc... (78 %)
+      | Writing at 0x0025a7ce... (79 %)
+      | Writing at 0x0025fd53... (80 %)
+      | Writing at 0x00265569... (81 %)
+      | Writing at 0x0026b8af... (82 %)
+      | Writing at 0x00270a4f... (83 %)
+      | Writing at 0x00275ba6... (84 %)
+      | Writing at 0x0027c28f... (85 %)
+      | Writing at 0x00283fd1... (86 %)
+      | Writing at 0x0028bbe4... (87 %)
+      | Writing at 0x00293977... (87 %)
+      | Writing at 0x0029a09e... (88 %)
+      | Writing at 0x0029f6e6... (89 %)
+      | Writing at 0x002a5319... (90 %)
+      | Writing at 0x002aae1d... (91 %)
+      | Writing at 0x002b097e... (92 %)
+      | Writing at 0x002bc72f... (93 %)
+      | Writing at 0x002c33bf... (94 %)
+      | Writing at 0x002c8530... (95 %)
+      | Writing at 0x002cdfb7... (96 %)
+      | Writing at 0x002d6359... (97 %)
+      | Writing at 0x002dca88... (98 %)
+      | Writing at 0x002e2628... (99 %)
+      | Writing at 0x002e8832... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00008000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x0000d000... (100 %)
+      | Hash of data verified.
+      | Writing at 0x00800000... (0 %)
+      | Writing at 0x0080673c... (1 %)
+      | Writing at 0x0080b08c... (2 %)
+      | Writing at 0x0080f71a... (2 %)
+      | Writing at 0x00813ce6... (3 %)
+      | Writing at 0x008196b5... (4 %)
+      | Writing at 0x0081eb14... (5 %)
+      | Writing at 0x00823f56... (5 %)
+      | Writing at 0x008292b2... (6 %)
+      | Writing at 0x0082e35e... (7 %)
+      | Writing at 0x008330eb... (7 %)
+      | Writing at 0x00837c44... (8 %)
+      | Writing at 0x0083d003... (9 %)
+      | Writing at 0x0084260d... (10 %)
+      | Writing at 0x00847a36... (10 %)
+      | Writing at 0x0084c975... (11 %)
+      | Writing at 0x0085167c... (12 %)
+      | Writing at 0x008567da... (12 %)
+      | Writing at 0x0085b9fa... (13 %)
+      | Writing at 0x00860fb6... (14 %)
+      | Writing at 0x00866109... (15 %)
+      | Writing at 0x0086a944... (15 %)
+      | Writing at 0x0086f3e9... (16 %)
+      | Writing at 0x00874480... (17 %)
+      | Writing at 0x0087941e... (17 %)
+      | Writing at 0x0087e47b... (18 %)
+      | Writing at 0x0088312c... (19 %)
+      | Writing at 0x0088804d... (20 %)
+      | Writing at 0x0088d017... (20 %)
+      | Writing at 0x0089222e... (21 %)
+      | Writing at 0x00897706... (22 %)
+      | Writing at 0x0089c867... (23 %)
+      | Writing at 0x008a1595... (23 %)
+      | Writing at 0x008a6296... (24 %)
+      | Writing at 0x008aafe7... (25 %)
+      | Writing at 0x008afb64... (25 %)
+      | Writing at 0x008b4609... (26 %)
+      | Writing at 0x008b902a... (27 %)
+      | Writing at 0x008bdd8f... (28 %)
+      | Writing at 0x008c32fe... (28 %)
+      | Writing at 0x008c840b... (29 %)
+      | Writing at 0x008cd1f0... (30 %)
+      | Writing at 0x008d19c9... (30 %)
+      | Writing at 0x008d62c2... (31 %)
+      | Writing at 0x008db234... (32 %)
+      | Writing at 0x008dfc49... (33 %)
+      | Writing at 0x008e4601... (33 %)
+      | Writing at 0x008e974e... (34 %)
+      | Writing at 0x008ee599... (35 %)
+      | Writing at 0x008f33c1... (35 %)
+      | Writing at 0x008f83e3... (36 %)
+      | Writing at 0x008fd2b6... (37 %)
+      | Writing at 0x009021c3... (38 %)
+      | Writing at 0x00906ae9... (38 %)
+      | Writing at 0x0090b36c... (39 %)
+      | Writing at 0x0091108d... (40 %)
+      | Writing at 0x00916a60... (41 %)
+      | Writing at 0x0091c41a... (41 %)
+      | Writing at 0x00921df6... (42 %)
+      | Writing at 0x00927763... (43 %)
+      | Writing at 0x0092d194... (43 %)
+      | Writing at 0x009329ca... (44 %)
+      | Writing at 0x009383e7... (45 %)
+      | Writing at 0x0093d67a... (46 %)
+      | Writing at 0x00942443... (46 %)
+      | Writing at 0x0094791d... (47 %)
+      | Writing at 0x0094c850... (48 %)
+      | Writing at 0x0095138e... (48 %)
+      | Writing at 0x00955edc... (49 %)
+      | Writing at 0x0095ade9... (50 %)
+      | Writing at 0x0095fef0... (51 %)
+      | Writing at 0x00964cd7... (51 %)
+      | Writing at 0x00969ce2... (52 %)
+      | Writing at 0x0096ecbd... (53 %)
+      | Writing at 0x00973838... (53 %)
+      | Writing at 0x009784a4... (54 %)
+      | Writing at 0x0097d1b5... (55 %)
+      | Writing at 0x00981db1... (56 %)
+      | Writing at 0x00986a59... (56 %)
+      | Writing at 0x0098b336... (57 %)
+      | Writing at 0x0098fa5f... (58 %)
+      | Writing at 0x009941eb... (58 %)
+      | Writing at 0x00998c24... (59 %)
+      | Writing at 0x0099db83... (60 %)
+      | Writing at 0x009a2a4e... (61 %)
+      | Writing at 0x009a7a46... (61 %)
+      | Writing at 0x009acfb4... (62 %)
+      | Writing at 0x009b30de... (63 %)
+      | Writing at 0x009ba8fe... (64 %)
+      | Writing at 0x009c25ce... (64 %)
+      | Writing at 0x009ca17a... (65 %)
+      | Writing at 0x009d1e86... (66 %)
+      | Writing at 0x009d7085... (66 %)
+      | Writing at 0x009db90b... (67 %)
+      | Writing at 0x009e132d... (68 %)
+      | Writing at 0x009e6428... (69 %)
+      | Writing at 0x009eb8ae... (69 %)
+      | Writing at 0x009f0832... (70 %)
+      | Writing at 0x009f52b1... (71 %)
+      | Writing at 0x009f9d9c... (71 %)
+      | Writing at 0x009febbe... (72 %)
+      | Writing at 0x00a03cf2... (73 %)
+      | Writing at 0x00a08e23... (74 %)
+      | Writing at 0x00a0ded1... (74 %)
+      | Writing at 0x00a12f3c... (75 %)
+      | Writing at 0x00a17f7c... (76 %)
+      | Writing at 0x00a1d03f... (76 %)
+      | Writing at 0x00a22155... (77 %)
+      | Writing at 0x00a2723e... (78 %)
+      | Writing at 0x00a2c135... (79 %)
+      | Writing at 0x00a30fce... (79 %)
+      | Writing at 0x00a35dcf... (80 %)
+      | Writing at 0x00a3aa1c... (81 %)
+      | Writing at 0x00a3fd6b... (82 %)
+      | Writing at 0x00a44a16... (82 %)
+      | Writing at 0x00a49f7a... (83 %)
+      | Writing at 0x00a4f255... (84 %)
+      | Writing at 0x00a539fb... (84 %)
+      | Writing at 0x00a580fd... (85 %)
+      | Writing at 0x00a5dad7... (86 %)
+      | Writing at 0x00a62b76... (87 %)
+      | Writing at 0x00a676fb... (87 %)
+      | Writing at 0x00a6c426... (88 %)
+      | Writing at 0x00a7144a... (89 %)
+      | Writing at 0x00a7675a... (89 %)
+      | Writing at 0x00a7b6ee... (90 %)
+      | Writing at 0x00a80706... (91 %)
+      | Writing at 0x00a851c1... (92 %)
+      | Writing at 0x00a89b43... (92 %)
+      | Writing at 0x00a8e6ee... (93 %)
+      | Writing at 0x00a935b9... (94 %)
+      | Writing at 0x00a987a6... (94 %)
+      | Writing at 0x00a9f888... (95 %)
+      | Writing at 0x00aa5418... (96 %)
+      | Writing at 0x00aa959a... (97 %)
+      | Writing at 0x00aad8e3... (97 %)
+      | Writing at 0x00ab1aff... (98 %)
+      | Writing at 0x00ab5c8d... (99 %)
+      | Writing at 0x00ab9fba... (100 %)
+      | Hash of data verified.
+      | Leaving...
+      | [OK] 已烧录：产品档 elf（角色 elf / 语言 zh / 档位 v1b）   串口 COM8
+      [提示] 固件刷完，再抓一次日志实测确认（约 25 秒）…
+      [OK] 固件已刷并实测确认：profile-en-elf（日志：C:\AITOY\_serial-prep-verify-20261006-185000.log）
+           四触点实测 = touch pads ready (profile): IO3=belly(4) IO9=hand(2) IO13=hat(1) IO14=foot(2)
+      [OK] 固件含 BGM 触摸点（二进制里有 bgm=IO）
+
+[2/4] 烧资源包 -> elf/en（约 1 分钟，会看到写入百分比；烧完自动切云端绑定）
+      |
+      | [OK] 资源包已写入 elf / en
+      | [OK] PACK_FLASHED elf/en
+      |
+      | ------------------------------------------------------------
+      |   自动对齐云端绑定（本地身份 与 云端人设 必须同一套）
+      | ------------------------------------------------------------
+      |   板子 MAC：d0:cf:13:31:65:38   （d0:cf:13:31:65:38（显式指定））
+      |   [OK] 云端绑定 = ag_elf_en（已回读确认）
+      |        身份卡：本地=Christmas Elf·en ｜ 云端=ag_elf_en ｜ 唤醒词=christmas elf
+      |        提示：唤醒一次即生效；若听感不对先跑菜单第 13 项 -> 7 对齐自检。
+      |      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+      [OK] 资源包已烧（含唤醒词与本套 16 段触摸语音）
+
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+[3/4] 绑定 -> ag_elf_en（目标：local）
+docker.exe : mysql: [Warning] Using a password on the command line interface can be insecure.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:82 字符: 27
++ ... ut = $Sql | & docker exec -i $T.Db sh -c 'mysql -uroot -p"$MYSQL_ROOT ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker.exe : AUTH failed: WRONGPASS invalid username-password pair or user is disabled.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:105 字符: 13
++             & docker exec $T.Redis redis-cli -a $pw --no-auth-warning ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AUTH failed: WR...er is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker.exe : AUTH failed: WRONGPASS invalid username-password pair or user is disabled.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:107 字符: 25
++ ...     $keys = & docker exec $T.Redis redis-cli -a $pw --no-auth-warning ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AUTH failed: WR...er is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker.exe : AUTH failed: WRONGPASS invalid username-password pair or user is disabled.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:109 字符: 47
++ ... ) -ne "") { & docker exec $T.Redis redis-cli -a $pw --no-auth-warning ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AUTH failed: WR...er is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker.exe : AUTH failed: WRONGPASS invalid username-password pair or user is disabled.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:107 字符: 25
++ ...     $keys = & docker exec $T.Redis redis-cli -a $pw --no-auth-warning ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AUTH failed: WR...er is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+docker.exe : AUTH failed: WRONGPASS invalid username-password pair or user is disabled.
+所在位置 C:\AITOY\tools\loadtest\cloud.ps1:109 字符: 47
++ ... ) -ne "") { & docker exec $T.Redis redis-cli -a $pw --no-auth-warning ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (AUTH failed: WR...er is disabled.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+      [OK] 已切换（影响 0 行，回读=ag_elf_en；缓存已清；唤醒一次即生效）
+           身份卡：本地=Christmas Elf·en ｜ 云端=ag_elf_en ｜ 唤醒词=christmas elf
+
+============================================================
+  全套体验卡：Christmas Elf · en（elf）
+  身份卡：本地=Christmas Elf·en ｜ 云端=ag_elf_en ｜ 唤醒词=christmas elf
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「christmas elf」    （设备端显示名：Christmas Elf）
+     应听到本地应答: Jingle! Here I am, bell and all!
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     肚子 IO3 连摸 4 次会换 4 句:
+       1) My tummy smells like candy wrappers!
+       2) Poke it, I will show you my gift list!
+       3) Jingle! Wrapping is ninety-nine percent done!
+       4) He he, that tickles! I almost missed the bow.
+     手 IO9（两条轮播）:
+       1) Hold my hand. Jingle, it is sticky with tape.
+       2) My palm is small. It fits right in yours.
+     帽子 IO13        : Pointy hat on, my hands go twice as fast!
+     脚 IO14（两条轮播）:
+       1) My little boots tinkle when I walk fast.
+       2) My toes are cold. Race you to the workshop!
+     [产品档 elf；改映射见 tools\touch-profiles.txt]
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（christmas 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       Tell me a Christmas story.
+       I would like a puzzle this year, what do you think?
+       What is your name?
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [OK] 全部完成 —— 按上面的体验卡 ①->④ 走一遍即可
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261006185150
+**********************

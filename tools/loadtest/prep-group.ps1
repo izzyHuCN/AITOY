@@ -425,8 +425,17 @@ if ($needReflash) {
         }
     } else {
         [void]$failed.Add("固件烧录")
-        Say "      [失败] 固件烧录没成功 —— 看上面带 [ERROR] 的行；多半是板子在深睡："
-        Say "             敲板子 / 按 KEY / 拔插电池唤醒它，关掉串口监视窗口，再重跑本项。"
+        # 保护闸优先：build-test-profile.bat 认出"受保护台架板"会直接 [拒绝] 且根本不构建，
+        # 这时再讲"板子在深睡"是误导（2026-10-06 骷髅怪那次就是这么被带偏的）。
+        $gateHit = ($fwLines | Where-Object { $_ -match "AITOY_ALLOW_PROTECTED" } | Select-Object -First 1)
+        if ($gateHit) {
+            Say "      [失败] 固件没烧：被保护闸拦下了（不是板子深睡）。脚本原话："
+            Say ("             " + $gateHit.Trim())
+            Say "             这块是受保护的台架板；确实要烧它，先 set `"AITOY_ALLOW_PROTECTED=1`" 再重跑本项。"
+        } else {
+            Say "      [失败] 固件烧录没成功 —— 看上面带 [ERROR] 的行；多半是板子在深睡："
+            Say "             敲板子 / 按 KEY / 拔插电池唤醒它，关掉串口监视窗口，再重跑本项。"
+        }
     }
 } else {
     Say ("[1/4] 固件已是 {0}，跳过（不必重刷）" -f $need)

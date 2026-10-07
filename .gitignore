@@ -43,6 +43,11 @@ xiaozhi-server/models/
 doll-voice/packs/
 
 # ---- 4) 隔离区与临时件 ----
+# _tmp\ 是工作区：串口日志、侦察记录、_tmp\touch-profile.txt（测试菜单第 15 项的默认产品档）等
+# 都在里面，属过程件不入库；危险脚本已归档到 _archive\危险脚本_勿运行\（见那里的 README）
+_tmp/
+# 根目录批量产生的串口抓取日志（证据留在 _tmp\logs\ 里）
+_serial-*.log
 **/_tmptest/
 *.tmp
 ~$*

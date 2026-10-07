@@ -63,7 +63,7 @@
 #  Key 只从环境变量 AITOY_VOLC_KEY 或本机 MySQL 读，不落盘、不回显。
 # ===================================================================
 param(
-    [ValidateSet(4, 5, 6, 7, 8, 9)][int]$Round = 4,
+    [ValidateSet(4, 5, 6, 7, 8, 9, 10)][int]$Round = 4,
     [string]$Out = "",
     [string[]]$Only = @(),
     [switch]$NoPost,
@@ -84,6 +84,7 @@ if ([string]::IsNullOrWhiteSpace($Out)) {
         7 { "C:\AITOY\音色试听11_新角色5款15槽_20261005" }
         8 { "C:\AITOY\音色试听12_第8轮补选_20261005" }
         9 { "C:\AITOY\音色试听13_第9轮_r32zh_en_20261005" }
+        10 { "C:\AITOY\音色试听14_第10轮_bear33en_es小男孩_20261006" }
         default { "C:\AITOY\音色试听4_火山" }   # 第 4/6 轮沿用老默认（第 6 轮历史上也是显式给 -Out）
     }
 }
@@ -819,12 +820,50 @@ $META9 = [ordered]@{
     "skeleton_r32-en"  = @{ Text = "Well, hello there. Lend me three seconds of your evening, will you?"; Hint = "英文补选（第二版）：第 8 轮六条升调全否 —— 说明要的不是「升调」而是**嗓子本身的儒雅阴柔气声**。这一轮六条 ICL 英文角色音色（Alastor 英式广播腔最华丽挑逗、Ethan 澳洲温和，Michael/Noah/Xavier/Zayne 各一路）+ 第 7 条是 **es 定稿同一把嗓子的英文原声**（选它=三语同源最连贯）。" }
 }
 
+# 第 10 轮（2026-10-06，用户 m02035 + m02087）：**圣诞小熊·皇家卫兵款 en/es 改小男孩音色**。
+# 前提（脚本 L1164 的限制条款）：英文池和西语池里**都没有真童声**，只能靠变调做（rubberband formant=shifted）。
+#   - 升调逐候选给（1.10 温和 → 1.22 最童）；第 7 轮验证过 1.12~1.15 出「小鬼感」；
+#   - 语速全部转正（+4~+8）：现役 bear_r33 en/es 都是 -6（低沉老成），小男孩要快要跳；
+#   - 候选全部来自**空闲池**（yangguangjieshuonan / knightley / evil-guy-oxley / fernando-martinez + ICL 5 把
+#     + 西语原生 bv166dialogue），不撞现役任何条目（撞音色核对会拦）；
+#   - 台词与第 7 轮 bear_r33 的 en/es 试听句**逐字相同**，方便和现役 michael / marcus 直接 A/B。
+$CAND10 = [ordered]@{
+    "bear_r33-en" = @(
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts";      Rate = 6; Pitch = 1.10; Desc = "阳光少年·中度升调 1.10——底子最明亮的年轻男声，先听这一条" }
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts";      Rate = 8; Pitch = 1.16; Desc = "阳光少年·重度升调 1.16——同嗓子顶到最「小男孩」的位置，听会不会太尖" }
+        @{ Voice = "en_male_knightley_uranus_bigtts";                Rate = 6; Pitch = 1.12; Desc = "英式端庄·升调年轻化 1.12——卫兵口吻保留最多的一条" }
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts";           Rate = 4; Pitch = 1.14; Desc = "反派嗓·升调 1.14——尖细带坏笑，最像小捣蛋鬼" }
+        @{ Voice = "ICL_uranus_en_male_noah_tob";                    Rate = 6; Pitch = 1.12; Desc = "ICL Noah·升调 1.12——角色音色底子，本身偏年轻" }
+        @{ Voice = "ICL_uranus_en_male_xavier_tob";                  Rate = 6; Pitch = 1.12; Desc = "ICL Xavier·升调 1.12" }
+        @{ Voice = "ICL_uranus_en_male_zayne_tob";                   Rate = 6; Pitch = 1.10; Desc = "ICL Zayne·中度升调 1.10" }
+        @{ Voice = "ICL_uranus_en_male_michael_tob";                 Rate = 6; Pitch = 1.12; Desc = "ICL Michael·升调 1.12——与现役同名不同库（现役是常规池 michael）" }
+        @{ Voice = "ICL_uranus_en_male_alastor_tob";                 Rate = 6; Pitch = 1.10; Desc = "ICL Alastor·升调 1.10——英式广播腔升调，华丽小孩" }
+    )
+    "bear_r33-es" = @(
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts";      Rate = 6; Pitch = 1.10; Desc = "阳光少年念西语·中度升调 1.10——与英文第 1 条同嗓，便于三语同源" }
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts";      Rate = 8; Pitch = 1.16; Desc = "阳光少年念西语·重度升调 1.16——同嗓子最童" }
+        @{ Voice = "en_male_fernando-martinez_uranus_bigtts";        Rate = 6; Pitch = 1.12; Desc = "拉丁底子念西语·升调 1.12——西语母语感最自然的一条" }
+        @{ Voice = "en_male_fernando-martinez_uranus_bigtts";        Rate = 8; Pitch = 1.16; Desc = "拉丁底子念西语·重度升调 1.16——最童" }
+        @{ Voice = "en_male_knightley_uranus_bigtts";                Rate = 6; Pitch = 1.12; Desc = "英式念西语·升调 1.12" }
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts";           Rate = 4; Pitch = 1.14; Desc = "反派嗓念西语·升调 1.14——小捣蛋鬼" }
+        @{ Voice = "ICL_uranus_en_male_noah_tob";                    Rate = 6; Pitch = 1.12; Desc = "ICL Noah 念西语·升调 1.12" }
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts";          Rate = 8; Pitch = 1.22; Desc = "西语原生女声·大幅升调 1.22——性别模糊的小小孩对照（原生念西语最顺）" }
+    )
+}
+
+# 第 10 轮试听台词：与第 7 轮 bear_r33 的 en/es 台词逐字相同（现役 michael / marcus 听的也是这两句）。
+$META10 = [ordered]@{
+    "bear_r33-en" = @{ Text = "Atten-tion! Report: the guard bear is on duty. Hard epaulettes, soft heart."; Hint = "皇家卫兵改**小男孩**（英文）：现役是 en_male_michael 念 -6/0.96（低沉老成），这一轮全部升调+加速。英文没有真童声（脚本限制条款写明），听到的是「年轻底子+升调」的童声感：1.10 温和、1.16 最童。先在**同一条嗓子的两个变调之间**定档位，再决定要不要换底子。" }
+    "bear_r33-es" = @{ Text = "¡Firmes! Informe: el oso guardia está de servicio. Charreteras duras, corazón blando."; Hint = "皇家卫兵改**小男孩**（西语）：现役是 en_male_marcus 念 -6/0.94（低沉老成）。西语原生男声里没有空闲的（dani/guillem 已被现役占用），所以候选主要是**英文嗓子念西语 + 升调**（这些嗓子念西语在本项目已逐条验证出声）。" }
+}
+
 $META = [ordered]@{}
 if ($Round -eq 5) { $CAND = $CAND5 }
 if ($Round -eq 6) { $CAND = $CAND6; $META = $META6 }
 if ($Round -eq 7) { $CAND = $CAND7; $META = $META7 }
 if ($Round -eq 8) { $CAND = $CAND8; $META = $META8 }
 if ($Round -eq 9) { $CAND = $CAND9; $META = $META9 }
+if ($Round -eq 10) { $CAND = $CAND10; $META = $META10 }
 
 # ---- 台词与配方：直接取该槽位的现役素材（听得就是这一套的那句话）----
 $voices = [System.IO.File]::ReadAllText((Join-Path $DOLL "voices.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -955,7 +994,7 @@ foreach ($slotName in $slotNames) {
             Start-Sleep -Seconds @(2, 5, 10)[[Math]::Min($try - 1, 2)]
         }
         if (-not $ok) {
-            if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9) {
+            if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
                 # 第 7/8/9 轮：允许个别候选合成失败（标「池外」/「新音色」的音色 + 服务端偶发）——
                 # 丢弃该候选、继续后面的候选与槽位，跑完在控制台汇总（其余轮次仍是失败即 throw）。
                 Write-Host ("    [丢弃] 候选 {0}（{1}）合成失败：{2}" -f $idx, $pick.Voice, $(if ($err) { $err } else { "未知" }))
@@ -1050,7 +1089,7 @@ $rows | Export-Csv -Path (Join-Path $OutFull "候选对照.csv") -NoTypeInformat
 
 # 下面两块只在第 6/7/8 轮（新角色 / 补选）跑：第 4/5 轮的候选表**故意**放"与现役撞音色"的候选供对比，
 # 加这两项会让老轮次重跑失败、产物也变样，所以严格按轮次隔离。
-if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9) {
+if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
     # 清单.csv：照着听用的瘦表（槽位 / 候选音色 / 特征 / 文件路径）
     $清单 = foreach ($r in $rows) {
         [pscustomobject][ordered]@{
@@ -1098,6 +1137,10 @@ if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9) {
         [void]$clip.Add("      新嗓子，也有和别的槽位同源的嗓子（同一角色的三语同源是设计，跨角色复用看最后一列）")
         [void]$clip.Add("      与标「池外未登记」的 2 条。仍对**全部**条目做严格比对：只要有 1 个候选撞上任何")
         [void]$clip.Add("      条目用过的音色，本次运行直接判失败（最后一列会标出是哪个槽位占着）。")
+    } elseif ($Round -eq 10) {
+        [void]$clip.Add("说明：第 10 轮是**单角色换声**（只重选 bear_r33 的 en / es：皇家卫兵改小男孩音色）。候选全部取自")
+        [void]$clip.Add("      **空闲池**（yangguangjieshuonan / knightley / evil-guy-oxley / fernando-martinez + ICL 5 把 +")
+        [void]$clip.Add("      西语原生 bv166dialogue），所以本表应当 0 撞；有撞 = 我选错了池子，请拦下。")
     } else {
         [void]$clip.Add("说明：第 9 轮是**第二次补选**（只补 skeleton_r32 的中文/英文 2 个槽；第 8 轮另外 3 槽已定稿）。")
         [void]$clip.Add("      这一轮候选来自火山 2.0 的 ICL 角色音色库（ICL_uranus_*_tob，第一次启用）与 uranus")
@@ -1124,7 +1167,7 @@ $md = New-Object System.Collections.ArrayList
 [void]$md.Add("# 火山（豆包）音色候选试听包")
 [void]$md.Add("")
 [void]$md.Add("每个文件 = 一个槽位的候选**依次连播**（候选之间 0.7 秒静音）。")
-if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9) {
+if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
     [void]$md.Add("候选序号（1/2/3…）对照 `清单.csv`（槽位/候选音色/特征/文件路径）或 `候选对照.csv` 的「候选」列。")
 } else {
     [void]$md.Add("候选序号（1/2/3/4）对照 `候选对照.csv` 的「候选」列。")
@@ -1154,6 +1197,8 @@ if ($Round -eq 6) {
     [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列）。这 5 个槽在 ``voice_fx.json`` 里还没有配方，所以这一轮**没有回声类效果**。")
 } elseif ($Round -eq 9) {
     [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列）。skeleton_r32 在 ``voice_fx.json`` 里还没有配方，所以这一轮**没有回声类效果**。")
+} elseif ($Round -eq 10) {
+    [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列，rubberband formant=shifted）。bear_r33 在 ``voice_fx.json`` 里有配方，所以这一轮**带回声类效果**——听到的≈换上这把嗓子后娃娃真机发出的声音。")
 } else {
     [void]$md.Add("3. 后期链跟量产一致（幽灵带回声、南瓜怪带 0.68 变调），所以听到的≈换上火山后娃娃的声音。")
 }
@@ -1333,6 +1378,47 @@ if ($Round -eq 9) {
     [void]$md.Add("")
 }
 
+if ($Round -eq 10) {
+    [void]$md.Add("## 这一轮怎么听（第 10 轮换声 · 单角色两语：bear_r33 的 en / es 改小男孩）")
+    [void]$md.Add("")
+    [void]$md.Add("你要的是**小男孩音色**，英文和西语都要。先说清一件事：**已授权的英文池和西语池里都没有真童声**")
+    [void]$md.Add("（脚本自己的限制条款：中文有奶气萌娃/儿童绘本/佩奇，英西没有）。所以英西的小男孩只能**用变调做**——")
+    [void]$md.Add("把年轻的英文男声升调（pitch 1.10~1.22 + formant=shifted），第 7 轮验证过 1.12~1.15 能出「小鬼感」。")
+    [void]$md.Add("")
+    [void]$md.Add("现役：en = ``en_male_michael`` **-6 / 0.96**，es = ``en_male_marcus`` **-6 / 0.94**（都低沉老成）——")
+    [void]$md.Add("这一轮 17 条候选全部**升调 + 加速**，台词与第 7 轮**逐字相同**，可以直接和现役对比听。")
+    [void]$md.Add("")
+    [void]$md.Add("| 候选 | 语种 | 音色 | 配方 | 听什么 |")
+    [void]$md.Add("|---|---|---|---|---|")
+    [void]$md.Add("| 1 | en | 阳光少年 | +6 / 1.10 | 底子最亮的年轻男声，中度升调（推荐先听） |")
+    [void]$md.Add("| 2 | en | 阳光少年 | +8 / 1.16 | 同一把嗓子顶到最童——听会不会太尖 |")
+    [void]$md.Add("| 3 | en | knightley | +6 / 1.12 | 英式端庄升调，卫兵口吻保留最多 |")
+    [void]$md.Add("| 4 | en | evil-guy-oxley | +4 / 1.14 | 反派嗓升调，最像小捣蛋鬼 |")
+    [void]$md.Add("| 5-9 | en | ICL Noah/Xavier/Zayne/Michael/Alastor | +6 / 1.10~1.12 | 火山 2.0 角色音色库升调 |")
+    [void]$md.Add("| 1 | es | 阳光少年 | +6 / 1.10 | 与 en 第 1 条同嗓（选它 = 英西同源） |")
+    [void]$md.Add("| 2 | es | 阳光少年 | +8 / 1.16 | 同嗓子最童 |")
+    [void]$md.Add("| 3-4 | es | fernando-martinez（拉丁底子） | +6/1.12 · +8/1.16 | 西语母语感最自然的一条 |")
+    [void]$md.Add("| 5-6 | es | knightley / evil-guy-oxley | +6/1.12 · +4/1.14 | 英式、捣蛋鬼 |")
+    [void]$md.Add("| 7 | es | ICL Noah | +6 / 1.12 | 角色音色念西语 |")
+    [void]$md.Add("| 8 | es | mx_female_bv166dialogue（西语原生） | +8 / 1.22 | 大幅升调的小小孩对照（原生念西语最顺） |")
+    [void]$md.Add("")
+    [void]$md.Add("### 挑的时候先看这三条")
+    [void]$md.Add("")
+    [void]$md.Add("1. **英西都没有真童声**：候选全是「年轻底子+升调」。如果听下来都觉得像鸭子叫，那不是候选没挑好，")
+    [void]$md.Add("   而是变调路线的上限——告诉我，我们再谈换路线（换供应商 / 加授权童声）。")
+    [void]$md.Add("2. 候选**全部来自空闲池**（现役 54 把没用过的），所以不撞任何现有角色；逐个候选的核对表在 ``_撞音色核对.txt``。")
+    [void]$md.Add("3. 定稿只改 ``voices.json`` 里 bear_r33 的 en / es 两行的 ``volc_voice``/``speech_rate``/``pitch`` + 重打这两个包；")
+    [void]$md.Add("   中文不动（现役 qingcang）。")
+    [void]$md.Add("")
+    [void]$md.Add("## 每个槽位的试听台词")
+    [void]$md.Add("")
+    foreach ($slotName in $slotNames) {
+        $t0 = ($rows | Where-Object { $_.槽位 -eq $slotName } | Select-Object -First 1).试听台词
+        [void]$md.Add(("- ``{0}``：{1}" -f $slotName, $t0))
+    }
+    [void]$md.Add("")
+}
+
 [void]$md.Add("## 其他")
 [void]$md.Add("")
 [void]$md.Add("- 候选来自 ``C:\AITOY\火山探测_20260926\``（74 个已授权音色）与 ``火山探测_20260927\``（西语扩池：3 个新原生音色 + 中英音色念西语的交叉结果）。")
@@ -1356,7 +1442,7 @@ if ($Round -eq 7) {
 
 Remove-Item $TMP -Recurse -Force
 
-if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9) {
+if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
     if ($dropped.Count -gt 0) {
         Write-Host ""
         Write-Host ("[丢弃候选] {0} 个（合成失败，已从连播与两张 CSV 里剔除）：" -f $dropped.Count)

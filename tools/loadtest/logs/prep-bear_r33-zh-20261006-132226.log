@@ -1,0 +1,110 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261006132226
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role bear_r33 -Lang zh -Line console -Port COM8
+进程 ID: 25900
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+  板子 MAC：d0:cf:13:31:65:38（自动识别；要指定就加 -DeviceId）
+============================================================
+  准备一组：bear_r33 / zh   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-bear_r33-zh-20261006-132226.log
+============================================================
+
+  产品档：bear_r33（四触点 IO3=belly / IO9=hat / IO13=hand / IO14=foot，档位 v1b）-> 中文线走产品档固件
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/   -> 自建智控台 8002（火山音色）
+      voice pack: 16/16 clips present；3 bgm track(s)
+      板上当前唤醒词：sheng dan lao ren（显示名 圣诞老人）—— 不在 voices.json 里
+      固件音素化语言（推断）：cn   <- 命令词全部音素化通过（0 条 invalid）-> 固件语言 == 包语言 cn
+      板上四触点（实测）：touch pads ready (profile): IO3=belly(4) IO9=head(2) IO13=hand(2) IO14=foot(2)
+      产品档要求：      touch pads ready (profile): IO3=belly(4) IO9=hat(1) IO13=hand(2) IO14=foot(2)
+      [需重刷] 四触点映射与目标不符（要 profile-bear_r33）
+[1/4] 烧固件 -> profile-bear_r33
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。
+      | UnicodeEncodeError: 'gbk' codec can't encode character '\u02a5' in position 39: illegal multibyte sequence
+      | RuntimeError: Event loop is closed
+      | [ERROR] build failed
+      [失败] 固件烧录没成功 —— 看上面带 [ERROR] 的行；多半是板子在深睡：
+             敲板子 / 按 KEY / 拔插电池唤醒它，关掉串口监视窗口，再重跑本项。
+      [提示] 找不到固件文件 C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-bear_r33\xiaozhi.bin，跳过 BGM 通道预检
+
+[2/4] 烧资源包 -> bear_r33/zh（约 1 分钟，会看到写入百分比；烧完自动切云端绑定）
+      | Hard resetting via RTS pin...
+      |
+      | [OK] 资源包已写入 bear_r33 / zh
+      |
+      | ------------------------------------------------------------
+      |   自动对齐云端绑定（本地身份 与 云端人设 必须同一套）
+      | ------------------------------------------------------------
+      |   板子 MAC：d0:cf:13:31:65:38   （d0:cf:13:31:65:38（显式指定））
+      |   [OK] 云端绑定 = ag_bear_r33_zh（已回读确认）
+      |        身份卡：本地=圣诞小熊·zh ｜ 云端=ag_bear_r33_zh ｜ 唤醒词=sheng dan xiao xiong
+      |        提示：唤醒一次即生效；若听感不对先跑菜单第 13 项 -> 7 对齐自检。
+      |      接下来：等待重启日志，或直接开始验收（doll-test-21.bat）
+      [OK] 资源包已烧（含唤醒词与本套 16 段触摸语音）
+
+[3/4] 跳过绑定（前面有步骤失败：固件烧录）
+      云端仍是上一组 —— 这样设备与云端不会错配。修好前面再重跑，或手动执行：
+      UPDATE ai_device SET agent_id='ag_bear_r33_zh' WHERE mac_address='d0:cf:13:31:65:38';
+
+============================================================
+  全套体验卡：圣诞小熊 · zh（bear_r33）
+  身份卡：本地=圣诞小熊·zh ｜ 云端=ag_bear_r33_zh ｜ 唤醒词=sheng dan xiao xiong
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「sheng dan xiao xiong」    （设备端显示名：圣诞小熊）
+     应听到本地应答: 我在这儿呢，抱抱。
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     肚子 IO3 连摸 4 次会换 4 句:
+       1) 肚子上的金扣子，擦得亮闪闪。
+       2) 腰带收得紧，才够神气呀。
+       3) 站岗要挺胸，摸一下也别软。
+       4) 别挠我肚子，卫兵不能笑场！
+     帽子 IO9        : 这顶高帽子，是卫兵的礼帽。
+     手 IO13（两条轮播）:
+       1) 我要敬个礼——稍息，立正！
+       2) 握手可以，口令可别忘了。
+     脚 IO14（两条轮播）:
+       1) 这双黑靴子，我天天擦得锃亮。
+       2) 换岗我就迈两步，很标准的。
+     [产品档 bear_r33；改映射见 tools\touch-profiles.txt]
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（christmas 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       讲一个圣诞故事
+       我今年想要一个拼图，你觉得呢？
+       你叫什么名字？
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [失败] 有步骤没成功：固件烧录
+  日志：C:\AITOY\tools\loadtest\logs\prep-bear_r33-zh-20261006-132226.log
+  常见原因：板子在深睡（敲板子/按 KEY 后重跑）、服务器没起（先跑菜单第 8 项）
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261006132525
+**********************
