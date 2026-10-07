@@ -1,0 +1,1516 @@
+{
+  "generated_by": "tools/gen-aitoy-wake-words.py",
+  "source": "doll-voice/voices.json",
+  "source_md5": "49e8845820ef97a849c4406b1a149376",
+  "normalize_rule": "同 core/utils/util.py: remove_punctuation_and_length()：删除半/全角标点与空格，再统一小写",
+  "key_source": "= 资源包 index.json 的 text 字段（设备实际发来的串，见 custom_wake_word.cc:174）；command 键只做体检、不进 map（撞键会串名）",
+  "count": 64,
+  "rows": [
+    {
+      "role": "santa",
+      "lang": "zh",
+      "wake": "sheng dan lao ren",
+      "wake_display": "圣诞老人",
+      "display_key": "圣诞老人",
+      "command_key": "shengdanlaoren"
+    },
+    {
+      "role": "santa",
+      "lang": "en",
+      "wake": "santa claus",
+      "wake_display": "Santa Claus",
+      "display_key": "santaclaus",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "santa",
+      "lang": "es",
+      "wake": "santa claus",
+      "wake_display": "Papá Noel",
+      "display_key": "papánoel",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "child",
+      "lang": "zh",
+      "wake": "sheng dan xiao hai",
+      "wake_display": "圣诞小孩",
+      "display_key": "圣诞小孩",
+      "command_key": "shengdanxiaohai"
+    },
+    {
+      "role": "child",
+      "lang": "en",
+      "wake": "christmas kid",
+      "wake_display": "Christmas Kid",
+      "display_key": "christmaskid",
+      "command_key": "christmaskid"
+    },
+    {
+      "role": "child",
+      "lang": "es",
+      "wake": "christmas kid",
+      "wake_display": "Niño de Navidad",
+      "display_key": "niñodenavidad",
+      "command_key": "christmaskid"
+    },
+    {
+      "role": "bear",
+      "lang": "zh",
+      "wake": "sheng dan xiao xiong",
+      "wake_display": "圣诞小熊",
+      "display_key": "圣诞小熊",
+      "command_key": "shengdanxiaoxiong"
+    },
+    {
+      "role": "bear",
+      "lang": "en",
+      "wake": "christmas bear",
+      "wake_display": "Christmas Bear",
+      "display_key": "christmasbear",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "bear",
+      "lang": "es",
+      "wake": "christmas bear",
+      "wake_display": "Osito de Navidad",
+      "display_key": "ositodenavidad",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "reindeer",
+      "lang": "zh",
+      "wake": "sheng dan mi lu",
+      "wake_display": "圣诞麋鹿",
+      "display_key": "圣诞麋鹿",
+      "command_key": "shengdanmilu"
+    },
+    {
+      "role": "reindeer",
+      "lang": "en",
+      "wake": "christmas deer",
+      "wake_display": "Christmas Reindeer",
+      "display_key": "christmasreindeer",
+      "command_key": "christmasdeer"
+    },
+    {
+      "role": "reindeer",
+      "lang": "es",
+      "wake": "christmas deer",
+      "wake_display": "Reno de Navidad",
+      "display_key": "renodenavidad",
+      "command_key": "christmasdeer"
+    },
+    {
+      "role": "duck",
+      "lang": "zh",
+      "wake": "sheng dan ya zi",
+      "wake_display": "圣诞鸭子",
+      "display_key": "圣诞鸭子",
+      "command_key": "shengdanyazi"
+    },
+    {
+      "role": "duck",
+      "lang": "en",
+      "wake": "christmas duck",
+      "wake_display": "Christmas Duck",
+      "display_key": "christmasduck",
+      "command_key": "christmasduck"
+    },
+    {
+      "role": "duck",
+      "lang": "es",
+      "wake": "christmas duck",
+      "wake_display": "Patito de Navidad",
+      "display_key": "patitodenavidad",
+      "command_key": "christmasduck"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "zh",
+      "wake": "wan sheng you ling",
+      "wake_display": "万圣幽灵",
+      "display_key": "万圣幽灵",
+      "command_key": "wanshengyouling"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "en",
+      "wake": "halloween ghost",
+      "wake_display": "Halloween Ghost",
+      "display_key": "halloweenghost",
+      "command_key": "halloweenghost"
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "es",
+      "wake": "halloween ghost",
+      "wake_display": "Fantasma de Halloween",
+      "display_key": "fantasmadehalloween",
+      "command_key": "halloweenghost"
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "zh",
+      "wake": "nan gua guai",
+      "wake_display": "南瓜怪",
+      "display_key": "南瓜怪",
+      "command_key": "nanguaguai"
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "en",
+      "wake": "pumpkin monster",
+      "wake_display": "Pumpkin Monster",
+      "display_key": "pumpkinmonster",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "es",
+      "wake": "pumpkin monster",
+      "wake_display": "Monstruo Calabaza",
+      "display_key": "monstruocalabaza",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "elf",
+      "lang": "zh",
+      "wake": "sheng dan jing ling",
+      "wake_display": "圣诞精灵",
+      "display_key": "圣诞精灵",
+      "command_key": "shengdanjingling"
+    },
+    {
+      "role": "elf",
+      "lang": "en",
+      "wake": "christmas elf",
+      "wake_display": "Christmas Elf",
+      "display_key": "christmaself",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "elf",
+      "lang": "es",
+      "wake": "christmas elf",
+      "wake_display": "Elfo de Navidad",
+      "display_key": "elfodenavidad",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "hat",
+      "lang": "zh",
+      "wake": "sheng dan mao zi",
+      "wake_display": "圣诞帽子",
+      "display_key": "圣诞帽子",
+      "command_key": "shengdanmaozi"
+    },
+    {
+      "role": "hat",
+      "lang": "en",
+      "wake": "santa hat",
+      "wake_display": "Christmas Hat",
+      "display_key": "christmashat",
+      "command_key": "santahat"
+    },
+    {
+      "role": "hat",
+      "lang": "es",
+      "wake": "santa hat",
+      "wake_display": "Gorro de Navidad",
+      "display_key": "gorrodenavidad",
+      "command_key": "santahat"
+    },
+    {
+      "role": "snowman",
+      "lang": "zh",
+      "wake": "sheng dan xue ren",
+      "wake_display": "圣诞雪人",
+      "display_key": "圣诞雪人",
+      "command_key": "shengdanxueren"
+    },
+    {
+      "role": "snowman",
+      "lang": "en",
+      "wake": "christmas snowman",
+      "wake_display": "Christmas Snowman",
+      "display_key": "christmassnowman",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "snowman",
+      "lang": "es",
+      "wake": "christmas snowman",
+      "wake_display": "Muñeco de Nieve",
+      "display_key": "muñecodenieve",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "rabbit",
+      "lang": "zh",
+      "wake": "sheng dan tu zi",
+      "wake_display": "圣诞兔子",
+      "display_key": "圣诞兔子",
+      "command_key": "shengdantuzi"
+    },
+    {
+      "role": "rabbit",
+      "lang": "en",
+      "wake": "christmas rabbit",
+      "wake_display": "Christmas Rabbit",
+      "display_key": "christmasrabbit",
+      "command_key": "christmasrabbit"
+    },
+    {
+      "role": "rabbit",
+      "lang": "es",
+      "wake": "christmas rabbit",
+      "wake_display": "Conejo de Navidad",
+      "display_key": "conejodenavidad",
+      "command_key": "christmasrabbit"
+    },
+    {
+      "role": "cookie",
+      "lang": "zh",
+      "wake": "sheng dan bing gan",
+      "wake_display": "圣诞饼干",
+      "display_key": "圣诞饼干",
+      "command_key": "shengdanbinggan"
+    },
+    {
+      "role": "cookie",
+      "lang": "en",
+      "wake": "christmas cookie",
+      "wake_display": "Christmas Cookie",
+      "display_key": "christmascookie",
+      "command_key": "christmascookie"
+    },
+    {
+      "role": "cookie",
+      "lang": "es",
+      "wake": "christmas cookie",
+      "wake_display": "Galleta de Navidad",
+      "display_key": "galletadenavidad",
+      "command_key": "christmascookie"
+    },
+    {
+      "role": "skeleton",
+      "lang": "zh",
+      "wake": "ku lou guai",
+      "wake_display": "骷髅怪",
+      "display_key": "骷髅怪",
+      "command_key": "kulouguai"
+    },
+    {
+      "role": "skeleton",
+      "lang": "en",
+      "wake": "christmas skeleton",
+      "wake_display": "Skeleton",
+      "display_key": "skeleton",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton",
+      "lang": "es",
+      "wake": "christmas skeleton",
+      "wake_display": "Esqueleto",
+      "display_key": "esqueleto",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "tree",
+      "lang": "zh",
+      "wake": "sheng dan shu",
+      "wake_display": "圣诞树",
+      "display_key": "圣诞树",
+      "command_key": "shengdanshu"
+    },
+    {
+      "role": "tree",
+      "lang": "en",
+      "wake": "christmas tree",
+      "wake_display": "Christmas Tree",
+      "display_key": "christmastree",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "tree",
+      "lang": "es",
+      "wake": "christmas tree",
+      "wake_display": "Árbol de Navidad",
+      "display_key": "árboldenavidad",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "beard",
+      "lang": "zh",
+      "wake": "sheng dan hu xu",
+      "wake_display": "圣诞胡须",
+      "display_key": "圣诞胡须",
+      "command_key": "shengdanhuxu"
+    },
+    {
+      "role": "beard",
+      "lang": "en",
+      "wake": "christmas beard",
+      "wake_display": "Christmas Beard",
+      "display_key": "christmasbeard",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard",
+      "lang": "es",
+      "wake": "christmas beard",
+      "wake_display": "Barba de Navidad",
+      "display_key": "barbadenavidad",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "santa_r05",
+      "lang": "zh",
+      "wake": "sheng dan lao ren",
+      "wake_display": "圣诞老人",
+      "display_key": "圣诞老人",
+      "command_key": "shengdanlaoren"
+    },
+    {
+      "role": "santa_r05",
+      "lang": "en",
+      "wake": "santa claus",
+      "wake_display": "Santa Claus",
+      "display_key": "santaclaus",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "santa_r05",
+      "lang": "es",
+      "wake": "santa claus",
+      "wake_display": "Papá Noel",
+      "display_key": "papánoel",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "elf_r06",
+      "lang": "zh",
+      "wake": "sheng dan jing ling",
+      "wake_display": "圣诞精灵",
+      "display_key": "圣诞精灵",
+      "command_key": "shengdanjingling"
+    },
+    {
+      "role": "elf_r06",
+      "lang": "en",
+      "wake": "christmas elf",
+      "wake_display": "Christmas Elf",
+      "display_key": "christmaself",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "elf_r06",
+      "lang": "es",
+      "wake": "christmas elf",
+      "wake_display": "Elfo de Navidad",
+      "display_key": "elfodenavidad",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "zh",
+      "wake": "sheng dan mi lu",
+      "wake_display": "圣诞麋鹿",
+      "display_key": "圣诞麋鹿",
+      "command_key": "shengdanmilu"
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "en",
+      "wake": "christmas deer",
+      "wake_display": "Christmas Reindeer",
+      "display_key": "christmasreindeer",
+      "command_key": "christmasdeer"
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "es",
+      "wake": "christmas deer",
+      "wake_display": "Reno de Navidad",
+      "display_key": "renodenavidad",
+      "command_key": "christmasdeer"
+    },
+    {
+      "role": "bear_r08",
+      "lang": "zh",
+      "wake": "sheng dan xiao xiong",
+      "wake_display": "圣诞小熊",
+      "display_key": "圣诞小熊",
+      "command_key": "shengdanxiaoxiong"
+    },
+    {
+      "role": "bear_r08",
+      "lang": "en",
+      "wake": "christmas bear",
+      "wake_display": "Christmas Bear",
+      "display_key": "christmasbear",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "bear_r08",
+      "lang": "es",
+      "wake": "christmas bear",
+      "wake_display": "Osito de Navidad",
+      "display_key": "ositodenavidad",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "tree_r09",
+      "lang": "zh",
+      "wake": "sheng dan shu",
+      "wake_display": "圣诞树",
+      "display_key": "圣诞树",
+      "command_key": "shengdanshu"
+    },
+    {
+      "role": "tree_r09",
+      "lang": "en",
+      "wake": "christmas tree",
+      "wake_display": "Christmas Tree",
+      "display_key": "christmastree",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "tree_r09",
+      "lang": "es",
+      "wake": "christmas tree",
+      "wake_display": "Árbol de Navidad",
+      "display_key": "árboldenavidad",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "elf_r12",
+      "lang": "zh",
+      "wake": "sheng dan jing ling",
+      "wake_display": "圣诞精灵",
+      "display_key": "圣诞精灵",
+      "command_key": "shengdanjingling"
+    },
+    {
+      "role": "elf_r12",
+      "lang": "en",
+      "wake": "christmas elf",
+      "wake_display": "Christmas Elf",
+      "display_key": "christmaself",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "elf_r12",
+      "lang": "es",
+      "wake": "christmas elf",
+      "wake_display": "Elfo de Navidad",
+      "display_key": "elfodenavidad",
+      "command_key": "christmaself"
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "zh",
+      "wake": "sheng dan xue ren",
+      "wake_display": "圣诞雪人",
+      "display_key": "圣诞雪人",
+      "command_key": "shengdanxueren"
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "en",
+      "wake": "christmas snowman",
+      "wake_display": "Christmas Snowman",
+      "display_key": "christmassnowman",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "es",
+      "wake": "christmas snowman",
+      "wake_display": "Muñeco de Nieve",
+      "display_key": "muñecodenieve",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "beard_r17",
+      "lang": "zh",
+      "wake": "sheng dan hu xu",
+      "wake_display": "圣诞胡须",
+      "display_key": "圣诞胡须",
+      "command_key": "shengdanhuxu"
+    },
+    {
+      "role": "beard_r17",
+      "lang": "en",
+      "wake": "christmas beard",
+      "wake_display": "Christmas Beard",
+      "display_key": "christmasbeard",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r17",
+      "lang": "es",
+      "wake": "christmas beard",
+      "wake_display": "Barba de Navidad",
+      "display_key": "barbadenavidad",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r19",
+      "lang": "zh",
+      "wake": "sheng dan hu xu",
+      "wake_display": "圣诞胡须",
+      "display_key": "圣诞胡须",
+      "command_key": "shengdanhuxu"
+    },
+    {
+      "role": "beard_r19",
+      "lang": "en",
+      "wake": "christmas beard",
+      "wake_display": "Christmas Beard",
+      "display_key": "christmasbeard",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r19",
+      "lang": "es",
+      "wake": "christmas beard",
+      "wake_display": "Barba de Navidad",
+      "display_key": "barbadenavidad",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r20",
+      "lang": "zh",
+      "wake": "sheng dan hu xu",
+      "wake_display": "圣诞胡须",
+      "display_key": "圣诞胡须",
+      "command_key": "shengdanhuxu"
+    },
+    {
+      "role": "beard_r20",
+      "lang": "en",
+      "wake": "christmas beard",
+      "wake_display": "Christmas Beard",
+      "display_key": "christmasbeard",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r20",
+      "lang": "es",
+      "wake": "christmas beard",
+      "wake_display": "Barba de Navidad",
+      "display_key": "barbadenavidad",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "tree_r21",
+      "lang": "zh",
+      "wake": "sheng dan shu",
+      "wake_display": "圣诞树",
+      "display_key": "圣诞树",
+      "command_key": "shengdanshu"
+    },
+    {
+      "role": "tree_r21",
+      "lang": "en",
+      "wake": "christmas tree",
+      "wake_display": "Christmas Tree",
+      "display_key": "christmastree",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "tree_r21",
+      "lang": "es",
+      "wake": "christmas tree",
+      "wake_display": "Árbol de Navidad",
+      "display_key": "árboldenavidad",
+      "command_key": "christmastree"
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "zh",
+      "wake": "sheng dan xue ren",
+      "wake_display": "圣诞雪人",
+      "display_key": "圣诞雪人",
+      "command_key": "shengdanxueren"
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "en",
+      "wake": "christmas snowman",
+      "wake_display": "Christmas Snowman",
+      "display_key": "christmassnowman",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "es",
+      "wake": "christmas snowman",
+      "wake_display": "Muñeco de Nieve",
+      "display_key": "muñecodenieve",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "zh",
+      "wake": "nan gua guai",
+      "wake_display": "南瓜怪",
+      "display_key": "南瓜怪",
+      "command_key": "nanguaguai"
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "en",
+      "wake": "pumpkin monster",
+      "wake_display": "Pumpkin Monster",
+      "display_key": "pumpkinmonster",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "es",
+      "wake": "pumpkin monster",
+      "wake_display": "Monstruo Calabaza",
+      "display_key": "monstruocalabaza",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "zh",
+      "wake": "ku lou guai",
+      "wake_display": "骷髅怪",
+      "display_key": "骷髅怪",
+      "command_key": "kulouguai"
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "en",
+      "wake": "christmas skeleton",
+      "wake_display": "Skeleton",
+      "display_key": "skeleton",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "es",
+      "wake": "christmas skeleton",
+      "wake_display": "Esqueleto",
+      "display_key": "esqueleto",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "zh",
+      "wake": "sheng dan bing gan",
+      "wake_display": "圣诞饼干",
+      "display_key": "圣诞饼干",
+      "command_key": "shengdanbinggan"
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "en",
+      "wake": "christmas cookie",
+      "wake_display": "Christmas Cookie",
+      "display_key": "christmascookie",
+      "command_key": "christmascookie"
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "es",
+      "wake": "christmas cookie",
+      "wake_display": "Galleta de Navidad",
+      "display_key": "galletadenavidad",
+      "command_key": "christmascookie"
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "zh",
+      "wake": "sheng dan tu zi",
+      "wake_display": "圣诞兔子",
+      "display_key": "圣诞兔子",
+      "command_key": "shengdantuzi"
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "en",
+      "wake": "christmas rabbit",
+      "wake_display": "Christmas Rabbit",
+      "display_key": "christmasrabbit",
+      "command_key": "christmasrabbit"
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "es",
+      "wake": "christmas rabbit",
+      "wake_display": "Conejo de Navidad",
+      "display_key": "conejodenavidad",
+      "command_key": "christmasrabbit"
+    },
+    {
+      "role": "santa_r27",
+      "lang": "zh",
+      "wake": "sheng dan lao ren",
+      "wake_display": "圣诞老人",
+      "display_key": "圣诞老人",
+      "command_key": "shengdanlaoren"
+    },
+    {
+      "role": "santa_r27",
+      "lang": "en",
+      "wake": "santa claus",
+      "wake_display": "Santa Claus",
+      "display_key": "santaclaus",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "santa_r27",
+      "lang": "es",
+      "wake": "santa claus",
+      "wake_display": "Papá Noel",
+      "display_key": "papánoel",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "zh",
+      "wake": "sheng dan xue ren",
+      "wake_display": "圣诞雪人",
+      "display_key": "圣诞雪人",
+      "command_key": "shengdanxueren"
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "en",
+      "wake": "christmas snowman",
+      "wake_display": "Christmas Snowman",
+      "display_key": "christmassnowman",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "es",
+      "wake": "christmas snowman",
+      "wake_display": "Muñeco de Nieve",
+      "display_key": "muñecodenieve",
+      "command_key": "christmassnowman"
+    },
+    {
+      "role": "beard_r29",
+      "lang": "zh",
+      "wake": "sheng dan hu xu",
+      "wake_display": "圣诞胡须",
+      "display_key": "圣诞胡须",
+      "command_key": "shengdanhuxu"
+    },
+    {
+      "role": "beard_r29",
+      "lang": "en",
+      "wake": "christmas beard",
+      "wake_display": "Christmas Beard",
+      "display_key": "christmasbeard",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "beard_r29",
+      "lang": "es",
+      "wake": "christmas beard",
+      "wake_display": "Barba de Navidad",
+      "display_key": "barbadenavidad",
+      "command_key": "christmasbeard"
+    },
+    {
+      "role": "hat_r29",
+      "lang": "zh",
+      "wake": "sheng dan mao zi",
+      "wake_display": "圣诞帽子",
+      "display_key": "圣诞帽子",
+      "command_key": "shengdanmaozi"
+    },
+    {
+      "role": "hat_r29",
+      "lang": "en",
+      "wake": "santa hat",
+      "wake_display": "Christmas Hat",
+      "display_key": "christmashat",
+      "command_key": "santahat"
+    },
+    {
+      "role": "hat_r29",
+      "lang": "es",
+      "wake": "santa hat",
+      "wake_display": "Gorro de Navidad",
+      "display_key": "gorrodenavidad",
+      "command_key": "santahat"
+    },
+    {
+      "role": "santa_r30",
+      "lang": "zh",
+      "wake": "sheng dan lao ren",
+      "wake_display": "圣诞老人",
+      "display_key": "圣诞老人",
+      "command_key": "shengdanlaoren"
+    },
+    {
+      "role": "santa_r30",
+      "lang": "en",
+      "wake": "santa claus",
+      "wake_display": "Santa Claus",
+      "display_key": "santaclaus",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "santa_r30",
+      "lang": "es",
+      "wake": "santa claus",
+      "wake_display": "Papá Noel",
+      "display_key": "papánoel",
+      "command_key": "santaclaus"
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "zh",
+      "wake": "sheng dan lao shu",
+      "wake_display": "圣诞老鼠",
+      "display_key": "圣诞老鼠",
+      "command_key": "shengdanlaoshu"
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "en",
+      "wake": "christmas mouse",
+      "wake_display": "Christmas Mouse",
+      "display_key": "christmasmouse",
+      "command_key": "christmasmouse"
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "es",
+      "wake": "christmas mouse",
+      "wake_display": "Ratón de Navidad",
+      "display_key": "ratóndenavidad",
+      "command_key": "christmasmouse"
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "zh",
+      "wake": "sheng dan dai shu",
+      "wake_display": "圣诞袋鼠",
+      "display_key": "圣诞袋鼠",
+      "command_key": "shengdandaishu"
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "en",
+      "wake": "christmas kangaroo",
+      "wake_display": "Christmas Kangaroo",
+      "display_key": "christmaskangaroo",
+      "command_key": "christmaskangaroo"
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "es",
+      "wake": "christmas kangaroo",
+      "wake_display": "Canguro de Navidad",
+      "display_key": "cangurodenavidad",
+      "command_key": "christmaskangaroo"
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "zh",
+      "wake": "sheng dan lao jing ling",
+      "wake_display": "圣诞精灵·老人版",
+      "display_key": "圣诞精灵·老人版",
+      "command_key": "shengdanlaojingling"
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "en",
+      "wake": "christmas elf elder",
+      "wake_display": "Christmas Elf Elder",
+      "display_key": "christmaselfelder",
+      "command_key": "christmaselfelder"
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "es",
+      "wake": "christmas elf elder",
+      "wake_display": "Elfo Anciano de Navidad",
+      "display_key": "elfoancianodenavidad",
+      "command_key": "christmaselfelder"
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "zh",
+      "wake": "sheng dan xiao ai ren",
+      "wake_display": "圣诞小矮人",
+      "display_key": "圣诞小矮人",
+      "command_key": "shengdanxiaoairen"
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "en",
+      "wake": "christmas gnome",
+      "wake_display": "Christmas Gnome",
+      "display_key": "christmasgnome",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "es",
+      "wake": "christmas gnome",
+      "wake_display": "Gnomo de Navidad",
+      "display_key": "gnomodenavidad",
+      "command_key": "christmasgnome"
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "zh",
+      "wake": "ku lou guai",
+      "wake_display": "骷髅怪",
+      "display_key": "骷髅怪",
+      "command_key": "kulouguai"
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "en",
+      "wake": "christmas skeleton",
+      "wake_display": "Christmas Skeleton",
+      "display_key": "christmasskeleton",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "es",
+      "wake": "christmas skeleton",
+      "wake_display": "Esqueleto",
+      "display_key": "esqueleto",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "zh",
+      "wake": "ku lou guai",
+      "wake_display": "骷髅怪",
+      "display_key": "骷髅怪",
+      "command_key": "kulouguai"
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "en",
+      "wake": "christmas skeleton",
+      "wake_display": "Skeleton",
+      "display_key": "skeleton",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "es",
+      "wake": "christmas skeleton",
+      "wake_display": "Esqueleto",
+      "display_key": "esqueleto",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "bear_r33",
+      "lang": "zh",
+      "wake": "sheng dan xiao xiong",
+      "wake_display": "圣诞小熊",
+      "display_key": "圣诞小熊",
+      "command_key": "shengdanxiaoxiong"
+    },
+    {
+      "role": "bear_r33",
+      "lang": "en",
+      "wake": "christmas bear",
+      "wake_display": "Christmas Bear",
+      "display_key": "christmasbear",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "bear_r33",
+      "lang": "es",
+      "wake": "christmas bear",
+      "wake_display": "Osito de Navidad",
+      "display_key": "ositodenavidad",
+      "command_key": "christmasbear"
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "zh",
+      "wake": "sheng dan xiao gou",
+      "wake_display": "圣诞小狗",
+      "display_key": "圣诞小狗",
+      "command_key": "shengdanxiaogou"
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "en",
+      "wake": "christmas puppy",
+      "wake_display": "Christmas Pup",
+      "display_key": "christmaspup",
+      "command_key": "christmaspuppy"
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "es",
+      "wake": "christmas puppy",
+      "wake_display": "Perrito de Navidad",
+      "display_key": "perritodenavidad",
+      "command_key": "christmaspuppy"
+    },
+    {
+      "role": "broom_r35",
+      "lang": "zh",
+      "wake": "mo fa sao ba",
+      "wake_display": "魔法扫把",
+      "display_key": "魔法扫把",
+      "command_key": "mofasaoba"
+    },
+    {
+      "role": "broom_r35",
+      "lang": "en",
+      "wake": "magic broom",
+      "wake_display": "Magic Broom",
+      "display_key": "magicbroom",
+      "command_key": "magicbroom"
+    },
+    {
+      "role": "broom_r35",
+      "lang": "es",
+      "wake": "magic broom",
+      "wake_display": "Escoba Mágica",
+      "display_key": "escobamágica",
+      "command_key": "magicbroom"
+    }
+  ],
+  "map": {
+    "barbadenavidad": {
+      "es": "Barba de Navidad"
+    },
+    "cangurodenavidad": {
+      "es": "Canguro de Navidad"
+    },
+    "christmasbear": {
+      "en": "Christmas Bear"
+    },
+    "christmasbeard": {
+      "en": "Christmas Beard"
+    },
+    "christmascookie": {
+      "en": "Christmas Cookie"
+    },
+    "christmasduck": {
+      "en": "Christmas Duck"
+    },
+    "christmaself": {
+      "en": "Christmas Elf"
+    },
+    "christmaselfelder": {
+      "en": "Christmas Elf Elder"
+    },
+    "christmasgnome": {
+      "en": "Christmas Gnome"
+    },
+    "christmashat": {
+      "en": "Christmas Hat"
+    },
+    "christmaskangaroo": {
+      "en": "Christmas Kangaroo"
+    },
+    "christmaskid": {
+      "en": "Christmas Kid"
+    },
+    "christmasmouse": {
+      "en": "Christmas Mouse"
+    },
+    "christmaspup": {
+      "en": "Christmas Pup"
+    },
+    "christmasrabbit": {
+      "en": "Christmas Rabbit"
+    },
+    "christmasreindeer": {
+      "en": "Christmas Reindeer"
+    },
+    "christmasskeleton": {
+      "en": "Christmas Skeleton"
+    },
+    "christmassnowman": {
+      "en": "Christmas Snowman"
+    },
+    "christmastree": {
+      "en": "Christmas Tree"
+    },
+    "conejodenavidad": {
+      "es": "Conejo de Navidad"
+    },
+    "elfoancianodenavidad": {
+      "es": "Elfo Anciano de Navidad"
+    },
+    "elfodenavidad": {
+      "es": "Elfo de Navidad"
+    },
+    "escobamágica": {
+      "es": "Escoba Mágica"
+    },
+    "esqueleto": {
+      "es": "Esqueleto"
+    },
+    "fantasmadehalloween": {
+      "es": "Fantasma de Halloween"
+    },
+    "galletadenavidad": {
+      "es": "Galleta de Navidad"
+    },
+    "gnomodenavidad": {
+      "es": "Gnomo de Navidad"
+    },
+    "gorrodenavidad": {
+      "es": "Gorro de Navidad"
+    },
+    "halloweenghost": {
+      "en": "Halloween Ghost"
+    },
+    "magicbroom": {
+      "en": "Magic Broom"
+    },
+    "monstruocalabaza": {
+      "es": "Monstruo Calabaza"
+    },
+    "muñecodenieve": {
+      "es": "Muñeco de Nieve"
+    },
+    "niñodenavidad": {
+      "es": "Niño de Navidad"
+    },
+    "ositodenavidad": {
+      "es": "Osito de Navidad"
+    },
+    "papánoel": {
+      "es": "Papá Noel"
+    },
+    "patitodenavidad": {
+      "es": "Patito de Navidad"
+    },
+    "perritodenavidad": {
+      "es": "Perrito de Navidad"
+    },
+    "pumpkinmonster": {
+      "en": "Pumpkin Monster"
+    },
+    "ratóndenavidad": {
+      "es": "Ratón de Navidad"
+    },
+    "renodenavidad": {
+      "es": "Reno de Navidad"
+    },
+    "santaclaus": {
+      "en": "Santa Claus"
+    },
+    "skeleton": {
+      "en": "Skeleton"
+    },
+    "árboldenavidad": {
+      "es": "Árbol de Navidad"
+    },
+    "万圣幽灵": {
+      "zh": "万圣幽灵"
+    },
+    "南瓜怪": {
+      "zh": "南瓜怪"
+    },
+    "圣诞兔子": {
+      "zh": "圣诞兔子"
+    },
+    "圣诞小孩": {
+      "zh": "圣诞小孩"
+    },
+    "圣诞小熊": {
+      "zh": "圣诞小熊"
+    },
+    "圣诞小狗": {
+      "zh": "圣诞小狗"
+    },
+    "圣诞小矮人": {
+      "zh": "圣诞小矮人"
+    },
+    "圣诞帽子": {
+      "zh": "圣诞帽子"
+    },
+    "圣诞树": {
+      "zh": "圣诞树"
+    },
+    "圣诞精灵": {
+      "zh": "圣诞精灵"
+    },
+    "圣诞精灵·老人版": {
+      "zh": "圣诞精灵·老人版"
+    },
+    "圣诞老人": {
+      "zh": "圣诞老人"
+    },
+    "圣诞老鼠": {
+      "zh": "圣诞老鼠"
+    },
+    "圣诞胡须": {
+      "zh": "圣诞胡须"
+    },
+    "圣诞袋鼠": {
+      "zh": "圣诞袋鼠"
+    },
+    "圣诞雪人": {
+      "zh": "圣诞雪人"
+    },
+    "圣诞饼干": {
+      "zh": "圣诞饼干"
+    },
+    "圣诞鸭子": {
+      "zh": "圣诞鸭子"
+    },
+    "圣诞麋鹿": {
+      "zh": "圣诞麋鹿"
+    },
+    "骷髅怪": {
+      "zh": "骷髅怪"
+    },
+    "魔法扫把": {
+      "zh": "魔法扫把"
+    }
+  },
+  "same_key_multi_display": {},
+  "conflicts": {},
+  "command_keys": {
+    "christmasdeer": [
+      "reindeer/en",
+      "reindeer/es",
+      "reindeer_r07/en",
+      "reindeer_r07/es"
+    ],
+    "christmaspuppy": [
+      "dachshund_r34/en",
+      "dachshund_r34/es"
+    ],
+    "kulouguai": [
+      "skeleton/zh",
+      "skeleton_r24/zh",
+      "skeleton_r31/zh",
+      "skeleton_r32/zh"
+    ],
+    "mofasaoba": [
+      "broom_r35/zh"
+    ],
+    "nanguaguai": [
+      "pumpkin_monster/zh",
+      "pumpkin_r23/zh"
+    ],
+    "santahat": [
+      "hat/en",
+      "hat/es",
+      "hat_r29/en",
+      "hat_r29/es"
+    ],
+    "shengdanbinggan": [
+      "cookie/zh",
+      "cookie_r25/zh"
+    ],
+    "shengdandaishu": [
+      "kangaroo_r18/zh"
+    ],
+    "shengdanhuxu": [
+      "beard/zh",
+      "beard_r17/zh",
+      "beard_r19/zh",
+      "beard_r20/zh",
+      "beard_r29/zh"
+    ],
+    "shengdanjingling": [
+      "elf/zh",
+      "elf_r06/zh",
+      "elf_r12/zh"
+    ],
+    "shengdanlaojingling": [
+      "elf_elder_r14/zh"
+    ],
+    "shengdanlaoren": [
+      "santa/zh",
+      "santa_r05/zh",
+      "santa_r27/zh",
+      "santa_r30/zh"
+    ],
+    "shengdanlaoshu": [
+      "mouse_r18/zh"
+    ],
+    "shengdanmaozi": [
+      "hat/zh",
+      "hat_r29/zh"
+    ],
+    "shengdanmilu": [
+      "reindeer/zh",
+      "reindeer_r07/zh"
+    ],
+    "shengdanshu": [
+      "tree/zh",
+      "tree_r09/zh",
+      "tree_r21/zh"
+    ],
+    "shengdantuzi": [
+      "rabbit/zh",
+      "rabbit_r26/zh"
+    ],
+    "shengdanxiaoairen": [
+      "gnome_r10/zh",
+      "gnome_r11/zh",
+      "gnome_r13/zh",
+      "gnome_r16/zh",
+      "gnome_r19/zh",
+      "gnome_r20/zh"
+    ],
+    "shengdanxiaogou": [
+      "dachshund_r34/zh"
+    ],
+    "shengdanxiaohai": [
+      "child/zh"
+    ],
+    "shengdanxiaoxiong": [
+      "bear/zh",
+      "bear_r08/zh",
+      "bear_r33/zh"
+    ],
+    "shengdanxueren": [
+      "snowman/zh",
+      "snowman_r15/zh",
+      "snowman_r22/zh",
+      "snowman_r28/zh"
+    ],
+    "shengdanyazi": [
+      "duck/zh"
+    ],
+    "wanshengyouling": [
+      "pumpkin_pillow/zh"
+    ]
+  }
+}

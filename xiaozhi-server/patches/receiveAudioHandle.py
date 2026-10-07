@@ -60,8 +60,12 @@ async def handleAudioMessage(conn: "ConnectionHandler", pcm_frame):
 
 
 async def resume_vad_detection(conn: "ConnectionHandler"):
-    # 等待2秒后恢复VAD检测
-    await asyncio.sleep(2)
+    # AITOY 2026-10-07（B3 / 用户第 4、6 条）：原来是 2 秒。
+    # 语义是"刚被唤醒后短暂忽略 VAD"，防止设备自己播的唤醒应答被当成用户说话；
+    # 但 2 秒太长：孩子叫完名字紧接着说下一句（"给我讲个故事"）会被整段丢掉，
+    # 表现成"叫了名字它不回、或者要叫两次"。唤醒应答现在是本地 clip（不等云端），
+    # 所以 0.3 秒足够盖住尾音，又不吃孩子的第一句。
+    await asyncio.sleep(0.3)
     conn.just_woken_up = False
 
 

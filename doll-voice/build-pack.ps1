@@ -22,7 +22,12 @@ param(
     #   文档刻度：原型机 20 偏灵敏（环境声误触发）、旧统一值 30 偏钝；22 取中间。
     #   改这里 = 改所有新包的 index.json threshold（固件的 CONFIG_CUSTOM_WAKE_WORD_THRESHOLD
     #   只在没有资源包时生效）。改完必须重打包并跑 verify-pack-contents.py。
-    [int]$Threshold = 22,
+    # 2026-10-07（B5 · 用户第 3 条）：再降到 18。实际反馈是"叫名字要叫两次才应、玩偶肚子里隔
+    #   着一层布和棉花"，即云端触发（唤醒词）这一路偏钝；触摸/BGM 那两路才是偏灵敏，它们在
+    #   tools\touch-profiles.txt 单独调，不在这里。18 仍比原型机刻度的 20 更灵敏（数字小=更灵敏），
+    #   自激已由固件两层挡住（本地 clip 播放期不喂唤醒检测；云端 TTS 播放期唤醒检测本身是关的）。
+    #   若实测误唤醒偏多：把这里改回 20~22 后重打包（约 10 分钟），不用重编固件——这正是把阈值放包里的意义。
+    [int]$Threshold = 18,
     [string]$PythonExe = "",
     [switch]$KeepSdkconfig
 )
@@ -109,11 +114,17 @@ if (Test-Path $bgmDir) {
     Write-Host "  bgm: 该角色没有 bgm 目录，只打本套 ogg\ 的全部语音（现役 16 段）"
 }
 
-& "$PythonExe" "$assetsScript" --sdkconfig "$tmpConfig" --output "$outBin" `
-    --extra_files "$stageDir" --esp_sr_model_path "$srModelPath" @fontArgs 2>&1 | Out-Null
+$slotTemp = Join-Path $env:TEMP ("dollpack-temproot-{0}-{1}" -f $Role, $Lang)
+New-Item -ItemType Directory -Path $slotTemp -Force | Out-Null
+
 # 上游 build_default_assets.py 把中间产物写死在 %TEMP%\temp_build（不是 per-slot）：
 # 两个槽位同时打就会互相踩（2026-10-06 实测：并跑时随机报 "assets build failed"，
 # 而同一个槽位单独重跑就成功）。这里给本槽位一个专属 TEMP，只影响子进程，跑完即删。
+# 2026-10-07 修：$slotTemp 之前漏了赋值 ⇒ $env:TEMP 被清空、Remove-Item $null 报
+#   ParameterArgumentValidationErrorNullNotAllowed，脚本以 exit 1 收尾；批量脚本
+#   build-all-packs.ps1:47 的判定是 exit code 0 且字节数 > 0，于是**每个包都会被记成 FAIL**。
+#   同时删掉原先第 117 行那次重复调用（同一份参数跑两遍，纯浪费一半时间）。
+$prevTemp = $env:TEMP
 $env:TEMP = $slotTemp
 try {
     & "$PythonExe" "$assetsScript" --sdkconfig "$tmpConfig" --output "$outBin" `

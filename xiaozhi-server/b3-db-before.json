@@ -1,0 +1,39 @@
+{
+  "_comment": "B3 服务端参数改动的真值对照（回退用）。apply-server-params.py 的第二次 --apply 会用『当前值』覆盖本文件，所以这里手工固化改动前的原始值。",
+  "_changed_by": "B3 (2026-10-07) · 用户第 6 条：回复慢 / token 消耗快 / 启动困难",
+  "_plan_refs": "docs/计划_2026-10-07_玩偶线改造方案.md §3 决策 D3 / D6 / D12",
+  "before": {
+    "sys_params": {
+      "302": { "param_code": "close_connection_no_voice_time", "param_value": "120" },
+      "105": { "param_code": "device_max_output_size", "param_value": "0" },
+      "311": { "param_code": "enable_websocket_ping", "param_value": "false" }
+    },
+    "ai_model_config": [
+      {
+        "id": "VAD_SileroVAD",
+        "model_code": "SileroVAD",
+        "config_json": "{\"type\": \"silero\", \"model_dir\": \"models/snakers4_silero-vad\", \"threshold\": 0.5, \"min_silence_duration_ms\": 700}"
+      }
+    ]
+  },
+  "after": {
+    "sys_params": {
+      "302": { "param_code": "close_connection_no_voice_time", "param_value": "20" },
+      "105": { "param_code": "device_max_output_size", "param_value": "12000" },
+      "311": { "param_code": "enable_websocket_ping", "param_value": "true" }
+    },
+    "ai_model_config": [
+      {
+        "id": "VAD_SileroVAD",
+        "model_code": "SileroVAD",
+        "config_json": "{\"type\": \"silero\", \"model_dir\": \"models/snakers4_silero-vad\", \"threshold\": 0.4, \"min_silence_duration_ms\": 400}"
+      }
+    ]
+  },
+  "rollback_sql": [
+    "UPDATE sys_params SET param_value='120' WHERE id=302;",
+    "UPDATE sys_params SET param_value='0' WHERE id=105;",
+    "UPDATE sys_params SET param_value='false' WHERE id=311;",
+    "UPDATE ai_model_config SET config_json='{\"type\": \"silero\", \"model_dir\": \"models/snakers4_silero-vad\", \"threshold\": 0.5, \"min_silence_duration_ms\": 700}' WHERE id='VAD_SileroVAD';"
+  ]
+}

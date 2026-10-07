@@ -43,6 +43,18 @@ services:
       - ./patches/aitoy_tts_fx.py:/opt/xiaozhi-esp32-server/core/providers/tts/aitoy_tts_fx.py:ro
       - ./patches/edge_tts_postprocess.py:/opt/xiaozhi-esp32-server/core/providers/tts/edge.py:ro
       - ./patches/voice_fx.json:/opt/xiaozhi-esp32-server/patches/voice_fx.json:ro
+      # 玩偶名唤醒（2026-10-07 B3，用户第 4 条）：
+      #   固件把资源包里的 text 字段（"圣诞老人"/"Christmas Bear"）当唤醒词发上来，
+      #   而 sys_params 310 的 11 个唤醒词全是通用助手名（你好小智…）⇒ 玩偶名谁都不认。
+      #   listenMessageHandler.py 补上"并集判定 + 用该玩偶的展示名当那句问候"，
+      #   名字表由 tools\gen-aitoy-wake-words.py 从 doll-voice\voices.json 生成
+      #   （150 条 → 64 个显示名键），改词后重跑它即可，别再手工同步。
+      - ./patches/listenMessageHandler.py:/opt/xiaozhi-esp32-server/core/handle/textHandler/listenMessageHandler.py:ro
+      - ./patches/aitoy_wake_words.json:/opt/xiaozhi-esp32-server/patches/aitoy_wake_words.json:ro
+      # 简短回复（2026-10-07 B3，用户第 6 条）：全局模板加 <brevity_directive>
+      # 硬上限（常规 ≤2 句 20 词，被叫名字 ≤12 词，长内容只给第一段），
+      # 一处生效 150 套；改完要清 Redis 的 prompt_template:* 缓存并 recreate 容器。
+      - ./patches/agent-base-prompt.txt:/opt/xiaozhi-esp32-server/agent-base-prompt.txt:ro
     depends_on:
       - xiaozhi-esp32-server-db
       - xiaozhi-esp32-server-redis

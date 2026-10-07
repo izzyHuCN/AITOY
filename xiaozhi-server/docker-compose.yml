@@ -28,6 +28,11 @@ services:
       # 绑定码提示音/告别语在 TTS 就绪前会 conn.tts.xxx -> AttributeError，
       # 这条会话静默失败（2026-10-06 实测 50 分钟 3 次）。挂一份带空值保护的副本。
       - ./patches/receiveAudioHandle.py:/opt/xiaozhi-esp32-server/core/handle/receiveAudioHandle.py:ro
+      # 玩偶名唤醒 + 用展示名当问候（2026-10-07 B3，用户第 4 条）
+      - ./patches/listenMessageHandler.py:/opt/xiaozhi-esp32-server/core/handle/textHandler/listenMessageHandler.py:ro
+      - ./patches/aitoy_wake_words.json:/opt/xiaozhi-esp32-server/patches/aitoy_wake_words.json:ro
+      # 简短回复硬上限（2026-10-07 B3，用户第 6 条）；改完清 Redis prompt_template:* 再 recreate
+      - ./patches/agent-base-prompt.txt:/opt/xiaozhi-esp32-server/agent-base-prompt.txt:ro
       # 本地离线识别模型（FunASR/SenseVoice）的挂载已移除：
       # 本部署用云端识别（豆包 Seed ASR），不需要本地模型文件；
       # 保留这行会在缺少 model.pt 时把目录当成文件挂进去，导致容器起不来。
