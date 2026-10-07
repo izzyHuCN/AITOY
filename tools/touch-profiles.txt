@@ -120,12 +120,12 @@
 #  语音。filter 加第 4 层"播放期屏蔽"（本地 clip 播放期间拒绝新触摸，讲完再听）。
 #  2026-10-02 深夜：音乐点重开（第 10 列改回 on）—— filter 四层（含 playing-guard）已
 #  在肚子上验证静止 306 秒零事件；本次改完必须靠长时静止验证（≥300 秒）亲眼见到
-#  "bgm pad=0 / play bgm=0 / touch 总数=0" 才算过关，否则回退备用方案（音乐点改长按 2 秒）。
+#  "bgm pad=0 / play bgm=0 / touch 总数=0" 才算过关，否则回退备用方案（音乐点改长按 1 秒）。
 #  2026-10-02 深夜（二）：备用方案扶正 —— 用户报"BGM 会打断触摸词与云端对话"。机理：
 #  第 4 层 playing-guard 只覆盖本地 clip（doll_voice::IsLocalAudioPlaying()），**云端 TTS
 #  期间不生效**；音乐点被播放声耦合触发后 AbortSpeaking/StopListening 就把对话掐了。
 #  所以 cookie_r25 本行第 10 列 on -> hold（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）：
-#  短按什么都不做、长按 2 秒照旧放歌+接管。其余四档（santa / bear_teddy / elf /
+#  短按什么都不做、长按 1 秒照旧放歌+接管。其余四档（santa / bear_teddy / elf /
 #  cookie_r25_bgm）一个字段都没动 = 掩码后逐字节相同（_tmp\_bin_identity_check.py）。
 #  2026-10-03：santa 板（d0:cf:13:31:64:48）两处改 —— IO3 由 nose 改 belly、
 #  role 由 santa 改 santa_r05（保 ag_santa_r05_zh 绑定，说明见上），并启用第 12 列
@@ -157,18 +157,18 @@
 #  开关断电**（电池正极串一个 SPST 开关：关=真断电，开=待命；见交接文档/开发指南的说明）。
 #  深睡机制本身保留（写 <秒数> 就能启用），但"深睡后摇/敲能不能唤醒"这块板尚未验证通过。
 product_tag|role_slug|lang|level_tag|io3|io9|io13|io14|remark|bgm|filter|led|sleep
-santa|santa_r05|zh|v1b|belly|hat|hand|foot|圣诞老人·立式摆件（IO3=肚子；2026-10-03 由 nose 改 belly、role 改 santa_r05 保 ag_santa_r05_zh 绑定、加灯环 12 颗 @IO45；2026-10-04 四块统一**加固版** bgm=hold + filter=on —— 这块板实机 45 秒自激 56 次把唤醒词/云对话打断成"失灵"；同天**取消自动深睡**（sleep=off）—— 深睡后用户摇/敲都唤不醒，且深睡中摸它本来就没反应，易被当成"触摸失灵"；省电改由物理开关断电）|on|on|45x12|off
-bear_teddy|bear_r08|zh|v1b|belly|head|hand|foot|圣诞小熊·泰迪款（四触点=手/脚/肚子/头）；2026-10-04 四块统一**加固版**（bgm=hold + filter=on）+ **取消自动深睡**（sleep=off，开机后一直待命，配物理开关断电）|on|on||off
-cookie_r25|cookie_r25|zh|v1b|belly|head|hat|foot|圣诞饼干·姜饼人款（四触点=肚子/头/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测：改回 on/off 后静止 170 秒自激 31 次，必须保留）+ 2026-10-04 **取消自动深睡**（sleep=off）|on|on||off
-elf|elf|zh|v1b|belly|hand|hat|foot|圣诞精灵·中文（四触点=肚子/手/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测自激 4 次/170 秒）+ 2026-10-04 **取消自动深睡**（sleep=off）|on|on||off
+santa|santa_r05|zh|v1b|belly|hat|hand|foot|圣诞老人·立式摆件（IO3=肚子；2026-10-03 由 nose 改 belly、role 改 santa_r05 保 ag_santa_r05_zh 绑定、加灯环 12 颗 @IO45；2026-10-04 四块统一**加固版** bgm=hold + filter=on —— 这块板实机 45 秒自激 56 次把唤醒词/云对话打断成"失灵"；同天**取消自动深睡**（sleep=off）—— 深睡后用户摇/敲都唤不醒，且深睡中摸它本来就没反应，易被当成"触摸失灵"；省电改由物理开关断电）|hold|on|45x12|off
+bear_teddy|bear_r08|zh|v1b|belly|head|hand|foot|圣诞小熊·泰迪款（四触点=手/脚/肚子/头）；2026-10-04 四块统一**加固版**（bgm=hold + filter=on）+ **取消自动深睡**（sleep=off，开机后一直待命，配物理开关断电）|hold|on||off
+cookie_r25|cookie_r25|zh|v1b|belly|head|hat|foot|圣诞饼干·姜饼人款（四触点=肚子/头/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测：改回 on/off 后静止 170 秒自激 31 次，必须保留）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on||off
+elf|elf|zh|v1b|belly|hand|hat|foot|圣诞精灵·中文（四触点=肚子/手/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测自激 4 次/170 秒）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on||off
 # 备用行 cookie_r25_bgm：四触点与 cookie_r25 完全一样、音乐点也开着，但第 10 列是 on
 #   （点一下就放）、第 11 列没写（filter=off）。2026-10-02 深夜起 cookie_r25 本行已是
-#   bgm=hold（长按 2 秒）+ filter=on；本行保留作**老档对照/回归基线** —— 它与
+#   bgm=hold（长按 1 秒）+ filter=on；本行保留作**老档对照/回归基线** —— 它与
 #   santa / bear_teddy / elf 一样，改完掩码后必须逐字节相同（五档编译时一起编），平时不烧。
-cookie_r25_bgm|cookie_r25|zh|v1b|belly|head|hat|foot|（老档对照：bgm=on（点一下就放）+ 无过滤；cookie_r25 本行自 2026-10-02 深夜起 bgm=hold（长按 2 秒）+ filter=on）|on
-rabbit_r26|rabbit_r26|zh|v1b|belly|head|hand|foot|圣诞兔子·发光款（四触点=肚子/头/手/脚；照 2026-10-04 统一加固版 bgm=hold + filter=on + sleep=off）；灯环参数留空待确认（发光款内发光是否走 IO45 灯环）|on|on||off
-skeleton_r31|skeleton_r31|zh|v1b|belly|head|hand|foot|骷髅怪·黑毛小鬼款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|on|on||off
-skeleton_r32|skeleton_r32|zh|v1b|belly|head|hand|foot|骷髅怪·绅士款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|on|on||off
-bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|on|on||off
-dachshund_r34|dachshund_r34|zh|v1b|belly|hat|nose|foot|腊肠犬·厨师款（四触点=肚子/帽子/鼻子/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|on|on||off
-broom_r35|broom_r35|zh|v1b|belly|off|off|off|魔法扫把（只有一个触点=肚子、其余三路 off；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off；音乐点若没接线可把第 10 列改 off）|on|on||off
+cookie_r25_bgm|cookie_r25|zh|v1b|belly|head|hat|foot|（老档对照：bgm=on（点一下就放）+ 无过滤；cookie_r25 本行自 2026-10-02 深夜起 bgm=hold（长按 1 秒）+ filter=on）|on
+rabbit_r26|rabbit_r26|zh|v1b|belly|head|hand|foot|圣诞兔子·发光款（四触点=肚子/头/手/脚；照 2026-10-04 统一加固版 bgm=hold + filter=on + sleep=off）；灯环参数留空待确认（发光款内发光是否走 IO45 灯环）|hold|on||off
+skeleton_r31|skeleton_r31|zh|v1b|belly|head|hand|foot|骷髅怪·黑毛小鬼款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+skeleton_r32|skeleton_r32|zh|v1b|belly|head|hand|foot|骷髅怪·绅士款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+dachshund_r34|dachshund_r34|zh|v1b|belly|hat|nose|foot|腊肠犬·厨师款（四触点=肚子/帽子/鼻子/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+broom_r35|broom_r35|zh|v1b|belly|off|off|off|魔法扫把（只有一个触点=肚子、其余三路 off；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off；音乐点若没接线可把第 10 列改 off）|hold|on||off

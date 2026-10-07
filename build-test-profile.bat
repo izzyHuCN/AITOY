@@ -35,8 +35,8 @@ REM       那个老开关只对"四个引脚都还留默认"的固件生效，产品档自己说清整套映射。
 REM       bgm=off 时再显式写上 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=0（第 5 个 pad 连
 REM       通道都不注册 = 不自触发、不放 bgm、不打断别的播放）；bgm=on 时这一项
 REM       **一个字节都不改**，照档位 sdkconfig 的原值编（今天 = 7 = IO7）；
-REM       bgm=hold 时通道同 on，另外显式写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000：
-REM       音乐点改成**长按 2 秒才放**（短按什么都不做）—— 播放声耦合的尖刺够不到时长。
+REM       bgm=hold 时通道同 on，另外显式写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000：
+REM       音乐点改成**长按 1 秒才放**（短按什么都不做）—— 播放声耦合的尖刺够不到时长。
 REM    3) 编到 build-^<产品tag^>\ 然后自检 11 条，缺一条就非零退出
 REM
 REM  自检 11 条（缺一条就报错退出：不让人拿"看着像这款产品、其实没编进去"的 bin 去烧；
@@ -61,7 +61,7 @@ REM       CONFIG_ESP_SPOT_TOUCH_FILTER=1 与 CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNC
 REM       且 bin 里有整行 "touch filter: on (blank 300ms, debounce 3, cooldown 500ms,
 REM       burst 250ms, playing-guard)"；off 时反过来（两处都不许出现 —— 一行过滤代码都不许编进去）
 REM    9) 音乐点触发方式与本档第 10 列一致：hold 时 sdkconfig.h 里
-REM       "#define CONFIG_ESP_SPOT_BGM_HOLD_MS 2000" 且 bin 里有 ", bgm=hold2s"（长按档的
+REM       "#define CONFIG_ESP_SPOT_BGM_HOLD_MS 1000" 且 bin 里有 ", bgm=hold1s"（长按档的
 REM       开机日志后缀）；on / off 时反过来 —— sdkconfig.h 里是 0、bin 里不许有 ", bgm=hold"
 REM       （长按那套代码一行都不许编进去，老档 bin 才逐字节不变）
 REM   10) 灯环/状态灯与本档第 12 列 led 一致：非空时 sdkconfig.h 里
@@ -287,11 +287,11 @@ REM   on   = 继承档位 sdkconfig 的 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL，**一个字节
 REM          老产品档（不写第 10 列的行）行为与加这一列之前逐字节一样。
 REM   off  = 生成 sdkconfig 时显式写 0：第 5 个 pad 连通道都不注册（不自触发、不放
 REM          bgm、不打断别的播放），开机日志打 "bgm=none (BGM pad disabled by config)"。
-REM   hold = 通道同 on（继承档位值），另外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000：音乐点
-REM          改成**长按 2 秒才放**（短按什么都不做，只留一条 DEBUG 日志桩）—— 播放声
+REM   hold = 通道同 on（继承档位值），另外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000：音乐点
+REM          改成**长按 1 秒才放**（短按什么都不做，只留一条 DEBUG 日志桩）—— 播放声
 REM          耦合的毫秒级尖刺结构上到不了 2000ms，不会再掐断触摸词/云端对话；长按照旧
 REM          （AbortSpeaking + StopListening + PlayRandomBgm）。开机日志在 "(threshold ...)"
-REM          后面多 ", bgm=hold2s"（生成器自检 9 与 check-profiles.ps1 都按它判）。
+REM          后面多 ", bgm=hold1s"（生成器自检 9 与 check-profiles.ps1 都按它判）。
 set "BGM_BASE="
 for /f "usebackq tokens=1,2 delims==" %%a in ("%SDKSRC%") do (
     if /i "%%a"=="CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL" set "BGM_BASE=%%b"
@@ -367,7 +367,7 @@ REM    a) 丢掉老的 4 个引脚功能行与老的测试映射行（重复生成时不会越写越多）
 REM    b) 追加 4 个引脚功能 + 显式关掉老测试开关
 REM    c) 只在 bgm=off 时丢掉档位里的那行 BGM 并追加 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=0
 REM       （bgm=on 时这一项一个字节都不动 —— 老行的输出与加这一列之前逐字节一样）；
-REM       只有 bgm=hold 时追加 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000（长按档）
+REM       只有 bgm=hold 时追加 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（长按档）
 REM    d) 只在 filter=on 时追加 CONFIG_ESP_SPOT_TOUCH_FILTER=y +
 REM       CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3（filter=off 时两行都不写 =
 REM       Kconfig 默认，一行过滤代码都不编 —— 老档 bin 逐字节一样）
@@ -638,10 +638,10 @@ echo         与那条 #error 守卫。
 exit /b 2
 :sc8_done
 
-echo === 自检 9/9：音乐点触发方式（本档第 10 列 bgm=!P_BGM!；hold = 长按 2 秒才放）===
-REM  hold：sdkconfig.h 里必须是 "#define CONFIG_ESP_SPOT_BGM_HOLD_MS 2000"（config.h 的
+echo === 自检 9/9：音乐点触发方式（本档第 10 列 bgm=!P_BGM!；hold = 长按 1 秒才放）===
+REM  hold：sdkconfig.h 里必须是 "#define CONFIG_ESP_SPOT_BGM_HOLD_MS 1000"（config.h 的
 REM        音乐点长按段按它给音乐点单独的 button_config），bin 里必须有开机日志后缀
-REM        ", bgm=hold2s"；on / off：反过来 —— sdkconfig.h 里是 0（Kconfig 默认），
+REM        ", bgm=hold1s"；on / off：反过来 —— sdkconfig.h 里是 0（Kconfig 默认），
 REM        bin 里不许出现 ", bgm=hold"（长按那套代码一行都不许编进去）。
 if /i "!P_BGM!"=="hold" (
     findstr /x /c:"#define CONFIG_ESP_SPOT_BGM_HOLD_MS !BGM_HOLD_MS!" "%BUILDDIR%\config\sdkconfig.h" >nul
@@ -649,7 +649,7 @@ if /i "!P_BGM!"=="hold" (
     findstr /m /c:"!BGM_HOLD_TAG!" "%BUILDDIR%\xiaozhi.bin" >nul
     if errorlevel 1 goto :sc9_fail
     echo        OK: 音乐点长按档（bgm=hold）：sdkconfig.h 里 CONFIG_ESP_SPOT_BGM_HOLD_MS=!BGM_HOLD_MS!，
-    echo            bin 里有 "!BGM_HOLD_TAG!"（短按什么都不做；长按 2 秒照旧放歌 + 接管）
+    echo            bin 里有 "!BGM_HOLD_TAG!"（短按什么都不做；长按 1 秒照旧放歌 + 接管）
 ) else (
     findstr /x /c:"#define CONFIG_ESP_SPOT_BGM_HOLD_MS 0" "%BUILDDIR%\config\sdkconfig.h" >nul
     if errorlevel 1 goto :sc9_fail
@@ -800,7 +800,7 @@ exit /b 0
 echo.
 echo [ERROR] 产品档 !P_TAG! 的第 10 列 bgm 取值不认识：「!P_BGM!」
 echo         只能是 on（缺省，音乐点照旧：点一下就放）/ off（关掉音乐点，sdkconfig 写 0）
-echo         / hold（音乐点改成**长按 2 秒才放**，sdkconfig 写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000）
+echo         / hold（音乐点改成**长按 1 秒才放**，sdkconfig 写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）
 echo         改 %PROFILES% 里 !P_TAG! 那一行。
 exit /b 6
 
@@ -847,7 +847,7 @@ echo.
 echo        只编译：build-test-profile.bat ^<产品tag^>
 echo        编 + 烧：build-test-profile.bat ^<产品tag^> flash [COMx]
 echo        第 10 列 bgm（可省，缺省 on）：off = 关掉音乐点（sdkconfig 写 0，第 5 个 pad 不注册）；
-echo        hold = 音乐点长按 2 秒才放（短按无效；sdkconfig 写 CONFIG_ESP_SPOT_BGM_HOLD_MS=2000）
+echo        hold = 音乐点长按 1 秒才放（短按无效；sdkconfig 写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）
 echo        第 11 列 filter（可省，缺省 off）：on = 四层触摸过滤（电源瞬变消隐 / 连续 3 次
 echo        采样才算按下 / 每触点冷却 500ms + 250ms 内两个不同 pad 判噪声 /
         本地 clip 播放期间屏蔽触摸（讲完再听）），

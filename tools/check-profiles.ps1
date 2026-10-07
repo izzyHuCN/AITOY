@@ -313,7 +313,7 @@ if (-not (Test-Path -LiteralPath $genPath)) {
             @("NUM",      $wantNum,                         "四个引脚的 Kconfig 取值"),
             @("MAP",      $wantMap,                         "真实映射串"),
             @("BGM",      $r.Bgm,                           "第 5 个 pad（音乐点）的 bgm 列"),
-            @("BGMHOLD",  $(if ($r.Bgm -eq "hold") { "2000" } else { "" }), "音乐点长按毫秒数（hold 档 = 2000，别的档为空）"),
+            @("BGMHOLD",  $(if ($r.Bgm -eq "hold") { "1000" } else { "" }), "音乐点长按毫秒数（hold 档 = 1000，别的档为空）"),
             @("FILTER",   $r.Filter,                        "第 11 列 filter（触摸过滤）"),
             @("LED",      $r.Led,                           "第 12 列 led（状态灯/灯环：<GPIO>x<颗数>，缺省为空 = 11x1）"),
             @("SLEEP",    $r.Sleep,                         "第 13 列 sleep（深睡秒数 / off；缺省为空 = 继承档位值）")
