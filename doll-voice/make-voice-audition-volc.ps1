@@ -63,7 +63,7 @@
 #  Key 只从环境变量 AITOY_VOLC_KEY 或本机 MySQL 读，不落盘、不回显。
 # ===================================================================
 param(
-    [ValidateSet(4, 5, 6, 7, 8, 9, 10)][int]$Round = 4,
+    [ValidateSet(4, 5, 6, 7, 8, 9, 10, 11)][int]$Round = 4,
     [string]$Out = "",
     [string[]]$Only = @(),
     [switch]$NoPost,
@@ -85,6 +85,7 @@ if ([string]::IsNullOrWhiteSpace($Out)) {
         8 { "C:\AITOY\音色试听12_第8轮补选_20261005" }
         9 { "C:\AITOY\音色试听13_第9轮_r32zh_en_20261005" }
         10 { "C:\AITOY\音色试听14_第10轮_bear33en_es小男孩_20261006" }
+        11 { "C:\\AITOY\\音色试听15_第11轮_bear33_三语憨憨_20261007" }
         default { "C:\AITOY\音色试听4_火山" }   # 第 4/6 轮沿用老默认（第 6 轮历史上也是显式给 -Out）
     }
 }
@@ -857,6 +858,53 @@ $META10 = [ordered]@{
     "bear_r33-es" = @{ Text = "¡Firmes! Informe: el oso guardia está de servicio. Charreteras duras, corazón blando."; Hint = "皇家卫兵改**小男孩**（西语）：现役是 en_male_marcus 念 -6/0.94（低沉老成）。西语原生男声里没有空闲的（dani/guillem 已被现役占用），所以候选主要是**英文嗓子念西语 + 升调**（这些嗓子念西语在本项目已逐条验证出声）。" }
 }
 
+# ===================================================================
+#  第 11 轮：bear_r33（圣诞小熊·皇家卫兵）三语换「憨憨笨笨」音色（B7 / 用户第 7 条）
+#
+#  现役三语都偏「低沉老成」：zh qingcang -10/0.92、en michael -6/0.96、es marcus -6/0.94。
+#  用户要的是**憨憨笨笨**：不是更深，而是「厚一点、慢一点、有点呆但很暖」。
+#  配方方向：语速压在 -4 ~ -8（慢 = 憨），变调 0.92 ~ 1.02（不升调、也不压到沉闷），
+#  再用一两条「活泼 / 捣蛋」（+1.02）做对照，看憨和跳哪个更像卫兵熊。
+#
+#  台词用**娃娃真实台词**（doll-voice\bear_r33\<lang>\lines.json 的 boot + belly_1），
+#  这一轮听到的就是换上这把嗓子后娃娃开机第一句 + 摸肚子的那句。
+#
+#  候选全部取自**空闲池**（voices.json 现役 54 把没用过的），本表应当 0 撞；
+#  es 第 1/2 条是 B7 新发现的**西语原生男声** mx_male_marcelo（空闲、能出声、支持双向流式）。
+# ===================================================================
+$CAND11 = [ordered]@{
+    "bear_r33-zh" = @(
+        @{ Voice = "zh_male_yangguangqingnian_uranus_bigtts"; Rate = -6; Pitch = 0.98; Desc = "阳光青年·微压 0.98——底子最暖的一条，憨厚但不闷" }
+        @{ Voice = "zh_male_dayi_uranus_bigtts";              Rate = -8; Pitch = 0.96; Desc = "大义·慢 0.96——四平八稳的憨，像站岗站到发呆" }
+        @{ Voice = "zh_male_m191_uranus_bigtts";              Rate = -8; Pitch = 0.94; Desc = "M191·慢 0.94——更沉一档，听会不会又回到现役那种老成" }
+        @{ Voice = "zh_male_ruyayichen_uranus_bigtts";        Rate = -6; Pitch = 1.00; Desc = "儒雅亦辰·原调 1.00——憨而不呆，口齿最清楚" }
+        @{ Voice = "zh_male_sunwukong_uranus_bigtts";         Rate = -4; Pitch = 1.02; Desc = "孙悟空·略提 1.02——最跳的一条，憨态可掬那一挂" }
+        @{ Voice = "saturn_zh_male_tiancaitongzhuo_tob";      Rate = -6; Pitch = 1.00; Desc = "天财童卓（saturn 系）·原调——换一条产线的底子做对照" }
+    )
+    "bear_r33-en" = @(
+        @{ Voice = "en_male_knightley_uranus_bigtts";         Rate = -6; Pitch = 0.96; Desc = "英式端庄·微压 0.96——一本正经的憨卫兵，与造型最贴（推荐先听）" }
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts"; Rate = -6; Pitch = 0.98; Desc = "阳光少年·微压 0.98——年轻暖底子，憨得干净" }
+        @{ Voice = "en_male_fernando-martinez_uranus_bigtts"; Rate = -8; Pitch = 0.94; Desc = "拉丁暖嗓·慢 0.94——憨厚感最强的一条" }
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts";    Rate = -4; Pitch = 1.02; Desc = "反派嗓·略提 1.02——呆萌捣蛋，最不正经的一条" }
+        @{ Voice = "ICL_uranus_en_male_noah_tob";             Rate = -6; Pitch = 0.96; Desc = "ICL Noah·微压 0.96——角色音色库的年轻底子" }
+        @{ Voice = "ICL_uranus_en_male_michael_tob";          Rate = -6; Pitch = 0.96; Desc = "ICL Michael·微压 0.96——与现役同名不同库，直接 A/B 现役 michael" }
+    )
+    "bear_r33-es" = @(
+        @{ Voice = "mx_male_marcelo_uranus_bigtts";           Rate = -6; Pitch = 0.98; Desc = "西语原生男声·微压 0.98——B7 新发现的空闲原生嗓子，念西语最顺（推荐先听）" }
+        @{ Voice = "mx_male_marcelo_uranus_bigtts";           Rate = -8; Pitch = 0.92; Desc = "西语原生男声·慢压 0.92——同一把嗓子最憨的一档" }
+        @{ Voice = "en_male_fernando-martinez_uranus_bigtts"; Rate = -8; Pitch = 0.94; Desc = "拉丁底子念西语·慢 0.94——与 en 第 3 条同嗓，可选三语同源" }
+        @{ Voice = "en_male_knightley_uranus_bigtts";         Rate = -6; Pitch = 0.96; Desc = "英式念西语·微压 0.96——与 en 第 1 条同嗓" }
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts"; Rate = -6; Pitch = 0.98; Desc = "阳光少年念西语·微压 0.98——与 en 第 2 条同嗓" }
+        @{ Voice = "ICL_uranus_en_male_noah_tob";             Rate = -6; Pitch = 0.96; Desc = "ICL Noah 念西语·微压 0.96" }
+    )
+}
+
+# 第 11 轮试听台词：娃娃真实台词（lines.json 的 boot + belly_1），听得就是真机那两句。
+$META11 = [ordered]@{
+    "bear_r33-zh" = @{ Text = "嗯……我是圣诞小熊，来抱抱。肚子上的金扣子，擦得亮闪闪。"; Hint = "皇家卫兵改**憨憨笨笨**（中文）：现役 zh_male_qingcang 念 -10/0.92（低沉老成，像长辈）。这一轮全部**不压音高**（0.94~1.02）、**放慢**（-4~-8），听的是「厚而暖、有点呆」而不是「深沉」。候选 1~3 走憨厚路线（越往下越沉，第 3 条可能又变老成），4 是口齿清楚的憨，5 是活泼憨，6 是另一条产线的底子。" }
+    "bear_r33-en" = @{ Text = "Mmm, I am the Christmas Bear. Come here. My gold buttons are polished and bright."; Hint = "皇家卫兵改**憨憨笨笨**（英文）：现役 en_male_michael 念 -6/0.96（低沉老成）。英文池里没有真童声，这一轮也**不升调**（0.94~1.02）——憨靠「慢 + 暖底子」，不是靠变调。第 1 条英式端庄最贴卫兵造型，第 4 条反派嗓偏捣蛋，第 6 条可以和现役 michael 直接 A/B。" }
+    "bear_r33-es" = @{ Text = "Mmm, soy el Osito de Navidad. Ven aquí. Mis botones dorados brillan mucho."; Hint = "皇家卫兵改**憨憨笨笨**（西语）：现役 en_male_marcus 念 -6/0.94（英文嗓子念西语）。前两条是**西语原生男声 mx_male_marcelo**（B7 才发现的空闲原生嗓子），念西语最自然；3~6 是英文嗓子念西语，其中 3/4/5 与英文槽同嗓——选它们 = 三语同源，听感更连贯。" }
+}
 $META = [ordered]@{}
 if ($Round -eq 5) { $CAND = $CAND5 }
 if ($Round -eq 6) { $CAND = $CAND6; $META = $META6 }
@@ -864,6 +912,7 @@ if ($Round -eq 7) { $CAND = $CAND7; $META = $META7 }
 if ($Round -eq 8) { $CAND = $CAND8; $META = $META8 }
 if ($Round -eq 9) { $CAND = $CAND9; $META = $META9 }
 if ($Round -eq 10) { $CAND = $CAND10; $META = $META10 }
+if ($Round -eq 11) { $CAND = $CAND11; $META = $META11 }
 
 # ---- 台词与配方：直接取该槽位的现役素材（听得就是这一套的那句话）----
 $voices = [System.IO.File]::ReadAllText((Join-Path $DOLL "voices.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -994,7 +1043,7 @@ foreach ($slotName in $slotNames) {
             Start-Sleep -Seconds @(2, 5, 10)[[Math]::Min($try - 1, 2)]
         }
         if (-not $ok) {
-            if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
+            if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10 -or $Round -eq 11) {
                 # 第 7/8/9 轮：允许个别候选合成失败（标「池外」/「新音色」的音色 + 服务端偶发）——
                 # 丢弃该候选、继续后面的候选与槽位，跑完在控制台汇总（其余轮次仍是失败即 throw）。
                 Write-Host ("    [丢弃] 候选 {0}（{1}）合成失败：{2}" -f $idx, $pick.Voice, $(if ($err) { $err } else { "未知" }))
@@ -1089,7 +1138,7 @@ $rows | Export-Csv -Path (Join-Path $OutFull "候选对照.csv") -NoTypeInformat
 
 # 下面两块只在第 6/7/8 轮（新角色 / 补选）跑：第 4/5 轮的候选表**故意**放"与现役撞音色"的候选供对比，
 # 加这两项会让老轮次重跑失败、产物也变样，所以严格按轮次隔离。
-if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
+if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10 -or $Round -eq 11) {
     # 清单.csv：照着听用的瘦表（槽位 / 候选音色 / 特征 / 文件路径）
     $清单 = foreach ($r in $rows) {
         [pscustomobject][ordered]@{
@@ -1141,6 +1190,10 @@ if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -
         [void]$clip.Add("说明：第 10 轮是**单角色换声**（只重选 bear_r33 的 en / es：皇家卫兵改小男孩音色）。候选全部取自")
         [void]$clip.Add("      **空闲池**（yangguangjieshuonan / knightley / evil-guy-oxley / fernando-martinez + ICL 5 把 +")
         [void]$clip.Add("      西语原生 bv166dialogue），所以本表应当 0 撞；有撞 = 我选错了池子，请拦下。")
+    } elseif ($Round -eq 11) {
+        [void]$clip.Add("说明：第 11 轮是**单角色三语换声**（bear_r33 的 zh / en / es 改「憨憨笨笨」）。候选全部取自")
+        [void]$clip.Add("      **空闲池**（现役 54 把没用过的嗓子：zh 男声 5 把 + saturn 1 把、en 4 把 + ICL 2 把、")
+        [void]$clip.Add("      西语原生男声 mx_male_marcelo + 英文嗓子念西语 4 把），所以本表应当 0 撞；有撞 = 我选错了池子，请拦下。")
     } else {
         [void]$clip.Add("说明：第 9 轮是**第二次补选**（只补 skeleton_r32 的中文/英文 2 个槽；第 8 轮另外 3 槽已定稿）。")
         [void]$clip.Add("      这一轮候选来自火山 2.0 的 ICL 角色音色库（ICL_uranus_*_tob，第一次启用）与 uranus")
@@ -1167,7 +1220,7 @@ $md = New-Object System.Collections.ArrayList
 [void]$md.Add("# 火山（豆包）音色候选试听包")
 [void]$md.Add("")
 [void]$md.Add("每个文件 = 一个槽位的候选**依次连播**（候选之间 0.7 秒静音）。")
-if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
+if ($Round -eq 6 -or $Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10 -or $Round -eq 11) {
     [void]$md.Add("候选序号（1/2/3…）对照 `清单.csv`（槽位/候选音色/特征/文件路径）或 `候选对照.csv` 的「候选」列。")
 } else {
     [void]$md.Add("候选序号（1/2/3/4）对照 `候选对照.csv` 的「候选」列。")
@@ -1184,6 +1237,9 @@ if ($Round -eq 7) {
 } elseif ($Round -eq 9) {
     [void]$md.Add("2. 台词 = 试听表（META9，见脚本里的第 9 轮候选表）里的一句**短句** + 一句**长句**，两句连读 —— 短句听口吻，长句听气口与尾巴。")
     [void]$md.Add("   这一轮特意沿用**第 8 轮同一句话**（skeleton_r32 的中/英台词），方便和第 8 轮直接 A/B。")
+} elseif ($Round -eq 11) {
+    [void]$md.Add("2. 台词用的是**娃娃真实台词**（``lines.json`` 的 boot + belly_1，见试听表 META11）：开机第一句 + 摸肚子那句，")
+    [void]$md.Add("   所以这一轮听到的就是换上这把嗓子后真机的两句话（前几轮用的是临时试听句）。")
 } elseif ($META.Count -gt 0) {
     [void]$md.Add("2. 台词 = 该角色的一句**开机行** + 一句**代表性长句**（新角色还没有现役 lines.json，台词写在试听表里），一句话里同时听得出口吻和长句气口。")
 } else {
@@ -1198,6 +1254,8 @@ if ($Round -eq 6) {
 } elseif ($Round -eq 9) {
     [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列）。skeleton_r32 在 ``voice_fx.json`` 里还没有配方，所以这一轮**没有回声类效果**。")
 } elseif ($Round -eq 10) {
+    [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列，rubberband formant=shifted）。bear_r33 在 ``voice_fx.json`` 里有配方，所以这一轮**带回声类效果**——听到的≈换上这把嗓子后娃娃真机发出的声音。")
+} elseif ($Round -eq 11) {
     [void]$md.Add("3. 后期链与量产同一条（loudnorm -18 + 尾音垫；**变调逐候选**走 清单.csv 的「变调」列，rubberband formant=shifted）。bear_r33 在 ``voice_fx.json`` 里有配方，所以这一轮**带回声类效果**——听到的≈换上这把嗓子后娃娃真机发出的声音。")
 } else {
     [void]$md.Add("3. 后期链跟量产一致（幽灵带回声、南瓜怪带 0.68 变调），所以听到的≈换上火山后娃娃的声音。")
@@ -1221,6 +1279,9 @@ if ($Round -eq 6) {
 } elseif ($Round -eq 9) {
     [void]$md.Add("3. **语速逐候选写在候选表里**（``清单.csv`` 的「语速」列，火山的语速标度与 edge 不同）：这一轮是第二次补选，")
     [void]$md.Add("   语速都压在 **0~+6**（不慢不快、略轻佻）、变调 1.00~1.06（轻提，不夸张）——")
+} elseif ($Round -eq 11) {
+    [void]$md.Add("3. **语速逐候选写在候选表里**（``清单.csv`` 的「语速」列，火山的语速标度与 edge 不同）：这一轮是换声，")
+    [void]$md.Add("   语速整体**放慢到 -4~-8**（慢 = 憨），变调压在 0.94~1.02（不升调、也不压到沉闷）——")
 } else {
     [void]$md.Add("3. **语速是初值**：火山的语速标度与 edge 不同，这里用的还是 voices.json 的百分比，")
 }
@@ -1418,6 +1479,48 @@ if ($Round -eq 10) {
     }
     [void]$md.Add("")
 }
+if ($Round -eq 11) {
+    [void]$md.Add("## 这一轮怎么听（第 11 轮换声 · 单角色三语：bear_r33 改「憨憨笨笨」）")
+    [void]$md.Add("")
+    [void]$md.Add("现役三语都偏**低沉老成**：zh = ``zh_male_qingcang`` **-10 / 0.92**、en = ``en_male_michael`` **-6 / 0.96**、")
+    [void]$md.Add("es = ``en_male_marcus`` **-6 / 0.94**（西语用英文嗓子念）。你要的是**憨憨笨笨**，不是更深——")
+    [void]$md.Add("所以这一轮**一个都不升调**：憨靠「慢 + 暖底子」，语速放慢到 -4~-8、变调压在 0.94~1.02。")
+    [void]$md.Add("")
+    [void]$md.Add("台词换成**娃娃的真实台词**（``lines.json`` 的 boot + belly_1）：开机第一句 + 摸肚子那句，")
+    [void]$md.Add("听到的就是装上这把嗓子后真机的声音（bear_r33 在 ``voice_fx.json`` 里有配方，回声类效果照旧带上）。")
+    [void]$md.Add("")
+    [void]$md.Add("| 候选 | 语种 | 音色 | 配方 | 听什么 |")
+    [void]$md.Add("|---|---|---|---|---|")
+    [void]$md.Add("| 1 | zh | 阳光青年 | -6 / 0.98 | 底子最暖，憨厚不闷（推荐先听） |")
+    [void]$md.Add("| 2-3 | zh | 大义 / M191 | -8 / 0.96 · -8 / 0.94 | 越往下越沉：听第 3 条会不会又回到「老成」 |")
+    [void]$md.Add("| 4 | zh | 儒雅亦辰 | -6 / 1.00 | 憨而不呆，口齿最清楚 |")
+    [void]$md.Add("| 5 | zh | 孙悟空 | -4 / 1.02 | 最跳的一条：憨态可掬 |")
+    [void]$md.Add("| 6 | zh | 天财童卓（saturn 系） | -6 / 1.00 | 另一条产线的底子 |")
+    [void]$md.Add("| 1 | en | knightley | -6 / 0.96 | 英式端庄 = 一本正经的憨卫兵（推荐先听） |")
+    [void]$md.Add("| 2 | en | 阳光少年 | -6 / 0.98 | 年轻暖底子 |")
+    [void]$md.Add("| 3 | en | fernando-martinez | -8 / 0.94 | 憨厚感最强 |")
+    [void]$md.Add("| 4 | en | evil-guy-oxley | -4 / 1.02 | 呆萌捣蛋，最不正经 |")
+    [void]$md.Add("| 5-6 | en | ICL Noah / ICL Michael | -6 / 0.96 | 角色音色库；第 6 条直接 A/B 现役 michael |")
+    [void]$md.Add("| 1-2 | es | **mx_male_marcelo（西语原生）** | -6 / 0.98 · -8 / 0.92 | 首次启用的空闲原生男声，念西语最顺（推荐先听） |")
+    [void]$md.Add("| 3-5 | es | fernando / knightley / 阳光少年 | -8 / 0.94 · -6 / 0.96 · -6 / 0.98 | 英文嗓子念西语；与 en 的 3/1/2 条**同嗓** ⇒ 选它们 = 三语同源 |")
+    [void]$md.Add("| 6 | es | ICL Noah | -6 / 0.96 | 角色音色念西语 |")
+    [void]$md.Add("")
+    [void]$md.Add("### 挑的时候先看这三条")
+    [void]$md.Add("")
+    [void]$md.Add("1. **憨 ≠ 低沉**：候选里 1~3（zh）/ 1~3（en）是「厚一点、慢一点」，4~5（zh）/ 4（en）是「跳一点」。")
+    [void]$md.Add("   如果听下来觉得「都不憨，只是变慢了」，告诉我，我们就往语气词 / 台词写法那边想办法（台词也可以为憨改）。")
+    [void]$md.Add("2. 候选**全部来自空闲池**（现役 54 把没用过的），不撞任何现有角色；逐个候选的核对表在 ``_撞音色核对.txt``。")
+    [void]$md.Add("3. 定稿只改 ``voices.json`` 里 bear_r33 的三行 ``volc_voice``/``speech_rate``/``pitch`` + 重打这 3 个包；")
+    [void]$md.Add("   想要「三语同源」就挑 en/es 里成对的那几条（en 1↔es 4、en 2↔es 5、en 3↔es 3）。")
+    [void]$md.Add("")
+    [void]$md.Add("## 每个槽位的试听台词")
+    [void]$md.Add("")
+    foreach ($slotName in $slotNames) {
+        $t0 = ($rows | Where-Object { $_.槽位 -eq $slotName } | Select-Object -First 1).试听台词
+        [void]$md.Add(("- ``{0}``：{1}" -f $slotName, $t0))
+    }
+    [void]$md.Add("")
+}
 
 [void]$md.Add("## 其他")
 [void]$md.Add("")
@@ -1435,6 +1538,11 @@ if ($Round -eq 7) {
     [void]$md.Add("  另一半是 uranus 常规池（儒雅青年 / 温柔小哥）与 es 定稿同嗓的英文原声；标「新音色」的候选若合成失败就丢弃。")
     [void]$md.Add("- 定稿时请对照前两轮的选择：``音色试听11_..._20261005\定稿_第7轮选择.csv`` 与 ``音色试听12_第8轮补选_20261005``（13 槽已定）。")
 }
+if ($Round -eq 11) {
+    [void]$md.Add("- 本轮是**单角色三语换声**：只有 3 个槽（bear_r33 的 zh / en / es）。候选来自空闲池：")
+    [void]$md.Add("  zh 男声 5 把 + saturn 系 1 把、en 4 把 + ICL 2 把、**西语原生男声 mx_male_marcelo**（本轮首次启用）")
+    [void]$md.Add("  + 英文嗓子念西语 4 把。台词用娃娃真实台词（boot + belly_1），后期链与量产一致。")
+}
 [void]$md.Add("- 幽灵/南瓜怪的变调与回声沿用现役配方；若你觉得配了变调之后不像，可以告诉我改配方（只动 voice_fx.json，不用动逻辑）。")
 [void]$md.Add("")
 [void]$md.Add(("生成：`doll-voice\make-voice-audition-volc.ps1`（{0} 个槽位 / {1} 个候选）" -f $total, $rows.Count))
@@ -1442,7 +1550,7 @@ if ($Round -eq 7) {
 
 Remove-Item $TMP -Recurse -Force
 
-if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10) {
+if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10 -or $Round -eq 11) {
     if ($dropped.Count -gt 0) {
         Write-Host ""
         Write-Host ("[丢弃候选] {0} 个（合成失败，已从连播与两张 CSV 里剔除）：" -f $dropped.Count)

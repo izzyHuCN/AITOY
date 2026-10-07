@@ -1,0 +1,8 @@
+﻿时间,目标,变体,Agent,ASR,回复原文,首字ms,TTS字节,云端音色,期望音色,音色一致,语言判定,后期处理,云端滤镜,归属依据,第几次通过,结果,备注
+17:00:42,local,bear_r33/zh,ag_bear_r33_zh,,,,,saturn_zh_male_tiancaitongzhuo_tob,saturn_zh_male_tiancaitongzhuo_tob,是,不符,已应用,pitch=1.0,本槽人设签名命中(首行90字),-,FAIL,无音频/会话失败；回复语言不符；回复为空；TTS字节=无
+17:00:57,local,bear_r33/en,ag_bear_r33_en,,,,,ICL_uranus_en_male_noah_tob,ICL_uranus_en_male_noah_tob,是,不符,已应用,pitch=0.96,本槽人设签名命中(首行355字),-,FAIL,无音频/会话失败；回复语言不符；回复为空；TTS字节=无
+17:01:25,local,bear_r33/es,ag_bear_r33_es,Soy el osito de Navidad， ven aqu��,,3156ms,16666,en_male_fernando-martinez_uranus_bigtts,en_male_fernando-martinez_uranus_bigtts,是,不符,已应用,pitch=0.94,本槽人设签名命中(首行294字),-,FAIL,无音频/会话失败；回复语言不符；回复为空
+17:02:10,local,bear_r33/zh,ag_bear_r33_zh,��,,11327ms,12494,saturn_zh_male_tiancaitongzhuo_tob,saturn_zh_male_tiancaitongzhuo_tob,是,不符,已应用,pitch=1.0,本槽人设签名命中(首行90字),-,FAIL,无音频/会话失败；回复语言不符；回复为空
+17:03:39,local,bear_r33/zh,ag_bear_r33_zh,��,,634ms,16018,saturn_zh_male_tiancaitongzhuo_tob,saturn_zh_male_tiancaitongzhuo_tob,是,不符,已应用,pitch=1.0,本槽人设签名命中(首行90字),-,FAIL,无音频/会话失败；回复语言不符；回复为空
+17:04:03,local,bear_r33/en,ag_bear_r33_en,�ţ�i am the Christmas bear,,1ms,13549,ICL_uranus_en_male_noah_tob,ICL_uranus_en_male_noah_tob,是,不符,已应用,pitch=0.96,本槽人设签名命中(首行355字),-,FAIL,无音频/会话失败；回复语言不符；回复为空
+17:04:32,local,bear_r33/es,ag_bear_r33_es,Soy el osito de Navidad， ven aqu��,,2974ms,16140,en_male_fernando-martinez_uranus_bigtts,en_male_fernando-martinez_uranus_bigtts,是,不符,已应用,pitch=0.94,本槽人设签名命中(首行294字),-,FAIL,无音频/会话失败；回复语言不符；回复为空
