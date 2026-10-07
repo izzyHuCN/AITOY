@@ -140,6 +140,9 @@ Write-Host ""
 
 # ---------------- 1) 资源包内数据（show-pack.py） ----------------
 $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+# 2026-10-07 修：python 无 PYTHONIOENCODING 时按 GBK 吐字节，而本脚本按 UTF-8 解码
+# ⇒ 中文显示名全成乱码（`ħ��ɨ��`）、正则匹配不上，会报出上百条**假**不一致。
+$env:PYTHONIOENCODING = 'utf-8'
 try { $packOut = @(& python $ShowPack 2>&1) } catch { $packOut = @() }
 $pyExit = $LASTEXITCODE
 $ErrorActionPreference = $prevEap

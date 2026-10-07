@@ -1059,9 +1059,9 @@
       "role": "bear_r33",
       "lang": "zh",
       "leg": "volc",
-      "voice": "zh_male_qingcang_uranus_bigtts",
-      "rate": -10,
-      "pitch": 0.92,
+      "voice": "saturn_zh_male_tiancaitongzhuo_tob",
+      "rate": -6,
+      "pitch": 1.0,
       "fx": ""
     },
     {
@@ -1070,14 +1070,14 @@
       "leg": "edge",
       "voice": "zh-CN-YunxiNeural",
       "rate": -9,
-      "pitch": 0.92,
+      "pitch": 1.0,
       "fx": ""
     },
     {
       "role": "bear_r33",
       "lang": "en",
       "leg": "volc",
-      "voice": "en_male_michael_uranus_bigtts",
+      "voice": "ICL_uranus_en_male_noah_tob",
       "rate": -6,
       "pitch": 0.96,
       "fx": ""
@@ -1095,8 +1095,8 @@
       "role": "bear_r33",
       "lang": "es",
       "leg": "volc",
-      "voice": "en_male_marcus_uranus_bigtts",
-      "rate": -6,
+      "voice": "en_male_fernando-martinez_uranus_bigtts",
+      "rate": -8,
       "pitch": 0.94,
       "fx": ""
     },
