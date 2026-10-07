@@ -1,0 +1,6 @@
+mac,role,lang,profile,agent_code,protected,board_name,status,note
+d0:cf:13:31:64:48,santa_r05,zh,santa,ag_santa_r05_zh,no,圣诞老人·立式摆件,已联网,四触点=肚子/帽子/手/脚；灯环 45x12
+d0:cf:13:31:64:4c,elf,zh,elf,ag_elf_r06_zh,yes,圣诞精灵·悬挂款,已联网,受保护台架板；四触点=肚子/手/帽子/脚
+d0:cf:13:31:64:f4,bear_r08,zh,bear_teddy,ag_bear_r08_zh,no,圣诞小熊·泰迪款,已联网,四触点=肚子/头/手/脚
+d0:cf:13:31:63:d4,cookie_r25,zh,cookie_r25,ag_cookie_r25_zh,no,圣诞饼干·姜饼人款,已联网,四触点=肚子/头/帽子/脚
+d0:cf:13:31:65:38,rabbit_r26,zh,rabbit_r26,ag_rabbit_r26_zh,no,圣诞兔子·发光款,已联网,2026-10-04 新烧；四触点=肚子/头/手/脚
