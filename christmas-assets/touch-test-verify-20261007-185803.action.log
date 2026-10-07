@@ -1,0 +1,78 @@
+I (26460) SystemInfo: free sram: 161651 minimal sram: 39812
+I (36460) SystemInfo: free sram: 161107 minimal sram: 39812
+I (43890) CustomWakeWord: Custom wake word detected: command_id=1, string= sheng dan xiao xiong, prob=0.211310
+I (43890) Application: STATE: connecting
+W (43890) Display: SetStatus: 连接中...
+W (43890) Display: SetEmotion: neutral
+W (43900) Display: Role:system
+W (43900) Display:      
+I (43900) WS: Connecting to websocket server: ws://192.168.0.104:8000/xiaozhi/v1/ with version: 1
+I (44290) CustomWakeWord: Encode wake word opus 66 packets in 405 ms
+I (44410) WS: Session ID: cb96522f-0d75-4820-9e6a-4e2a138f76e5
+I (44420) wifi:Set ps type: 0, coexist: 0
+
+I (44420) Application: Wake word detected: 圣诞小熊
+I (44420) Application: STATE: listening
+W (44420) Display: SetStatus: 圣诞精灵在听...
+W (44430) Display: SetEmotion: neutral
+I (44430) AFE: AFE Version: (1MIC_V250121)
+I (44430) AFE: Input PCM Config: total 1 channels(1 microphone, 0 playback), sample rate:16000
+I (44440) AFE: AFE Pipeline: [input] -> |VAD(WebRTC)| -> [output]
+I (44450) AfeAudioProcessor: Audio communication task started, feed size: 512 fetch size: 512
+I (44680) Application: >> 圣诞小熊
+W (44680) Display: Role:user
+W (44680) Display:      圣诞小熊
+I (44680) Application: STATE: speaking
+W (44680) Display: SetStatus: 圣诞精灵在说...
+W (45600) Display: SetEmotion: relaxed
+I (46120) Application: <<  到——站好喽，你说。
+W (46120) Display: Role:assistant
+W (46120) Display:       到——站好喽，你说。
+I (46130) AudioCodec: Set output enable to true
+I (49520) Application: STATE: listening
+W (49520) Display: SetStatus: 圣诞精灵在听...
+W (49520) Display: SetEmotion: neutral
+I (59460) SystemInfo: free sram: 145351 minimal sram: 39812
+I (60950) esp_spot_s3: IMU push detected, direction=X+
+I (60950) Application: Abort speaking
+I (61050) CustomWakeWord: Encode wake word opus 0 packets in 0 ms
+I (61050) DollVoice: local clip wake.ogg suppressed: cloud session active
+I (61650) Application: wake reply drained in 600 ms -> local wake reply only, no cloud session
+I (65130) AudioCodec: Set output enable to false
+I (69110) Application: STATE: speaking
+W (69110) Display: SetStatus: 圣诞精灵在说...
+W (70150) Display: SetEmotion: happy
+I (70700) Application: <<  时间过得真快，换岗的鼓声都响啦。立正——抱一个，圣诞快乐！
+W (70700) Display: Role:assistant
+W (70700) Display:       时间过得真快，换岗的鼓声都响啦。立正——抱一个，圣诞快乐！
+I (70710) AudioCodec: Set output enable to true
+I (77720) Application: STATE: listening
+I (77720) WS: Websocket disconnected
+W (77720) Display: SetStatus: 圣诞精灵在听...
+W (77720) Display: SetEmotion: neutral
+I (77730) wifi:Set ps type: 1, coexist: 0
+
+W (77730) Display: Role:system
+W (77730) Display:      
+I (77730) Application: STATE: idle
+W (77740) Display: SetStatus: 待命中
+W (77740) Display: SetEmotion: neutral
+I (87460) SystemInfo: free sram: 148179 minimal sram: 39812
+I (91160) esp_spot_s3: IMU push detected, direction=X-
+I (91650) CustomWakeWord: Encode wake word opus 66 packets in 393 ms
+I (91660) DollVoice: local clip playing -> upstream muted
+I (91660) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (91760) DollVoice: play wake.ogg (6160 bytes)
+I (94300) DollVoice: local clip finished -> upstream resumed
+I (94320) Application: wake reply drained in 2660 ms -> local wake reply only, no cloud session
+I (97460) SystemInfo: free sram: 148755 minimal sram: 39812
+I (100240) esp_spot_s3: IMU push detected, direction=X+
+I (100740) CustomWakeWord: Encode wake word opus 66 packets in 407 ms
+I (100740) DollVoice: local clip playing -> upstream muted
+I (100740) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (100850) DollVoice: play wake.ogg (6160 bytes)
+I (103390) DollVoice: local clip finished -> upstream resumed
+I (103400) Application: wake reply drained in 2660 ms -> local wake reply only, no cloud session
+I (107460) SystemInfo: free sram: 148755 minimal sram: 39812
+I (117460) SystemInfo: free sram: 149271 minimal sram: 39812
+I (118710) AudioCodec: Set output enable to false

@@ -1,0 +1,30 @@
+I (25460) SystemInfo: free sram: 169999 minimal sram: 104768
+Build fst from commands.
+Quantized MultiNet7:rnnt_ctc_2.0, name:mn7_cn, (Nov 11 2025 10:37:06)
+Quantized MultiNet7 search method: 2, time out:3.0 s
+set det threshold to 0.180000
+Build fst from commands.
+1 active speech commands:
+Command 1: sheng dan xiao xiong
+I (36950) AudioCodec: Set input enable to true
+E (36950) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+E (36950) i2s_common: i2s_channel_disable(1378): the channel has not been enabled yet
+I (36960) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (36970) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (36970) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (36980) I2S_IF: STD Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:1
+W (36980) Display: ShowNotification: 圣诞版 2.0.5
+W (36990) Display: Role:system
+W (36990) Display:      
+I (36990) main_task: Returned from app_main()
+E (37000) BMI2_ESP32: I2C read reg 0x03 len 24 failed: ESP_ERR_TIMEOUT
+I (37000) Adev_Codec: Open codec device OK
+I (45460) SystemInfo: free sram: 161299 minimal sram: 39812
+I (55460) SystemInfo: free sram: 161759 minimal sram: 39812
+I (65460) SystemInfo: free sram: 161291 minimal sram: 39812
+I (75460) SystemInfo: free sram: 161807 minimal sram: 39812
+I (85460) SystemInfo: free sram: 161291 minimal sram: 39812
+I (95460) SystemInfo: free sram: 161291 minimal sram: 39812
+I (105460) SystemInfo: free sram: 161771 minimal sram: 39812
+I (115460) SystemInfo: free sram: 161291 minimal sram: 39812
+I (125460) SystemInfo: free sram: 161835 minimal sram: 39812
