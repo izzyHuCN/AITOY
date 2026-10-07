@@ -142,6 +142,7 @@ echo   15. 玩偶触摸测试              （先选产品档：回车=santa·zh，另有 bear_ted
 echo   16. 玩偶触摸测试·自动验收      （一键抓开机+动作日志，自动判 A0~A6 并出验收记录）
 echo   17. 一键烧录·自动认板          （插上板子就烧：认口/读 MAC/查台账/四步烧录；没登记的板直接拒绝）
 echo   18. 打断优先级验收            （云端对话 > 触摸词 > BGM：抓 150 秒串口日志，按提示做 4 步手测；需先用第 15/17 项烧上 B4 固件）
+echo   19. 灵敏度口径门禁            （只读核对：四个触点 v1b 0.050 / BGM 0.080 / 唤醒 0.18 / 上行 36dB / 云端 VAD；不插板也能跑）
 echo.
 echo    0. 退出
 echo.
@@ -169,6 +170,7 @@ if "%choice%"=="15" goto :shell_test
 if "%choice%"=="16" goto :touch_verify
 if "%choice%"=="17" goto :auto_flash
 if "%choice%"=="18" start "打断优先级验收" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\test-priority.ps1 & echo. & pause"
+if "%choice%"=="19" start "灵敏度口径门禁" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\check-sensitivity.ps1 & echo. & pause"
 if "%choice%"=="0" exit /b 0
 goto :menu
 
