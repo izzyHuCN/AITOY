@@ -172,7 +172,12 @@ class SimDevice:
                         "tts_bytes": audio_bytes,
                         "stt": found.get("stt", {}).get("text", ""),
                         "llm": (found.get("llm", {}).get("text", "") or "")[:120],
-                        "reply": (found.get("reply_text", "") or "")[:300],
+                        # 2026-10-07 修：这里原来只认 "reply_text" 这一种消息，而现役服务端把助手回复
+                        # 放在 "llm" 消息里 ⇒ reply 恒为空 ⇒ 打印 "REPLY : (无回复文本)" ⇒
+                        # sweep_variants.ps1 的"回复非空 / 回复语言"两项永远判 FAIL（菜单第 2 项三语全红
+                        # 就是这么来的，跟业务无关）。先取 llm.text，再兜底 reply_text。
+                        "reply": (found.get("llm", {}).get("text", "")
+                                  or found.get("reply_text", "") or "")[:300],
                     }
                     self.result["turns"].append(turn_info)
                     if not first_audio:
