@@ -157,8 +157,11 @@ try {
   $need = @(
     @{ name = "固件已刷";   pat = "\[OK\]\s*固件已刷" },
     @{ name = "资源包已写入"; pat = "\[OK\]\s*(资源包已写入|PACK_FLASHED)" },
-    @{ name = "云端绑定已回读"; pat = "\[OK\]\s*云端绑定\s*=\s*" + [regex]::Escape($row.agent_code) },
-    @{ name = "四步收尾";   pat = "\[OK\]\s*四步都跑完了" }
+    # 2026-10-08 修：prep-group 换过措辞，判据跟着放宽 —— 只认 [OK] + 关键字，不钉死整句。
+    #   （旧写法找 "云端绑定 = ag_xxx" 与 "四步都跑完了"，而实际打的是
+    #     "云端包 = ag_xxx（已回读确认）" 与 "全部完成 —— 按上面的体验卡…" ⇒ 每次全绿也报 FAIL。）
+    @{ name = "云端绑定已回读"; pat = "\[OK\]\s*(云端绑定|云端包)\s*=\s*" + [regex]::Escape($row.agent_code) },
+    @{ name = "四步收尾";   pat = "\[OK\]\s*(四步都跑完了|全部完成)" }
   )
   $missing = @()
   foreach ($n in $need) { if ($all -notmatch $n.pat) { $missing += $n.name } }
