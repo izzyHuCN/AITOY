@@ -153,21 +153,25 @@ async def no_voice_close_connect(conn: "ConnectionHandler", have_voice):
                 conn.logger.bind(tag=TAG).info("结束对话，无需发送结束提示语")
                 await conn.close()
                 return
-            prompt = end_prompt.get("prompt")
-            if not prompt:
-                prompt = "请你以```时间过得真快```未来头，用富有感情、依依不舍的话来结束这场对话吧。！"
-            await startToChat(conn, prompt)
+            # 2026-10-07 用户口径：时间只能"提醒"，不能因为静默就把对话用一段告别硬切掉。
+            # 提醒交给 150 套人设/系统提示词里的时间规则去做；这里静默关闭、不播任何话。
+            conn.logger.bind(tag=TAG).info("静默超时：静默关闭会话（不发告别语）")
+            await conn.close()
+            return
 
 
 async def max_out_size(conn: "ConnectionHandler"):
     # 播放超出最大输出字数的提示
     conn.client_abort = False
-    text = "不好意思，我现在有点事情要忙，明天这个时候我们再聊，约好了哦！明天不见不散，拜拜！"
+    # 2026-10-07 用户口径：超过 500 字上限时不要冒出一句"要忙/再见"把对话切掉，
+    # 只轻轻收个尾、并且**继续待命**（原来这句固定告别 + close_after_chat=True，
+    # 正是用户听到的那句"台湾女声"。台词改成角色口吻，会话不关。）
+    text = "这一段我先悄悄收个尾，你还想听就再叫我一声，我一直在。"
     await send_stt_message(conn, text)
     file_path = "config/assets/max_output_size.wav"
     opus_packets = await audio_to_data(file_path)
     _queue_tts(conn, (SentenceType.LAST, opus_packets, text))
-    conn.close_after_chat = True
+    conn.close_after_chat = False   # 2026-10-07：超长只收尾，不结束会话
 
 
 async def check_bind_device(conn: "ConnectionHandler"):

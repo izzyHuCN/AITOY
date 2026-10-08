@@ -1,8 +1,8 @@
 # written by ESP-Spot test menu item 15 - the product profile in use. ASCII only.
-# NOTE 2026-10-03: written out-of-band - firmware flashed with
-#   build-test-profile.bat santa flash COM7 (+ flash-assets.bat santa_r05 zh ...).
-product_tag=santa
-role=santa_r05
+# 2026-10-07 rewritten by the session to match the board actually flashed (bear_r33/zh,
+#   after the two-phase flash). Item 15 rewrites this file when you pick a profile.
+product_tag=bear_r33
+role=bear_r33
 lang=zh
 level_tag=v1b
 io3=belly
@@ -10,4 +10,4 @@ io9=hat
 io13=hand
 io14=foot
 map=touch pads ready (profile): IO3=belly(4) IO9=hat(1) IO13=hand(2) IO14=foot(2)
-when=2026-10-03 19:18:45
+when=2026-10-07 18:58:52

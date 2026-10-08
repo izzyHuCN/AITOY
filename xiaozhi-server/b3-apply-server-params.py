@@ -30,7 +30,7 @@ SCHEMA = "xiaozhi_esp32_server"
 BACKUP = r"C:\AITOY\xiaozhi-server\b3-db-before.json"
 
 WANT_PARAMS = {
-    "302": ("close_connection_no_voice_time", "20"),
+    "302": ("close_connection_no_voice_time", "60"),   # 2026-10-07 用户反馈首句慢：空闲收工 20 s -> 60 s（会话保持更久，下次唤醒不必重开会话）
     "105": ("device_max_output_size", "500"),      # 2026-10-07 用户改：单次回复上限 500 字（B3 时是 12000）
     "311": ("enable_websocket_ping", "true"),
 }

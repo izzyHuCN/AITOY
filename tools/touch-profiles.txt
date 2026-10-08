@@ -169,6 +169,7 @@ cookie_r25_bgm|cookie_r25|zh|v1b|belly|head|hat|foot|（老档对照：bgm=on（
 rabbit_r26|rabbit_r26|zh|v1b|belly|head|hand|foot|圣诞兔子·发光款（四触点=肚子/头/手/脚；照 2026-10-04 统一加固版 bgm=hold + filter=on + sleep=off）；灯环参数留空待确认（发光款内发光是否走 IO45 灯环）|hold|on||off
 skeleton_r31|skeleton_r31|zh|v1b|belly|head|hand|foot|骷髅怪·黑毛小鬼款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
 skeleton_r32|skeleton_r32|zh|v1b|belly|head|hand|foot|骷髅怪·绅士款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
-bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
+bear_r33t|bear_r33|zh|v1c|belly|hat|hand|foot|2026-10-07 touch/shake MORE sensitive test - THIS BOARD ONLY (bear_r33 pads, level v1c)|on|||off
 dachshund_r34|dachshund_r34|zh|v1b|belly|hat|nose|foot|腊肠犬·厨师款（四触点=肚子/帽子/鼻子/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
 broom_r35|broom_r35|zh|v1b|belly|off|off|off|魔法扫把（只有一个触点=肚子、其余三路 off；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off；音乐点若没接线可把第 10 列改 off）|hold|on||off

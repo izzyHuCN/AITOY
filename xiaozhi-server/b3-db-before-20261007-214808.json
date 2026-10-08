@@ -1,0 +1,23 @@
+{
+  "sys_params": {
+    "105": {
+      "param_code": "device_max_output_size",
+      "param_value": "500"
+    },
+    "302": {
+      "param_code": "close_connection_no_voice_time",
+      "param_value": "20"
+    },
+    "311": {
+      "param_code": "enable_websocket_ping",
+      "param_value": "true"
+    }
+  },
+  "ai_model_config": [
+    {
+      "id": "VAD_SileroVAD",
+      "model_code": "SileroVAD",
+      "config_json": "{\"type\": \"silero\", \"model_dir\": \"models/snakers4_silero-vad\", \"threshold\": 0.4, \"min_silence_duration_ms\": 400}"
+    }
+  ]
+}

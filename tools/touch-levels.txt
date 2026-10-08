@@ -79,7 +79,8 @@ menuid|tag|threshold|threshold_text|sens_level|builddir|sdkconfig|title
 3|v2s|0.020|0.02|6|build-test-v2s|sdkconfig.console-test-v2s|stronger: 0.020 + same (for comparison)
 5|base|0.060|0.06|0|build-test-v0|sdkconfig.console-test-v0|baseline 0.06 (same params as build-test, freshly built so the boot log carries the level)
 6|loud|0.050|0.05|1|build-test-loud|sdkconfig.console-test-loud|LOUD level (2026-09-29): v1 touch + shake 0.050 with the playback volume pinned to 100 (A/B only - v1b supersedes it)
-7|v1b|0.050|0.05|9|build-test-v1b|sdkconfig.console-test-v1b|FINAL (2026-09-29 late night, default of item 15): touch 0.050 (= v1, "just right") + shake only a little above stock + playback volume 100
+7|v1b|0.050|0.05|9|build-test-v1b|sdkconfig.console-test-v1b|FINAL (2026-09-29 late night, default of item 15): touch 0.050 (= v1, "just right") + shake only a little above stock + playback volume 100
+8|v1c|0.050|0.05|8|build-test-v1c|sdkconfig.console-test-v1c|TEST 2026-10-07 one board only: touch 0.035 + shake much more sensitive (push 120mg/35ms/45dps, shake 1500mg/2 peaks/500ms, push cooldown 900ms)
 
 #
 # Why "loud" (2026-09-29, menu id 6): the user asked whether every volume knob was
