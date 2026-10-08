@@ -1,0 +1,100 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261008093718
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role santa -Lang zh -Line console -Port COM8
+进程 ID: 11560
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+  板子 MAC：d0:cf:13:31:65:38（自动识别；要指定就加 -DeviceId）
+============================================================
+  准备一组：santa / zh   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-santa-zh-20261008-093718.log
+============================================================
+
+  产品档：该角色没有登记（四触点 = 生产映射：IO3=鼻子 / IO9=帽子 / IO13=肚子 / IO14=脖子）
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: （日志里没这行）
+      固件音素化语言（推断）：推断不出（日志里没有 name:mn7_xx / fst / invalid 行）
+      [需重刷] 实测固件唤醒语言 = 测不到，本项要 cn（console-cn）
+[1/4] 烧固件 -> console-cn
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。
+      | [15/2215] Linking C static library esp-idf\esp_https_ota\libesp_https_ota.a
+      | [16/2215] Linking C static library esp-idf\esp_http_server\libesp_http_server.a
+      | [25/2215] Linking C static library esp-idf\esp_http_client\libesp_http_client.a
+      | [39/2215] Linking C static library esp-idf\tcp_transport\libtcp_transport.a
+      | [42/2215] Linking C static library esp-idf\esp_adc\libesp_adc.a
+      | [53/2215] Linking C static library esp-idf\esp-tls\libesp-tls.a
+      | [59/2215] Linking C static library esp-idf\http_parser\libhttp_parser.a
+      | [72/2215] Linking C static library esp-idf\driver\libdriver.a
+      | [80/2215] Linking C static library esp-idf\esp_driver_twai\libesp_driver_twai.a
+      | [90/2215] Linking C static library esp-idf\esp_driver_ledc\libesp_driver_ledc.a
+      | [99/2215] Linking C static library esp-idf\esp_driver_i2c\libesp_driver_i2c.a
+      | [105/2215] Linking C static library esp-idf\esp_driver_sdm\libesp_driver_sdm.a
+      | [111/2215] Linking C static library esp-idf\esp_driver_tsens\libesp_driver_tsens.a
+      | [120/2215] Linking C static library esp-idf\esp_driver_rmt\libesp_driver_rmt.a
+      | [127/2215] Linking C static library esp-idf\esp_driver_sdspi\libesp_driver_sdspi.a
+      | [133/2215] Linking C static library esp-idf\esp_driver_sdmmc\libesp_driver_sdmmc.a
+      | [141/2215] Linking C static library esp-idf\sdmmc\libsdmmc.a
+      | [146/2215] Linking C static library esp-idf\esp_driver_i2s\libesp_driver_i2s.a
+      | [155/2215] Linking C static library esp-idf\esp_driver_mcpwm\libesp_driver_mcpwm.a
+      | [161/2215] Linking C static library esp-idf\esp_driver_pcnt\libesp_driver_pcnt.a
+      | [167/2215] Linking C static library esp-idf\esp_gdbstub\libesp_gdbstub.a
+      | [173/2215] Linking C static library esp-idf\esp_driver_spi\libesp_driver_spi.a
+      | [180/2215] Linking C static library esp-idf\esp_wifi\libesp_wifi.a
+      | [225/2215] Linking C static library esp-idf\esp_coex\libesp_coex.a
+      | [253/2215] Linking C static library esp-idf\wpa_supplicant\libwpa_supplicant.a
+      | [330/2215] Linking C static library esp-idf\esp_netif\libesp_netif.a
+      | [355/2215] Linking C static library esp-idf\lwip\liblwip.a
+      | [356/2215] Linking C static library esp-idf\vfs\libvfs.a
+      | [357/2215] Linking C static library esp-idf\esp_vfs_console\libesp_vfs_console.a
+      | [359/2215] Linking C static library esp-idf\esp_driver_usb_serial_jtag\libesp_driver_usb_serial_jtag.a
+      | [364/2215] Linking C static library esp-idf\esp_phy\libesp_phy.a
+      | [399/2215] Linking C static library esp-idf\nvs_flash\libnvs_flash.a
+      | [415/2215] Linking C static library esp-idf\esp_event\libesp_event.a
+      | [429/2215] Linking C static library esp-idf\esp_driver_uart\libesp_driver_uart.a
+      | [441/2215] Linking C static library esp-idf\esp_psram\libesp_psram.a
+      | [453/2215] Linking C static library esp-idf\esp_ringbuf\libesp_ringbuf.a
+      | [461/2215] Linking C static library esp-idf\esp_driver_gptimer\libesp_driver_gptimer.a
+      | [479/2215] Linking C static library esp-idf\esp_timer\libesp_timer.a
+      | [493/2215] Linking C static library esp-idf\cxx\libcxx.a
+      | [510/2215] Linking C static library esp-idf\pthread\libpthread.a
+      | [528/2215] Linking C static library esp-idf\newlib\libnewlib.a
+      | [546/2215] Linking C static library esp-idf\freertos\libfreertos.a
+      | [576/2215] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+      | [601/2215] Linking C static library esp-idf\esp_security\libesp_security.a
+      | [623/2215] Linking C static library esp-idf\soc\libsoc.a
+      | [641/2215] Linking C static library esp-idf\heap\libheap.a
+      | [656/2215] Linking C static library esp-idf\log\liblog.a
+      | [685/2215] Linking C static library esp-idf\hal\libhal.a
+      | [702/2215] Linking C static library esp-idf\esp_rom\libesp_rom.a
+      | [716/2215] Linking C static library esp-idf\esp_common\libesp_common.a
+      | [731/2215] Linking C static library esp-idf\esp_system\libesp_system.a
+      | [746/2215] Linking C static library esp-idf\spi_flash\libspi_flash.a
+      | [760/2215] Linking C static library esp-idf\esp_mm\libesp_mm.a
+      | [775/2215] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+      | [788/2215] Linking C static library esp-idf\efuse\libefuse.a
+      | [801/2215] Linking C static library esp-idf\esp_partition\libesp_partition.a
+      | [814/2215] Linking C static library esp-idf\app_update\libapp_update.a
+      | [824/2215] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+      | [834/2215] Linking C static library esp-idf\esp_app_format\libesp_app_format.a
+      | [851/2215] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedtls.a
+      | [862/2215] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedx509.a
+      | [877/2215] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedcrypto.a
+      | [878/2215] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\p256-m\libp256m.a
+      | [879/2215] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\everest\libeverest.a
+      | [904/2215] Linking C static library esp-idf\mbedtls\libmbedtls.a
+      | [916/2215] Linking C static library esp-idf\esp_pm\libesp_pm.a
+      | [924/2215] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
