@@ -30,7 +30,7 @@ python tools/restore_originals.py --index <下载目录>/originals-index.json --
 ## 3. 环境和数据
 
 - Flutter 3.47.5 / Dart 3.13.4；App 的锁文件使用 pub.flutter-io.cn。设置相同 PUB_HOSTED_URL 后运行 flutter pub get，再 flutter test。
-- ESP-IDF 精确 commit 和全部子模块在 aitoy-firmware/sdk/versions.json；本地改动在 esp-idf-local.patch，完整离线原件在加密包。必须恢复项目需要的 managed_components 和预编译组件，不能只拿一个 patch 当作完整 SDK。
+- 当前 esp-idf-cmd.bat 实际使用 ESP-IDF 6.1；精确 commit、子模块和 NimBLE 本地补丁见 aitoy-firmware/sdk/v6.1/。历史 IDF 5.5 的版本和补丁另外保留在 sdk/。完整离线原件均在加密包。必须恢复 managed_components 和预编译组件，不能把旧文档中的 5.5 当成全部环境。
 - 原脚本中存在 C:\AITOY 等绝对路径。可以恢复到该路径，或逐项改成新路径；不要让构建或检查误读仍存在的旧工作区。
 - app/flutter_app 的资产已在独立 App 仓库内提供，不依赖原电脑外部目录联接。
 - 恢复真实配置只写本地忽略文件。数据库先导入隔离测试实例，核对 schema 和凭据后再决定生产恢复。
