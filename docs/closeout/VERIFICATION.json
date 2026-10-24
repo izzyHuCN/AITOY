@@ -251,7 +251,10 @@
     "errors": []
   },
   "final_temporary_cleanup": {
-    "status": "pending"
+    "status": "partial",
+    "details": "FINAL-CLEANUP.json",
+    "staging_root_exists": false,
+    "restoration_root_exists": false
   },
   "restoration_residual_cleanup": {
     "status": "pass",
