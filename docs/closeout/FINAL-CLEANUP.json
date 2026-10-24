@@ -1,6 +1,6 @@
 {
-  "status": "partial",
-  "completed_at": "2026-10-24T23:30:57+0800",
+  "status": "pass",
+  "completed_at": "2026-10-24T23:31:47+0800",
   "project_root_exists": false,
   "dedicated_sdk_root_exists": false,
   "restoration_root_exists": false,
@@ -8,9 +8,6 @@
   "final_staging_files_removed": 13569,
   "final_staging_logical_bytes": 2617627692,
   "errors": [],
-  "retained_links": [
-    "C:\\AITOY-CLOSEOUT-20261024\\repos\\AITOY\\esp-spot"
-  ],
   "archive_identity_exists": true,
   "archive_identity_path": "C:\\Users\\26922\\.aitoy-archive-key\\identity.txt",
   "shared_tools_and_other_projects_retained": true,
@@ -332,14 +329,19 @@
   },
   "space": {
     "C": {
-      "free_bytes": 164590911488,
+      "free_bytes": 164590620672,
       "baseline_before_execution_free_bytes": 129763536896,
-      "net_free_increase_bytes": 34827374592
+      "net_free_increase_bytes": 34827083776
     },
     "D": {
       "free_bytes": 5187244032,
       "baseline_before_execution_free_bytes": 4413915136,
       "net_free_increase_bytes": 773328896
     }
-  }
+  },
+  "links_not_traversed_during_file_cleanup": [
+    "C:\\AITOY-CLOSEOUT-20261024\\repos\\AITOY\\esp-spot"
+  ],
+  "retained_links": [],
+  "junction_cleanup_note": "The staging esp-spot junction was excluded from file traversal and removed during directory cleanup; both staging root and independently managed target are absent."
 }
