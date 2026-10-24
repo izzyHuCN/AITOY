@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "user_explicit_approval": true,
+  "repository": "izzyHuCN/AITOY",
+  "old_head": "531d1e1f337ffe5691ac1ccb03e1038e3eac9264",
+  "new_head": "d9f4529c2ac0489a53b1931b0c2be4476a950b6e",
+  "current_tree_identical": true,
+  "original_history_encrypted_backup_verified": true,
+  "force_with_lease_used": true,
+  "online_service_keys_rotated": false,
+  "note": "Historical server caches or previous clones can retain old objects; the operation cleans advertised repository history without changing the deployed service."
+}

@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "deleted_thread_ids": [
+    "01a06631-89c7-7961-b7b3-1262456ba995",
+    "01a07f61-c4b4-7ac3-aa2b-7b4c1a8994ea",
+    "01a07f65-69c6-7cd2-95c9-cee11df1ec20",
+    "01a07f75-3de1-74f1-b4ee-d711c9373fca",
+    "01a09688-3b81-7b12-9e51-a4e0064769d4",
+    "01a11a8b-e17b-7e31-b66b-64eb7ee7a9aa",
+    "01a11aac-8fc9-7a12-8cbd-2eb23a85ef91",
+    "01a11ac2-7a99-7e20-a28e-399d43a6c573",
+    "01a128fd-3a29-7540-bebc-32d16a3c1448",
+    "01a134e8-a34d-7cb0-a26d-3a05f81cab7b",
+    "01a1445f-d361-7ee2-9c5d-fbdf23b12212",
+    "01a14815-6638-70c0-a076-e6377b6f40dc"
+  ],
+  "target_ids_still_present": [],
+  "current_thread_retained": true,
+  "native_api_used": true,
+  "already_deleted_via_native_parent_cascade": [
+    {
+      "id": "01a11f6c-5cfa-7de2-b197-63796621c4ec",
+      "exit": 1
+    },
+    {
+      "id": "01a11f6c-93d2-7da3-9d99-094d449e7f90",
+      "exit": 1
+    },
+    {
+      "id": "01a11f6c-d0c0-7041-ae49-404577128c0a",
+      "exit": 1
+    },
+    {
+      "id": "01a13bb2-af80-7f92-a0f9-2ce3e4e53739",
+      "exit": 1
+    },
+    {
+      "id": "01a13bb3-2bf9-7db1-b85c-abfbd05c07ee",
+      "exit": 1
+    },
+    {
+      "id": "01a13e90-ad27-7010-914b-f4bf8cd676ca",
+      "exit": 1
+    },
+    {
+      "id": "01a13e91-0719-7ab2-a7b2-d773033efacb",
+      "exit": 1
+    },
+    {
+      "id": "01a13ea2-0d01-7ec3-bebc-59e66674a463",
+      "exit": 1
+    },
+    {
+      "id": "01a1402f-a105-7301-a718-74cde99697ac",
+      "exit": 1
+    }
+  ],
+  "target_thread_ids_removed": 21,
+  "unrelated_threads_preserved": true
+}

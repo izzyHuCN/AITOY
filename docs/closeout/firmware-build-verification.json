@@ -1,0 +1,9 @@
+{
+  "originalWorkspaceUsed": false,
+  "sdk": "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-idf-5.5",
+  "buildDirectory": "C:\\AITOY-CLOSEOUT-20261024\\verify\\firmware-build",
+  "hardwareFlashed": false,
+  "exit": 0,
+  "source": "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up",
+  "status": "pass"
+}

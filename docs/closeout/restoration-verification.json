@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "files": 155196,
+  "verified_members": 155203,
+  "parts": 16,
+  "errors": [],
+  "destination": "C:\\ATR-20261024",
+  "verify_only": false,
+  "elapsed_seconds": 2112.67,
+  "index_sha256": "bf7410fee0f806ee9423c3528b5cca07917fd565d32ab0ff990c1ff72c880aa7"
+}

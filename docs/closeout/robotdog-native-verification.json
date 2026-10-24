@@ -1,0 +1,19 @@
+{
+  "native_compile_exit": 0,
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+  "native_run_exit": 0,
+  "config_positive_exit": 0,
+  "empty_password_negative_cases": [
+    {
+      "macro": "TOYDOG_OTA_PASSWORD",
+      "rejected": true,
+      "expected_message_present": true
+    },
+    {
+      "macro": "TOYDOG_TELNET_PASSWORD",
+      "rejected": true,
+      "expected_message_present": true
+    }
+  ],
+  "status": "pass"
+}

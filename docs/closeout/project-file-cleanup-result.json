@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "files_deleted": 211573,
+  "logical_bytes_deleted": 27952035483,
+  "failed": [],
+  "elapsed_seconds": 488.85,
+  "key_exists": true,
+  "project_root_exists": false,
+  "manual_verified_file_removals": [
+    {
+      "path": "C:\\AITOY\\deploy\\keys\\aitoy_cloud",
+      "bytes": 3357,
+      "confirmed_by_user": true
+    }
+  ],
+  "total_files_removed_including_manual": 211574
+}

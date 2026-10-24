@@ -1,0 +1,24 @@
+{
+  "keystore": {
+    "status": "pass",
+    "checks": [
+      {
+        "path": "originals\\C\\AITOY\\app\\flutter_app\\android\\app\\xingyou-release.jks",
+        "exit": 0
+      }
+    ],
+    "password_logged": false
+  },
+  "sql_restore": {
+    "status": "pass",
+    "source_dump": "originals\\C\\AITOY\\_tmp\\cloud-expo-20261015\\backup-20261013-125440\\db-xiaozhi_esp32_server-20261013-125440.sql.gz",
+    "source_create_table_statements": 30,
+    "import_exit": 0,
+    "schema_table_counts": [
+      "archive_restore\t30"
+    ],
+    "networking": "disabled",
+    "event_scheduler": "disabled",
+    "production_services_modified": false
+  }
+}

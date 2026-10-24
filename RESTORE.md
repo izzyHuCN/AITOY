@@ -39,3 +39,6 @@ python tools/restore_originals.py --index <下载目录>/originals-index.json --
 ## 4. 验收
 
 先核对归档报告和清单；运行 App 测试、灯光门禁及语音包校验，再进行固件构建。实机测试、联网及部署需要重新确认设备和生产环境身份。本次归档不自动重建云端在线状态。
+
+SDK 入口核对：产品批量构建 build-test-profile.bat、build-localonly.bat、build-idf55.bat 明确调用工作区 ESP-IDF 5.5.5；通用 esp-idf-cmd.bat 另外调用 C:/Espressif/frameworks/esp-idf-v6.1。两套环境均保留，不能把通用控制台版本当作产品构建版本。
+Windows 运行旧 Python 检查脚本可使用 python -X utf8，原生 MSVC 检查使用 /utf-8。

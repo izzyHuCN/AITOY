@@ -1,13 +1,203 @@
 {
-  "status": "in-progress",
-  "fresh_github_app_tests": {
+  "archive_download": {
+    "status": "pass",
+    "repository": "izzyHuCN/aitoy-archive",
+    "release": "closeout-20261024",
+    "parts": 16,
+    "verified_parts": 16,
+    "ciphertext_bytes": 8499527087,
+    "index_sha256": "bf7410fee0f806ee9423c3528b5cca07917fd565d32ab0ff990c1ff72c880aa7",
+    "all_assets_retrieved_from_github": true,
+    "time": 1792832887.7595012
+  },
+  "archive_restore": {
+    "status": "pass",
+    "files": 155196,
+    "verified_members": 155203,
+    "parts": 16,
+    "errors": [],
+    "destination": "C:\\ATR-20261024",
+    "verify_only": false,
+    "elapsed_seconds": 2112.67,
+    "index_sha256": "bf7410fee0f806ee9423c3528b5cca07917fd565d32ab0ff990c1ff72c880aa7"
+  },
+  "private_material": {
+    "keystore": {
+      "status": "pass",
+      "checks": [
+        {
+          "path": "originals\\C\\AITOY\\app\\flutter_app\\android\\app\\xingyou-release.jks",
+          "exit": 0
+        }
+      ],
+      "password_logged": false
+    },
+    "sql_restore": {
+      "status": "pass",
+      "source_dump": "originals\\C\\AITOY\\_tmp\\cloud-expo-20261015\\backup-20261013-125440\\db-xiaozhi_esp32_server-20261013-125440.sql.gz",
+      "source_create_table_statements": 30,
+      "import_exit": 0,
+      "schema_table_counts": [
+        "archive_restore\t30"
+      ],
+      "networking": "disabled",
+      "event_scheduler": "disabled",
+      "production_services_modified": false
+    }
+  },
+  "firmware_build": {
+    "originalWorkspaceUsed": false,
+    "sdk": "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-idf-5.5",
+    "buildDirectory": "C:\\AITOY-CLOSEOUT-20261024\\verify\\firmware-build",
+    "hardwareFlashed": false,
+    "exit": 0,
+    "source": "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up",
+    "status": "pass"
+  },
+  "robotdog_native": {
+    "native_compile_exit": 0,
+    "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+    "native_run_exit": 0,
+    "config_positive_exit": 0,
+    "empty_password_negative_cases": [
+      {
+        "macro": "TOYDOG_OTA_PASSWORD",
+        "rejected": true,
+        "expected_message_present": true
+      },
+      {
+        "macro": "TOYDOG_TELNET_PASSWORD",
+        "rejected": true,
+        "expected_message_present": true
+      }
+    ],
+    "status": "pass"
+  },
+  "voice_packs": {
+    "status": "pass",
+    "expected": 186,
+    "verified": 186
+  },
+  "app_tests": {
+    "status": "pass",
     "passed": 268,
     "failed": 0,
-    "commit": "488c55f1fc1d4472d74a4a9cfdd01899ee141a8f"
+    "verified_from_fresh_github_clone": true
   },
-  "robotdog_native_tests": "pass",
-  "robotdog_config_positive_and_empty_password_negative_cases": "pass",
-  "lighting_consistency": "pass",
-  "encrypted_archive_restoration": "pending",
-  "local_deletion": "not started"
+  "history_cleanup": {
+    "status": "pass",
+    "user_explicit_approval": true,
+    "repository": "izzyHuCN/AITOY",
+    "old_head": "531d1e1f337ffe5691ac1ccb03e1038e3eac9264",
+    "new_head": "d9f4529c2ac0489a53b1931b0c2be4476a950b6e",
+    "current_tree_identical": true,
+    "original_history_encrypted_backup_verified": true,
+    "force_with_lease_used": true,
+    "online_service_keys_rotated": false,
+    "note": "Historical server caches or previous clones can retain old objects; the operation cleans advertised repository history without changing the deployed service."
+  },
+  "project_files_cleanup": {
+    "status": "pass",
+    "files_deleted": 211573,
+    "logical_bytes_deleted": 27952035483,
+    "failed": [],
+    "elapsed_seconds": 488.85,
+    "key_exists": true,
+    "project_root_exists": false,
+    "manual_verified_file_removals": [
+      {
+        "path": "C:\\AITOY\\deploy\\keys\\aitoy_cloud",
+        "bytes": 3357,
+        "confirmed_by_user": true
+      }
+    ],
+    "total_files_removed_including_manual": 211574
+  },
+  "sdk_cleanup": {
+    "sharedFlutterRetained": true,
+    "sharedAndroidRetained": true,
+    "sdkRoot": "C:\\Espressif",
+    "status": "pass",
+    "nativeUninstallerExit": 0,
+    "bytesFreeBefore": 115149783040,
+    "bytesFreeAfter": 132433633280
+  },
+  "codex_threads_cleanup": {
+    "status": "pass",
+    "deleted_thread_ids": [
+      "01a06631-89c7-7961-b7b3-1262456ba995",
+      "01a07f61-c4b4-7ac3-aa2b-7b4c1a8994ea",
+      "01a07f65-69c6-7cd2-95c9-cee11df1ec20",
+      "01a07f75-3de1-74f1-b4ee-d711c9373fca",
+      "01a09688-3b81-7b12-9e51-a4e0064769d4",
+      "01a11a8b-e17b-7e31-b66b-64eb7ee7a9aa",
+      "01a11aac-8fc9-7a12-8cbd-2eb23a85ef91",
+      "01a11ac2-7a99-7e20-a28e-399d43a6c573",
+      "01a128fd-3a29-7540-bebc-32d16a3c1448",
+      "01a134e8-a34d-7cb0-a26d-3a05f81cab7b",
+      "01a1445f-d361-7ee2-9c5d-fbdf23b12212",
+      "01a14815-6638-70c0-a076-e6377b6f40dc"
+    ],
+    "target_ids_still_present": [],
+    "current_thread_retained": true,
+    "native_api_used": true,
+    "already_deleted_via_native_parent_cascade": [
+      {
+        "id": "01a11f6c-5cfa-7de2-b197-63796621c4ec",
+        "exit": 1
+      },
+      {
+        "id": "01a11f6c-93d2-7da3-9d99-094d449e7f90",
+        "exit": 1
+      },
+      {
+        "id": "01a11f6c-d0c0-7041-ae49-404577128c0a",
+        "exit": 1
+      },
+      {
+        "id": "01a13bb2-af80-7f92-a0f9-2ce3e4e53739",
+        "exit": 1
+      },
+      {
+        "id": "01a13bb3-2bf9-7db1-b85c-abfbd05c07ee",
+        "exit": 1
+      },
+      {
+        "id": "01a13e90-ad27-7010-914b-f4bf8cd676ca",
+        "exit": 1
+      },
+      {
+        "id": "01a13e91-0719-7ab2-a7b2-d773033efacb",
+        "exit": 1
+      },
+      {
+        "id": "01a13ea2-0d01-7ec3-bebc-59e66674a463",
+        "exit": 1
+      },
+      {
+        "id": "01a1402f-a105-7301-a718-74cde99697ac",
+        "exit": 1
+      }
+    ],
+    "target_thread_ids_removed": 21,
+    "unrelated_threads_preserved": true
+  },
+  "harness_cleanup": {
+    "status": "pass",
+    "mode": "execute",
+    "target_session_ids": 66,
+    "session_directories": 66,
+    "indexes_changed": [
+      "C:\\Users\\26922\\.dsh\\storages\\workspace.json",
+      "C:\\Users\\26922\\.dsh\\storages\\session_projcache.json",
+      "C:\\Users\\26922\\.dsh\\storages\\checkpoints.json",
+      "C:\\Users\\26922\\.dsh\\storages\\schedule.json"
+    ],
+    "files_deleted": 20280,
+    "attachments_deleted": 65,
+    "unrelated_session_ids_retained": true,
+    "planned_changes": 79,
+    "shared_attachments_retained": true,
+    "application_reopened": true
+  }
 }

@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "mode": "execute",
+  "target_session_ids": 66,
+  "session_directories": 66,
+  "indexes_changed": [
+    "C:\\Users\\26922\\.dsh\\storages\\workspace.json",
+    "C:\\Users\\26922\\.dsh\\storages\\session_projcache.json",
+    "C:\\Users\\26922\\.dsh\\storages\\checkpoints.json",
+    "C:\\Users\\26922\\.dsh\\storages\\schedule.json"
+  ],
+  "files_deleted": 20280,
+  "attachments_deleted": 65,
+  "unrelated_session_ids_retained": true,
+  "planned_changes": 79,
+  "shared_attachments_retained": true,
+  "application_reopened": true
+}

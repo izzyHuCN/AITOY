@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "repository": "izzyHuCN/aitoy-archive",
+  "release": "closeout-20261024",
+  "parts": 16,
+  "verified_parts": 16,
+  "ciphertext_bytes": 8499527087,
+  "index_sha256": "bf7410fee0f806ee9423c3528b5cca07917fd565d32ab0ff990c1ff72c880aa7",
+  "all_assets_retrieved_from_github": true,
+  "time": 1792832887.7595012
+}
