@@ -13,5 +13,7 @@
       "confirmed_by_user": true
     }
   ],
-  "total_files_removed_including_manual": 211574
+  "total_files_removed_including_manual": 211574,
+  "old_project_ssh_key_exists": false,
+  "key_exists_field_meaning": "retained archive decryption identity, outside deleted project root"
 }

@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "method": "bounded parallel SHA256 verification of original restored-file whitelist; missing files include prior sequential cleanup",
+  "counts": {
+    "already_absent": 53436,
+    "changed": 2,
+    "removed": 101758
+  },
+  "files_removed_this_pass": 101758,
+  "bytes_removed_this_pass": 13591355853,
+  "changed_test_generated_files_retained": [
+    "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-idf-5.5\\.git\\config",
+    "C:\\ATR-20261024\\originals\\C\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-test-v1b"
+  ],
+  "errors": []
+}
