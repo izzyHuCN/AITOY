@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "asset": "closeout-audit.tar.zst.age",
+  "files": 261,
+  "cipher_sha256": "84123816ae74c227d5ed8d8210f655876512e3acd83760ee0f744f968724e9d3",
+  "whole_disk_inventory_database_excluded": true,
+  "archive_identity_included": false
+}

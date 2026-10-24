@@ -42,3 +42,7 @@ python tools/restore_originals.py --index <下载目录>/originals-index.json --
 
 SDK 入口核对：产品批量构建 build-test-profile.bat、build-localonly.bat、build-idf55.bat 明确调用工作区 ESP-IDF 5.5.5；通用 esp-idf-cmd.bat 另外调用 C:/Espressif/frameworks/esp-idf-v6.1。两套环境均保留，不能把通用控制台版本当作产品构建版本。
 Windows 运行旧 Python 检查脚本可使用 python -X utf8，原生 MSVC 检查使用 /utf-8。
+
+## 5. 主分卷之外的补充归档
+
+Release 中的 support-delta、support-final、rewind-extra、desktop-audio-final 和 closeout-audit 的 .tar.zst.age 文件为独立补充胶囊。使用同一私钥先以 age 解密，再解压 zstd/tar。AITOY-history-before-cleanup.bundle.age 解密后是 git bundle。应同时下载这些资源，具体校验值和用途见 docs/closeout/。主分卷恢复脚本只处理 originals-index.json 中的分卷。

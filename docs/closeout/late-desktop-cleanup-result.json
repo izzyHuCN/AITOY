@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "asset": "desktop-audio-final.tar.zst.age",
+  "files_backed_up_and_removed": 482,
+  "logical_bytes": 233552916,
+  "cipher_sha256": "67bf2f75dcf199c7536d6b3acfd05c559acc8d4f72725f03bbfb190461062b41",
+  "independent_download_and_decrypt": "pass",
+  "source_root_exists": false
+}

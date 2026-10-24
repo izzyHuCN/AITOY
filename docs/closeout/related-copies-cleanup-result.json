@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "project_exclusive_related_copies_removed": 329,
+  "logical_bytes_removed": 203414041,
+  "shared_resume_or_generic_documents_retained": true,
+  "changed_files_retained": [],
+  "failed": []
+}

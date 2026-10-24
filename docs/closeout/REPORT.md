@@ -20,6 +20,10 @@
 
 support-delta.tar.zst.age 保存会话文件及共享索引的清理前回滚材料；AITOY-history-before-cleanup.bundle.age 保存历史改写前的 Git 对象和引用。它们是额外的标准 age 文件，先用 age 解密；前者再以 zstd 解压 tar，后者可用 git bundle 恢复。
 
+## 最后补充资料
+
+support-final.tar.zst.age 是退出 Harness 后的最终一致备份；rewind-extra.tar.zst.age 是随后新增的回滚记录；desktop-audio-final.tar.zst.age 是桌面完整工程中的 482 份音频与交接文件；closeout-audit.tar.zst.age 是控制脚本和审计报告。它们均已独立重新下载、核对密文和解密内容。标准 age 解密后，用 zstd 解压 tar；胶囊内清单用于核对来源。原始 16 分卷之外也应保存这些额外资源。
+
 ## 清理边界
 
-项目专属源码、资料、证据、历史副本和可重建产物进入核验清单后才删除。Flutter、Android 及其他项目数据按共用资源保留。Harness 当前版本没有永久删除入口，持久化文档要求退出后从外部移除日志；因此必须短暂退出、备份共享索引后才可按会话 ID 清理，不能把移除工作区误当删除。
+项目专属源码、资料、证据、历史副本和可重建产物进入核验清单后才删除。C:/AITOY 与 C:/Espressif 已移除，旧 SSH 私钥由用户手动删除后复核不存在。Codex 的 21 个历史项目线程已原生清理，当前收尾对话保留；Harness 已清理 66 个项目会话目录、65 个专属附件，并重新打开。个人简历及其他项目使用的混合资料、共享附件和共享平台数据库保留，不能把本轮清理解释为删除 C/D 盘所有提到 AITOY 的内容。Flutter、Android 及其他项目数据按共用资源保留。Harness 当前版本没有永久删除入口，持久化文档要求退出后从外部移除日志；因此必须短暂退出、备份共享索引后才可按会话 ID 清理，不能把移除工作区误当删除。
