@@ -42,7 +42,7 @@ ping -n 3 127.0.0.1 >nul
 
 cd /d %XZ%
 echo === %VARIANT% : -DSDKCONFIG=%SDKCONF% -B %BUILDDIR% ===
-idf.py -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" build
+"C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe" "%IDF_PATH%\tools\idf.py" -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" build
 if errorlevel 1 ( echo [ERROR] build failed & exit /b 1 )
 
 if /i "%~2"=="flash" goto :do_flash
@@ -67,7 +67,7 @@ if not defined PORT (
     exit /b 3
 )
 echo === flashing to %PORT% ===
-idf.py -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" -p %PORT% flash
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\AITOY\tools\flash-app-safe.ps1" -Port %PORT% -App "%BUILDDIR%\xiaozhi.bin"
 if errorlevel 1 ( echo [ERROR] flash failed & exit /b 1 )
 echo [OK] 已烧录：%VARIANT%（串口 %PORT%）
 echo      开机日志应显示  OTA server in use: 与 sdkconfig.console 的 CONFIG_OTA_URL 一致

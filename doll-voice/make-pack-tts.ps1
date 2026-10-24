@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  ESP-Spot 玩偶语音包生成器 —— 双引擎：edge-tts（旧/回滚）与 火山（豆包）2.0（现役）
 #
 #  契约不变：读 <role>/<lang>/lines.json，写 <role>/<lang>/ogg/*.ogg（Opus/16kHz/24kbps/60ms），
@@ -61,7 +61,7 @@ function Get-VolcKey {
     $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
     try {
         $sql = "USE xiaozhi_esp32_server; SELECT JSON_UNQUOTE(JSON_EXTRACT(config_json,'$.access_token')) FROM ai_model_config WHERE id='TTS_HuoshanApiKey';"
-        $raw = & docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N -B -e $sql 2>$null
+        $raw = & docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N -B -e $sql 2>$null
         $k = ($raw | Where-Object { $_ -and $_.Trim().Length -gt 10 } | Select-Object -First 1)
         if ($k) { return $k.Trim() }
     } finally { $ErrorActionPreference = $prev }
@@ -101,7 +101,7 @@ if ($fx -ne "") { $preFilters += $fx }
 # 继续用 shifted 以免 135 套已定稿音频全部失效；要换 preserved 必须先重出全量音频并重验收。
 if ([double]$pitch -ne 1.0) { $preFilters += ("rubberband=pitch={0}:formant=shifted" -f $pitch) }
 $preChainStr = $preFilters -join ","
-$LOUDNESS = "I=-18:TP=-1.5:LRA=11"
+$LOUDNESS = "I=-10:TP=-1.0:LRA=11"
 # 尾音垫（2026-09-27 加）：真机试听发现"每句话最后一个字像被截断"。体检 210 段发现
 # 末尾静音**全是 0.00 秒**（每句都贴着自己的最后一个字结尾）→ 设备端任何一点尾巴损耗都会吃掉字。
 # 统一在响度之后追加 0.5 秒静音（audible 内容不变，只把字"包"在静音里）。

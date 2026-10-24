@@ -6,15 +6,15 @@
 #
 # 五（七）个维度与真源：
 #   ① 四个触摸点（belly/hat/hand/foot） tools\touch-profiles.txt + sdkconfig.console-<tag>
-#        期望 50 milli / sens 9 / filter on / debounce 3（= v1b 口径，21 个产品档全要）
+#        期望 45 milli / sens 9 / filter on / debounce 3（= v1b 口径，21 个产品档全要）
 #   ② 通用档模板（sdkconfig.console 与 -en，build-console 用的那两份）
 #        同一套值 + BGM hold 1000 + volume 100
 #   ③ BGM 点（第 5 个触点 IO7）  config.h DOLL_BGM_TOUCH_THRESHOLD = 0.080（比四个触点钝）
-#   ④ 唤醒词                    doll-voice\build-pack.ps1 [int]$Threshold = 18（= 0.180）
+#   ④ 唤醒词                    doll-voice\build-pack.ps1 [int]$Threshold = 14（= 0.140）
 #        + 150 个资源包内的实际阈值（转 tools\check-wake-words.py）
 #   ⑤ 上行麦克风增益            main\audio\codecs\es8311_audio_codec.cc input_gain_ = 36 dB
 #   ⑥ 已编固件抽检（bin 里的字面量，不重编也能看出是不是旧固件）
-#   ⑦ 云端 VAD / 流控（MySQL：threshold 0.4 / min_silence 400 / 302=20 / 105=12000 / 311=true）
+#   ⑦ 云端 VAD / 流控（MySQL：threshold 0.4 / min_silence 400 / 302=60 / 105=0 / 311=true）
 #
 # 只读：不写任何文件、不动数据库、不动板子。真机手感（"叫一声就应"）只能靠人，
 # 这一支负责"纸面上的口径到底齐没齐"。
@@ -32,6 +32,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $XZ = 'C:\AITOY\esp-spot\example\xiaozhi_wakeword_up'
 $ROOT = 'C:\AITOY'
+$Python = 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe'
 $STAT = @{ pass = 0; fail = 0; skip = 0 }
 $script:FailLines = @()
 
@@ -60,7 +61,7 @@ function Get-Cfg($lines, $key) {
 }
 
 Write-Host "=== AITOY 玩偶线 灵敏度统一口径门禁（只读，无板可跑）==="
-Write-Host ("口径：触摸 50milli/sens9/filter-on/debounce3 · BGM 0.080 · 唤醒 0.180 · 上行 36dB · 云端 VAD 0.4/400")
+Write-Host ("口径：触摸 45milli/sens9/filter-on/debounce3 · BGM 0.080 · 唤醒 0.140 · 上行 36dB · 本地接管v3 · 云端 VAD 0.4/400")
 
 # ---------------------------------------------------------------- ① 产品档
 Sec "1/7 四个触摸点：21 个产品档 sdkconfig（真源 tools\touch-profiles.txt）"
@@ -109,7 +110,7 @@ foreach ($r in $rows) {
     } else {
         if ($hold -ne $null -and $hold -ne '0') { $bad += "bgm_hold=$hold(该行 bgm=$($r.bgm))" }
     }
-    if ($milli -ne '50') { $bad += "milli=$milli(期望 50)" }
+    if ($milli -ne '45') { $bad += "milli=$milli(期望 45)" }
     if ($sens -ne '9') { $bad += "sens=$sens(期望 9)" }
     if ($vol -ne '100') { $bad += "volume=$vol(期望 100)" }
     if ($bad.Count -gt 0) {
@@ -119,13 +120,13 @@ foreach ($r in $rows) {
         if ($r.level -ne 'v1b') { I ("$($r.tag)：值已是 v1b 口径，但表里档位列写的是 $($r.level)") }
     }
 }
-if ($okRows -eq $rows.Count) { P ("$okRows/$($rows.Count) 个产品档 = 50 / 9 / filter-on / debounce-3 / hold-1000 / volume-100") }
+if ($okRows -eq $rows.Count) { P ("$okRows/$($rows.Count) 个产品档 = 45 / 9 / filter-on / debounce-3 / hold-1000 / volume-100") }
 
 # ---------------------------------------------------------------- ② 通用档模板
 Sec "2/7 通用档模板（build-console 用的 sdkconfig.console 与 -en）"
 $wantTpl = @{
     'CONFIG_ESP_SPOT_BGM_HOLD_MS' = '1000'
-    'CONFIG_ESP_SPOT_TOUCH_THRESHOLD_MILLI' = '50'
+    'CONFIG_ESP_SPOT_TOUCH_THRESHOLD_MILLI' = '45'
     'CONFIG_ESP_SPOT_TOUCH_SENS_LEVEL' = '9'
     'CONFIG_ESP_SPOT_TOUCH_FILTER' = 'y'
     'CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE' = '3'
@@ -169,11 +170,11 @@ Sec "4/7 唤醒词阈值（资源包，不用重编固件）"
 $packPs1 = Join-Path $ROOT 'doll-voice\build-pack.ps1'
 $txt = Read-Text $packPs1
 if ($null -eq $txt) { F "读不到 doll-voice\build-pack.ps1" }
-elseif ($txt -match '\[int\]\s*\$Threshold\s*=\s*18\b') { P "build-pack.ps1 [int]`$Threshold = 18（= 0.180，比旧的 0.220 更灵）" }
-else { F "build-pack.ps1 的 `[int]`$Threshold 不是 18" }
+elseif ($txt -match '\[int\]\s*\$Threshold\s*=\s*14\b') { P "build-pack.ps1 [int]`$Threshold = 14（= 0.140，比旧的 0.220 更灵）" }
+else { F "build-pack.ps1 的 `[int]`$Threshold 不是 14" }
 $ck = Join-Path $ROOT 'tools\check-wake-words.py'
-if ((Test-Path -LiteralPath $ck) -and (Get-Command python -ErrorAction SilentlyContinue)) {
-    $out = & python $ck 2>&1 | Out-String
+if ((Test-Path -LiteralPath $ck) -and (Test-Path -LiteralPath $Python)) {
+    $out = & $Python $ck 2>&1 | Out-String
     if ($LASTEXITCODE -eq 0) {
         $tail = ($out.Trim() -split "`n" | Where-Object { $_ -match 'threshold|唤醒阈值' } | Select-Object -First 2) -join ' | '
         $suffix = if ($tail) { "：$tail" } else { "" }
@@ -218,6 +219,8 @@ foreach ($r in $rows) {
             if ($binText.Contains('bgm touch sensitivity: threshold=0.080')) { }
             else { $binStale++; F ("$dir\xiaozhi.bin 里没有 BGM 阈值字面量 —— 旧固件，要重编") }
         }
+        if (-not $binText.Contains('local arbitration revision=3:')) { $binStale++; F ("$dir\xiaozhi.bin 缺少已验收本地接管v3") }
+        if (-not $binText.Contains('touch sensitivity: threshold=0.045 milli=45 (sens level 9)') -or -not $binText.Contains('latest-request')) { $binStale++; F ("$dir\xiaozhi.bin 缺少0.045/latest-request参数标识") }
         if (-not $binText.Contains('touch pads ready (profile)')) { $binStale++; F ("$dir\xiaozhi.bin 里没有产品档映射日志 —— 不是产品档固件？") }
     }
 }
@@ -232,16 +235,16 @@ if ($Db -eq 'off') {
 } else {
     $apply = Join-Path $ROOT 'xiaozhi-server\b3-apply-server-params.py'
     if (-not (Test-Path -LiteralPath $apply)) { F "读不到 xiaozhi-server\b3-apply-server-params.py" }
-    elseif (-not (Get-Command python -ErrorAction SilentlyContinue)) { K "没有 python，跳过云端参数核对" }
+    elseif (-not (Test-Path -LiteralPath $Python)) { K "没有 python，跳过云端参数核对" }
     else {
-        $out = & python $apply 2>&1 | Out-String
+        $out = & $Python $apply 2>&1 | Out-String
         $code = $LASTEXITCODE
         if ($out -match 'mysql 失败' -or ($code -ne 0 -and $out -notmatch '将要做')) {
             K ("连不上数据库（docker 没起？）：" + (($out.Trim() -split "`n")[0]))
         } elseif ($out -match 'UPDATE ') {
             F ("库里的值与口径不一致：`n" + (($out -split "`n" | Where-Object { $_ -match 'UPDATE' }) -join "`n"))
         } else {
-            P "库里 sys_params 302=20 / 105=12000 / 311=true 与 VAD 0.4/400 都已是口径值"
+            P "库里 sys_params 302=60 / 105=0 / 311=true 与 VAD 0.4/400 都已是口径值"
         }
     }
 }

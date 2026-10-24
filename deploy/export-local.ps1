@@ -1,4 +1,4 @@
-﻿# 本机导出：MySQL 逻辑导出 + 打包要上传到云端的文件
+# 本机导出：MySQL 逻辑导出 + 打包要上传到云端的文件
 #
 #     powershell -File C:\AITOY\deploy\export-local.ps1
 #     powershell -File C:\AITOY\deploy\export-local.ps1 -SkipModels     # 不用 Vosk 离线模型时
@@ -35,7 +35,7 @@ Write-Host "[1/5] 导出数据库（含全部智能体、设备绑定、模型�
 # UTF-8 字节 → db.sql 里中文全变乱码（人设/智能体名/描述全毁，交接文档 §5.3 #25）。
 $dumpFile = Join-Path $OutDir "db.sql"
 $remoteDump = "/tmp/export-db.sql"
-& docker exec $DB sh -c "mysqldump -uroot -pxiaozhi_db_pw --single-transaction --default-character-set=utf8mb4 --databases xiaozhi_esp32_server > $remoteDump 2>/dev/null"
+& docker exec $DB sh -c "mysqldump -uroot -pREDACTED --single-transaction --default-character-set=utf8mb4 --databases xiaozhi_esp32_server > $remoteDump 2>/dev/null"
 if ($LASTEXITCODE -ne 0) { throw "容器内 mysqldump 失败：确认容器 $DB 在运行（docker ps）" }
 & docker cp "${DB}:$remoteDump" $dumpFile
 & docker exec $DB rm -f $remoteDump
@@ -53,7 +53,7 @@ if ($text -notmatch "地址" -or $text -match "鍦板") {
 Write-Host ("       db.sql 已写出（{0:N0} KB，ai_agent 插入 {1} 处，中文自检通过）" -f ($size / 1KB), $agentInserts)
 # 期望行数：跟着产物一起上服务器（first-deploy 拿它对，别再写死数字 —— 写死过 21）
 $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
-$liveRow = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -D xiaozhi_esp32_server -N -B -e "SELECT (SELECT COUNT(*) FROM ai_agent),(SELECT COUNT(*) FROM ai_tts_voice),(SELECT COUNT(*) FROM ai_device);" 2>$null
+$liveRow = & docker exec $DB mysql -uroot -pREDACTED -D xiaozhi_esp32_server -N -B -e "SELECT (SELECT COUNT(*) FROM ai_agent),(SELECT COUNT(*) FROM ai_tts_voice),(SELECT COUNT(*) FROM ai_device);" 2>$null
 $liveCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEap
 if ($liveCode -ne 0) { throw "查库行数失败（容器里 mysql exit $liveCode）" }

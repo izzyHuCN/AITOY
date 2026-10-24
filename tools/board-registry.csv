@@ -1,6 +1,6 @@
-mac,role,lang,profile,agent_code,protected,board_name,status,note
-d0:cf:13:31:64:48,santa_r05,zh,santa,ag_santa_r05_zh,no,圣诞老人·立式摆件,已联网,四触点=肚子/帽子/手/脚；灯环 45x12
-d0:cf:13:31:64:4c,elf,zh,elf,ag_elf_r06_zh,yes,圣诞精灵·悬挂款,已联网,受保护台架板；四触点=肚子/手/帽子/脚
-d0:cf:13:31:64:f4,bear_r08,zh,bear_teddy,ag_bear_r08_zh,no,圣诞小熊·泰迪款,已联网,四触点=肚子/头/手/脚
-d0:cf:13:31:63:d4,cookie_r25,zh,cookie_r25,ag_cookie_r25_zh,no,圣诞饼干·姜饼人款,已联网,四触点=肚子/头/帽子/脚
-d0:cf:13:31:65:38,rabbit_r26,zh,rabbit_r26,ag_rabbit_r26_zh,no,圣诞兔子·发光款,已联网,2026-10-04 新烧；四触点=肚子/头/手/脚
+mac,role,lang,profile,agent_code,protected,board_name,status,note,cloud_bound_agent,cloud_checked_at
+d0:cf:13:31:64:48,santa_r05,zh,santa,ag_santa_r05_zh,no,圣诞老人·立式摆件,已联网,四触点=肚子/帽子/手/脚；灯环 45x12,ag_santa_r05_zh,2026-10-15
+d0:cf:13:31:64:4c,gnome_r10,en,gnome_en_io14off,ag_gnome_r10_en,yes,圣诞小矮人英文板（受保护台架板）,已联网,2026-10-15完成：圣诞小矮人英文（标准音频+无灯圈最终版），用户确认对话正常；MIFI-37FA；IO14整路关；唤醒Christmas Gnome,ag_gnome_r10_en,2026-10-15
+d0:cf:13:31:64:f4,bear_r08,zh,bear_teddy,ag_bear_r08_zh,no,圣诞小熊·泰迪款,已联网,四触点=肚子/头/手/脚,ag_bear_r08_zh,2026-10-15
+d0:cf:13:31:63:d4,rabbit_r26,zh,rabbit_r26,ag_rabbit_r26_zh,yes,圣诞兔子·发光款（音乐线台架板·原姜饼人板；身份 2026-10-15 定案）,已联网与云端一致,2026-10-15 负责人定案：role/agent_code = rabbit_r26 / ag_rabbit_r26_zh。依据：① 云端 ai_device 该行 agent_id=ag_rabbit_r26_zh（创建 2026-10-02 最近更新 2026-10-15 15:57）② 物理板现状（圣诞兔子唤醒+灯圈）与近三天音乐/天气/三工具白名单实测均以该 agent 为目标 ③ gnome（测试板台账 10-09）与 cookie（本表旧值）均属历史期记录（该 MAC 云端 3 agent/48 会话的历史印证换绑史）。`批量烧录对账.csv` 为对账流水保留原样（历史快照；本板最后一条 2026-10-09 gnome_r10/en）。protected=yes 保留=音乐线台架板。⏳ 时序：音乐线本轮全部修完 + 三语测试排期之前不要换它的 role,ag_rabbit_r26_zh,2026-10-15
+d0:cf:13:31:65:38,rabbit_r26,es,rabbit_r26_es,ag_rabbit_r26_es,no,圣诞兔子·发光款（西语版）,已联网,2026-10-15改烧西语灯圈版（原1MB旧布局重建分区）；MIFI-37FA；唤醒Christmas Rabbit；待叫名复测,ag_rabbit_r26_es,2026-10-15

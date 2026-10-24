@@ -15,7 +15,7 @@ OUT="$DIR/db-$STAMP.sql.gz"
 ENV_FILE=${ENV_FILE:-"$ROOT/.env"}
 if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 DB_NAME=${AITOY_DB_NAME:-xiaozhi_esp32_server}
-DB_PW=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+DB_PW=${AITOY_DB_PASSWORD:REDACTED}
 
 docker exec xiaozhi-esp32-server-db \
   mysqldump -uroot -p"$DB_PW" --single-transaction --default-character-set=utf8mb4 \

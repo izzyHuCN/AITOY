@@ -1,0 +1,1254 @@
+{
+  "schema": "aitoy-device-contract-fixtures/v3",
+  "schemaVersion": 3,
+  "contract": "app/云侧契约候选_设备归属_20261014.md",
+  "writtenAt": "2026-10-14T18:40:00+08:00",
+  "purpose": "两条线（App / 云）mock 与真实隔离 HTTP 联调共用的唯一 JSON 示例；App 侧用 test/device_contract_fixture_test.dart 直接解析本文件，云侧用它写隔离测试与 mock。",
+  "changelog": [
+    {
+      "version": 3,
+      "date": "2026-10-14",
+      "by": "App 线（第 13 轮，`m03253`）",
+      "changes": [
+        "只做**字段名与精度核对**，不改任何路由、不改 canonical 语义：新增 3 个 mine 用例。",
+        "mine.ok.bind_time_millis：云候选 `DeviceMineVO` 的**实际**形状（`bindTime` / `lastSeenAt` 为 epoch 毫秒 **数字**，没有 `boundSince`）。",
+        "mine.ok.create_date_timestamp：老 VO `UserShowDeviceListVO` 的实际形状（`createDateTimestamp` 毫秒数字）。",
+        "mine.ok.opaque_binding_epoch：服务端给**唯一 opaque** 纪元时客户端必须以它为准（`o:` 前缀）。",
+        "新增 rules.epoch：纪元来源优先级、精度、**同秒重绑碰撞客户端修不了**（云侧必须给唯一标识或 fail-closed）。",
+        "rules.aliases 补 `bindingEpoch` 段与「云候选实际字段名」说明。"
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-10-14",
+      "by": "App 线（第 11 轮，`m02842`）",
+      "changes": [
+        "新增 6 个**动态分页**用例：快照令牌回传、翻页途中来新消息、createdAt 相同按 id 兜底、相邻页重叠去重、空尾页、翻页途中改绑 403。",
+        "rules.paging 增加快照边界/二级排序/重叠/空尾页/改绑的硬要求，并写明「客户端去重不替代服务端过滤」。",
+        "新增 rules.governance：唯一文件、不得复制、改必升版本并同步两条线。"
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-10-14",
+      "by": "App 线（第 10 轮，`m02613`）",
+      "changes": [
+        "首版：14 例（Q1 五态 / Q2b 六态 / Q2c / 裸数组容错）+ rules + canonical。"
+      ]
+    }
+  ],
+  "rules": {
+    "transport": {
+      "httpStatus": "成功与业务错误一律 HTTP 200，错误语义只在 body.code",
+      "codes": {
+        "0": "成功",
+        "401": "鉴权失效（token 无效/过期）→ App 清 token 回登录；不清时不得当成功",
+        "403": "归属失败：不是你的设备 / 设备不存在 / 绑定纪元无法确定（fail-closed）→ App 不展示内容、不清 token",
+        "404": "这条路由还没上线（未实现）→ App 如实显示「正在开通中」，不回落旧接口",
+        "501": "功能明确未实现（一期记忆）→ 同 404 口径",
+        "5xx": "服务端错误：可用 HTTP 状态码表达（App 只看传输层）"
+      },
+      "never": [
+        "不要用 HTTP 状态码表达业务错误",
+        "不要用 200 + 空列表表示「未实现」",
+        "不要用 404 表示「设备不存在」（云侧路由未命中也是 404，会与未实现混淆）"
+      ]
+    },
+    "filtering": {
+      "cloudMust": "当前 token 的 owner + mac + 有效绑定纪元 三者在同一条查询里过滤",
+      "epochNull": "绑定纪元无法确定 → fail-closed（按 403 处理），不得退化成「只按 mac 全量查」",
+      "notYoursOrMissing": "非自己 / 不存在 → body.code=403",
+      "legacy": "不得为了让详情「看起来接通」而修改 /agent/* 老路径；老路径不是设备级隔离的证据"
+    },
+    "paging": {
+      "order": "createdAt DESC，id DESC（同秒必须用 id 稳定打破平局）",
+      "stableAcrossPages": "分页之间不重复、不漏；同一 id 不得出现在两页",
+      "total": "消息条数（**不是** session 条数）",
+      "appBehaviour": "App 保持服务端顺序（新→旧）不做本地排序，加载更早的页时按 id 去重合并（已实作 _loadMore）",
+      "emptyVsNotDeployed": "空页（code=0 + items 空 + total=0）与未实现（code=404/501）必须在 UI 上分开",
+      "snapshotBoundary": "首屏响应可带 snapshot 令牌（服务端对 (owner, mac, 绑定纪元) 取一次边界）；后续页必须带同一个 snapshot，服务端把结果锚定在该边界上 —— 首屏之后新写入的消息**不得**出现在更早的页里，也不得把旧行挤走。",
+      "sameCreatedAtTieBreak": "createdAt 相同的行按 id DESC 再排；没有二级键就会跨页重复或丢行。",
+      "overlapAllowed": "服务端允许相邻页轻微重叠（实现简单）；客户端按 id 去重，且不得因为去重丢掉没见过的新行。",
+      "emptyTail": "最后一页可以是空页（items=[]、hasMore=false、total 不变）：这是「读完了」，不是未实现。",
+      "rebindDuringRead": "翻页途中被解绑/改绑：后续页返回 code=403（不是空列表、不是别人的数据），App 保留已加载内容并如实提示无权限。",
+      "clientMustNotSubstitute": "客户端去重与「不本地排序」只是容错，**不能替代**服务端快照、owner+mac+纪元过滤与真实隔离。"
+    },
+    "mac": {
+      "canonical": "小写 + 冒号分隔，例如 63:d4:11:22:33:44（**不是**大写）",
+      "appNormalize": "ApiClient.normalizeMac: `mac.trim().toLowerCase()`；解析响应时 MyDevice.mac / ChatMessage.macAddress 也一律 toLowerCase，去重键再 .toLowerCase()",
+      "percentEncode": "mac 放在路径段里，App 用 `Uri.encodeComponent(normalizeMac(mac))`：`63:d4:11:22:33:44` → `63%3Ad4%3A11%3A22%3A33%3A44`",
+      "cloudMust": "路径变量先 percent-decode、再按**大小写不敏感**匹配；响应必须回小写形式（大写能读，但两条线的 fixture 统一用小写）"
+    },
+    "aliases": {
+      "note": "App 兼容下列别名（少一层壳也能读）；云侧请**只按本文件 canonical 的键名写**，别名只作容错",
+      "envelope": [
+        "裸数组 data:[…] 也认（不能被当成「没有历史」）"
+      ],
+      "mineList": [
+        "list",
+        "items",
+        "records",
+        "rows"
+      ],
+      "historyList": [
+        "items",
+        "list",
+        "records",
+        "rows",
+        "messages"
+      ],
+      "pageSize": [
+        "pageSize",
+        "page_size",
+        "limit"
+      ],
+      "hasMore": [
+        "hasMore",
+        "has_more",
+        "否则按 page*pageSize<total 计算"
+      ],
+      "message": {
+        "id": [
+          "id",
+          "messageId",
+          "message_id"
+        ],
+        "role": [
+          "role",
+          "chatType",
+          "chat_type（1=user, 2=assistant）"
+        ],
+        "content": [
+          "content",
+          "text"
+        ],
+        "createdAt": [
+          "createdAt",
+          "created_at",
+          "time"
+        ],
+        "sessionId": [
+          "sessionId",
+          "session_id"
+        ],
+        "agentId": [
+          "agentId",
+          "agent_id"
+        ],
+        "mac": [
+          "macAddress",
+          "mac_address",
+          "mac"
+        ]
+      },
+      "bindingEpoch": {
+        "opaque": [
+          "bindingEpoch",
+          "binding_epoch"
+        ],
+        "derivedFrom": [
+          "boundSince",
+          "bound_since",
+          "createDate",
+          "create_date",
+          "createDateTimestamp",
+          "create_date_timestamp",
+          "boundAt",
+          "bound_at",
+          "bindTime",
+          "bind_time"
+        ],
+        "note": "App 的别名表**只为容错**，canonical 仍是 §2.2 的 `boundSince`；云侧不要因为 App 能读旧名字就继续下发旧名字（`bindTime` / `createDateTimestamp`）。"
+      }
+    },
+    "governance": {
+      "singleSource": true,
+      "canonicalPath": "app/云侧契约候选_设备归属_20261014_fixtures.json",
+      "noCopies": "App 与云侧都读这一份；**禁止各自复制后悄悄改字段名/路由**。",
+      "changeProcess": "要改先升版本：本文件 schema 与 schemaVersion 同时升（v1 → v2 → …），在 changelog 记一条，并同步另一条线；未升版本的改动视为破坏契约。",
+      "schemaVersion": 2,
+      "appSideTest": "app/flutter_app/test/device_contract_fixture_test.dart（直接解析本文件）"
+    },
+    "epoch": {
+      "note": "绑定纪元（binding epoch）是**缓存 scope 的第三个维度**（用户 + MAC + 纪元）；它**不是**新的鉴权机制 —— 真正的门禁仍是「当前 token owner + mac + 有效纪元」在同一条 SQL 里过滤。",
+      "canonical": "boundSince（ISO-8601 字符串，见 §2.2）",
+      "serverActualToday": {
+        "mine": "bindTime / lastSeenAt —— epoch **毫秒数字**（DeviceServiceImpl.getMyDevicePage 的 DeviceMineVO）",
+        "legacyBind": "createDateTimestamp / lastConnectedAtTimestamp —— epoch 毫秒数字（UserShowDeviceListVO）",
+        "gap": "契约 canonical 的 `boundSince` 在候选代码里**没有对应 JSON 字段**（它只是 Java 方法参数名）⇒ 两条线必须收敛到一个：要么 mine 同时下发 `boundSince`，要么明确以 `bindTime` 为 canonical 并写进 §2.2。"
+      },
+      "clientRule": "opaque `bindingEpoch` / `binding_epoch` 优先（原样用，前缀 `o:`）→ 否则用绑定时间的 **UTC 毫秒**（前缀 `t`）→ 都没有 ⇒ null（**不读不写不 prime** 缓存）。",
+      "precisionLimit": "客户端只按**服务端给的精度**派生：服务端若只给到秒，同一秒内的解绑 + 重绑会派生出**同一个键**，客户端**无法区分**（这不是客户端能修的 bug，测试里如实记录，不许写成「已解决」）。",
+      "cloudRequirement": "纪元精度不足以区分重绑时，云侧必须下发**有依据的唯一绑定标识**（如 `bindingEpoch` = 绑定行 id / 版本号，或 `create_date` 提到毫秒 + 唯一约束），否则必须 fail-closed（宁可不下发历史，也不要让两段绑定共用同一个纪元）。",
+      "notEpoch": "分页 `snapshot` 令牌**不是**纪元（它只保证同一轮翻页稳定）。"
+    }
+  },
+  "canonical": {
+    "mineEnvelope": "{code, msg, data:{list:[…], total, page, limit}}",
+    "historyEnvelope": "{code, msg, data:{items:[…], total, page, pageSize, hasMore}}",
+    "sessionEnvelope": "{code, msg, data:{items:[…], total, page, pageSize, hasMore}}",
+    "errorEnvelope": "{code, msg, data:null}"
+  },
+  "cases": [
+    {
+      "id": "mine.ok.page1",
+      "title": "Q1 我的设备：第 1 页（2 台，含绑定纪元）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "total": 2,
+          "page": 1,
+          "limit": 50,
+          "list": [
+            {
+              "mac": "63:d4:11:22:33:44",
+              "deviceId": "1234567890",
+              "agentId": "ag_elf_r06_zh",
+              "alias": null,
+              "bindTime": "2026-10-01T10:00:00",
+              "boundSince": "2026-10-01T10:00:00",
+              "lastSeenAt": "2026-10-14T09:30:00",
+              "online": true,
+              "firmware": "1.2.3",
+              "modelHint": "星优2代 · 遥控机械狗"
+            },
+            {
+              "mac": "d0:cf:13:31:64:4c",
+              "deviceId": "1234567891",
+              "agentId": null,
+              "alias": "客厅的玩偶",
+              "bindTime": null,
+              "boundSince": null,
+              "lastSeenAt": null,
+              "firmware": null,
+              "modelHint": null
+            }
+          ]
+        }
+      },
+      "expect": {
+        "app": {
+          "deviceListStatus": "ok",
+          "items": 2,
+          "macNormalized": [
+            "63:d4:11:22:33:44",
+            "d0:cf:13:31:64:4c"
+          ],
+          "boundSinceFirst": "2026-10-01T10:00:00",
+          "boundSinceSecond": null,
+          "onlineSecond": null,
+          "agentIdSecond": null
+        },
+        "cloud": {
+          "mustFilterBy": "token owner"
+        }
+      }
+    },
+    {
+      "id": "mine.ok.empty",
+      "title": "Q1：用户确实没有设备（≠ 未开通）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "total": 0,
+          "page": 1,
+          "limit": 50,
+          "list": []
+        }
+      },
+      "expect": {
+        "app": {
+          "deviceListStatus": "ok",
+          "items": 0,
+          "ui": "还没添加设备"
+        }
+      }
+    },
+    {
+      "id": "mine.auth.expired",
+      "title": "Q1：token 失效（线上无凭据实测形状）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "none"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 401,
+        "msg": "Unauthorized",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "deviceListStatus": "failed",
+          "exception": "isSessionExpired=true",
+          "ui": "登录状态过期了，请重新登录"
+        }
+      }
+    },
+    {
+      "id": "mine.forbidden",
+      "title": "Q1：无权限",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 403,
+        "msg": "Forbidden",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "deviceListStatus": "failed",
+          "exception": "isForbidden=true",
+          "ui": "没有权限查看这些设备",
+          "mustNotClearToken": true
+        }
+      }
+    },
+    {
+      "id": "mine.not_deployed",
+      "title": "Q1：接口未上线（2026-10-14 线上实测：HTTP 200 + code=404）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 404,
+        "msg": "Not Found",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "deviceListStatus": "notProvisioned",
+          "ui": "这个功能正在开通中",
+          "mustNotFallback": "不得请求 /agent/list 或 /device/bind/*"
+        }
+      }
+    },
+    {
+      "id": "history.ok.page1",
+      "title": "Q2b 设备级分页消息：第 1 页（新→旧）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_1027",
+              "role": "assistant",
+              "content": "我在呢，今天想聊点什么？",
+              "createdAt": "2026-10-14T09:31:05",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1026",
+              "role": "user",
+              "content": "你叫什么名字？",
+              "createdAt": "2026-10-14T09:31:02",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": "a_5551"
+            },
+            {
+              "id": "m_0901",
+              "role": "assistant",
+              "content": "Hello! How can I help?",
+              "createdAt": "2026-10-13T20:02:11",
+              "sessionId": "s_2026_10_13_en",
+              "agentId": "ag_elf_r06_en",
+              "language": "en",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            }
+          ],
+          "total": 7,
+          "page": 1,
+          "pageSize": 50,
+          "hasMore": true
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "items": 3,
+          "total": 7,
+          "page": 1,
+          "pageSize": 50,
+          "hasMore": true,
+          "orderKept": [
+            "m_1027",
+            "m_1026",
+            "m_0901"
+          ],
+          "firstRole": "assistant",
+          "secondRole": "user",
+          "firstContent": "我在呢，今天想聊点什么？",
+          "firstCreatedAt": "2026-10-14T09:31:05",
+          "firstSessionId": "s_2026_10_14_a",
+          "firstAgentId": "ag_elf_r06_zh",
+          "thirdAgentId": "ag_elf_r06_en",
+          "note": "language 字段 App 目前不解析（语言由 agentId 体现）；未知字段必须被忽略"
+        },
+        "cloud": {
+          "mustFilterBy": "token owner + mac + 绑定纪元",
+          "mustNotUse": "session 条数当 total"
+        }
+      }
+    },
+    {
+      "id": "history.ok.page2.older",
+      "title": "Q2b：更早的一页（含与第 1 页重复的 id，用于验证 App 按 id 去重合并）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 2,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_0901",
+              "role": "assistant",
+              "content": "Hello! How can I help?",
+              "createdAt": "2026-10-13T20:02:11",
+              "sessionId": "s_2026_10_13_en",
+              "agentId": "ag_elf_r06_en",
+              "language": "en",
+              "macAddress": "63:d4:11:22:33:44"
+            },
+            {
+              "id": "m_0777",
+              "role": "user",
+              "content": "¿Puedes hablar español?",
+              "createdAt": "2026-10-12T18:40:00",
+              "sessionId": "s_2026_10_12_es",
+              "agentId": "ag_elf_r06_es",
+              "language": "es",
+              "macAddress": "63:d4:11:22:33:44"
+            }
+          ],
+          "total": 7,
+          "page": 2,
+          "pageSize": 50,
+          "hasMore": false
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "mergedItems": 4,
+          "dedupedById": true,
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "id": "history.ok.empty",
+      "title": "Q2b：绑定纪元内确实没有消息（≠ 未开通）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [],
+          "total": 0,
+          "page": 1,
+          "pageSize": 50,
+          "hasMore": false
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "items": 0,
+          "ui": "还没有对话（与「正在开通中」分开）"
+        }
+      }
+    },
+    {
+      "id": "history.forbidden.not_yours",
+      "title": "Q2b：mac 不是自己的 / 不存在",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 403,
+        "msg": "device not bound to current user",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "status": "failed",
+          "exception": "isForbidden=true",
+          "mustNotClearToken": true
+        }
+      }
+    },
+    {
+      "id": "history.epoch_unknown.fail_closed",
+      "title": "Q2b：绑定纪元无法确定 → fail-closed（不得退化成按 mac 全量）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 403,
+        "msg": "device binding epoch unknown",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "status": "failed",
+          "exception": "isForbidden=true"
+        },
+        "cloud": {
+          "mustNot": "boundSince==null 时取消纪元过滤"
+        }
+      }
+    },
+    {
+      "id": "history.not_deployed",
+      "title": "Q2b：路由还没上线（**当前云候选 v2 就是这一条**：只有 /{mac}/chat-history/{sessionId}）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 404,
+        "msg": "Not Found",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "status": "notProvisioned",
+          "ui": "这个功能正在开通中",
+          "mustNotFallback": "不得改走 /agent/{id}/chat-history/*"
+        }
+      }
+    },
+    {
+      "id": "history.bare_array.tolerance",
+      "title": "容错用例（**云侧不要这么写**）：data 直接是数组",
+      "toleranceOnly": true,
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": [
+          {
+            "id": "m_1027",
+            "role": "assistant",
+            "content": "我在呢，今天想聊点什么？",
+            "createdAt": "2026-10-14T09:31:05",
+            "sessionId": "s_2026_10_14_a",
+            "agentId": "ag_elf_r06_zh",
+            "macAddress": "63:d4:11:22:33:44"
+          }
+        ]
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "items": 1,
+          "mustNotBeReadAs": "没有历史"
+        }
+      }
+    },
+    {
+      "id": "sessions.ok.page1",
+      "title": "Q2a 会话列表（**仅契约 / App 本轮未实现**；留给网页端会话视图）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/sessions",
+        "query": {
+          "page": 1,
+          "limit": 20
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "startedAt": "2026-10-14T09:30:58",
+              "endedAt": "2026-10-14T09:35:12",
+              "messageCount": 4
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "pageSize": 20,
+          "hasMore": false
+        }
+      },
+      "expect": {
+        "app": {
+          "implemented": false
+        },
+        "cloud": {
+          "keepFor": "网页/会话视图；App 不因它改路由"
+        }
+      }
+    },
+    {
+      "id": "memory.not_implemented",
+      "title": "Q2c 设备级记忆（一期明确未实现；**不回落 agent 共享 summary**）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/memory",
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 501,
+        "msg": "device memory not implemented",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "status": "notProvisioned",
+          "ui": "这个功能正在开通中",
+          "mustNotFallback": "不得读 /agent/{id}/memory 的共享 summary"
+        },
+        "cloud": {
+          "phase2": "写入与模型注入同时改；一期保持 404/501"
+        }
+      }
+    },
+    {
+      "id": "history.paginate.snapshot_echo",
+      "title": "首屏响应带快照令牌 → 翻页必须原样回传（服务端据此把后续页锚在同一快照上）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 3
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_1030",
+              "role": "assistant",
+              "content": "那我们明天再讲恐龙。",
+              "createdAt": "2026-10-14T09:41:20",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1029",
+              "role": "user",
+              "content": "好，晚安。",
+              "createdAt": "2026-10-14T09:41:10",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1028",
+              "role": "assistant",
+              "content": "今天先到这儿吧。",
+              "createdAt": "2026-10-14T09:40:30",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            }
+          ],
+          "total": 5,
+          "page": 1,
+          "pageSize": 3,
+          "hasMore": true,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "page": 1,
+          "hasMore": true,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e",
+          "nextPageRequestMustCarrySnapshot": true,
+          "noLegacyPath": true
+        },
+        "cloud": {
+          "anchorLaterPagesToSnapshot": true,
+          "rowsCreatedAfterSnapshotMustNotAppear": true
+        }
+      }
+    },
+    {
+      "id": "history.paginate.new_arrival_during",
+      "title": "翻页途中来了新消息：第 2 页仍锚在首屏快照上（不重复、不丢行、新消息不插进来）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 2,
+          "limit": 3,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_1027",
+              "role": "assistant",
+              "content": "霸王龙跑得快不快？",
+              "createdAt": "2026-10-14T09:31:05",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1026",
+              "role": "user",
+              "content": "恐龙的脚有多大？",
+              "createdAt": "2026-10-14T09:31:02",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            }
+          ],
+          "total": 5,
+          "page": 2,
+          "pageSize": 3,
+          "hasMore": false,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "hasMore": false,
+          "dedupedById": true,
+          "newIdsMustAllAppear": [
+            "m_1027",
+            "m_1026"
+          ],
+          "mustNotRepeatIdsFromPage1": [
+            "m_1030",
+            "m_1029",
+            "m_1028"
+          ],
+          "mustNotContainIdsCreatedAfterSnapshot": [
+            "m_2001",
+            "m_2002"
+          ],
+          "noLocalReorder": true,
+          "noLegacyPath": true
+        },
+        "cloud": {
+          "newRowsAfterSnapshotExcludedFromLaterPages": true,
+          "pagingIsKeysetOrSnapshotAnchored": true
+        }
+      }
+    },
+    {
+      "id": "history.paginate.same_created_at",
+      "title": "createdAt 相同、id 不同：按 id DESC 二级排序（没有二级键必然跨页重复/丢行）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 1,
+          "limit": 3,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_1040",
+              "role": "assistant",
+              "content": "同一秒的第一条",
+              "createdAt": "2026-10-14T09:40:00",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1039",
+              "role": "user",
+              "content": "同一秒的第二条",
+              "createdAt": "2026-10-14T09:40:00",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1038",
+              "role": "assistant",
+              "content": "同一秒的第三条",
+              "createdAt": "2026-10-14T09:40:00",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            }
+          ],
+          "total": 4,
+          "page": 1,
+          "pageSize": 3,
+          "hasMore": true,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e",
+          "serverOrderMustBePreserved": true,
+          "noLocalSort": true,
+          "order": [
+            [
+              "2026-10-14T09:40:00",
+              "m_1040"
+            ],
+            [
+              "2026-10-14T09:40:00",
+              "m_1039"
+            ],
+            [
+              "2026-10-14T09:40:00",
+              "m_1038"
+            ]
+          ]
+        },
+        "cloud": {
+          "tieBreak": "createdAt DESC, id DESC",
+          "stableAcrossPages": true
+        }
+      }
+    },
+    {
+      "id": "history.paginate.overlap_dedupe",
+      "title": "相邻页重叠（服务端允许）：App 按 id 去重，且**不得**因为去重丢掉没见过的新行",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 2,
+          "limit": 3,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [
+            {
+              "id": "m_1028",
+              "role": "assistant",
+              "content": "今天先到这儿吧。",
+              "createdAt": "2026-10-14T09:40:30",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            },
+            {
+              "id": "m_1025",
+              "role": "user",
+              "content": "那它吃什么？",
+              "createdAt": "2026-10-14T09:30:58",
+              "sessionId": "s_2026_10_14_a",
+              "agentId": "ag_elf_r06_zh",
+              "language": "zh",
+              "macAddress": "63:d4:11:22:33:44",
+              "audioUuid": null
+            }
+          ],
+          "total": 5,
+          "page": 2,
+          "pageSize": 3,
+          "hasMore": false,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "dedupedById": true,
+          "noLoss": true,
+          "mustContainIds": [
+            "m_1028",
+            "m_1025"
+          ],
+          "duplicateIdsInResponse": [
+            "m_1028"
+          ],
+          "mergedCountAfterTwoPages": 4
+        },
+        "cloud": {
+          "overlapAllowedButMustNotSkipAnyRow": true
+        }
+      }
+    },
+    {
+      "id": "history.paginate.empty_tail",
+      "title": "空尾页：items=[] 且 hasMore=false、total 不变 —— 是「读完了」，不是「未实现」",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 3,
+          "limit": 3,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "items": [],
+          "total": 5,
+          "page": 3,
+          "pageSize": 3,
+          "hasMore": false,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        }
+      },
+      "expect": {
+        "app": {
+          "status": "ok",
+          "pageEmpty": true,
+          "hasMore": false,
+          "mustKeepExistingMessages": true,
+          "mustStopPaging": true,
+          "mustNotShowNotOpen": true,
+          "mustNotLoop": true,
+          "noLegacyPath": true
+        },
+        "cloud": {
+          "emptyPageIsNotUnimplemented": true,
+          "codeStaysZero": true
+        }
+      }
+    },
+    {
+      "id": "history.rebind.during_read",
+      "title": "翻页途中设备被解绑/改绑：后续页 code=403（不是空列表、不是别人的数据）",
+      "request": {
+        "method": "GET",
+        "path": "/device/{mac}/chat-history",
+        "pathExample": "/device/63%3Ad4%3A11%3A22%3A33%3A44/chat-history",
+        "query": {
+          "page": 2,
+          "limit": 3,
+          "snapshot": "snap-2026-10-14T18:00:00Z-1f2e"
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 403,
+        "msg": "Forbidden",
+        "data": null
+      },
+      "expect": {
+        "app": {
+          "status": "failed",
+          "errorClass": "forbidden",
+          "mustKeepExistingMessages": true,
+          "mustNotShowNotOpen": true,
+          "mustNotClearCache": false,
+          "noLegacyPath": true
+        },
+        "cloud": {
+          "ownerMacEpochRecheckedOnEveryPage": true,
+          "dontReturnEmptyListToHideRebind": true
+        }
+      }
+    },
+    {
+      "id": "mine.ok.bind_time_millis",
+      "title": "云候选**实际**形状：bindTime / lastSeenAt 为 epoch 毫秒数字（无 boundSince）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "pathExample": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "total": 1,
+          "page": 1,
+          "limit": 50,
+          "list": [
+            {
+              "mac": "63:d4:11:22:33:44",
+              "deviceId": "1234567890",
+              "agentId": "ag_elf_r06_zh",
+              "alias": null,
+              "online": true,
+              "firmware": "1.2.3",
+              "modelHint": null,
+              "bindTime": 1780000000000,
+              "lastSeenAt": 1781300000000
+            }
+          ]
+        }
+      },
+      "expect": {
+        "app": {
+          "bindingEpoch": "t1780000000000",
+          "boundSinceNotNull": true,
+          "note": "App 侧 `bindTime` 是 `boundAt` 的别名，boundSince 回退到它 ⇒ 纪元可派生"
+        },
+        "cloud": {
+          "must": "`bindTime` 与 `boundSince` 必须表达**同一个时刻**；两者并存时以 `boundSince` 为准"
+        }
+      }
+    },
+    {
+      "id": "mine.ok.create_date_timestamp",
+      "title": "老 VO 形状：createDateTimestamp 为 epoch 毫秒数字（无 boundSince / bindTime）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "pathExample": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "total": 1,
+          "page": 1,
+          "limit": 50,
+          "list": [
+            {
+              "mac": "63:d4:11:22:33:44",
+              "deviceId": "1234567890",
+              "agentId": "ag_elf_r06_zh",
+              "alias": null,
+              "online": true,
+              "firmware": "1.2.3",
+              "modelHint": null,
+              "createDateTimestamp": 1780000000000,
+              "lastConnectedAtTimestamp": 1781300000000
+            }
+          ]
+        }
+      },
+      "expect": {
+        "app": {
+          "bindingEpoch": "t1780000000000",
+          "boundSinceNotNull": true,
+          "note": "新老两个 VO 用不同字段名表达同一语义 —— 契约必须收敛，否则两条线各写一套"
+        },
+        "cloud": {
+          "must": "新老 VO 的字段名差异要在云侧收敛；不得让 App 靠别名表长期兜底"
+        }
+      }
+    },
+    {
+      "id": "mine.ok.opaque_binding_epoch",
+      "title": "服务端给唯一 opaque 纪元：客户端必须以它为准（o: 前缀）",
+      "request": {
+        "method": "GET",
+        "path": "/device/mine",
+        "pathExample": "/device/mine",
+        "query": {
+          "page": 1,
+          "limit": 50
+        },
+        "auth": "bearer"
+      },
+      "httpStatus": 200,
+      "body": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "total": 1,
+          "page": 1,
+          "limit": 50,
+          "list": [
+            {
+              "mac": "63:d4:11:22:33:44",
+              "deviceId": "1234567890",
+              "agentId": "ag_elf_r06_zh",
+              "alias": null,
+              "online": true,
+              "firmware": "1.2.3",
+              "modelHint": null,
+              "bindingEpoch": "be_7f3a19",
+              "boundSince": "2026-10-01T10:00:00"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "app": {
+          "bindingEpoch": "o:be_7f3a19",
+          "boundSinceNotNull": true,
+          "note": "opaque 优先于任何时间派生值 —— 这是同秒重绑唯一可靠的做法"
+        },
+        "cloud": {
+          "must": "需要区分同秒重绑时，用 `bindingEpoch`（有依据的唯一标识，如绑定行 id），不要只给时间"
+        }
+      }
+    }
+  ]
+}

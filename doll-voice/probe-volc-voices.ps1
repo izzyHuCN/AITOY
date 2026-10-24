@@ -1,4 +1,4 @@
-﻿# 火山（豆包）音色探测 —— 只读：逐个试合成，能出声 = 已授权
+# 火山（豆包）音色探测 —— 只读：逐个试合成，能出声 = 已授权
 #
 # 目的：换 TTS 前先摸清账号里到底哪些音色能用、西语有没有（硬门槛）。
 # 判据：音频字节数 > 0 且 ffprobe 能解析 = 已授权；否则记下服务端报错原文。
@@ -46,7 +46,7 @@ function Get-VolcKey {
     $ErrorActionPreference = "Continue"
     try {
         $sql = "USE xiaozhi_esp32_server; SELECT JSON_UNQUOTE(JSON_EXTRACT(config_json,'$.access_token')) FROM ai_model_config WHERE id='TTS_HuoshanApiKey';"
-        $raw = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -B -e $sql 2>$null
+        $raw = & docker exec $DB mysql -uroot -pREDACTED -N -B -e $sql 2>$null
         $key = ($raw | Where-Object { $_ -and $_.Trim().Length -gt 10 } | Select-Object -First 1)
         if ($key) { return $key.Trim() }
     } catch {
@@ -65,7 +65,7 @@ $env:AITOY_VOLC_KEY = $key
 Write-Host ("[凭据] 已就绪（长度 " + $key.Length + "，不回显）")
 
 # ---------------------------------------------------------------- 候选池（从库里取，ASCII 字段）
-# 按 ID 形状推断系列 / 语种 / resource；显式给了就不猜。saturn 系（含 *_tob）走 seed-tts-2.0。
+# 按 ID 形状推断系列 / 语种 / resource；显式给了就不猜。saturn 系（含 *_tob）走 REDACTED。
 function Resolve-VoiceMeta {
     param([string]$Voice, [string]$Series = "", [string]$Lang = "", [string]$Resource = "", [string]$Kind = "")
     $s = $Series
@@ -85,7 +85,7 @@ function Resolve-VoiceMeta {
     }
     $r = $Resource
     if ([string]::IsNullOrWhiteSpace($r)) {
-        if ($s -eq "uranus" -or $s -eq "saturn") { $r = "seed-tts-2.0" } else { $r = "volc.service_type.10029" }
+        if ($s -eq "uranus" -or $s -eq "saturn") { $r = "REDACTED" } else { $r = "REDACTED" }
     }
     $k = $Kind
     if ([string]::IsNullOrWhiteSpace($k)) { $k = "auto" }
@@ -97,7 +97,7 @@ function Get-Candidates {
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        $rows = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 -e $sql 2>$null
+        $rows = & docker exec $DB mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 -e $sql 2>$null
     } finally {
         $ErrorActionPreference = $prev
     }
@@ -315,7 +315,7 @@ $readme = New-Object System.Text.StringBuilder
 [void]$readme.AppendLine("")
 [void]$readme.AppendLine("## 注意")
 [void]$readme.AppendLine("")
-[void]$readme.AppendLine("- ``uranus`` 系列走 resource ``seed-tts-2.0``（与云端现役一致）；``moon``/``mars`` 系列走 ``volc.service_type.10029``。")
+[void]$readme.AppendLine("- ``uranus`` 系列走 resource ``REDACTED``（与云端现役一致）；``moon``/``mars`` 系列走 ``REDACTED``。")
 [void]$readme.AppendLine("- 西语交叉测试是拿英/多语种音色念西语台词，出声不代表口音能接受，必须人耳听。")
 [void]$readme.AppendLine("- 目录里有 ≠ 已授权：CSV 里 fail 的那些就是没授权的（服务端报错原文在备注列）。")
 $utf8bom2 = New-Object System.Text.UTF8Encoding($true)

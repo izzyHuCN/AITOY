@@ -1,0 +1,25 @@
+--- a/lib/pages/my_products_page.dart
++++ b/lib/pages/my_products_page.dart
+@@ -47,18 +47,20 @@
+ 
+   DeviceCatalog _catalog = DeviceCatalog.empty;
+   String? _error;
+ 
+   /// 「我的设备」：本账号下已绑的玩偶（带对应型号，用于图/名字）。
+   ///
+   /// ⚠️ 临时组装（2026-10-03 建；**2026-10-13 改为三语**）：上游没有「按用户查设备」的
+   /// **普通用户**接口（`/admin/device/all` 要超管；`/device/bind/{agentId}` 不按用户过滤）——
+-  /// 这里遍历目录里**每个型号每个语言**的 agent（28 型号 × {zh,en,es} + 4 个只登记在
+-  /// SKU 上的人设 = 90 个）逐个查、把非空的拼起来，最后按 mac 去重。
++  /// 这里遍历目录里**每个型号每个语言**的 agent 逐个查、把非空的拼起来，最后按 mac 去重。
++  /// 实际请求数 = **90**：26 个玩偶型号 × 3 语 = 78，加上 4 个「一个型号挂两个 SKU」
++  /// 的型号（row18/row19/row20/row29）各自的第二个 SKU × 3 语 = 12 → 78 + 12 = 90。
++  /// （原文写「28 型号 × 3 + 4 = 90」算术对不上：狗的 2 个型号没有 agent，且 +4 少乘 3。）
+   /// 为什么要三语：同一台设备可能绑在任一语言的 agent 上（联调期 63:d4 会随云测在
+   /// zh/en/es 之间切换），只查 zh 会让这台设备从「我的设备」里消失。
+   /// 本地 90 个并发请求毫秒级；**量产前应换成云端的正式接口**（见待云端配合.md）。
+   ///
+   /// 每条记录带上「这台设备是在哪个 agent 下查到的」——**必须带**：详情页按 agentId
+   /// 查历史/记忆，若回落成型号的 zh agent，绑在 en/es agent 上的设备会看到空历史。
+   List<({Model model, Device device, String agentId})> _myDevices =
+       const <({Model model, Device device, String agentId})>[];

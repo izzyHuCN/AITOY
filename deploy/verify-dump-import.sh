@@ -10,7 +10,7 @@ set -euo pipefail
 SQL="/c/AITOY/deploy/out/db.sql"
 SRC="xiaozhi-esp32-server-db"
 TMP="aitoy-dbtest"
-PW="xiaozhi_db_pw"
+PW="REDACTED"
 DB="xiaozhi_esp32_server"
 
 [ -f "$SQL" ] || { echo "缺 $SQL：先跑 export-local.ps1"; exit 1; }

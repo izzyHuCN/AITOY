@@ -50,7 +50,10 @@ foreach ($role in $roles) {
             if ("$l" -match "TTS failed|ffmpeg failed|throw|Exception") { $err = "$l".Trim() }
         }
         # 2026-10-07 修：每套现在是 16 段（2026-09-28 起 10 -> 16），这里还写 10 ⇒ 全部误判 FAIL。
-$status = if ($code -eq 0 -and $clips -eq 16) { "OK" } else { "FAIL" }
+# 2026-10-13 修（万圣批 12 段）：片段数门槛从写死 16 改为按 lines.json 非 _ 键数（动态）。
+        $wantPath = Join-Path (Join-Path $scriptDir (Join-Path $role $lang)) "lines.json"
+        $wantClips = @(([IO.File]::ReadAllText($wantPath, [Text.Encoding]::UTF8) | ConvertFrom-Json).PSObject.Properties | Where-Object { $_.Name -notlike "_*" }).Count
+        $status = if ($code -eq 0 -and $clips -eq $wantClips) { "OK" } else { "FAIL" }
         if ($status -eq "FAIL") { [void]$failed.Add($slot) }
 
         [void]$rows.Add([pscustomobject][ordered]@{

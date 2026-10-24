@@ -1,3 +1,0 @@
-id	mac_address	agent_id	board	app_version	update_date	last_connected_at
-dev_d0cf13316448	d0:cf:13:31:64:48	ag_santa_zh	esp-spot	2.0.5	2026-09-29 15:16:05	2026-09-29 15:16:05
-dev_d0cf1331644c	d0:cf:13:31:64:4c	ag_santa_zh	esp-spot	2.0.5	2026-09-28 23:25:55	2026-09-28 23:25:55

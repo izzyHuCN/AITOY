@@ -1,0 +1,6128 @@
+{
+ "schemaVersion": 1,
+ "kind": "role-registry",
+ "version": "v1-20261014",
+ "generatedAt": "2026-10-15T21:20:36+08:00",
+ "generator": "app/tools/build_role_registry.py",
+ "sources": [
+  {
+   "path": "doll-voice/voices.json",
+   "role": "角色与三语命名/唤醒词/引擎（角色真源）",
+   "sha256": "685ef83b28dbb29f6ab8e23b9666f42b0d1065fc9dfc92b413ebc75038e15d15"
+  },
+  {
+   "path": "app/flutter_app/data/products.json",
+   "role": "商品目录（上架 SKU 与型号）",
+   "sha256": "755fdb2806c94acfedd34b0e7ad51fe54501016c1c36fb6e5c032e1e1a1c5b4a"
+  },
+  {
+   "path": "xiaozhi-server/seed_agents.sql",
+   "role": "云侧 ai_agent seed（**本地副本**；线上实况见 cloudVerification.sources，2026-10-15 只读直查）",
+   "sha256": "c133fc7995430aa02b4474d1c35bb539208abfe494337f77f545c521d7aa921c"
+  },
+  {
+   "path": "_tmp/cloud-expo-20261015/batch-B3-20261013/d2-insert.sql",
+   "role": "万圣批次 ai_agent（临时路径，缺失时按兜底名单）",
+   "sha256": "b3adaea1eb124cb54c7cbf25df401ef78b6f76ef9638a26c83884edcbfc92ac2"
+  },
+  {
+   "path": "app/云端角色字段快照_20261015.json",
+   "role": "线上 ai_agent 181 行元数据（SELECT only；不含 system_prompt / summary_memory / 凭据）",
+   "sha256": "2c12c65fc95f37bffd3a815e11ab096a42c541b01d2f61501a08d79b1b9da14c",
+   "declaredSha256": "2c12c65fc95f37bffd3a815e11ab096a42c541b01d2f61501a08d79b1b9da14c",
+   "rows": 181,
+   "capturedAt": "2026-10-15T21:06:37.465342+08:00",
+   "source": "8.138.210.26 / ai_agent / SELECT only"
+  },
+  {
+   "path": "app/177角色_云端字段只读对账_20261015.json",
+   "role": "177 行逐条对账（本地名 / 完整云端名 / 语言字段）",
+   "sha256": "dafe5fdf652c7a88b968ca3ff72763282dac6f9945cd7e7cc81809ab3a1c2904",
+   "rows": 177,
+   "expectedRows": 177,
+   "onlineRows": 181,
+   "matchedIds": 177
+  }
+ ],
+ "counts": {
+  "roles": 59,
+  "entries": 177,
+  "byKind": {
+   "base": 15,
+   "listed": 30,
+   "new-row": 5,
+   "halloween": 9
+  },
+  "candidateProductRoles": 14,
+  "candidateAssetsFound": 0,
+  "candidateAssetsPending": 14,
+  "cloudOnlineRows": 181,
+  "cloudOnlineVerifiedIds": 177
+ },
+ "policy": {
+  "separateFromCatalog": "角色注册表与商品目录**分别维护**：本表证明「角色/语言/agent 存在且可绑定、历史与记忆该查哪个 agent」；商品目录才决定「卖不卖、编号、图片、价格」。互相不要推断。",
+  "registerNotSell": "登记 ≠ 上架 ≠ 已定价。",
+  "noFabrication": "候选角色无确定编号与图片时标「待补」，**不造价格/图片/名称**。",
+  "baseRoles": "15 个基础角色保留「基础/兼容」身份，**不擅自新增 15 个商品**。",
+  "deviceVisibility": "设备若真实绑定到 177 内某个 agent，App「我的设备」**不能因为商品目录没引用就漏掉它**：应显示真实设备名 + 未知商品的通用卡片，并按该设备真实 agentId 查历史/记忆。**不允许为了让它显示而把设备绑回旧 agent**。",
+  "noCatalogTraversalGrowth": "现有「遍历目录 90 个 agent」只是**单账号调试过渡**；**不得**为了覆盖 177 而扩展并发。正式解法是云侧 Q1 `/device/mine`。",
+  "catalogSync": "两份 products.json 的更新必须**同步且哈希对账**。"
+ },
+ "cloudVerification": {
+  "status": "verified-online-id-name-language",
+  "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+  "scope": "只核三件事：① 177 个 agentId 在线上是否存在 ② agent_name 与本地 roleName 的差异是否**只有固定语言后缀**（中文 `·中文` / English `·English` / Espanol `·Espanol`）③ 语言字段（langCode / language / ttsLanguage）。",
+  "doesNotVerify": [
+   "system_prompt / 人设文案质量",
+   "声线（ttsVoiceId/ttsModelId）质量与听感",
+   "能力（工具白名单、多模态、记忆是否真跨会话）",
+   "用户归属与多用户隔离（两用户 HTTP 门禁）",
+   "发布/销售状态（销售、延后、不销售由产品决定）"
+  ],
+  "sources": [
+   {
+    "path": "app/云端角色字段快照_20261015.json",
+    "role": "线上 ai_agent 181 行元数据（SELECT only；不含 system_prompt / summary_memory / 凭据）",
+    "sha256": "2c12c65fc95f37bffd3a815e11ab096a42c541b01d2f61501a08d79b1b9da14c",
+    "declaredSha256": "2c12c65fc95f37bffd3a815e11ab096a42c541b01d2f61501a08d79b1b9da14c",
+    "rows": 181,
+    "capturedAt": "2026-10-15T21:06:37.465342+08:00",
+    "source": "8.138.210.26 / ai_agent / SELECT only"
+   },
+   {
+    "path": "app/177角色_云端字段只读对账_20261015.json",
+    "role": "177 行逐条对账（本地名 / 完整云端名 / 语言字段）",
+    "sha256": "dafe5fdf652c7a88b968ca3ff72763282dac6f9945cd7e7cc81809ab3a1c2904",
+    "rows": 177,
+    "expectedRows": 177,
+    "onlineRows": 181,
+    "matchedIds": 177
+   }
+  ],
+  "extraAgentIds": [
+   "ag_dog_xiaoxing_en",
+   "ag_dog_xiaoxing_zh",
+   "mem_clean_agent",
+   "mem_repro_agent"
+  ],
+  "note": "在线核验只覆盖 ID / 名称 / 语言三项。`cloudVia=guess` 说的是「本地副本按命名规则命中」，与在线核验是两件事；App 侧不改数据库，也不把语言后缀写进商品名。",
+  "remainingChecks": [
+   "设备 → agent → 用户 的绑定映射（App 侧 Q2 归属键）",
+   "5 个新增行号角色 + 9 个万圣角色在发布清单里的状态（销售/延后/不销售，由产品决定）"
+  ],
+  "answeredChecks": [
+   "✅ 线上 ai_agent 是否确有这 177 个 id —— 177/177 存在（线上共 181 行）",
+   "✅ 每个 id 的语言/角色归属是否与注册表一致 —— 语言字段无不符，agent_name 只差固定语言后缀",
+   "⏳ 已绑定设备的 agent 归属映射（设备 → agent → 用户）—— 未覆盖",
+   "⏳ 5 个新增行号角色 + 9 个万圣角色的发布清单状态 —— 未覆盖"
+  ]
+ },
+ "roles": [
+  {
+   "slug": "bear",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞小熊",
+    "en": "Christmas Bear",
+    "es": "Osito de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan xiao xiong",
+    "en": "christmas bear",
+    "es": "christmas bear"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_bear_zh",
+    "en": "ag_bear_en",
+    "es": "ag_bear_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小熊·中文",
+     "en": "Christmas Bear·English",
+     "es": "Osito de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "bear_r08",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小熊·泰迪款",
+    "en": "Christmas Bear · Teddy",
+    "es": "Osito de Navidad · Teddy"
+   },
+   "wake": {
+    "zh": "sheng dan xiao xiong",
+    "en": "christmas bear",
+    "es": "christmas bear"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_bear_r08_zh",
+    "en": "ag_bear_r08_en",
+    "es": "ag_bear_r08_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row08",
+    "line": "doll",
+    "code": "a-3-2",
+    "image": "assets/products/row08.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小熊·泰迪款·中文",
+     "en": "Christmas Bear · Teddy·English",
+     "es": "Osito de Navidad · Teddy·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "bear_r33",
+   "kind": "new-row",
+   "batch": "seed",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "圣诞小熊·皇家卫兵款",
+    "en": "Christmas Bear · Royal Guard",
+    "es": "Osito de Navidad · Guardia Real"
+   },
+   "wake": {
+    "zh": "sheng dan xiao xiong",
+    "en": "christmas bear",
+    "es": "christmas bear"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_bear_r33_zh",
+    "en": "ag_bear_r33_en",
+    "es": "ag_bear_r33_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小熊·皇家卫兵款·中文",
+     "en": "Christmas Bear · Royal Guard·English",
+     "es": "Osito de Navidad · Guardia Real·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "beard",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞胡须",
+    "en": "Christmas Beard",
+    "es": "Barba de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan hu xu",
+    "en": "christmas beard",
+    "es": "christmas beard"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_beard_zh",
+    "en": "ag_beard_en",
+    "es": "ag_beard_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞胡须·中文",
+     "en": "Christmas Beard·English",
+     "es": "Barba de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "beard_r17",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞胡须·挂件款",
+    "en": "Christmas Beard · Hanging",
+    "es": "Barba de Navidad · Colgante"
+   },
+   "wake": {
+    "zh": "sheng dan hu xu",
+    "en": "christmas beard",
+    "es": "christmas beard"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_beard_r17_zh",
+    "en": "ag_beard_r17_en",
+    "es": "ag_beard_r17_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row17",
+    "line": "doll",
+    "code": "a-12-2",
+    "image": "assets/products/row17.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞胡须·挂件款·中文",
+     "en": "Christmas Beard · Hanging·English",
+     "es": "Barba de Navidad · Colgante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "beard_r19",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞胡须·白胡挂饰款",
+    "en": "Christmas Beard · White Beard",
+    "es": "Barba de Navidad · Barba Blanca"
+   },
+   "wake": {
+    "zh": "sheng dan hu xu",
+    "en": "christmas beard",
+    "es": "christmas beard"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_beard_r19_zh",
+    "en": "ag_beard_r19_en",
+    "es": "ag_beard_r19_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row19",
+    "line": "doll",
+    "code": "a-12-3",
+    "image": "assets/products/row19.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞胡须·白胡挂饰款·中文",
+     "en": "Christmas Beard · White Beard·English",
+     "es": "Barba de Navidad · Barba Blanca·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "beard_r20",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞胡须·黄光锥款",
+    "en": "Christmas Beard · Yellow Glow",
+    "es": "Barba de Navidad · Cono Amarillo"
+   },
+   "wake": {
+    "zh": "sheng dan hu xu",
+    "en": "christmas beard",
+    "es": "christmas beard"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_beard_r20_zh",
+    "en": "ag_beard_r20_en",
+    "es": "ag_beard_r20_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row20",
+    "line": "doll",
+    "code": "a-12-4",
+    "image": "assets/products/row20.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞胡须·黄光锥款·中文",
+     "en": "Christmas Beard · Yellow Glow·English",
+     "es": "Barba de Navidad · Cono Amarillo·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "beard_r29",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞胡须·发光挂饰款",
+    "en": "Christmas Beard · Glow Ornament",
+    "es": "Barba de Navidad · Adorno Luminoso"
+   },
+   "wake": {
+    "zh": "sheng dan hu xu",
+    "en": "christmas beard",
+    "es": "christmas beard"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_beard_r29_zh",
+    "en": "ag_beard_r29_en",
+    "es": "ag_beard_r29_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row29",
+    "line": "doll",
+    "code": "a-12-5",
+    "image": "assets/products/row29.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞胡须·发光挂饰款·中文",
+     "en": "Christmas Beard · Glow Ornament·English",
+     "es": "Barba de Navidad · Adorno Luminoso·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "broom_r35",
+   "kind": "new-row",
+   "batch": "seed",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "魔法扫把",
+    "en": "Magic Broom",
+    "es": "Escoba Mágica"
+   },
+   "wake": {
+    "zh": "mo fa sao ba",
+    "en": "magic broom",
+    "es": "magic broom"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_broom_r35_zh",
+    "en": "ag_broom_r35_en",
+    "es": "ag_broom_r35_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "魔法扫把·中文",
+     "en": "Magic Broom·English",
+     "es": "Escoba Mágica·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "child",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞小孩",
+    "en": "Christmas Kid",
+    "es": "Niño de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan xiao hai",
+    "en": "christmas kid",
+    "es": "christmas kid"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_child_zh",
+    "en": "ag_child_en",
+    "es": "ag_child_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小孩·中文",
+     "en": "Christmas Kid·English",
+     "es": "Niño de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "cookie",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞饼干",
+    "en": "Christmas Cookie",
+    "es": "Galleta de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan bing gan",
+    "en": "christmas cookie",
+    "es": "christmas cookie"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_cookie_zh",
+    "en": "ag_cookie_en",
+    "es": "ag_cookie_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞饼干·中文",
+     "en": "Christmas Cookie·English",
+     "es": "Galleta de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "cookie_r25",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞饼干·姜饼人款",
+    "en": "Christmas Cookie · Gingerbread Man",
+    "es": "Galleta de Navidad · Hombre de Jengibre"
+   },
+   "wake": {
+    "zh": "sheng dan bing gan",
+    "en": "christmas cookie",
+    "es": "christmas cookie"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_cookie_r25_zh",
+    "en": "ag_cookie_r25_en",
+    "es": "ag_cookie_r25_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row25",
+    "line": "doll",
+    "code": "a-10-2",
+    "image": "assets/products/row25.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞饼干·姜饼人款·中文",
+     "en": "Christmas Cookie · Gingerbread Man·English",
+     "es": "Galleta de Navidad · Hombre de Jengibre·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "dachshund_r34",
+   "kind": "new-row",
+   "batch": "seed",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "腊肠犬·厨师款",
+    "en": "Dachshund · Chef",
+    "es": "Perrito Salchicha · Chef"
+   },
+   "wake": {
+    "zh": "sheng dan xiao gou",
+    "en": "christmas puppy",
+    "es": "christmas puppy"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_dachshund_r34_zh",
+    "en": "ag_dachshund_r34_en",
+    "es": "ag_dachshund_r34_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "腊肠犬·厨师款·中文",
+     "en": "Dachshund · Chef·English",
+     "es": "Perrito Salchicha · Chef·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "duck",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞鸭子",
+    "en": "Christmas Duck",
+    "es": "Patito de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan ya zi",
+    "en": "christmas duck",
+    "es": "christmas duck"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_duck_zh",
+    "en": "ag_duck_en",
+    "es": "ag_duck_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞鸭子·中文",
+     "en": "Christmas Duck·English",
+     "es": "Patito de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "elf",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞精灵",
+    "en": "Christmas Elf",
+    "es": "Elfo de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan jing ling",
+    "en": "christmas elf",
+    "es": "christmas elf"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_elf_zh",
+    "en": "ag_elf_en",
+    "es": "ag_elf_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞精灵·中文",
+     "en": "Christmas Elf·English",
+     "es": "Elfo de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "elf_elder_r14",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞精灵·老人版",
+    "en": "Christmas Elf Elder",
+    "es": "Elfo Anciano de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan lao jing ling",
+    "en": "christmas elf elder",
+    "es": "christmas elf elder"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_elf_elder_r14_zh",
+    "en": "ag_elf_elder_r14_en",
+    "es": "ag_elf_elder_r14_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row14",
+    "line": "doll",
+    "code": "a-6-4",
+    "image": "assets/products/row14.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞精灵·老人版·中文",
+     "en": "Christmas Elf Elder·English",
+     "es": "Elfo Anciano de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "elf_r06",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞精灵·悬挂款",
+    "en": "Christmas Elf · Hanging",
+    "es": "Elfo de Navidad · Colgante"
+   },
+   "wake": {
+    "zh": "sheng dan jing ling",
+    "en": "christmas elf",
+    "es": "christmas elf"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_elf_r06_zh",
+    "en": "ag_elf_r06_en",
+    "es": "ag_elf_r06_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row06",
+    "line": "doll",
+    "code": "a-6-2",
+    "image": "assets/products/row06.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞精灵·悬挂款·中文",
+     "en": "Christmas Elf · Hanging·English",
+     "es": "Elfo de Navidad · Colgante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "elf_r12",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞精灵·长腿款",
+    "en": "Christmas Elf · Long Legs",
+    "es": "Elfo de Navidad · Piernas Largas"
+   },
+   "wake": {
+    "zh": "sheng dan jing ling",
+    "en": "christmas elf",
+    "es": "christmas elf"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_elf_r12_zh",
+    "en": "ag_elf_r12_en",
+    "es": "ag_elf_r12_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row12",
+    "line": "doll",
+    "code": "a-6-3",
+    "image": "assets/products/row12.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞精灵·长腿款·中文",
+     "en": "Christmas Elf · Long Legs·English",
+     "es": "Elfo de Navidad · Piernas Largas·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "glow_spider",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "荧光蜘蛛",
+    "en": "Glow Spider",
+    "es": "Araña Brillante"
+   },
+   "wake": {
+    "zh": "ying guang zhi zhu",
+    "en": "glow spider",
+    "es": "glow spider"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_glow_spider_zh",
+    "en": "ag_glow_spider_en",
+    "es": "ag_glow_spider_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "荧光蜘蛛·中文",
+     "en": "Glow Spider·English",
+     "es": "Araña Brillante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r10",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人",
+    "en": "Christmas Gnome",
+    "es": "Gnomo de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r10_zh",
+    "en": "ag_gnome_r10_en",
+    "es": "ag_gnome_r10_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row10",
+    "line": "doll",
+    "code": "a-13-1",
+    "image": "assets/products/row10.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·中文",
+     "en": "Christmas Gnome·English",
+     "es": "Gnomo de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r11",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人·姜饼款",
+    "en": "Christmas Gnome · Gingerbread",
+    "es": "Gnomo de Navidad · Galleta"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r11_zh",
+    "en": "ag_gnome_r11_en",
+    "es": "ag_gnome_r11_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row11",
+    "line": "doll",
+    "code": "a-13-2",
+    "image": "assets/products/row11.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·姜饼款·中文",
+     "en": "Christmas Gnome · Gingerbread·English",
+     "es": "Gnomo de Navidad · Galleta·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r13",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人·点纹尖帽款",
+    "en": "Christmas Gnome · Dotted Hat",
+    "es": "Gnomo de Navidad · Gorro Punteado"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r13_zh",
+    "en": "ag_gnome_r13_en",
+    "es": "ag_gnome_r13_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row13",
+    "line": "doll",
+    "code": "a-13-3",
+    "image": "assets/products/row13.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·点纹尖帽款·中文",
+     "en": "Christmas Gnome · Dotted Hat·English",
+     "es": "Gnomo de Navidad · Gorro Punteado·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r16",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人·挂件款",
+    "en": "Christmas Gnome · Hanging",
+    "es": "Gnomo de Navidad · Colgante"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r16_zh",
+    "en": "ag_gnome_r16_en",
+    "es": "ag_gnome_r16_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row16",
+    "line": "doll",
+    "code": "a-13-4",
+    "image": "assets/products/row16.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·挂件款·中文",
+     "en": "Christmas Gnome · Hanging·English",
+     "es": "Gnomo de Navidad · Colgante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r19",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人·毛衣挂饰款",
+    "en": "Christmas Gnome · Sweater",
+    "es": "Gnomo de Navidad · Suéter"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r19_zh",
+    "en": "ag_gnome_r19_en",
+    "es": "ag_gnome_r19_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row19",
+    "line": "doll",
+    "code": "a-13-5",
+    "image": "assets/products/row19.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·毛衣挂饰款·中文",
+     "en": "Christmas Gnome · Sweater·English",
+     "es": "Gnomo de Navidad · Suéter·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "gnome_r20",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞小矮人·黄光锥款",
+    "en": "Christmas Gnome · Yellow Glow",
+    "es": "Gnomo de Navidad · Cono Amarillo"
+   },
+   "wake": {
+    "zh": "sheng dan xiao ai ren",
+    "en": "christmas gnome",
+    "es": "christmas gnome"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_gnome_r20_zh",
+    "en": "ag_gnome_r20_en",
+    "es": "ag_gnome_r20_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row20",
+    "line": "doll",
+    "code": "a-13-6",
+    "image": "assets/products/row20.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞小矮人·黄光锥款·中文",
+     "en": "Christmas Gnome · Yellow Glow·English",
+     "es": "Gnomo de Navidad · Cono Amarillo·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "hat",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞帽子",
+    "en": "Christmas Hat",
+    "es": "Gorro de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan mao zi",
+    "en": "santa hat",
+    "es": "santa hat"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_hat_zh",
+    "en": "ag_hat_en",
+    "es": "ag_hat_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞帽子·中文",
+     "en": "Christmas Hat·English",
+     "es": "Gorro de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "hat_r29",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞帽子·发光挂饰款",
+    "en": "Christmas Hat · Glow Ornament",
+    "es": "Gorro de Navidad · Adorno Luminoso"
+   },
+   "wake": {
+    "zh": "sheng dan mao zi",
+    "en": "santa hat",
+    "es": "santa hat"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_hat_r29_zh",
+    "en": "ag_hat_r29_en",
+    "es": "ag_hat_r29_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row29",
+    "line": "doll",
+    "code": "a-7-2",
+    "image": "assets/products/row29.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞帽子·发光挂饰款·中文",
+     "en": "Christmas Hat · Glow Ornament·English",
+     "es": "Gorro de Navidad · Adorno Luminoso·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "kangaroo_r18",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞袋鼠",
+    "en": "Christmas Kangaroo",
+    "es": "Canguro de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan dai shu",
+    "en": "christmas kangaroo",
+    "es": "christmas kangaroo"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_kangaroo_r18_zh",
+    "en": "ag_kangaroo_r18_en",
+    "es": "ag_kangaroo_r18_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row18",
+    "line": "doll",
+    "code": "a-15-1",
+    "image": "assets/products/row18.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞袋鼠·中文",
+     "en": "Christmas Kangaroo·English",
+     "es": "Canguro de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "mouse_r18",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞老鼠",
+    "en": "Christmas Mouse",
+    "es": "Ratón de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan lao shu",
+    "en": "christmas mouse",
+    "es": "christmas mouse"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_mouse_r18_zh",
+    "en": "ag_mouse_r18_en",
+    "es": "ag_mouse_r18_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row18",
+    "line": "doll",
+    "code": "a-14-1",
+    "image": "assets/products/row18.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞老鼠·中文",
+     "en": "Christmas Mouse·English",
+     "es": "Ratón de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "mummy",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "绷带怪",
+    "en": "Mummy",
+    "es": "Momia"
+   },
+   "wake": {
+    "zh": "beng dai guai",
+    "en": "mummy",
+    "es": "mummy"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_mummy_zh",
+    "en": "ag_mummy_en",
+    "es": "ag_mummy_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "绷带怪·中文",
+     "en": "Mummy·English",
+     "es": "Momia·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "one_eye_doorbell",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "独眼门铃怪",
+    "en": "One-Eyed Doorbell",
+    "es": "Timbre Tuerto"
+   },
+   "wake": {
+    "zh": "du yan men ling",
+    "en": "one eyed bell",
+    "es": "one eyed bell"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_one_eye_doorbell_zh",
+    "en": "ag_one_eye_doorbell_en",
+    "es": "ag_one_eye_doorbell_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "独眼门铃怪·中文",
+     "en": "One-Eyed Doorbell·English",
+     "es": "Timbre Tuerto·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "pumpkin_hat",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "南瓜怪·吊饰款",
+    "en": "Pumpkin Monster · Hanging",
+    "es": "Monstruo Calabaza · Colgante"
+   },
+   "wake": {
+    "zh": "nan gua guai",
+    "en": "pumpkin monster",
+    "es": "pumpkin monster"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_pumpkin_hat_zh",
+    "en": "ag_pumpkin_hat_en",
+    "es": "ag_pumpkin_hat_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "南瓜怪·吊饰款·中文",
+     "en": "Pumpkin Monster · Hanging·English",
+     "es": "Monstruo Calabaza · Colgante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "pumpkin_light",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "南瓜灯怪",
+    "en": "Jack-o'-Lantern",
+    "es": "Calabaza Linterna"
+   },
+   "wake": {
+    "zh": "nan gua deng guai",
+    "en": "jack lantern",
+    "es": "jack lantern"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_pumpkin_light_zh",
+    "en": "ag_pumpkin_light_en",
+    "es": "ag_pumpkin_light_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "南瓜灯怪·中文",
+     "en": "Jack-o'-Lantern·English",
+     "es": "Calabaza Linterna·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "pumpkin_monster",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "南瓜怪",
+    "en": "Pumpkin Monster",
+    "es": "Monstruo Calabaza"
+   },
+   "wake": {
+    "zh": "nan gua guai",
+    "en": "pumpkin monster",
+    "es": "pumpkin monster"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_pumpkin_monster_zh",
+    "en": "ag_pumpkin_monster_en",
+    "es": "ag_pumpkin_monster_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "南瓜怪·中文",
+     "en": "Pumpkin Monster·English",
+     "es": "Monstruo Calabaza·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "pumpkin_pillow",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "万圣幽灵",
+    "en": "Halloween Ghost",
+    "es": "Fantasma de Halloween"
+   },
+   "wake": {
+    "zh": "wan sheng you ling",
+    "en": "halloween ghost",
+    "es": "halloween ghost"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_pumpkin_pillow_zh",
+    "en": "ag_pumpkin_pillow_en",
+    "es": "ag_pumpkin_pillow_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "万圣幽灵·中文",
+     "en": "Halloween Ghost·English",
+     "es": "Fantasma de Halloween·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "pumpkin_r23",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "南瓜怪·抱枕款",
+    "en": "Pumpkin Monster · Pillow",
+    "es": "Monstruo Calabaza · Cojín"
+   },
+   "wake": {
+    "zh": "nan gua guai",
+    "en": "pumpkin monster",
+    "es": "pumpkin monster"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_pumpkin_r23_zh",
+    "en": "ag_pumpkin_r23_en",
+    "es": "ag_pumpkin_r23_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row23",
+    "line": "doll",
+    "code": "b-2-2",
+    "image": "assets/products/row23.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "南瓜怪·抱枕款·中文",
+     "en": "Pumpkin Monster · Pillow·English",
+     "es": "Monstruo Calabaza · Cojín·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "rabbit",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞兔子",
+    "en": "Christmas Rabbit",
+    "es": "Conejo de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan tu zi",
+    "en": "christmas rabbit",
+    "es": "christmas rabbit"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_rabbit_zh",
+    "en": "ag_rabbit_en",
+    "es": "ag_rabbit_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞兔子·中文",
+     "en": "Christmas Rabbit·English",
+     "es": "Conejo de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "rabbit_r26",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞兔子·发光款",
+    "en": "Christmas Rabbit · Glow",
+    "es": "Conejo de Navidad · Luminoso"
+   },
+   "wake": {
+    "zh": "sheng dan tu zi",
+    "en": "christmas rabbit",
+    "es": "christmas rabbit"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_rabbit_r26_zh",
+    "en": "ag_rabbit_r26_en",
+    "es": "ag_rabbit_r26_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row26",
+    "line": "doll",
+    "code": "a-9-2",
+    "image": "assets/products/row26.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞兔子·发光款·中文",
+     "en": "Christmas Rabbit · Glow·English",
+     "es": "Conejo de Navidad · Luminoso·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "reindeer",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞麋鹿",
+    "en": "Christmas Reindeer",
+    "es": "Reno de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan mi lu",
+    "en": "christmas deer",
+    "es": "christmas deer"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_reindeer_zh",
+    "en": "ag_reindeer_en",
+    "es": "ag_reindeer_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞麋鹿·中文",
+     "en": "Christmas Reindeer·English",
+     "es": "Reno de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "reindeer_r07",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞麋鹿·毛绒款",
+    "en": "Christmas Reindeer · Plush",
+    "es": "Reno de Navidad · Peluche"
+   },
+   "wake": {
+    "zh": "sheng dan mi lu",
+    "en": "christmas deer",
+    "es": "christmas deer"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_reindeer_r07_zh",
+    "en": "ag_reindeer_r07_en",
+    "es": "ag_reindeer_r07_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row07",
+    "line": "doll",
+    "code": "a-4-2",
+    "image": "assets/products/row07.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞麋鹿·毛绒款·中文",
+     "en": "Christmas Reindeer · Plush·English",
+     "es": "Reno de Navidad · Peluche·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "santa",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞老人",
+    "en": "Santa Claus",
+    "es": "Papá Noel"
+   },
+   "wake": {
+    "zh": "sheng dan lao ren",
+    "en": "santa claus",
+    "es": "santa claus"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_santa_zh",
+    "en": "ag_santa_en",
+    "es": "ag_santa_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞老人·中文",
+     "en": "Santa Claus·English",
+     "es": "Papá Noel·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "santa_r05",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞老人·立式摆件",
+    "en": "Santa Claus · Standing",
+    "es": "Papá Noel · De Pie"
+   },
+   "wake": {
+    "zh": "sheng dan lao ren",
+    "en": "santa claus",
+    "es": "santa claus"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_santa_r05_zh",
+    "en": "ag_santa_r05_en",
+    "es": "ag_santa_r05_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row05",
+    "line": "doll",
+    "code": "a-1-2",
+    "image": "assets/products/row05.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞老人·立式摆件·中文",
+     "en": "Santa Claus · Standing·English",
+     "es": "Papá Noel · De Pie·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "santa_r27",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞老人·雪橇款",
+    "en": "Santa Claus · Sleigh",
+    "es": "Papá Noel · Trineo"
+   },
+   "wake": {
+    "zh": "sheng dan lao ren",
+    "en": "santa claus",
+    "es": "santa claus"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_santa_r27_zh",
+    "en": "ag_santa_r27_en",
+    "es": "ag_santa_r27_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row27",
+    "line": "doll",
+    "code": "a-1-3",
+    "image": "assets/products/row27.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞老人·雪橇款·中文",
+     "en": "Santa Claus · Sleigh·English",
+     "es": "Papá Noel · Trineo·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "santa_r30",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞老人·电动扭动款",
+    "en": "Santa Claus · Dancing",
+    "es": "Papá Noel · Bailarín"
+   },
+   "wake": {
+    "zh": "sheng dan lao ren",
+    "en": "santa claus",
+    "es": "santa claus"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_santa_r30_zh",
+    "en": "ag_santa_r30_en",
+    "es": "ag_santa_r30_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row30",
+    "line": "doll",
+    "code": "a-1-4",
+    "image": "assets/products/row30.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞老人·电动扭动款·中文",
+     "en": "Santa Claus · Dancing·English",
+     "es": "Papá Noel · Bailarín·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "skeleton",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "骷髅怪",
+    "en": "Skeleton",
+    "es": "Esqueleto"
+   },
+   "wake": {
+    "zh": "ku lou guai",
+    "en": "christmas skeleton",
+    "es": "christmas skeleton"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_skeleton_zh",
+    "en": "ag_skeleton_en",
+    "es": "ag_skeleton_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "骷髅怪·中文",
+     "en": "Skeleton·English",
+     "es": "Esqueleto·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "skeleton_mirror",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "骷髅怪·魔镜款",
+    "en": "Skeleton · Mirror",
+    "es": "Esqueleto · Espejo"
+   },
+   "wake": {
+    "zh": "ku lou guai",
+    "en": "christmas skeleton",
+    "es": "christmas skeleton"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_skeleton_mirror_zh",
+    "en": "ag_skeleton_mirror_en",
+    "es": "ag_skeleton_mirror_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "骷髅怪·魔镜款·中文",
+     "en": "Skeleton · Mirror·English",
+     "es": "Esqueleto · Espejo·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "skeleton_r24",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "骷髅怪·抱枕款",
+    "en": "Skeleton · Pillow",
+    "es": "Esqueleto · Cojín"
+   },
+   "wake": {
+    "zh": "ku lou guai",
+    "en": "christmas skeleton",
+    "es": "christmas skeleton"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_skeleton_r24_zh",
+    "en": "ag_skeleton_r24_en",
+    "es": "ag_skeleton_r24_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row24",
+    "line": "doll",
+    "code": "b-3-2",
+    "image": "assets/products/row24.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "骷髅怪·抱枕款·中文",
+     "en": "Skeleton · Pillow·English",
+     "es": "Esqueleto · Cojín·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "skeleton_r31",
+   "kind": "new-row",
+   "batch": "seed",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "骷髅怪·黑毛小鬼款",
+    "en": "Skeleton · Little Imp",
+    "es": "Esqueleto · Diablillo"
+   },
+   "wake": {
+    "zh": "ku lou guai",
+    "en": "christmas skeleton",
+    "es": "christmas skeleton"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_skeleton_r31_zh",
+    "en": "ag_skeleton_r31_en",
+    "es": "ag_skeleton_r31_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "骷髅怪·黑毛小鬼款·中文",
+     "en": "Skeleton · Little Imp·English",
+     "es": "Esqueleto · Diablillo·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "skeleton_r32",
+   "kind": "new-row",
+   "batch": "seed",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "骷髅怪·绅士款",
+    "en": "Skeleton · Gentleman",
+    "es": "Esqueleto · Caballero"
+   },
+   "wake": {
+    "zh": "ku lou guai",
+    "en": "christmas skeleton",
+    "es": "christmas skeleton"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_skeleton_r32_zh",
+    "en": "ag_skeleton_r32_en",
+    "es": "ag_skeleton_r32_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "骷髅怪·绅士款·中文",
+     "en": "Skeleton · Gentleman·English",
+     "es": "Esqueleto · Caballero·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "snowman",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞雪人",
+    "en": "Christmas Snowman",
+    "es": "Muñeco de Nieve"
+   },
+   "wake": {
+    "zh": "sheng dan xue ren",
+    "en": "christmas snowman",
+    "es": "christmas snowman"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_snowman_zh",
+    "en": "ag_snowman_en",
+    "es": "ag_snowman_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞雪人·中文",
+     "en": "Christmas Snowman·English",
+     "es": "Muñeco de Nieve·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "snowman_r15",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞雪人·发光款",
+    "en": "Christmas Snowman · Glow",
+    "es": "Muñeco de Nieve · Luminoso"
+   },
+   "wake": {
+    "zh": "sheng dan xue ren",
+    "en": "christmas snowman",
+    "es": "christmas snowman"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_snowman_r15_zh",
+    "en": "ag_snowman_r15_en",
+    "es": "ag_snowman_r15_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row15",
+    "line": "doll",
+    "code": "a-8-2",
+    "image": "assets/products/row15.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞雪人·发光款·中文",
+     "en": "Christmas Snowman · Glow·English",
+     "es": "Muñeco de Nieve · Luminoso·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "snowman_r22",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞雪人·挂件款",
+    "en": "Christmas Snowman · Hanging",
+    "es": "Muñeco de Nieve · Colgante"
+   },
+   "wake": {
+    "zh": "sheng dan xue ren",
+    "en": "christmas snowman",
+    "es": "christmas snowman"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_snowman_r22_zh",
+    "en": "ag_snowman_r22_en",
+    "es": "ag_snowman_r22_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row22",
+    "line": "doll",
+    "code": "a-8-3",
+    "image": "assets/products/row22.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞雪人·挂件款·中文",
+     "en": "Christmas Snowman · Hanging·English",
+     "es": "Muñeco de Nieve · Colgante·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "snowman_r28",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞雪人·球状发光款",
+    "en": "Christmas Snowman · Glow Ball",
+    "es": "Muñeco de Nieve · Bola Luminosa"
+   },
+   "wake": {
+    "zh": "sheng dan xue ren",
+    "en": "christmas snowman",
+    "es": "christmas snowman"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_snowman_r28_zh",
+    "en": "ag_snowman_r28_en",
+    "es": "ag_snowman_r28_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row28",
+    "line": "doll",
+    "code": "a-8-4",
+    "image": "assets/products/row28.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞雪人·球状发光款·中文",
+     "en": "Christmas Snowman · Glow Ball·English",
+     "es": "Muñeco de Nieve · Bola Luminosa·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "swing_ghost",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "秋千幽灵",
+    "en": "Swing Ghost",
+    "es": "Fantasma del Columpio"
+   },
+   "wake": {
+    "zh": "qiu qian you ling",
+    "en": "swing ghost",
+    "es": "swing ghost"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_swing_ghost_zh",
+    "en": "ag_swing_ghost_en",
+    "es": "ag_swing_ghost_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "秋千幽灵·中文",
+     "en": "Swing Ghost·English",
+     "es": "Fantasma del Columpio·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "tree",
+   "kind": "base",
+   "batch": "seed",
+   "identity": "base-compat",
+   "roleName": {
+    "zh": "圣诞树",
+    "en": "Christmas Tree",
+    "es": "Árbol de Navidad"
+   },
+   "wake": {
+    "zh": "sheng dan shu",
+    "en": "christmas tree",
+    "es": "christmas tree"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_tree_zh",
+    "en": "ag_tree_en",
+    "es": "ag_tree_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "keep-base-identity",
+    "candidateProduct": false,
+    "assetStatus": "n/a",
+    "note": "基础/兼容身份：保留该角色与三语 agent 的登记，供设备绑定与历史/记忆归属使用；**不擅自新增 15 个商品**，是否上架由产品与发布清单另行决定（不能因目录没引用就断定不销售）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞树·中文",
+     "en": "Christmas Tree·English",
+     "es": "Árbol de Navidad·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "tree_r09",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞树·锥形款",
+    "en": "Christmas Tree · Cone",
+    "es": "Árbol de Navidad · Cono"
+   },
+   "wake": {
+    "zh": "sheng dan shu",
+    "en": "christmas tree",
+    "es": "christmas tree"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_tree_r09_zh",
+    "en": "ag_tree_r09_en",
+    "es": "ag_tree_r09_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row09",
+    "line": "doll",
+    "code": "a-11-2",
+    "image": "assets/products/row09.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞树·锥形款·中文",
+     "en": "Christmas Tree · Cone·English",
+     "es": "Árbol de Navidad · Cono·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "tree_r21",
+   "kind": "listed",
+   "batch": "seed",
+   "identity": "catalog-sku",
+   "roleName": {
+    "zh": "圣诞树·带腿款",
+    "en": "Christmas Tree · With Legs",
+    "es": "Árbol de Navidad · Con Piernas"
+   },
+   "wake": {
+    "zh": "sheng dan shu",
+    "en": "christmas tree",
+    "es": "christmas tree"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_tree_r21_zh",
+    "en": "ag_tree_r21_en",
+    "es": "ag_tree_r21_es"
+   },
+   "catalog": {
+    "status": "listed",
+    "modelId": "doll-row21",
+    "line": "doll",
+    "code": "a-11-3",
+    "image": "assets/products/row21.png"
+   },
+   "mapping": {
+    "status": "listed",
+    "candidateProduct": false,
+    "assetStatus": "in-catalog",
+    "note": "已在商品目录登记（登记 ≠ 已定价/已开卖；价格与店铺仍为「面议/筹备中」）。"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "catalog",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "圣诞树·带腿款·中文",
+     "en": "Christmas Tree · With Legs·English",
+     "es": "Árbol de Navidad · Con Piernas·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "witch_green",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "绿袍巫婆",
+    "en": "Green Witch",
+    "es": "Bruja Verde"
+   },
+   "wake": {
+    "zh": "lv pao wu po",
+    "en": "green witch",
+    "es": "green witch"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_witch_green_zh",
+    "en": "ag_witch_green_en",
+    "es": "ag_witch_green_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "绿袍巫婆·中文",
+     "en": "Green Witch·English",
+     "es": "Bruja Verde·Espanol"
+    }
+   }
+  },
+  {
+   "slug": "witch_tallhat",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "identity": "candidate",
+   "roleName": {
+    "zh": "高帽巫婆",
+    "en": "Tall-Hat Witch",
+    "es": "Bruja del Sombrero"
+   },
+   "wake": {
+    "zh": "gao mao wu po",
+    "en": "hat witch",
+    "es": "hat witch"
+   },
+   "engine": {
+    "zh": "volc",
+    "en": "volc",
+    "es": "volc"
+   },
+   "agents": {
+    "zh": "ag_witch_tallhat_zh",
+    "en": "ag_witch_tallhat_en",
+    "es": "ag_witch_tallhat_es"
+   },
+   "catalog": {
+    "status": "not-in-catalog",
+    "modelId": null,
+    "line": null,
+    "code": null,
+    "image": null
+   },
+   "mapping": {
+    "status": "candidate-product",
+    "candidateProduct": true,
+    "assetStatus": "待补",
+    "existingArtifacts": {
+     "modelIds": [],
+     "codes": [],
+     "images": [],
+     "nameMatch": []
+    },
+    "verifyAgainst": [
+     "现有产品编号（products.json 的 code/slug）",
+     "图片资产（assets/products/*）",
+     "主线最终发布清单"
+    ],
+    "note": "候选产品映射：**先用现有产品编号/图片/发布清单核对**，不凭\"目录里没有\"就断定不销售；无确定编号与图片时标「待补」，**不造价格、不造图片、不造名称**。",
+    "batch": "D2-20261013（2026-10-13 云侧新增批次）"
+   },
+   "cloud": {
+    "source": "seed+D2",
+    "via": "guess",
+    "presentLocally": true,
+    "verifiedOnline": true,
+    "verifiedAt": "2026-10-15T21:06:37.465342+08:00",
+    "cloudNames": {
+     "zh": "高帽巫婆·中文",
+     "en": "Tall-Hat Witch·English",
+     "es": "Bruja del Sombrero·Espanol"
+    }
+   }
+  }
+ ],
+ "entries": [
+  {
+   "role": "bear",
+   "lang": "zh",
+   "agentId": "ag_bear_zh",
+   "roleName": "圣诞小熊",
+   "wake": "sheng dan xiao xiong",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小熊·中文"
+  },
+  {
+   "role": "bear",
+   "lang": "en",
+   "agentId": "ag_bear_en",
+   "roleName": "Christmas Bear",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Bear·English"
+  },
+  {
+   "role": "bear",
+   "lang": "es",
+   "agentId": "ag_bear_es",
+   "roleName": "Osito de Navidad",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Osito de Navidad·Espanol"
+  },
+  {
+   "role": "bear_r08",
+   "lang": "zh",
+   "agentId": "ag_bear_r08_zh",
+   "roleName": "圣诞小熊·泰迪款",
+   "wake": "sheng dan xiao xiong",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row08",
+   "code": "a-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小熊·泰迪款·中文"
+  },
+  {
+   "role": "bear_r08",
+   "lang": "en",
+   "agentId": "ag_bear_r08_en",
+   "roleName": "Christmas Bear · Teddy",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row08",
+   "code": "a-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Bear · Teddy·English"
+  },
+  {
+   "role": "bear_r08",
+   "lang": "es",
+   "agentId": "ag_bear_r08_es",
+   "roleName": "Osito de Navidad · Teddy",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row08",
+   "code": "a-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Osito de Navidad · Teddy·Espanol"
+  },
+  {
+   "role": "bear_r33",
+   "lang": "zh",
+   "agentId": "ag_bear_r33_zh",
+   "roleName": "圣诞小熊·皇家卫兵款",
+   "wake": "sheng dan xiao xiong",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小熊·皇家卫兵款·中文"
+  },
+  {
+   "role": "bear_r33",
+   "lang": "en",
+   "agentId": "ag_bear_r33_en",
+   "roleName": "Christmas Bear · Royal Guard",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Bear · Royal Guard·English"
+  },
+  {
+   "role": "bear_r33",
+   "lang": "es",
+   "agentId": "ag_bear_r33_es",
+   "roleName": "Osito de Navidad · Guardia Real",
+   "wake": "christmas bear",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Osito de Navidad · Guardia Real·Espanol"
+  },
+  {
+   "role": "beard",
+   "lang": "zh",
+   "agentId": "ag_beard_zh",
+   "roleName": "圣诞胡须",
+   "wake": "sheng dan hu xu",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞胡须·中文"
+  },
+  {
+   "role": "beard",
+   "lang": "en",
+   "agentId": "ag_beard_en",
+   "roleName": "Christmas Beard",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Beard·English"
+  },
+  {
+   "role": "beard",
+   "lang": "es",
+   "agentId": "ag_beard_es",
+   "roleName": "Barba de Navidad",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Barba de Navidad·Espanol"
+  },
+  {
+   "role": "beard_r17",
+   "lang": "zh",
+   "agentId": "ag_beard_r17_zh",
+   "roleName": "圣诞胡须·挂件款",
+   "wake": "sheng dan hu xu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row17",
+   "code": "a-12-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞胡须·挂件款·中文"
+  },
+  {
+   "role": "beard_r17",
+   "lang": "en",
+   "agentId": "ag_beard_r17_en",
+   "roleName": "Christmas Beard · Hanging",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row17",
+   "code": "a-12-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Beard · Hanging·English"
+  },
+  {
+   "role": "beard_r17",
+   "lang": "es",
+   "agentId": "ag_beard_r17_es",
+   "roleName": "Barba de Navidad · Colgante",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row17",
+   "code": "a-12-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Barba de Navidad · Colgante·Espanol"
+  },
+  {
+   "role": "beard_r19",
+   "lang": "zh",
+   "agentId": "ag_beard_r19_zh",
+   "roleName": "圣诞胡须·白胡挂饰款",
+   "wake": "sheng dan hu xu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-12-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞胡须·白胡挂饰款·中文"
+  },
+  {
+   "role": "beard_r19",
+   "lang": "en",
+   "agentId": "ag_beard_r19_en",
+   "roleName": "Christmas Beard · White Beard",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-12-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Beard · White Beard·English"
+  },
+  {
+   "role": "beard_r19",
+   "lang": "es",
+   "agentId": "ag_beard_r19_es",
+   "roleName": "Barba de Navidad · Barba Blanca",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-12-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Barba de Navidad · Barba Blanca·Espanol"
+  },
+  {
+   "role": "beard_r20",
+   "lang": "zh",
+   "agentId": "ag_beard_r20_zh",
+   "roleName": "圣诞胡须·黄光锥款",
+   "wake": "sheng dan hu xu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-12-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞胡须·黄光锥款·中文"
+  },
+  {
+   "role": "beard_r20",
+   "lang": "en",
+   "agentId": "ag_beard_r20_en",
+   "roleName": "Christmas Beard · Yellow Glow",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-12-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Beard · Yellow Glow·English"
+  },
+  {
+   "role": "beard_r20",
+   "lang": "es",
+   "agentId": "ag_beard_r20_es",
+   "roleName": "Barba de Navidad · Cono Amarillo",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-12-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Barba de Navidad · Cono Amarillo·Espanol"
+  },
+  {
+   "role": "beard_r29",
+   "lang": "zh",
+   "agentId": "ag_beard_r29_zh",
+   "roleName": "圣诞胡须·发光挂饰款",
+   "wake": "sheng dan hu xu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-12-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞胡须·发光挂饰款·中文"
+  },
+  {
+   "role": "beard_r29",
+   "lang": "en",
+   "agentId": "ag_beard_r29_en",
+   "roleName": "Christmas Beard · Glow Ornament",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-12-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Beard · Glow Ornament·English"
+  },
+  {
+   "role": "beard_r29",
+   "lang": "es",
+   "agentId": "ag_beard_r29_es",
+   "roleName": "Barba de Navidad · Adorno Luminoso",
+   "wake": "christmas beard",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-12-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Barba de Navidad · Adorno Luminoso·Espanol"
+  },
+  {
+   "role": "broom_r35",
+   "lang": "zh",
+   "agentId": "ag_broom_r35_zh",
+   "roleName": "魔法扫把",
+   "wake": "mo fa sao ba",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "魔法扫把·中文"
+  },
+  {
+   "role": "broom_r35",
+   "lang": "en",
+   "agentId": "ag_broom_r35_en",
+   "roleName": "Magic Broom",
+   "wake": "magic broom",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Magic Broom·English"
+  },
+  {
+   "role": "broom_r35",
+   "lang": "es",
+   "agentId": "ag_broom_r35_es",
+   "roleName": "Escoba Mágica",
+   "wake": "magic broom",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Escoba Mágica·Espanol"
+  },
+  {
+   "role": "child",
+   "lang": "zh",
+   "agentId": "ag_child_zh",
+   "roleName": "圣诞小孩",
+   "wake": "sheng dan xiao hai",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小孩·中文"
+  },
+  {
+   "role": "child",
+   "lang": "en",
+   "agentId": "ag_child_en",
+   "roleName": "Christmas Kid",
+   "wake": "christmas kid",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Kid·English"
+  },
+  {
+   "role": "child",
+   "lang": "es",
+   "agentId": "ag_child_es",
+   "roleName": "Niño de Navidad",
+   "wake": "christmas kid",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Niño de Navidad·Espanol"
+  },
+  {
+   "role": "cookie",
+   "lang": "zh",
+   "agentId": "ag_cookie_zh",
+   "roleName": "圣诞饼干",
+   "wake": "sheng dan bing gan",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞饼干·中文"
+  },
+  {
+   "role": "cookie",
+   "lang": "en",
+   "agentId": "ag_cookie_en",
+   "roleName": "Christmas Cookie",
+   "wake": "christmas cookie",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Cookie·English"
+  },
+  {
+   "role": "cookie",
+   "lang": "es",
+   "agentId": "ag_cookie_es",
+   "roleName": "Galleta de Navidad",
+   "wake": "christmas cookie",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Galleta de Navidad·Espanol"
+  },
+  {
+   "role": "cookie_r25",
+   "lang": "zh",
+   "agentId": "ag_cookie_r25_zh",
+   "roleName": "圣诞饼干·姜饼人款",
+   "wake": "sheng dan bing gan",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row25",
+   "code": "a-10-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞饼干·姜饼人款·中文"
+  },
+  {
+   "role": "cookie_r25",
+   "lang": "en",
+   "agentId": "ag_cookie_r25_en",
+   "roleName": "Christmas Cookie · Gingerbread Man",
+   "wake": "christmas cookie",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row25",
+   "code": "a-10-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Cookie · Gingerbread Man·English"
+  },
+  {
+   "role": "cookie_r25",
+   "lang": "es",
+   "agentId": "ag_cookie_r25_es",
+   "roleName": "Galleta de Navidad · Hombre de Jengibre",
+   "wake": "christmas cookie",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row25",
+   "code": "a-10-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Galleta de Navidad · Hombre de Jengibre·Espanol"
+  },
+  {
+   "role": "dachshund_r34",
+   "lang": "zh",
+   "agentId": "ag_dachshund_r34_zh",
+   "roleName": "腊肠犬·厨师款",
+   "wake": "sheng dan xiao gou",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "腊肠犬·厨师款·中文"
+  },
+  {
+   "role": "dachshund_r34",
+   "lang": "en",
+   "agentId": "ag_dachshund_r34_en",
+   "roleName": "Dachshund · Chef",
+   "wake": "christmas puppy",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Dachshund · Chef·English"
+  },
+  {
+   "role": "dachshund_r34",
+   "lang": "es",
+   "agentId": "ag_dachshund_r34_es",
+   "roleName": "Perrito Salchicha · Chef",
+   "wake": "christmas puppy",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Perrito Salchicha · Chef·Espanol"
+  },
+  {
+   "role": "duck",
+   "lang": "zh",
+   "agentId": "ag_duck_zh",
+   "roleName": "圣诞鸭子",
+   "wake": "sheng dan ya zi",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞鸭子·中文"
+  },
+  {
+   "role": "duck",
+   "lang": "en",
+   "agentId": "ag_duck_en",
+   "roleName": "Christmas Duck",
+   "wake": "christmas duck",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Duck·English"
+  },
+  {
+   "role": "duck",
+   "lang": "es",
+   "agentId": "ag_duck_es",
+   "roleName": "Patito de Navidad",
+   "wake": "christmas duck",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Patito de Navidad·Espanol"
+  },
+  {
+   "role": "elf",
+   "lang": "zh",
+   "agentId": "ag_elf_zh",
+   "roleName": "圣诞精灵",
+   "wake": "sheng dan jing ling",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞精灵·中文"
+  },
+  {
+   "role": "elf",
+   "lang": "en",
+   "agentId": "ag_elf_en",
+   "roleName": "Christmas Elf",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Elf·English"
+  },
+  {
+   "role": "elf",
+   "lang": "es",
+   "agentId": "ag_elf_es",
+   "roleName": "Elfo de Navidad",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Elfo de Navidad·Espanol"
+  },
+  {
+   "role": "elf_elder_r14",
+   "lang": "zh",
+   "agentId": "ag_elf_elder_r14_zh",
+   "roleName": "圣诞精灵·老人版",
+   "wake": "sheng dan lao jing ling",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row14",
+   "code": "a-6-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞精灵·老人版·中文"
+  },
+  {
+   "role": "elf_elder_r14",
+   "lang": "en",
+   "agentId": "ag_elf_elder_r14_en",
+   "roleName": "Christmas Elf Elder",
+   "wake": "christmas elf elder",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row14",
+   "code": "a-6-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Elf Elder·English"
+  },
+  {
+   "role": "elf_elder_r14",
+   "lang": "es",
+   "agentId": "ag_elf_elder_r14_es",
+   "roleName": "Elfo Anciano de Navidad",
+   "wake": "christmas elf elder",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row14",
+   "code": "a-6-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Elfo Anciano de Navidad·Espanol"
+  },
+  {
+   "role": "elf_r06",
+   "lang": "zh",
+   "agentId": "ag_elf_r06_zh",
+   "roleName": "圣诞精灵·悬挂款",
+   "wake": "sheng dan jing ling",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row06",
+   "code": "a-6-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞精灵·悬挂款·中文"
+  },
+  {
+   "role": "elf_r06",
+   "lang": "en",
+   "agentId": "ag_elf_r06_en",
+   "roleName": "Christmas Elf · Hanging",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row06",
+   "code": "a-6-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Elf · Hanging·English"
+  },
+  {
+   "role": "elf_r06",
+   "lang": "es",
+   "agentId": "ag_elf_r06_es",
+   "roleName": "Elfo de Navidad · Colgante",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row06",
+   "code": "a-6-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Elfo de Navidad · Colgante·Espanol"
+  },
+  {
+   "role": "elf_r12",
+   "lang": "zh",
+   "agentId": "ag_elf_r12_zh",
+   "roleName": "圣诞精灵·长腿款",
+   "wake": "sheng dan jing ling",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row12",
+   "code": "a-6-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞精灵·长腿款·中文"
+  },
+  {
+   "role": "elf_r12",
+   "lang": "en",
+   "agentId": "ag_elf_r12_en",
+   "roleName": "Christmas Elf · Long Legs",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row12",
+   "code": "a-6-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Elf · Long Legs·English"
+  },
+  {
+   "role": "elf_r12",
+   "lang": "es",
+   "agentId": "ag_elf_r12_es",
+   "roleName": "Elfo de Navidad · Piernas Largas",
+   "wake": "christmas elf",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row12",
+   "code": "a-6-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Elfo de Navidad · Piernas Largas·Espanol"
+  },
+  {
+   "role": "glow_spider",
+   "lang": "zh",
+   "agentId": "ag_glow_spider_zh",
+   "roleName": "荧光蜘蛛",
+   "wake": "ying guang zhi zhu",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "荧光蜘蛛·中文"
+  },
+  {
+   "role": "glow_spider",
+   "lang": "en",
+   "agentId": "ag_glow_spider_en",
+   "roleName": "Glow Spider",
+   "wake": "glow spider",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Glow Spider·English"
+  },
+  {
+   "role": "glow_spider",
+   "lang": "es",
+   "agentId": "ag_glow_spider_es",
+   "roleName": "Araña Brillante",
+   "wake": "glow spider",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Araña Brillante·Espanol"
+  },
+  {
+   "role": "gnome_r10",
+   "lang": "zh",
+   "agentId": "ag_gnome_r10_zh",
+   "roleName": "圣诞小矮人",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row10",
+   "code": "a-13-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·中文"
+  },
+  {
+   "role": "gnome_r10",
+   "lang": "en",
+   "agentId": "ag_gnome_r10_en",
+   "roleName": "Christmas Gnome",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row10",
+   "code": "a-13-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome·English"
+  },
+  {
+   "role": "gnome_r10",
+   "lang": "es",
+   "agentId": "ag_gnome_r10_es",
+   "roleName": "Gnomo de Navidad",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row10",
+   "code": "a-13-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad·Espanol"
+  },
+  {
+   "role": "gnome_r11",
+   "lang": "zh",
+   "agentId": "ag_gnome_r11_zh",
+   "roleName": "圣诞小矮人·姜饼款",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row11",
+   "code": "a-13-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·姜饼款·中文"
+  },
+  {
+   "role": "gnome_r11",
+   "lang": "en",
+   "agentId": "ag_gnome_r11_en",
+   "roleName": "Christmas Gnome · Gingerbread",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row11",
+   "code": "a-13-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome · Gingerbread·English"
+  },
+  {
+   "role": "gnome_r11",
+   "lang": "es",
+   "agentId": "ag_gnome_r11_es",
+   "roleName": "Gnomo de Navidad · Galleta",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row11",
+   "code": "a-13-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad · Galleta·Espanol"
+  },
+  {
+   "role": "gnome_r13",
+   "lang": "zh",
+   "agentId": "ag_gnome_r13_zh",
+   "roleName": "圣诞小矮人·点纹尖帽款",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row13",
+   "code": "a-13-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·点纹尖帽款·中文"
+  },
+  {
+   "role": "gnome_r13",
+   "lang": "en",
+   "agentId": "ag_gnome_r13_en",
+   "roleName": "Christmas Gnome · Dotted Hat",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row13",
+   "code": "a-13-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome · Dotted Hat·English"
+  },
+  {
+   "role": "gnome_r13",
+   "lang": "es",
+   "agentId": "ag_gnome_r13_es",
+   "roleName": "Gnomo de Navidad · Gorro Punteado",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row13",
+   "code": "a-13-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad · Gorro Punteado·Espanol"
+  },
+  {
+   "role": "gnome_r16",
+   "lang": "zh",
+   "agentId": "ag_gnome_r16_zh",
+   "roleName": "圣诞小矮人·挂件款",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row16",
+   "code": "a-13-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·挂件款·中文"
+  },
+  {
+   "role": "gnome_r16",
+   "lang": "en",
+   "agentId": "ag_gnome_r16_en",
+   "roleName": "Christmas Gnome · Hanging",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row16",
+   "code": "a-13-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome · Hanging·English"
+  },
+  {
+   "role": "gnome_r16",
+   "lang": "es",
+   "agentId": "ag_gnome_r16_es",
+   "roleName": "Gnomo de Navidad · Colgante",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row16",
+   "code": "a-13-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad · Colgante·Espanol"
+  },
+  {
+   "role": "gnome_r19",
+   "lang": "zh",
+   "agentId": "ag_gnome_r19_zh",
+   "roleName": "圣诞小矮人·毛衣挂饰款",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-13-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·毛衣挂饰款·中文"
+  },
+  {
+   "role": "gnome_r19",
+   "lang": "en",
+   "agentId": "ag_gnome_r19_en",
+   "roleName": "Christmas Gnome · Sweater",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-13-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome · Sweater·English"
+  },
+  {
+   "role": "gnome_r19",
+   "lang": "es",
+   "agentId": "ag_gnome_r19_es",
+   "roleName": "Gnomo de Navidad · Suéter",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row19",
+   "code": "a-13-5",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad · Suéter·Espanol"
+  },
+  {
+   "role": "gnome_r20",
+   "lang": "zh",
+   "agentId": "ag_gnome_r20_zh",
+   "roleName": "圣诞小矮人·黄光锥款",
+   "wake": "sheng dan xiao ai ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-13-6",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞小矮人·黄光锥款·中文"
+  },
+  {
+   "role": "gnome_r20",
+   "lang": "en",
+   "agentId": "ag_gnome_r20_en",
+   "roleName": "Christmas Gnome · Yellow Glow",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-13-6",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Gnome · Yellow Glow·English"
+  },
+  {
+   "role": "gnome_r20",
+   "lang": "es",
+   "agentId": "ag_gnome_r20_es",
+   "roleName": "Gnomo de Navidad · Cono Amarillo",
+   "wake": "christmas gnome",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row20",
+   "code": "a-13-6",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gnomo de Navidad · Cono Amarillo·Espanol"
+  },
+  {
+   "role": "hat",
+   "lang": "zh",
+   "agentId": "ag_hat_zh",
+   "roleName": "圣诞帽子",
+   "wake": "sheng dan mao zi",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞帽子·中文"
+  },
+  {
+   "role": "hat",
+   "lang": "en",
+   "agentId": "ag_hat_en",
+   "roleName": "Christmas Hat",
+   "wake": "santa hat",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Hat·English"
+  },
+  {
+   "role": "hat",
+   "lang": "es",
+   "agentId": "ag_hat_es",
+   "roleName": "Gorro de Navidad",
+   "wake": "santa hat",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gorro de Navidad·Espanol"
+  },
+  {
+   "role": "hat_r29",
+   "lang": "zh",
+   "agentId": "ag_hat_r29_zh",
+   "roleName": "圣诞帽子·发光挂饰款",
+   "wake": "sheng dan mao zi",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-7-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞帽子·发光挂饰款·中文"
+  },
+  {
+   "role": "hat_r29",
+   "lang": "en",
+   "agentId": "ag_hat_r29_en",
+   "roleName": "Christmas Hat · Glow Ornament",
+   "wake": "santa hat",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-7-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Hat · Glow Ornament·English"
+  },
+  {
+   "role": "hat_r29",
+   "lang": "es",
+   "agentId": "ag_hat_r29_es",
+   "roleName": "Gorro de Navidad · Adorno Luminoso",
+   "wake": "santa hat",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row29",
+   "code": "a-7-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Gorro de Navidad · Adorno Luminoso·Espanol"
+  },
+  {
+   "role": "kangaroo_r18",
+   "lang": "zh",
+   "agentId": "ag_kangaroo_r18_zh",
+   "roleName": "圣诞袋鼠",
+   "wake": "sheng dan dai shu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-15-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞袋鼠·中文"
+  },
+  {
+   "role": "kangaroo_r18",
+   "lang": "en",
+   "agentId": "ag_kangaroo_r18_en",
+   "roleName": "Christmas Kangaroo",
+   "wake": "christmas kangaroo",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-15-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Kangaroo·English"
+  },
+  {
+   "role": "kangaroo_r18",
+   "lang": "es",
+   "agentId": "ag_kangaroo_r18_es",
+   "roleName": "Canguro de Navidad",
+   "wake": "christmas kangaroo",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-15-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Canguro de Navidad·Espanol"
+  },
+  {
+   "role": "mouse_r18",
+   "lang": "zh",
+   "agentId": "ag_mouse_r18_zh",
+   "roleName": "圣诞老鼠",
+   "wake": "sheng dan lao shu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-14-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞老鼠·中文"
+  },
+  {
+   "role": "mouse_r18",
+   "lang": "en",
+   "agentId": "ag_mouse_r18_en",
+   "roleName": "Christmas Mouse",
+   "wake": "christmas mouse",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-14-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Mouse·English"
+  },
+  {
+   "role": "mouse_r18",
+   "lang": "es",
+   "agentId": "ag_mouse_r18_es",
+   "roleName": "Ratón de Navidad",
+   "wake": "christmas mouse",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row18",
+   "code": "a-14-1",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Ratón de Navidad·Espanol"
+  },
+  {
+   "role": "mummy",
+   "lang": "zh",
+   "agentId": "ag_mummy_zh",
+   "roleName": "绷带怪",
+   "wake": "beng dai guai",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "绷带怪·中文"
+  },
+  {
+   "role": "mummy",
+   "lang": "en",
+   "agentId": "ag_mummy_en",
+   "roleName": "Mummy",
+   "wake": "mummy",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Mummy·English"
+  },
+  {
+   "role": "mummy",
+   "lang": "es",
+   "agentId": "ag_mummy_es",
+   "roleName": "Momia",
+   "wake": "mummy",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Momia·Espanol"
+  },
+  {
+   "role": "one_eye_doorbell",
+   "lang": "zh",
+   "agentId": "ag_one_eye_doorbell_zh",
+   "roleName": "独眼门铃怪",
+   "wake": "du yan men ling",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "独眼门铃怪·中文"
+  },
+  {
+   "role": "one_eye_doorbell",
+   "lang": "en",
+   "agentId": "ag_one_eye_doorbell_en",
+   "roleName": "One-Eyed Doorbell",
+   "wake": "one eyed bell",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "One-Eyed Doorbell·English"
+  },
+  {
+   "role": "one_eye_doorbell",
+   "lang": "es",
+   "agentId": "ag_one_eye_doorbell_es",
+   "roleName": "Timbre Tuerto",
+   "wake": "one eyed bell",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Timbre Tuerto·Espanol"
+  },
+  {
+   "role": "pumpkin_hat",
+   "lang": "zh",
+   "agentId": "ag_pumpkin_hat_zh",
+   "roleName": "南瓜怪·吊饰款",
+   "wake": "nan gua guai",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "南瓜怪·吊饰款·中文"
+  },
+  {
+   "role": "pumpkin_hat",
+   "lang": "en",
+   "agentId": "ag_pumpkin_hat_en",
+   "roleName": "Pumpkin Monster · Hanging",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Pumpkin Monster · Hanging·English"
+  },
+  {
+   "role": "pumpkin_hat",
+   "lang": "es",
+   "agentId": "ag_pumpkin_hat_es",
+   "roleName": "Monstruo Calabaza · Colgante",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Monstruo Calabaza · Colgante·Espanol"
+  },
+  {
+   "role": "pumpkin_light",
+   "lang": "zh",
+   "agentId": "ag_pumpkin_light_zh",
+   "roleName": "南瓜灯怪",
+   "wake": "nan gua deng guai",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "南瓜灯怪·中文"
+  },
+  {
+   "role": "pumpkin_light",
+   "lang": "en",
+   "agentId": "ag_pumpkin_light_en",
+   "roleName": "Jack-o'-Lantern",
+   "wake": "jack lantern",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Jack-o'-Lantern·English"
+  },
+  {
+   "role": "pumpkin_light",
+   "lang": "es",
+   "agentId": "ag_pumpkin_light_es",
+   "roleName": "Calabaza Linterna",
+   "wake": "jack lantern",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Calabaza Linterna·Espanol"
+  },
+  {
+   "role": "pumpkin_monster",
+   "lang": "zh",
+   "agentId": "ag_pumpkin_monster_zh",
+   "roleName": "南瓜怪",
+   "wake": "nan gua guai",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "南瓜怪·中文"
+  },
+  {
+   "role": "pumpkin_monster",
+   "lang": "en",
+   "agentId": "ag_pumpkin_monster_en",
+   "roleName": "Pumpkin Monster",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Pumpkin Monster·English"
+  },
+  {
+   "role": "pumpkin_monster",
+   "lang": "es",
+   "agentId": "ag_pumpkin_monster_es",
+   "roleName": "Monstruo Calabaza",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Monstruo Calabaza·Espanol"
+  },
+  {
+   "role": "pumpkin_pillow",
+   "lang": "zh",
+   "agentId": "ag_pumpkin_pillow_zh",
+   "roleName": "万圣幽灵",
+   "wake": "wan sheng you ling",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "万圣幽灵·中文"
+  },
+  {
+   "role": "pumpkin_pillow",
+   "lang": "en",
+   "agentId": "ag_pumpkin_pillow_en",
+   "roleName": "Halloween Ghost",
+   "wake": "halloween ghost",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Halloween Ghost·English"
+  },
+  {
+   "role": "pumpkin_pillow",
+   "lang": "es",
+   "agentId": "ag_pumpkin_pillow_es",
+   "roleName": "Fantasma de Halloween",
+   "wake": "halloween ghost",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Fantasma de Halloween·Espanol"
+  },
+  {
+   "role": "pumpkin_r23",
+   "lang": "zh",
+   "agentId": "ag_pumpkin_r23_zh",
+   "roleName": "南瓜怪·抱枕款",
+   "wake": "nan gua guai",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row23",
+   "code": "b-2-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "南瓜怪·抱枕款·中文"
+  },
+  {
+   "role": "pumpkin_r23",
+   "lang": "en",
+   "agentId": "ag_pumpkin_r23_en",
+   "roleName": "Pumpkin Monster · Pillow",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row23",
+   "code": "b-2-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Pumpkin Monster · Pillow·English"
+  },
+  {
+   "role": "pumpkin_r23",
+   "lang": "es",
+   "agentId": "ag_pumpkin_r23_es",
+   "roleName": "Monstruo Calabaza · Cojín",
+   "wake": "pumpkin monster",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row23",
+   "code": "b-2-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Monstruo Calabaza · Cojín·Espanol"
+  },
+  {
+   "role": "rabbit",
+   "lang": "zh",
+   "agentId": "ag_rabbit_zh",
+   "roleName": "圣诞兔子",
+   "wake": "sheng dan tu zi",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞兔子·中文"
+  },
+  {
+   "role": "rabbit",
+   "lang": "en",
+   "agentId": "ag_rabbit_en",
+   "roleName": "Christmas Rabbit",
+   "wake": "christmas rabbit",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Rabbit·English"
+  },
+  {
+   "role": "rabbit",
+   "lang": "es",
+   "agentId": "ag_rabbit_es",
+   "roleName": "Conejo de Navidad",
+   "wake": "christmas rabbit",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Conejo de Navidad·Espanol"
+  },
+  {
+   "role": "rabbit_r26",
+   "lang": "zh",
+   "agentId": "ag_rabbit_r26_zh",
+   "roleName": "圣诞兔子·发光款",
+   "wake": "sheng dan tu zi",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row26",
+   "code": "a-9-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞兔子·发光款·中文"
+  },
+  {
+   "role": "rabbit_r26",
+   "lang": "en",
+   "agentId": "ag_rabbit_r26_en",
+   "roleName": "Christmas Rabbit · Glow",
+   "wake": "christmas rabbit",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row26",
+   "code": "a-9-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Rabbit · Glow·English"
+  },
+  {
+   "role": "rabbit_r26",
+   "lang": "es",
+   "agentId": "ag_rabbit_r26_es",
+   "roleName": "Conejo de Navidad · Luminoso",
+   "wake": "christmas rabbit",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row26",
+   "code": "a-9-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Conejo de Navidad · Luminoso·Espanol"
+  },
+  {
+   "role": "reindeer",
+   "lang": "zh",
+   "agentId": "ag_reindeer_zh",
+   "roleName": "圣诞麋鹿",
+   "wake": "sheng dan mi lu",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞麋鹿·中文"
+  },
+  {
+   "role": "reindeer",
+   "lang": "en",
+   "agentId": "ag_reindeer_en",
+   "roleName": "Christmas Reindeer",
+   "wake": "christmas deer",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Reindeer·English"
+  },
+  {
+   "role": "reindeer",
+   "lang": "es",
+   "agentId": "ag_reindeer_es",
+   "roleName": "Reno de Navidad",
+   "wake": "christmas deer",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Reno de Navidad·Espanol"
+  },
+  {
+   "role": "reindeer_r07",
+   "lang": "zh",
+   "agentId": "ag_reindeer_r07_zh",
+   "roleName": "圣诞麋鹿·毛绒款",
+   "wake": "sheng dan mi lu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row07",
+   "code": "a-4-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞麋鹿·毛绒款·中文"
+  },
+  {
+   "role": "reindeer_r07",
+   "lang": "en",
+   "agentId": "ag_reindeer_r07_en",
+   "roleName": "Christmas Reindeer · Plush",
+   "wake": "christmas deer",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row07",
+   "code": "a-4-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Reindeer · Plush·English"
+  },
+  {
+   "role": "reindeer_r07",
+   "lang": "es",
+   "agentId": "ag_reindeer_r07_es",
+   "roleName": "Reno de Navidad · Peluche",
+   "wake": "christmas deer",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row07",
+   "code": "a-4-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Reno de Navidad · Peluche·Espanol"
+  },
+  {
+   "role": "santa",
+   "lang": "zh",
+   "agentId": "ag_santa_zh",
+   "roleName": "圣诞老人",
+   "wake": "sheng dan lao ren",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞老人·中文"
+  },
+  {
+   "role": "santa",
+   "lang": "en",
+   "agentId": "ag_santa_en",
+   "roleName": "Santa Claus",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Santa Claus·English"
+  },
+  {
+   "role": "santa",
+   "lang": "es",
+   "agentId": "ag_santa_es",
+   "roleName": "Papá Noel",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Papá Noel·Espanol"
+  },
+  {
+   "role": "santa_r05",
+   "lang": "zh",
+   "agentId": "ag_santa_r05_zh",
+   "roleName": "圣诞老人·立式摆件",
+   "wake": "sheng dan lao ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row05",
+   "code": "a-1-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞老人·立式摆件·中文"
+  },
+  {
+   "role": "santa_r05",
+   "lang": "en",
+   "agentId": "ag_santa_r05_en",
+   "roleName": "Santa Claus · Standing",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row05",
+   "code": "a-1-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Santa Claus · Standing·English"
+  },
+  {
+   "role": "santa_r05",
+   "lang": "es",
+   "agentId": "ag_santa_r05_es",
+   "roleName": "Papá Noel · De Pie",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row05",
+   "code": "a-1-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Papá Noel · De Pie·Espanol"
+  },
+  {
+   "role": "santa_r27",
+   "lang": "zh",
+   "agentId": "ag_santa_r27_zh",
+   "roleName": "圣诞老人·雪橇款",
+   "wake": "sheng dan lao ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row27",
+   "code": "a-1-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞老人·雪橇款·中文"
+  },
+  {
+   "role": "santa_r27",
+   "lang": "en",
+   "agentId": "ag_santa_r27_en",
+   "roleName": "Santa Claus · Sleigh",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row27",
+   "code": "a-1-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Santa Claus · Sleigh·English"
+  },
+  {
+   "role": "santa_r27",
+   "lang": "es",
+   "agentId": "ag_santa_r27_es",
+   "roleName": "Papá Noel · Trineo",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row27",
+   "code": "a-1-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Papá Noel · Trineo·Espanol"
+  },
+  {
+   "role": "santa_r30",
+   "lang": "zh",
+   "agentId": "ag_santa_r30_zh",
+   "roleName": "圣诞老人·电动扭动款",
+   "wake": "sheng dan lao ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row30",
+   "code": "a-1-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞老人·电动扭动款·中文"
+  },
+  {
+   "role": "santa_r30",
+   "lang": "en",
+   "agentId": "ag_santa_r30_en",
+   "roleName": "Santa Claus · Dancing",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row30",
+   "code": "a-1-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Santa Claus · Dancing·English"
+  },
+  {
+   "role": "santa_r30",
+   "lang": "es",
+   "agentId": "ag_santa_r30_es",
+   "roleName": "Papá Noel · Bailarín",
+   "wake": "santa claus",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row30",
+   "code": "a-1-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Papá Noel · Bailarín·Espanol"
+  },
+  {
+   "role": "skeleton",
+   "lang": "zh",
+   "agentId": "ag_skeleton_zh",
+   "roleName": "骷髅怪",
+   "wake": "ku lou guai",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "骷髅怪·中文"
+  },
+  {
+   "role": "skeleton",
+   "lang": "en",
+   "agentId": "ag_skeleton_en",
+   "roleName": "Skeleton",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Skeleton·English"
+  },
+  {
+   "role": "skeleton",
+   "lang": "es",
+   "agentId": "ag_skeleton_es",
+   "roleName": "Esqueleto",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Esqueleto·Espanol"
+  },
+  {
+   "role": "skeleton_mirror",
+   "lang": "zh",
+   "agentId": "ag_skeleton_mirror_zh",
+   "roleName": "骷髅怪·魔镜款",
+   "wake": "ku lou guai",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "骷髅怪·魔镜款·中文"
+  },
+  {
+   "role": "skeleton_mirror",
+   "lang": "en",
+   "agentId": "ag_skeleton_mirror_en",
+   "roleName": "Skeleton · Mirror",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Skeleton · Mirror·English"
+  },
+  {
+   "role": "skeleton_mirror",
+   "lang": "es",
+   "agentId": "ag_skeleton_mirror_es",
+   "roleName": "Esqueleto · Espejo",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Esqueleto · Espejo·Espanol"
+  },
+  {
+   "role": "skeleton_r24",
+   "lang": "zh",
+   "agentId": "ag_skeleton_r24_zh",
+   "roleName": "骷髅怪·抱枕款",
+   "wake": "ku lou guai",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row24",
+   "code": "b-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "骷髅怪·抱枕款·中文"
+  },
+  {
+   "role": "skeleton_r24",
+   "lang": "en",
+   "agentId": "ag_skeleton_r24_en",
+   "roleName": "Skeleton · Pillow",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row24",
+   "code": "b-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Skeleton · Pillow·English"
+  },
+  {
+   "role": "skeleton_r24",
+   "lang": "es",
+   "agentId": "ag_skeleton_r24_es",
+   "roleName": "Esqueleto · Cojín",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row24",
+   "code": "b-3-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Esqueleto · Cojín·Espanol"
+  },
+  {
+   "role": "skeleton_r31",
+   "lang": "zh",
+   "agentId": "ag_skeleton_r31_zh",
+   "roleName": "骷髅怪·黑毛小鬼款",
+   "wake": "ku lou guai",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "骷髅怪·黑毛小鬼款·中文"
+  },
+  {
+   "role": "skeleton_r31",
+   "lang": "en",
+   "agentId": "ag_skeleton_r31_en",
+   "roleName": "Skeleton · Little Imp",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Skeleton · Little Imp·English"
+  },
+  {
+   "role": "skeleton_r31",
+   "lang": "es",
+   "agentId": "ag_skeleton_r31_es",
+   "roleName": "Esqueleto · Diablillo",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Esqueleto · Diablillo·Espanol"
+  },
+  {
+   "role": "skeleton_r32",
+   "lang": "zh",
+   "agentId": "ag_skeleton_r32_zh",
+   "roleName": "骷髅怪·绅士款",
+   "wake": "ku lou guai",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "骷髅怪·绅士款·中文"
+  },
+  {
+   "role": "skeleton_r32",
+   "lang": "en",
+   "agentId": "ag_skeleton_r32_en",
+   "roleName": "Skeleton · Gentleman",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Skeleton · Gentleman·English"
+  },
+  {
+   "role": "skeleton_r32",
+   "lang": "es",
+   "agentId": "ag_skeleton_r32_es",
+   "roleName": "Esqueleto · Caballero",
+   "wake": "christmas skeleton",
+   "engine": "volc",
+   "kind": "new-row",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Esqueleto · Caballero·Espanol"
+  },
+  {
+   "role": "snowman",
+   "lang": "zh",
+   "agentId": "ag_snowman_zh",
+   "roleName": "圣诞雪人",
+   "wake": "sheng dan xue ren",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞雪人·中文"
+  },
+  {
+   "role": "snowman",
+   "lang": "en",
+   "agentId": "ag_snowman_en",
+   "roleName": "Christmas Snowman",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Snowman·English"
+  },
+  {
+   "role": "snowman",
+   "lang": "es",
+   "agentId": "ag_snowman_es",
+   "roleName": "Muñeco de Nieve",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Muñeco de Nieve·Espanol"
+  },
+  {
+   "role": "snowman_r15",
+   "lang": "zh",
+   "agentId": "ag_snowman_r15_zh",
+   "roleName": "圣诞雪人·发光款",
+   "wake": "sheng dan xue ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row15",
+   "code": "a-8-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞雪人·发光款·中文"
+  },
+  {
+   "role": "snowman_r15",
+   "lang": "en",
+   "agentId": "ag_snowman_r15_en",
+   "roleName": "Christmas Snowman · Glow",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row15",
+   "code": "a-8-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Snowman · Glow·English"
+  },
+  {
+   "role": "snowman_r15",
+   "lang": "es",
+   "agentId": "ag_snowman_r15_es",
+   "roleName": "Muñeco de Nieve · Luminoso",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row15",
+   "code": "a-8-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Muñeco de Nieve · Luminoso·Espanol"
+  },
+  {
+   "role": "snowman_r22",
+   "lang": "zh",
+   "agentId": "ag_snowman_r22_zh",
+   "roleName": "圣诞雪人·挂件款",
+   "wake": "sheng dan xue ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row22",
+   "code": "a-8-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞雪人·挂件款·中文"
+  },
+  {
+   "role": "snowman_r22",
+   "lang": "en",
+   "agentId": "ag_snowman_r22_en",
+   "roleName": "Christmas Snowman · Hanging",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row22",
+   "code": "a-8-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Snowman · Hanging·English"
+  },
+  {
+   "role": "snowman_r22",
+   "lang": "es",
+   "agentId": "ag_snowman_r22_es",
+   "roleName": "Muñeco de Nieve · Colgante",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row22",
+   "code": "a-8-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Muñeco de Nieve · Colgante·Espanol"
+  },
+  {
+   "role": "snowman_r28",
+   "lang": "zh",
+   "agentId": "ag_snowman_r28_zh",
+   "roleName": "圣诞雪人·球状发光款",
+   "wake": "sheng dan xue ren",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row28",
+   "code": "a-8-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞雪人·球状发光款·中文"
+  },
+  {
+   "role": "snowman_r28",
+   "lang": "en",
+   "agentId": "ag_snowman_r28_en",
+   "roleName": "Christmas Snowman · Glow Ball",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row28",
+   "code": "a-8-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Snowman · Glow Ball·English"
+  },
+  {
+   "role": "snowman_r28",
+   "lang": "es",
+   "agentId": "ag_snowman_r28_es",
+   "roleName": "Muñeco de Nieve · Bola Luminosa",
+   "wake": "christmas snowman",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row28",
+   "code": "a-8-4",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Muñeco de Nieve · Bola Luminosa·Espanol"
+  },
+  {
+   "role": "swing_ghost",
+   "lang": "zh",
+   "agentId": "ag_swing_ghost_zh",
+   "roleName": "秋千幽灵",
+   "wake": "qiu qian you ling",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "秋千幽灵·中文"
+  },
+  {
+   "role": "swing_ghost",
+   "lang": "en",
+   "agentId": "ag_swing_ghost_en",
+   "roleName": "Swing Ghost",
+   "wake": "swing ghost",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Swing Ghost·English"
+  },
+  {
+   "role": "swing_ghost",
+   "lang": "es",
+   "agentId": "ag_swing_ghost_es",
+   "roleName": "Fantasma del Columpio",
+   "wake": "swing ghost",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Fantasma del Columpio·Espanol"
+  },
+  {
+   "role": "tree",
+   "lang": "zh",
+   "agentId": "ag_tree_zh",
+   "roleName": "圣诞树",
+   "wake": "sheng dan shu",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞树·中文"
+  },
+  {
+   "role": "tree",
+   "lang": "en",
+   "agentId": "ag_tree_en",
+   "roleName": "Christmas Tree",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Tree·English"
+  },
+  {
+   "role": "tree",
+   "lang": "es",
+   "agentId": "ag_tree_es",
+   "roleName": "Árbol de Navidad",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "base",
+   "batch": "seed",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "keep-base-identity",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Árbol de Navidad·Espanol"
+  },
+  {
+   "role": "tree_r09",
+   "lang": "zh",
+   "agentId": "ag_tree_r09_zh",
+   "roleName": "圣诞树·锥形款",
+   "wake": "sheng dan shu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row09",
+   "code": "a-11-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞树·锥形款·中文"
+  },
+  {
+   "role": "tree_r09",
+   "lang": "en",
+   "agentId": "ag_tree_r09_en",
+   "roleName": "Christmas Tree · Cone",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row09",
+   "code": "a-11-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Tree · Cone·English"
+  },
+  {
+   "role": "tree_r09",
+   "lang": "es",
+   "agentId": "ag_tree_r09_es",
+   "roleName": "Árbol de Navidad · Cono",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row09",
+   "code": "a-11-2",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Árbol de Navidad · Cono·Espanol"
+  },
+  {
+   "role": "tree_r21",
+   "lang": "zh",
+   "agentId": "ag_tree_r21_zh",
+   "roleName": "圣诞树·带腿款",
+   "wake": "sheng dan shu",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row21",
+   "code": "a-11-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "圣诞树·带腿款·中文"
+  },
+  {
+   "role": "tree_r21",
+   "lang": "en",
+   "agentId": "ag_tree_r21_en",
+   "roleName": "Christmas Tree · With Legs",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row21",
+   "code": "a-11-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Christmas Tree · With Legs·English"
+  },
+  {
+   "role": "tree_r21",
+   "lang": "es",
+   "agentId": "ag_tree_r21_es",
+   "roleName": "Árbol de Navidad · Con Piernas",
+   "wake": "christmas tree",
+   "engine": "volc",
+   "kind": "listed",
+   "batch": "seed",
+   "catalogStatus": "listed",
+   "modelId": "doll-row21",
+   "code": "a-11-3",
+   "mappingStatus": "listed",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Árbol de Navidad · Con Piernas·Espanol"
+  },
+  {
+   "role": "witch_green",
+   "lang": "zh",
+   "agentId": "ag_witch_green_zh",
+   "roleName": "绿袍巫婆",
+   "wake": "lv pao wu po",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "绿袍巫婆·中文"
+  },
+  {
+   "role": "witch_green",
+   "lang": "en",
+   "agentId": "ag_witch_green_en",
+   "roleName": "Green Witch",
+   "wake": "green witch",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Green Witch·English"
+  },
+  {
+   "role": "witch_green",
+   "lang": "es",
+   "agentId": "ag_witch_green_es",
+   "roleName": "Bruja Verde",
+   "wake": "green witch",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Bruja Verde·Espanol"
+  },
+  {
+   "role": "witch_tallhat",
+   "lang": "zh",
+   "agentId": "ag_witch_tallhat_zh",
+   "roleName": "高帽巫婆",
+   "wake": "gao mao wu po",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "高帽巫婆·中文"
+  },
+  {
+   "role": "witch_tallhat",
+   "lang": "en",
+   "agentId": "ag_witch_tallhat_en",
+   "roleName": "Tall-Hat Witch",
+   "wake": "hat witch",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Tall-Hat Witch·English"
+  },
+  {
+   "role": "witch_tallhat",
+   "lang": "es",
+   "agentId": "ag_witch_tallhat_es",
+   "roleName": "Bruja del Sombrero",
+   "wake": "hat witch",
+   "engine": "volc",
+   "kind": "halloween",
+   "batch": "D2-20261013",
+   "catalogStatus": "not-in-catalog",
+   "modelId": null,
+   "code": null,
+   "mappingStatus": "candidate-product",
+   "cloudVerifiedOnline": "Y",
+   "cloudAgentNameFull": "Bruja del Sombrero·Espanol"
+  }
+ ]
+}

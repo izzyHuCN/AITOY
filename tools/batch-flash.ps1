@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  batch-flash.ps1 —— 批量烧录台（插一块板 -> 跑一次：烧固件 + 烧资源包 + 绑智能体 + 回读自检）
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\batch-flash.ps1
@@ -71,7 +71,7 @@ $ProtectedMacs = @("d0:cf:13:31:64:4c")
 # 云端库（与 flash-assets.bat 同一套：本机自建智控台的 docker 容器）
 $DbContainer = "xiaozhi-esp32-server-db"
 $DbName = "xiaozhi_esp32_server"
-$DbPass = "xiaozhi_db_pw"
+$DbPass = "REDACTED"
 
 # 固件类型 -> 用哪支 .bat、编完的 bin 在哪、这份固件的唤醒语言是什么（配包配错就永远唤不醒）
 $FwMap = @{

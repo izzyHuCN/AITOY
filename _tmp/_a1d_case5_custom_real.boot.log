@@ -1,3 +1,0 @@
-I (1200) boot: ESP-IDF v5.5.5
-W (1234) esp_spot_board: touch sensitivity: threshold=0.050 milli=50 (sens level 8): 0.050 charge_times=234 sample_period_ms
-W (1234) esp_spot_board: motion desense: push_threshold_mg=200 push_min_hold_ms=50 push_gyro_gate_dps=55 shake_threshold_mg=2000 shake_min_peaks=3 shake_cooldown_ms=600 imu_push_cooldown_ms=1500

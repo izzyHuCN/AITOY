@@ -59,7 +59,7 @@ REM       by config)"£»on / hold Ê± sdkconfig.h ÀïÊÇµµÎ»¸øµÄÖµ£¨½ñÌì 7£©ÇÒ bin À
 REM    8) ´¥Ãþ¹ýÂËÓë±¾µµµÚ 11 ÁÐ filter Ò»ÖÂ£ºon Ê± sdkconfig.h Àï
 REM       CONFIG_ESP_SPOT_TOUCH_FILTER=1 Óë CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3£¬
 REM       ÇÒ bin ÀïÓÐÕûÐÐ "touch filter: on (blank 300ms, debounce 3, cooldown 500ms,
-REM       burst 250ms, playing-guard)"£»off Ê±·´¹ýÀ´£¨Á½´¦¶¼²»Ðí³öÏÖ ¡ª¡ª Ò»ÐÐ¹ýÂË´úÂë¶¼²»Ðí±à½øÈ¥£©
+REM       burst 250ms, latest-request)"£»off Ê±·´¹ýÀ´£¨Á½´¦¶¼²»Ðí³öÏÖ ¡ª¡ª Ò»ÐÐ¹ýÂË´úÂë¶¼²»Ðí±à½øÈ¥£©
 REM    9) ÒôÀÖµã´¥·¢·½Ê½Óë±¾µµµÚ 10 ÁÐÒ»ÖÂ£ºhold Ê± sdkconfig.h Àï
 REM       "#define CONFIG_ESP_SPOT_BGM_HOLD_MS 1000" ÇÒ bin ÀïÓÐ ", bgm=hold1s"£¨³¤°´µµµÄ
 REM       ¿ª»úÈÕÖ¾ºó×º£©£»on / off Ê±·´¹ýÀ´ ¡ª¡ª sdkconfig.h ÀïÊÇ 0¡¢bin Àï²»ÐíÓÐ ", bgm=hold"
@@ -451,7 +451,7 @@ ping -n 3 127.0.0.1 >nul
 
 cd /d %XZ%
 echo === idf.py -DSDKCONFIG=%SDKDST% -B %BUILDDIR% build ===
-idf.py -DSDKCONFIG="%SDKDST%" -B "%BUILDDIR%" build
+"C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe" "%IDF_PATH%\tools\idf.py" -DSDKCONFIG="%SDKDST%" -B "%BUILDDIR%" build
 if errorlevel 1 ( echo [ERROR] build failed & exit /b 1 )
 
 echo.
@@ -559,7 +559,7 @@ set "DM_PIN=0"
 for /f "usebackq tokens=1,2 delims==" %%a in ("%SDKSRC%") do (
     if /i "%%a"=="CONFIG_ESP_SPOT_OUTPUT_VOLUME" set "DM_VOL=%%b"
 )
-findstr /x /c:"CONFIG_ESP_SPOT_OUTPUT_VOLUME_PIN=y" "%SDKSRC%" >nul
+findstr /r /c:"^CONFIG_ESP_SPOT_OUTPUT_VOLUME_PIN=y" "%SDKSRC%" >nul
 if not errorlevel 1 set "DM_PIN=1"
 findstr /m /c:"audio volume:" "%BUILDDIR%\xiaozhi.bin" >nul
 if errorlevel 1 (
@@ -600,10 +600,10 @@ exit /b 2
 echo === ×Ô¼ì 8/8£º´¥Ãþ¹ýÂË£¨ËÄ²ã£¬±¾µµµÚ 11 ÁÐ filter=!P_FILTER!£©===
 REM  filter=on£ºsdkconfig.h Àï¿ª¹ØÓëÃ«´Ì¹ýÂË´ÎÊý¶¼ÒªÔÚ£¬bin ÀïÒªÓÐ¹ýÂËÆô¶¯ÈÕÖ¾ÄÇÒ»ÐÐ
 REM             £¨ÕûÐÐ×ÖÃæÁ¿£¬Óë config.h µÄ DOLL_TOUCH_FILTER_TAG Ò»×Ö²»²î£©£»
-REM             ÔÙµ¥¶À²éÒ»´Î ", playing-guard"£¨µÚ 4 ²ã£º²¥·ÅÆÚÆÁ±Î£»·ÀËü±»¾²Ä¬Õªµô£©¡£
+REM             ÔÙµ¥¶À²éÒ»´Î ", latest-request"£¨µÚ 4 ²ã£º²¥·ÅÆÚÆÁ±Î£»·ÀËü±»¾²Ä¬Õªµô£©¡£
 REM  filter=off£º·´¹ýÀ´¡ª¡ªsdkconfig.h Àï²»Ðí³öÏÖ¿ª¹Ø£¨= Ò»ÐÐ¹ýÂË´úÂë¶¼²»±à£©£¬
 REM             bin ÀïÒ²²»Ðí³öÏÖ "touch filter: on (" Õâ°ëÐÐ¡£
-set "FILTER_TAG=touch filter: on (blank 300ms, debounce 3, cooldown 500ms, burst 250ms, playing-guard)"
+set "FILTER_TAG=touch filter: on (blank 300ms, debounce 3, cooldown 500ms, latest-request)"
 if /i "!P_FILTER!"=="on" (
     findstr /x /c:"#define CONFIG_ESP_SPOT_TOUCH_FILTER 1" "%BUILDDIR%\config\sdkconfig.h" >nul
     if errorlevel 1 goto :sc8_fail
@@ -611,7 +611,7 @@ if /i "!P_FILTER!"=="on" (
     if errorlevel 1 goto :sc8_fail
     findstr /m /c:"!FILTER_TAG!" "%BUILDDIR%\xiaozhi.bin" >nul
     if errorlevel 1 goto :sc8_fail
-    findstr /m /c:", playing-guard" "%BUILDDIR%\xiaozhi.bin" >nul
+    findstr /m /c:", latest-request" "%BUILDDIR%\xiaozhi.bin" >nul
     if errorlevel 1 goto :sc8_fail
     echo        OK: ¹ýÂËÒÑ±à½øÈ¥£¨filter=on£©£ºsdkconfig.h Àï ESP_SPOT_TOUCH_FILTER=1 /
     echo            ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3£¬bin ÀïÓÐ "!FILTER_TAG!"
@@ -753,7 +753,7 @@ echo      ²úÎï: %BUILDDIR%\xiaozhi.bin   ´óÐ¡ %BINSZ% ×Ö½Ú
 echo      app ·ÖÇø 0x3f0000 = 4128768 ×Ö½Ú£¬Óà %FREEB% ×Ö½Ú £¨%FREEPCT%%%£©
 echo      ¿ª»úÈÕÖ¾Ó¦ÓÐ£º!MAPSTR!!BGM_TAG! (threshold !L_THRESH!)!BGM_HOLD_TAG!!LED_TAG!
 echo      ÒôÀÖµã£¨µÚ 5 ¸ö pad£©£º!BGM_TAG!  £¨±¾µµµÚ 10 ÁÐ bgm=!P_BGM! -^> sdkconfig Öµ !BGM_EFF!!BGM_HOLD_TAG!£©
-if /i "!P_FILTER!"=="on" echo      ´¥Ãþ¹ýÂË£¨µÚ 11 ÁÐ filter=on£©£ºtouch filter: on (blank 300ms, debounce 3, cooldown 500ms, burst 250ms, playing-guard)
+if /i "!P_FILTER!"=="on" echo      ´¥Ãþ¹ýÂË£¨µÚ 11 ÁÐ filter=on£©£ºtouch filter: on (blank 300ms, debounce 3, cooldown 500ms, latest-request)
 if /i "!P_FILTER!"=="off" echo      ´¥Ãþ¹ýÂË£¨µÚ 11 ÁÐ filter=off£¬È±Ê¡£©£ºÃ»±à½øÈ¥ ¡ª¡ª ÐÐÎªÓë±¾ÁÐ´æÔÚÖ®Ç°Öð×Ö½ÚÒ»Ñù
 if defined P_LED echo      µÆ»·/×´Ì¬µÆ£¨µÚ 12 ÁÐ led=!P_LED!£©£º¿ª»úÈÕÖ¾ºó×º ", led=IO!LED_GPIO! x!LED_NUM!"
 if not defined P_LED echo      µÆ»·/×´Ì¬µÆ£¨µÚ 12 ÁÐ led È±Ê¡£©£º11x1 °åÔØµ¥¿Å£¬¿ª»úÈÕÖ¾²»±ä
@@ -784,7 +784,7 @@ if not defined PORT (
 )
 cd /d %XZ%
 echo === flashing ²úÆ·µµ !P_TAG! to !PORT! ===
-idf.py -DSDKCONFIG="%SDKDST%" -B "%BUILDDIR%" -p !PORT! flash
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\AITOY\tools\flash-app-safe.ps1" -Port !PORT! -App "%BUILDDIR%\xiaozhi.bin"
 if errorlevel 1 ( echo [ERROR] flash failed & exit /b 1 )
 echo [OK] ÒÑÉÕÂ¼£º²úÆ·µµ !P_TAG!£¨½ÇÉ« !P_ROLE! / ±¾´Î¹Ì¼þÓïÑÔ !PLANG! / µµÎ» !L_TAG!£©   ´®¿Ú !PORT!
 echo      ´¥Ãþ¹ýÂË£¨µÚ 11 ÁÐ£©£ºfilter=!P_FILTER!

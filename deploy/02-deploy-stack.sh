@@ -18,7 +18,7 @@ DBQ() {
 
 echo "== 0) 检查素材齐不齐 =="
 for f in docker-compose.full.yml data/.config.yaml \
-         patches/doubao_stream_apikey.py patches/huoshan_double_stream_apikey.py \
+         patches/REDACTED.py patches/REDACTED.py \
          patches/edge_tts_postprocess.py patches/voice_fx.json db.sql; do
     if [ -f "$f" ]; then echo "  [OK] $f"; else echo "  [缺] $f"; MISSING=1; fi
 done

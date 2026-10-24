@@ -26,13 +26,16 @@ services:
       # Silero VAD 模型（models/snakers4_silero-vad/...），容器会崩溃重启。
       - ./models/vosk-model-small-es-0.42:/opt/xiaozhi-esp32-server/models/vosk-model-small-es-0.42
       # 火山新版控制台「单 Key」鉴权补丁（上游只发旧版头，会 401/not allowed）
-      - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
-      - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      - ./patches/REDACTED.py:/opt/xiaozhi-esp32-server/core/providers/asr/REDACTED.py:ro
+      - ./patches/REDACTED.py:/opt/xiaozhi-esp32-server/core/providers/tts/REDACTED.py:ro
       # 让"对话的声音"与"触摸的本地语音包"完全一致：同一条 ffmpeg 后期链
       # （aecho 回声 + rubberband 变调 + loudnorm -18 LUFS）。配方表 patches/voice_fx.json，
       # 键是 (voice, rate)，与 doll-voice\voices.json 一一对应。
       - ./patches/edge_tts_postprocess.py:/opt/xiaozhi-esp32-server/core/providers/tts/edge.py:ro
       - ./patches/voice_fx.json:/opt/xiaozhi-esp32-server/patches/voice_fx.json:ro
+      # 单次回复最多500字符；每日累计额度须在数据库设0并刷新缓存。
+      - ./patches/connection.py:/opt/xiaozhi-esp32-server/core/connection.py:ro
+      - ./patches/aitoy_reply_limit.py:/opt/xiaozhi-esp32-server/patches/aitoy_reply_limit.py:ro
     depends_on:
       - xiaozhi-esp32-server-db
       - xiaozhi-esp32-server-redis
@@ -45,10 +48,10 @@ services:
       - TZ=Asia/Shanghai
       - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://xiaozhi-esp32-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
       - SPRING_DATASOURCE_DRUID_USERNAME=root
-      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:REDACTED}
       - SPRING_DATA_REDIS_HOST=xiaozhi-esp32-server-redis
       - SPRING_DATA_REDIS_PORT=6379
-      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw}
+      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-REDACTED}
     ports:
       # 娃娃要访问它做签到；测试期直连。正式化后改成 127.0.0.1:8002 并让 nginx 转发 /xiaozhi/
       - "8002:8002"
@@ -64,7 +67,7 @@ services:
     restart: always
     environment:
       - TZ=Asia/Shanghai
-      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:REDACTED}
       - MYSQL_DATABASE=${AITOY_DB_NAME:-xiaozhi_esp32_server}
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
@@ -77,7 +80,7 @@ services:
     restart: always
     environment:
       - TZ=Asia/Shanghai
-    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw} --appendonly no
+    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-REDACTED} --appendonly no
     volumes:
       - ./redis/data:/data
     # 不映射到宿主机

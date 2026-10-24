@@ -8,19 +8,19 @@
 #include "LocalSecrets.h"
 #endif
 #ifndef TOYDOG_WIFI_SSID
-#define TOYDOG_WIFI_SSID "Symbo-Launchpad"
+#define TOYDOG_WIFI_SSID "REDACTED"
 #endif
 #ifndef TOYDOG_WIFI_PASSWORD
-#define TOYDOG_WIFI_PASSWORD "CHANGE-ME-WIFI"
+#define TOYDOG_WIFI_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_OTA_HOSTNAME
 #define TOYDOG_OTA_HOSTNAME "toydog-reset"
 #endif
 #ifndef TOYDOG_OTA_PASSWORD
-#define TOYDOG_OTA_PASSWORD "ChangeMe-OTA-2026"
+#define TOYDOG_OTA_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_TELNET_PASSWORD
-#define TOYDOG_TELNET_PASSWORD "ChangeMe-Console-2026"
+#define TOYDOG_TELNET_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_TELNET_PORT
 #define TOYDOG_TELNET_PORT 23

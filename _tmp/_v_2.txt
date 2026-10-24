@@ -1,1 +1,0 @@
-[void]$md.Add(("- 播放音量（开机日志 audio volume 原文 = 第 1 层 0~100 的实测值；只记录、不参与 PASS/FAIL）：{0}" -f $script:A1dVolume))

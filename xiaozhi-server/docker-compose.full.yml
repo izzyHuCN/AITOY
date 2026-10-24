@@ -30,11 +30,15 @@ services:
       # Silero VAD model that ships inside the image and the server would
       # crash on startup with "Load model ... silero_vad.onnx failed".
       - ./models/vosk-model-small-es-0.42:/opt/xiaozhi-esp32-server/models/vosk-model-small-es-0.42
-      - ./patches/doubao_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/asr/doubao_stream_apikey.py:ro
-      - ./patches/huoshan_double_stream_apikey.py:/opt/xiaozhi-esp32-server/core/providers/tts/huoshan_double_stream_apikey.py:ro
+      - ./patches/REDACTED.py:/opt/xiaozhi-esp32-server/core/providers/asr/REDACTED.py:ro
+      - ./patches/REDACTED.py:/opt/xiaozhi-esp32-server/core/providers/tts/REDACTED.py:ro
       # 绑定码提示音/告别语在 TTS 就绪前会 conn.tts.xxx -> AttributeError，
       # 这条会话静默失败（2026-10-06 实测 50 分钟 3 次）。挂一份带空值保护的副本。
       - ./patches/receiveAudioHandle.py:/opt/xiaozhi-esp32-server/core/handle/receiveAudioHandle.py:ro
+      - ./patches/connection.py:/opt/xiaozhi-esp32-server/core/connection.py:ro
+      - ./patches/aitoy_reply_limit.py:/opt/xiaozhi-esp32-server/patches/aitoy_reply_limit.py:ro
+      - ./patches/aitoy_cost_guard.py:/opt/xiaozhi-esp32-server/patches/aitoy_cost_guard.py:ro
+      - ./patches/aitoy_lighting.py:/opt/xiaozhi-esp32-server/patches/aitoy_lighting.py:ro
       # 让"对话的声音"与"触摸的本地语音包"完全一致：
       #   火山腿（现役）—— PCM 流式回声（复刻 ffmpeg aecho）+ 火山原生 pitch，见 aitoy_tts_fx.py
       #   EdgeTTS 腿（回滚）—— 同一条 ffmpeg 后期链（aecho + rubberband + loudnorm -18 LUFS）
@@ -55,6 +59,9 @@ services:
       # 硬上限（常规 ≤2 句 20 词，被叫名字 ≤12 词，长内容只给第一段），
       # 一处生效 150 套；改完要清 Redis 的 prompt_template:* 缓存并 recreate 容器。
       - ./patches/agent-base-prompt.txt:/opt/xiaozhi-esp32-server/agent-base-prompt.txt:ro
+      # 天气凭据注入（v10，与云端同款）：PID1 启动期读 data/aitoy_weather.json（宿主 ./data），
+      # 注入 get_weather 两条调用路径；容器 python3.10 已实测，挂 site-packages 由 site 自动导入。
+      - ./patches/sitecustomize.py:/usr/local/lib/python3.10/site-packages/sitecustomize.py:ro
     depends_on:
       - xiaozhi-esp32-server-db
       - xiaozhi-esp32-server-redis
@@ -67,10 +74,10 @@ services:
       - TZ=Asia/Shanghai
       - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://xiaozhi-esp32-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
       - SPRING_DATASOURCE_DRUID_USERNAME=root
-      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - SPRING_DATASOURCE_DRUID_PASSWORD=${AITOY_DB_PASSWORD:REDACTED}
       - SPRING_DATA_REDIS_HOST=xiaozhi-esp32-server-redis
       - SPRING_DATA_REDIS_PORT=6379
-      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw}
+      - SPRING_DATA_REDIS_PASSWORD=${AITOY_REDIS_PASSWORD:-REDACTED}
     ports:
       # 智控台（含设备 OTA 接口）——完整版模式下设备的签到/取地址由智控台负责，
       # 所以娃娃必须能访问它，故绑到所有网卡（仅局域网；上云时前面要加 nginx+TLS+鉴权）
@@ -87,7 +94,7 @@ services:
     restart: always
     environment:
       - TZ=Asia/Shanghai
-      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
+      - MYSQL_ROOT_PASSWORD=${AITOY_DB_PASSWORD:REDACTED}
       - MYSQL_DATABASE=${AITOY_DB_NAME:-xiaozhi_esp32_server}
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
@@ -99,6 +106,6 @@ services:
     restart: always
     environment:
       - TZ=Asia/Shanghai
-    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw} --appendonly no
+    command: redis-server --requirepass ${AITOY_REDIS_PASSWORD:-REDACTED} --appendonly no
     volumes:
       - ./redis/data:/data

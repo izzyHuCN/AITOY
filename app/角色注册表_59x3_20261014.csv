@@ -1,0 +1,178 @@
+﻿role,lang,agentId,roleName,wake,engine,kind,batch,catalogStatus,modelId,code,mappingStatus,cloudVerifiedOnline,cloudAgentNameFull
+bear,zh,ag_bear_zh,圣诞小熊,sheng dan xiao xiong,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞小熊·中文
+bear,en,ag_bear_en,Christmas Bear,christmas bear,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Bear·English
+bear,es,ag_bear_es,Osito de Navidad,christmas bear,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Osito de Navidad·Espanol
+bear_r08,zh,ag_bear_r08_zh,圣诞小熊·泰迪款,sheng dan xiao xiong,volc,listed,seed,listed,doll-row08,a-3-2,listed,Y,圣诞小熊·泰迪款·中文
+bear_r08,en,ag_bear_r08_en,Christmas Bear · Teddy,christmas bear,volc,listed,seed,listed,doll-row08,a-3-2,listed,Y,Christmas Bear · Teddy·English
+bear_r08,es,ag_bear_r08_es,Osito de Navidad · Teddy,christmas bear,volc,listed,seed,listed,doll-row08,a-3-2,listed,Y,Osito de Navidad · Teddy·Espanol
+bear_r33,zh,ag_bear_r33_zh,圣诞小熊·皇家卫兵款,sheng dan xiao xiong,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,圣诞小熊·皇家卫兵款·中文
+bear_r33,en,ag_bear_r33_en,Christmas Bear · Royal Guard,christmas bear,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Christmas Bear · Royal Guard·English
+bear_r33,es,ag_bear_r33_es,Osito de Navidad · Guardia Real,christmas bear,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Osito de Navidad · Guardia Real·Espanol
+beard,zh,ag_beard_zh,圣诞胡须,sheng dan hu xu,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞胡须·中文
+beard,en,ag_beard_en,Christmas Beard,christmas beard,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Beard·English
+beard,es,ag_beard_es,Barba de Navidad,christmas beard,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Barba de Navidad·Espanol
+beard_r17,zh,ag_beard_r17_zh,圣诞胡须·挂件款,sheng dan hu xu,volc,listed,seed,listed,doll-row17,a-12-2,listed,Y,圣诞胡须·挂件款·中文
+beard_r17,en,ag_beard_r17_en,Christmas Beard · Hanging,christmas beard,volc,listed,seed,listed,doll-row17,a-12-2,listed,Y,Christmas Beard · Hanging·English
+beard_r17,es,ag_beard_r17_es,Barba de Navidad · Colgante,christmas beard,volc,listed,seed,listed,doll-row17,a-12-2,listed,Y,Barba de Navidad · Colgante·Espanol
+beard_r19,zh,ag_beard_r19_zh,圣诞胡须·白胡挂饰款,sheng dan hu xu,volc,listed,seed,listed,doll-row19,a-12-3,listed,Y,圣诞胡须·白胡挂饰款·中文
+beard_r19,en,ag_beard_r19_en,Christmas Beard · White Beard,christmas beard,volc,listed,seed,listed,doll-row19,a-12-3,listed,Y,Christmas Beard · White Beard·English
+beard_r19,es,ag_beard_r19_es,Barba de Navidad · Barba Blanca,christmas beard,volc,listed,seed,listed,doll-row19,a-12-3,listed,Y,Barba de Navidad · Barba Blanca·Espanol
+beard_r20,zh,ag_beard_r20_zh,圣诞胡须·黄光锥款,sheng dan hu xu,volc,listed,seed,listed,doll-row20,a-12-4,listed,Y,圣诞胡须·黄光锥款·中文
+beard_r20,en,ag_beard_r20_en,Christmas Beard · Yellow Glow,christmas beard,volc,listed,seed,listed,doll-row20,a-12-4,listed,Y,Christmas Beard · Yellow Glow·English
+beard_r20,es,ag_beard_r20_es,Barba de Navidad · Cono Amarillo,christmas beard,volc,listed,seed,listed,doll-row20,a-12-4,listed,Y,Barba de Navidad · Cono Amarillo·Espanol
+beard_r29,zh,ag_beard_r29_zh,圣诞胡须·发光挂饰款,sheng dan hu xu,volc,listed,seed,listed,doll-row29,a-12-5,listed,Y,圣诞胡须·发光挂饰款·中文
+beard_r29,en,ag_beard_r29_en,Christmas Beard · Glow Ornament,christmas beard,volc,listed,seed,listed,doll-row29,a-12-5,listed,Y,Christmas Beard · Glow Ornament·English
+beard_r29,es,ag_beard_r29_es,Barba de Navidad · Adorno Luminoso,christmas beard,volc,listed,seed,listed,doll-row29,a-12-5,listed,Y,Barba de Navidad · Adorno Luminoso·Espanol
+broom_r35,zh,ag_broom_r35_zh,魔法扫把,mo fa sao ba,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,魔法扫把·中文
+broom_r35,en,ag_broom_r35_en,Magic Broom,magic broom,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Magic Broom·English
+broom_r35,es,ag_broom_r35_es,Escoba Mágica,magic broom,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Escoba Mágica·Espanol
+child,zh,ag_child_zh,圣诞小孩,sheng dan xiao hai,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞小孩·中文
+child,en,ag_child_en,Christmas Kid,christmas kid,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Kid·English
+child,es,ag_child_es,Niño de Navidad,christmas kid,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Niño de Navidad·Espanol
+cookie,zh,ag_cookie_zh,圣诞饼干,sheng dan bing gan,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞饼干·中文
+cookie,en,ag_cookie_en,Christmas Cookie,christmas cookie,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Cookie·English
+cookie,es,ag_cookie_es,Galleta de Navidad,christmas cookie,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Galleta de Navidad·Espanol
+cookie_r25,zh,ag_cookie_r25_zh,圣诞饼干·姜饼人款,sheng dan bing gan,volc,listed,seed,listed,doll-row25,a-10-2,listed,Y,圣诞饼干·姜饼人款·中文
+cookie_r25,en,ag_cookie_r25_en,Christmas Cookie · Gingerbread Man,christmas cookie,volc,listed,seed,listed,doll-row25,a-10-2,listed,Y,Christmas Cookie · Gingerbread Man·English
+cookie_r25,es,ag_cookie_r25_es,Galleta de Navidad · Hombre de Jengibre,christmas cookie,volc,listed,seed,listed,doll-row25,a-10-2,listed,Y,Galleta de Navidad · Hombre de Jengibre·Espanol
+dachshund_r34,zh,ag_dachshund_r34_zh,腊肠犬·厨师款,sheng dan xiao gou,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,腊肠犬·厨师款·中文
+dachshund_r34,en,ag_dachshund_r34_en,Dachshund · Chef,christmas puppy,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Dachshund · Chef·English
+dachshund_r34,es,ag_dachshund_r34_es,Perrito Salchicha · Chef,christmas puppy,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Perrito Salchicha · Chef·Espanol
+duck,zh,ag_duck_zh,圣诞鸭子,sheng dan ya zi,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞鸭子·中文
+duck,en,ag_duck_en,Christmas Duck,christmas duck,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Duck·English
+duck,es,ag_duck_es,Patito de Navidad,christmas duck,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Patito de Navidad·Espanol
+elf,zh,ag_elf_zh,圣诞精灵,sheng dan jing ling,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞精灵·中文
+elf,en,ag_elf_en,Christmas Elf,christmas elf,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Elf·English
+elf,es,ag_elf_es,Elfo de Navidad,christmas elf,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Elfo de Navidad·Espanol
+elf_elder_r14,zh,ag_elf_elder_r14_zh,圣诞精灵·老人版,sheng dan lao jing ling,volc,listed,seed,listed,doll-row14,a-6-4,listed,Y,圣诞精灵·老人版·中文
+elf_elder_r14,en,ag_elf_elder_r14_en,Christmas Elf Elder,christmas elf elder,volc,listed,seed,listed,doll-row14,a-6-4,listed,Y,Christmas Elf Elder·English
+elf_elder_r14,es,ag_elf_elder_r14_es,Elfo Anciano de Navidad,christmas elf elder,volc,listed,seed,listed,doll-row14,a-6-4,listed,Y,Elfo Anciano de Navidad·Espanol
+elf_r06,zh,ag_elf_r06_zh,圣诞精灵·悬挂款,sheng dan jing ling,volc,listed,seed,listed,doll-row06,a-6-2,listed,Y,圣诞精灵·悬挂款·中文
+elf_r06,en,ag_elf_r06_en,Christmas Elf · Hanging,christmas elf,volc,listed,seed,listed,doll-row06,a-6-2,listed,Y,Christmas Elf · Hanging·English
+elf_r06,es,ag_elf_r06_es,Elfo de Navidad · Colgante,christmas elf,volc,listed,seed,listed,doll-row06,a-6-2,listed,Y,Elfo de Navidad · Colgante·Espanol
+elf_r12,zh,ag_elf_r12_zh,圣诞精灵·长腿款,sheng dan jing ling,volc,listed,seed,listed,doll-row12,a-6-3,listed,Y,圣诞精灵·长腿款·中文
+elf_r12,en,ag_elf_r12_en,Christmas Elf · Long Legs,christmas elf,volc,listed,seed,listed,doll-row12,a-6-3,listed,Y,Christmas Elf · Long Legs·English
+elf_r12,es,ag_elf_r12_es,Elfo de Navidad · Piernas Largas,christmas elf,volc,listed,seed,listed,doll-row12,a-6-3,listed,Y,Elfo de Navidad · Piernas Largas·Espanol
+glow_spider,zh,ag_glow_spider_zh,荧光蜘蛛,ying guang zhi zhu,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,荧光蜘蛛·中文
+glow_spider,en,ag_glow_spider_en,Glow Spider,glow spider,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Glow Spider·English
+glow_spider,es,ag_glow_spider_es,Araña Brillante,glow spider,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Araña Brillante·Espanol
+gnome_r10,zh,ag_gnome_r10_zh,圣诞小矮人,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row10,a-13-1,listed,Y,圣诞小矮人·中文
+gnome_r10,en,ag_gnome_r10_en,Christmas Gnome,christmas gnome,volc,listed,seed,listed,doll-row10,a-13-1,listed,Y,Christmas Gnome·English
+gnome_r10,es,ag_gnome_r10_es,Gnomo de Navidad,christmas gnome,volc,listed,seed,listed,doll-row10,a-13-1,listed,Y,Gnomo de Navidad·Espanol
+gnome_r11,zh,ag_gnome_r11_zh,圣诞小矮人·姜饼款,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row11,a-13-2,listed,Y,圣诞小矮人·姜饼款·中文
+gnome_r11,en,ag_gnome_r11_en,Christmas Gnome · Gingerbread,christmas gnome,volc,listed,seed,listed,doll-row11,a-13-2,listed,Y,Christmas Gnome · Gingerbread·English
+gnome_r11,es,ag_gnome_r11_es,Gnomo de Navidad · Galleta,christmas gnome,volc,listed,seed,listed,doll-row11,a-13-2,listed,Y,Gnomo de Navidad · Galleta·Espanol
+gnome_r13,zh,ag_gnome_r13_zh,圣诞小矮人·点纹尖帽款,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row13,a-13-3,listed,Y,圣诞小矮人·点纹尖帽款·中文
+gnome_r13,en,ag_gnome_r13_en,Christmas Gnome · Dotted Hat,christmas gnome,volc,listed,seed,listed,doll-row13,a-13-3,listed,Y,Christmas Gnome · Dotted Hat·English
+gnome_r13,es,ag_gnome_r13_es,Gnomo de Navidad · Gorro Punteado,christmas gnome,volc,listed,seed,listed,doll-row13,a-13-3,listed,Y,Gnomo de Navidad · Gorro Punteado·Espanol
+gnome_r16,zh,ag_gnome_r16_zh,圣诞小矮人·挂件款,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row16,a-13-4,listed,Y,圣诞小矮人·挂件款·中文
+gnome_r16,en,ag_gnome_r16_en,Christmas Gnome · Hanging,christmas gnome,volc,listed,seed,listed,doll-row16,a-13-4,listed,Y,Christmas Gnome · Hanging·English
+gnome_r16,es,ag_gnome_r16_es,Gnomo de Navidad · Colgante,christmas gnome,volc,listed,seed,listed,doll-row16,a-13-4,listed,Y,Gnomo de Navidad · Colgante·Espanol
+gnome_r19,zh,ag_gnome_r19_zh,圣诞小矮人·毛衣挂饰款,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row19,a-13-5,listed,Y,圣诞小矮人·毛衣挂饰款·中文
+gnome_r19,en,ag_gnome_r19_en,Christmas Gnome · Sweater,christmas gnome,volc,listed,seed,listed,doll-row19,a-13-5,listed,Y,Christmas Gnome · Sweater·English
+gnome_r19,es,ag_gnome_r19_es,Gnomo de Navidad · Suéter,christmas gnome,volc,listed,seed,listed,doll-row19,a-13-5,listed,Y,Gnomo de Navidad · Suéter·Espanol
+gnome_r20,zh,ag_gnome_r20_zh,圣诞小矮人·黄光锥款,sheng dan xiao ai ren,volc,listed,seed,listed,doll-row20,a-13-6,listed,Y,圣诞小矮人·黄光锥款·中文
+gnome_r20,en,ag_gnome_r20_en,Christmas Gnome · Yellow Glow,christmas gnome,volc,listed,seed,listed,doll-row20,a-13-6,listed,Y,Christmas Gnome · Yellow Glow·English
+gnome_r20,es,ag_gnome_r20_es,Gnomo de Navidad · Cono Amarillo,christmas gnome,volc,listed,seed,listed,doll-row20,a-13-6,listed,Y,Gnomo de Navidad · Cono Amarillo·Espanol
+hat,zh,ag_hat_zh,圣诞帽子,sheng dan mao zi,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞帽子·中文
+hat,en,ag_hat_en,Christmas Hat,santa hat,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Hat·English
+hat,es,ag_hat_es,Gorro de Navidad,santa hat,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Gorro de Navidad·Espanol
+hat_r29,zh,ag_hat_r29_zh,圣诞帽子·发光挂饰款,sheng dan mao zi,volc,listed,seed,listed,doll-row29,a-7-2,listed,Y,圣诞帽子·发光挂饰款·中文
+hat_r29,en,ag_hat_r29_en,Christmas Hat · Glow Ornament,santa hat,volc,listed,seed,listed,doll-row29,a-7-2,listed,Y,Christmas Hat · Glow Ornament·English
+hat_r29,es,ag_hat_r29_es,Gorro de Navidad · Adorno Luminoso,santa hat,volc,listed,seed,listed,doll-row29,a-7-2,listed,Y,Gorro de Navidad · Adorno Luminoso·Espanol
+kangaroo_r18,zh,ag_kangaroo_r18_zh,圣诞袋鼠,sheng dan dai shu,volc,listed,seed,listed,doll-row18,a-15-1,listed,Y,圣诞袋鼠·中文
+kangaroo_r18,en,ag_kangaroo_r18_en,Christmas Kangaroo,christmas kangaroo,volc,listed,seed,listed,doll-row18,a-15-1,listed,Y,Christmas Kangaroo·English
+kangaroo_r18,es,ag_kangaroo_r18_es,Canguro de Navidad,christmas kangaroo,volc,listed,seed,listed,doll-row18,a-15-1,listed,Y,Canguro de Navidad·Espanol
+mouse_r18,zh,ag_mouse_r18_zh,圣诞老鼠,sheng dan lao shu,volc,listed,seed,listed,doll-row18,a-14-1,listed,Y,圣诞老鼠·中文
+mouse_r18,en,ag_mouse_r18_en,Christmas Mouse,christmas mouse,volc,listed,seed,listed,doll-row18,a-14-1,listed,Y,Christmas Mouse·English
+mouse_r18,es,ag_mouse_r18_es,Ratón de Navidad,christmas mouse,volc,listed,seed,listed,doll-row18,a-14-1,listed,Y,Ratón de Navidad·Espanol
+mummy,zh,ag_mummy_zh,绷带怪,beng dai guai,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,绷带怪·中文
+mummy,en,ag_mummy_en,Mummy,mummy,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Mummy·English
+mummy,es,ag_mummy_es,Momia,mummy,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Momia·Espanol
+one_eye_doorbell,zh,ag_one_eye_doorbell_zh,独眼门铃怪,du yan men ling,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,独眼门铃怪·中文
+one_eye_doorbell,en,ag_one_eye_doorbell_en,One-Eyed Doorbell,one eyed bell,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,One-Eyed Doorbell·English
+one_eye_doorbell,es,ag_one_eye_doorbell_es,Timbre Tuerto,one eyed bell,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Timbre Tuerto·Espanol
+pumpkin_hat,zh,ag_pumpkin_hat_zh,南瓜怪·吊饰款,nan gua guai,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,南瓜怪·吊饰款·中文
+pumpkin_hat,en,ag_pumpkin_hat_en,Pumpkin Monster · Hanging,pumpkin monster,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Pumpkin Monster · Hanging·English
+pumpkin_hat,es,ag_pumpkin_hat_es,Monstruo Calabaza · Colgante,pumpkin monster,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Monstruo Calabaza · Colgante·Espanol
+pumpkin_light,zh,ag_pumpkin_light_zh,南瓜灯怪,nan gua deng guai,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,南瓜灯怪·中文
+pumpkin_light,en,ag_pumpkin_light_en,Jack-o'-Lantern,jack lantern,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Jack-o'-Lantern·English
+pumpkin_light,es,ag_pumpkin_light_es,Calabaza Linterna,jack lantern,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Calabaza Linterna·Espanol
+pumpkin_monster,zh,ag_pumpkin_monster_zh,南瓜怪,nan gua guai,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,南瓜怪·中文
+pumpkin_monster,en,ag_pumpkin_monster_en,Pumpkin Monster,pumpkin monster,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Pumpkin Monster·English
+pumpkin_monster,es,ag_pumpkin_monster_es,Monstruo Calabaza,pumpkin monster,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Monstruo Calabaza·Espanol
+pumpkin_pillow,zh,ag_pumpkin_pillow_zh,万圣幽灵,wan sheng you ling,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,万圣幽灵·中文
+pumpkin_pillow,en,ag_pumpkin_pillow_en,Halloween Ghost,halloween ghost,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Halloween Ghost·English
+pumpkin_pillow,es,ag_pumpkin_pillow_es,Fantasma de Halloween,halloween ghost,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Fantasma de Halloween·Espanol
+pumpkin_r23,zh,ag_pumpkin_r23_zh,南瓜怪·抱枕款,nan gua guai,volc,listed,seed,listed,doll-row23,b-2-2,listed,Y,南瓜怪·抱枕款·中文
+pumpkin_r23,en,ag_pumpkin_r23_en,Pumpkin Monster · Pillow,pumpkin monster,volc,listed,seed,listed,doll-row23,b-2-2,listed,Y,Pumpkin Monster · Pillow·English
+pumpkin_r23,es,ag_pumpkin_r23_es,Monstruo Calabaza · Cojín,pumpkin monster,volc,listed,seed,listed,doll-row23,b-2-2,listed,Y,Monstruo Calabaza · Cojín·Espanol
+rabbit,zh,ag_rabbit_zh,圣诞兔子,sheng dan tu zi,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞兔子·中文
+rabbit,en,ag_rabbit_en,Christmas Rabbit,christmas rabbit,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Rabbit·English
+rabbit,es,ag_rabbit_es,Conejo de Navidad,christmas rabbit,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Conejo de Navidad·Espanol
+rabbit_r26,zh,ag_rabbit_r26_zh,圣诞兔子·发光款,sheng dan tu zi,volc,listed,seed,listed,doll-row26,a-9-2,listed,Y,圣诞兔子·发光款·中文
+rabbit_r26,en,ag_rabbit_r26_en,Christmas Rabbit · Glow,christmas rabbit,volc,listed,seed,listed,doll-row26,a-9-2,listed,Y,Christmas Rabbit · Glow·English
+rabbit_r26,es,ag_rabbit_r26_es,Conejo de Navidad · Luminoso,christmas rabbit,volc,listed,seed,listed,doll-row26,a-9-2,listed,Y,Conejo de Navidad · Luminoso·Espanol
+reindeer,zh,ag_reindeer_zh,圣诞麋鹿,sheng dan mi lu,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞麋鹿·中文
+reindeer,en,ag_reindeer_en,Christmas Reindeer,christmas deer,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Reindeer·English
+reindeer,es,ag_reindeer_es,Reno de Navidad,christmas deer,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Reno de Navidad·Espanol
+reindeer_r07,zh,ag_reindeer_r07_zh,圣诞麋鹿·毛绒款,sheng dan mi lu,volc,listed,seed,listed,doll-row07,a-4-2,listed,Y,圣诞麋鹿·毛绒款·中文
+reindeer_r07,en,ag_reindeer_r07_en,Christmas Reindeer · Plush,christmas deer,volc,listed,seed,listed,doll-row07,a-4-2,listed,Y,Christmas Reindeer · Plush·English
+reindeer_r07,es,ag_reindeer_r07_es,Reno de Navidad · Peluche,christmas deer,volc,listed,seed,listed,doll-row07,a-4-2,listed,Y,Reno de Navidad · Peluche·Espanol
+santa,zh,ag_santa_zh,圣诞老人,sheng dan lao ren,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞老人·中文
+santa,en,ag_santa_en,Santa Claus,santa claus,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Santa Claus·English
+santa,es,ag_santa_es,Papá Noel,santa claus,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Papá Noel·Espanol
+santa_r05,zh,ag_santa_r05_zh,圣诞老人·立式摆件,sheng dan lao ren,volc,listed,seed,listed,doll-row05,a-1-2,listed,Y,圣诞老人·立式摆件·中文
+santa_r05,en,ag_santa_r05_en,Santa Claus · Standing,santa claus,volc,listed,seed,listed,doll-row05,a-1-2,listed,Y,Santa Claus · Standing·English
+santa_r05,es,ag_santa_r05_es,Papá Noel · De Pie,santa claus,volc,listed,seed,listed,doll-row05,a-1-2,listed,Y,Papá Noel · De Pie·Espanol
+santa_r27,zh,ag_santa_r27_zh,圣诞老人·雪橇款,sheng dan lao ren,volc,listed,seed,listed,doll-row27,a-1-3,listed,Y,圣诞老人·雪橇款·中文
+santa_r27,en,ag_santa_r27_en,Santa Claus · Sleigh,santa claus,volc,listed,seed,listed,doll-row27,a-1-3,listed,Y,Santa Claus · Sleigh·English
+santa_r27,es,ag_santa_r27_es,Papá Noel · Trineo,santa claus,volc,listed,seed,listed,doll-row27,a-1-3,listed,Y,Papá Noel · Trineo·Espanol
+santa_r30,zh,ag_santa_r30_zh,圣诞老人·电动扭动款,sheng dan lao ren,volc,listed,seed,listed,doll-row30,a-1-4,listed,Y,圣诞老人·电动扭动款·中文
+santa_r30,en,ag_santa_r30_en,Santa Claus · Dancing,santa claus,volc,listed,seed,listed,doll-row30,a-1-4,listed,Y,Santa Claus · Dancing·English
+santa_r30,es,ag_santa_r30_es,Papá Noel · Bailarín,santa claus,volc,listed,seed,listed,doll-row30,a-1-4,listed,Y,Papá Noel · Bailarín·Espanol
+skeleton,zh,ag_skeleton_zh,骷髅怪,ku lou guai,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,骷髅怪·中文
+skeleton,en,ag_skeleton_en,Skeleton,christmas skeleton,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Skeleton·English
+skeleton,es,ag_skeleton_es,Esqueleto,christmas skeleton,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Esqueleto·Espanol
+skeleton_mirror,zh,ag_skeleton_mirror_zh,骷髅怪·魔镜款,ku lou guai,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,骷髅怪·魔镜款·中文
+skeleton_mirror,en,ag_skeleton_mirror_en,Skeleton · Mirror,christmas skeleton,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Skeleton · Mirror·English
+skeleton_mirror,es,ag_skeleton_mirror_es,Esqueleto · Espejo,christmas skeleton,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Esqueleto · Espejo·Espanol
+skeleton_r24,zh,ag_skeleton_r24_zh,骷髅怪·抱枕款,ku lou guai,volc,listed,seed,listed,doll-row24,b-3-2,listed,Y,骷髅怪·抱枕款·中文
+skeleton_r24,en,ag_skeleton_r24_en,Skeleton · Pillow,christmas skeleton,volc,listed,seed,listed,doll-row24,b-3-2,listed,Y,Skeleton · Pillow·English
+skeleton_r24,es,ag_skeleton_r24_es,Esqueleto · Cojín,christmas skeleton,volc,listed,seed,listed,doll-row24,b-3-2,listed,Y,Esqueleto · Cojín·Espanol
+skeleton_r31,zh,ag_skeleton_r31_zh,骷髅怪·黑毛小鬼款,ku lou guai,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,骷髅怪·黑毛小鬼款·中文
+skeleton_r31,en,ag_skeleton_r31_en,Skeleton · Little Imp,christmas skeleton,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Skeleton · Little Imp·English
+skeleton_r31,es,ag_skeleton_r31_es,Esqueleto · Diablillo,christmas skeleton,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Esqueleto · Diablillo·Espanol
+skeleton_r32,zh,ag_skeleton_r32_zh,骷髅怪·绅士款,ku lou guai,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,骷髅怪·绅士款·中文
+skeleton_r32,en,ag_skeleton_r32_en,Skeleton · Gentleman,christmas skeleton,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Skeleton · Gentleman·English
+skeleton_r32,es,ag_skeleton_r32_es,Esqueleto · Caballero,christmas skeleton,volc,new-row,seed,not-in-catalog,,,candidate-product,Y,Esqueleto · Caballero·Espanol
+snowman,zh,ag_snowman_zh,圣诞雪人,sheng dan xue ren,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞雪人·中文
+snowman,en,ag_snowman_en,Christmas Snowman,christmas snowman,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Snowman·English
+snowman,es,ag_snowman_es,Muñeco de Nieve,christmas snowman,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Muñeco de Nieve·Espanol
+snowman_r15,zh,ag_snowman_r15_zh,圣诞雪人·发光款,sheng dan xue ren,volc,listed,seed,listed,doll-row15,a-8-2,listed,Y,圣诞雪人·发光款·中文
+snowman_r15,en,ag_snowman_r15_en,Christmas Snowman · Glow,christmas snowman,volc,listed,seed,listed,doll-row15,a-8-2,listed,Y,Christmas Snowman · Glow·English
+snowman_r15,es,ag_snowman_r15_es,Muñeco de Nieve · Luminoso,christmas snowman,volc,listed,seed,listed,doll-row15,a-8-2,listed,Y,Muñeco de Nieve · Luminoso·Espanol
+snowman_r22,zh,ag_snowman_r22_zh,圣诞雪人·挂件款,sheng dan xue ren,volc,listed,seed,listed,doll-row22,a-8-3,listed,Y,圣诞雪人·挂件款·中文
+snowman_r22,en,ag_snowman_r22_en,Christmas Snowman · Hanging,christmas snowman,volc,listed,seed,listed,doll-row22,a-8-3,listed,Y,Christmas Snowman · Hanging·English
+snowman_r22,es,ag_snowman_r22_es,Muñeco de Nieve · Colgante,christmas snowman,volc,listed,seed,listed,doll-row22,a-8-3,listed,Y,Muñeco de Nieve · Colgante·Espanol
+snowman_r28,zh,ag_snowman_r28_zh,圣诞雪人·球状发光款,sheng dan xue ren,volc,listed,seed,listed,doll-row28,a-8-4,listed,Y,圣诞雪人·球状发光款·中文
+snowman_r28,en,ag_snowman_r28_en,Christmas Snowman · Glow Ball,christmas snowman,volc,listed,seed,listed,doll-row28,a-8-4,listed,Y,Christmas Snowman · Glow Ball·English
+snowman_r28,es,ag_snowman_r28_es,Muñeco de Nieve · Bola Luminosa,christmas snowman,volc,listed,seed,listed,doll-row28,a-8-4,listed,Y,Muñeco de Nieve · Bola Luminosa·Espanol
+swing_ghost,zh,ag_swing_ghost_zh,秋千幽灵,qiu qian you ling,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,秋千幽灵·中文
+swing_ghost,en,ag_swing_ghost_en,Swing Ghost,swing ghost,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Swing Ghost·English
+swing_ghost,es,ag_swing_ghost_es,Fantasma del Columpio,swing ghost,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Fantasma del Columpio·Espanol
+tree,zh,ag_tree_zh,圣诞树,sheng dan shu,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,圣诞树·中文
+tree,en,ag_tree_en,Christmas Tree,christmas tree,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Christmas Tree·English
+tree,es,ag_tree_es,Árbol de Navidad,christmas tree,volc,base,seed,not-in-catalog,,,keep-base-identity,Y,Árbol de Navidad·Espanol
+tree_r09,zh,ag_tree_r09_zh,圣诞树·锥形款,sheng dan shu,volc,listed,seed,listed,doll-row09,a-11-2,listed,Y,圣诞树·锥形款·中文
+tree_r09,en,ag_tree_r09_en,Christmas Tree · Cone,christmas tree,volc,listed,seed,listed,doll-row09,a-11-2,listed,Y,Christmas Tree · Cone·English
+tree_r09,es,ag_tree_r09_es,Árbol de Navidad · Cono,christmas tree,volc,listed,seed,listed,doll-row09,a-11-2,listed,Y,Árbol de Navidad · Cono·Espanol
+tree_r21,zh,ag_tree_r21_zh,圣诞树·带腿款,sheng dan shu,volc,listed,seed,listed,doll-row21,a-11-3,listed,Y,圣诞树·带腿款·中文
+tree_r21,en,ag_tree_r21_en,Christmas Tree · With Legs,christmas tree,volc,listed,seed,listed,doll-row21,a-11-3,listed,Y,Christmas Tree · With Legs·English
+tree_r21,es,ag_tree_r21_es,Árbol de Navidad · Con Piernas,christmas tree,volc,listed,seed,listed,doll-row21,a-11-3,listed,Y,Árbol de Navidad · Con Piernas·Espanol
+witch_green,zh,ag_witch_green_zh,绿袍巫婆,lv pao wu po,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,绿袍巫婆·中文
+witch_green,en,ag_witch_green_en,Green Witch,green witch,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Green Witch·English
+witch_green,es,ag_witch_green_es,Bruja Verde,green witch,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Bruja Verde·Espanol
+witch_tallhat,zh,ag_witch_tallhat_zh,高帽巫婆,gao mao wu po,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,高帽巫婆·中文
+witch_tallhat,en,ag_witch_tallhat_en,Tall-Hat Witch,hat witch,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Tall-Hat Witch·English
+witch_tallhat,es,ag_witch_tallhat_es,Bruja del Sombrero,hat witch,volc,halloween,D2-20261013,not-in-catalog,,,candidate-product,Y,Bruja del Sombrero·Espanol

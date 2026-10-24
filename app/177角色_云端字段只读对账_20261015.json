@@ -1,0 +1,2859 @@
+{
+  "schema": "aitoy-agent-field-audit/v1",
+  "capturedAt": "2026-10-15T21:06:37.465342+08:00",
+  "readOnly": true,
+  "snapshotSha256": "2c12c65fc95f37bffd3a815e11ab096a42c541b01d2f61501a08d79b1b9da14c",
+  "expectedRows": 177,
+  "onlineRows": 181,
+  "matchedIds": 177,
+  "findings": {
+    "language_suffix_only": 177
+  },
+  "extraAgentIds": [
+    "ag_dog_xiaoxing_en",
+    "ag_dog_xiaoxing_zh",
+    "mem_clean_agent",
+    "mem_repro_agent"
+  ],
+  "doesNotVerify": [
+    "prompt quality",
+    "role audio",
+    "user-device isolation",
+    "physical provisioning",
+    "history/memory behavior"
+  ],
+  "rows": [
+    {
+      "role": "bear",
+      "lang": "zh",
+      "agentId": "ag_bear_zh",
+      "localRoleName": "圣诞小熊",
+      "cloudAgentName": "圣诞小熊·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear",
+      "lang": "en",
+      "agentId": "ag_bear_en",
+      "localRoleName": "Christmas Bear",
+      "cloudAgentName": "Christmas Bear·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear",
+      "lang": "es",
+      "agentId": "ag_bear_es",
+      "localRoleName": "Osito de Navidad",
+      "cloudAgentName": "Osito de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r08",
+      "lang": "zh",
+      "agentId": "ag_bear_r08_zh",
+      "localRoleName": "圣诞小熊·泰迪款",
+      "cloudAgentName": "圣诞小熊·泰迪款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r08",
+      "lang": "en",
+      "agentId": "ag_bear_r08_en",
+      "localRoleName": "Christmas Bear · Teddy",
+      "cloudAgentName": "Christmas Bear · Teddy·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r08",
+      "lang": "es",
+      "agentId": "ag_bear_r08_es",
+      "localRoleName": "Osito de Navidad · Teddy",
+      "cloudAgentName": "Osito de Navidad · Teddy·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r33",
+      "lang": "zh",
+      "agentId": "ag_bear_r33_zh",
+      "localRoleName": "圣诞小熊·皇家卫兵款",
+      "cloudAgentName": "圣诞小熊·皇家卫兵款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r33",
+      "lang": "en",
+      "agentId": "ag_bear_r33_en",
+      "localRoleName": "Christmas Bear · Royal Guard",
+      "cloudAgentName": "Christmas Bear · Royal Guard·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "bear_r33",
+      "lang": "es",
+      "agentId": "ag_bear_r33_es",
+      "localRoleName": "Osito de Navidad · Guardia Real",
+      "cloudAgentName": "Osito de Navidad · Guardia Real·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard",
+      "lang": "zh",
+      "agentId": "ag_beard_zh",
+      "localRoleName": "圣诞胡须",
+      "cloudAgentName": "圣诞胡须·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard",
+      "lang": "en",
+      "agentId": "ag_beard_en",
+      "localRoleName": "Christmas Beard",
+      "cloudAgentName": "Christmas Beard·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard",
+      "lang": "es",
+      "agentId": "ag_beard_es",
+      "localRoleName": "Barba de Navidad",
+      "cloudAgentName": "Barba de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r17",
+      "lang": "zh",
+      "agentId": "ag_beard_r17_zh",
+      "localRoleName": "圣诞胡须·挂件款",
+      "cloudAgentName": "圣诞胡须·挂件款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r17",
+      "lang": "en",
+      "agentId": "ag_beard_r17_en",
+      "localRoleName": "Christmas Beard · Hanging",
+      "cloudAgentName": "Christmas Beard · Hanging·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r17",
+      "lang": "es",
+      "agentId": "ag_beard_r17_es",
+      "localRoleName": "Barba de Navidad · Colgante",
+      "cloudAgentName": "Barba de Navidad · Colgante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r19",
+      "lang": "zh",
+      "agentId": "ag_beard_r19_zh",
+      "localRoleName": "圣诞胡须·白胡挂饰款",
+      "cloudAgentName": "圣诞胡须·白胡挂饰款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r19",
+      "lang": "en",
+      "agentId": "ag_beard_r19_en",
+      "localRoleName": "Christmas Beard · White Beard",
+      "cloudAgentName": "Christmas Beard · White Beard·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r19",
+      "lang": "es",
+      "agentId": "ag_beard_r19_es",
+      "localRoleName": "Barba de Navidad · Barba Blanca",
+      "cloudAgentName": "Barba de Navidad · Barba Blanca·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r20",
+      "lang": "zh",
+      "agentId": "ag_beard_r20_zh",
+      "localRoleName": "圣诞胡须·黄光锥款",
+      "cloudAgentName": "圣诞胡须·黄光锥款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r20",
+      "lang": "en",
+      "agentId": "ag_beard_r20_en",
+      "localRoleName": "Christmas Beard · Yellow Glow",
+      "cloudAgentName": "Christmas Beard · Yellow Glow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r20",
+      "lang": "es",
+      "agentId": "ag_beard_r20_es",
+      "localRoleName": "Barba de Navidad · Cono Amarillo",
+      "cloudAgentName": "Barba de Navidad · Cono Amarillo·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r29",
+      "lang": "zh",
+      "agentId": "ag_beard_r29_zh",
+      "localRoleName": "圣诞胡须·发光挂饰款",
+      "cloudAgentName": "圣诞胡须·发光挂饰款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r29",
+      "lang": "en",
+      "agentId": "ag_beard_r29_en",
+      "localRoleName": "Christmas Beard · Glow Ornament",
+      "cloudAgentName": "Christmas Beard · Glow Ornament·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "beard_r29",
+      "lang": "es",
+      "agentId": "ag_beard_r29_es",
+      "localRoleName": "Barba de Navidad · Adorno Luminoso",
+      "cloudAgentName": "Barba de Navidad · Adorno Luminoso·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "broom_r35",
+      "lang": "zh",
+      "agentId": "ag_broom_r35_zh",
+      "localRoleName": "魔法扫把",
+      "cloudAgentName": "魔法扫把·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "broom_r35",
+      "lang": "en",
+      "agentId": "ag_broom_r35_en",
+      "localRoleName": "Magic Broom",
+      "cloudAgentName": "Magic Broom·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "broom_r35",
+      "lang": "es",
+      "agentId": "ag_broom_r35_es",
+      "localRoleName": "Escoba Mágica",
+      "cloudAgentName": "Escoba Mágica·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "child",
+      "lang": "zh",
+      "agentId": "ag_child_zh",
+      "localRoleName": "圣诞小孩",
+      "cloudAgentName": "圣诞小孩·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "child",
+      "lang": "en",
+      "agentId": "ag_child_en",
+      "localRoleName": "Christmas Kid",
+      "cloudAgentName": "Christmas Kid·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "child",
+      "lang": "es",
+      "agentId": "ag_child_es",
+      "localRoleName": "Niño de Navidad",
+      "cloudAgentName": "Niño de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie",
+      "lang": "zh",
+      "agentId": "ag_cookie_zh",
+      "localRoleName": "圣诞饼干",
+      "cloudAgentName": "圣诞饼干·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie",
+      "lang": "en",
+      "agentId": "ag_cookie_en",
+      "localRoleName": "Christmas Cookie",
+      "cloudAgentName": "Christmas Cookie·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie",
+      "lang": "es",
+      "agentId": "ag_cookie_es",
+      "localRoleName": "Galleta de Navidad",
+      "cloudAgentName": "Galleta de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "zh",
+      "agentId": "ag_cookie_r25_zh",
+      "localRoleName": "圣诞饼干·姜饼人款",
+      "cloudAgentName": "圣诞饼干·姜饼人款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "en",
+      "agentId": "ag_cookie_r25_en",
+      "localRoleName": "Christmas Cookie · Gingerbread Man",
+      "cloudAgentName": "Christmas Cookie · Gingerbread Man·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "cookie_r25",
+      "lang": "es",
+      "agentId": "ag_cookie_r25_es",
+      "localRoleName": "Galleta de Navidad · Hombre de Jengibre",
+      "cloudAgentName": "Galleta de Navidad · Hombre de Jengibre·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "zh",
+      "agentId": "ag_dachshund_r34_zh",
+      "localRoleName": "腊肠犬·厨师款",
+      "cloudAgentName": "腊肠犬·厨师款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "en",
+      "agentId": "ag_dachshund_r34_en",
+      "localRoleName": "Dachshund · Chef",
+      "cloudAgentName": "Dachshund · Chef·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "dachshund_r34",
+      "lang": "es",
+      "agentId": "ag_dachshund_r34_es",
+      "localRoleName": "Perrito Salchicha · Chef",
+      "cloudAgentName": "Perrito Salchicha · Chef·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "duck",
+      "lang": "zh",
+      "agentId": "ag_duck_zh",
+      "localRoleName": "圣诞鸭子",
+      "cloudAgentName": "圣诞鸭子·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "duck",
+      "lang": "en",
+      "agentId": "ag_duck_en",
+      "localRoleName": "Christmas Duck",
+      "cloudAgentName": "Christmas Duck·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "duck",
+      "lang": "es",
+      "agentId": "ag_duck_es",
+      "localRoleName": "Patito de Navidad",
+      "cloudAgentName": "Patito de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf",
+      "lang": "zh",
+      "agentId": "ag_elf_zh",
+      "localRoleName": "圣诞精灵",
+      "cloudAgentName": "圣诞精灵·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf",
+      "lang": "en",
+      "agentId": "ag_elf_en",
+      "localRoleName": "Christmas Elf",
+      "cloudAgentName": "Christmas Elf·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf",
+      "lang": "es",
+      "agentId": "ag_elf_es",
+      "localRoleName": "Elfo de Navidad",
+      "cloudAgentName": "Elfo de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "zh",
+      "agentId": "ag_elf_elder_r14_zh",
+      "localRoleName": "圣诞精灵·老人版",
+      "cloudAgentName": "圣诞精灵·老人版·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "en",
+      "agentId": "ag_elf_elder_r14_en",
+      "localRoleName": "Christmas Elf Elder",
+      "cloudAgentName": "Christmas Elf Elder·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_elder_r14",
+      "lang": "es",
+      "agentId": "ag_elf_elder_r14_es",
+      "localRoleName": "Elfo Anciano de Navidad",
+      "cloudAgentName": "Elfo Anciano de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r06",
+      "lang": "zh",
+      "agentId": "ag_elf_r06_zh",
+      "localRoleName": "圣诞精灵·悬挂款",
+      "cloudAgentName": "圣诞精灵·悬挂款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r06",
+      "lang": "en",
+      "agentId": "ag_elf_r06_en",
+      "localRoleName": "Christmas Elf · Hanging",
+      "cloudAgentName": "Christmas Elf · Hanging·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r06",
+      "lang": "es",
+      "agentId": "ag_elf_r06_es",
+      "localRoleName": "Elfo de Navidad · Colgante",
+      "cloudAgentName": "Elfo de Navidad · Colgante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r12",
+      "lang": "zh",
+      "agentId": "ag_elf_r12_zh",
+      "localRoleName": "圣诞精灵·长腿款",
+      "cloudAgentName": "圣诞精灵·长腿款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r12",
+      "lang": "en",
+      "agentId": "ag_elf_r12_en",
+      "localRoleName": "Christmas Elf · Long Legs",
+      "cloudAgentName": "Christmas Elf · Long Legs·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "elf_r12",
+      "lang": "es",
+      "agentId": "ag_elf_r12_es",
+      "localRoleName": "Elfo de Navidad · Piernas Largas",
+      "cloudAgentName": "Elfo de Navidad · Piernas Largas·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "glow_spider",
+      "lang": "zh",
+      "agentId": "ag_glow_spider_zh",
+      "localRoleName": "荧光蜘蛛",
+      "cloudAgentName": "荧光蜘蛛·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "glow_spider",
+      "lang": "en",
+      "agentId": "ag_glow_spider_en",
+      "localRoleName": "Glow Spider",
+      "cloudAgentName": "Glow Spider·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "glow_spider",
+      "lang": "es",
+      "agentId": "ag_glow_spider_es",
+      "localRoleName": "Araña Brillante",
+      "cloudAgentName": "Araña Brillante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "zh",
+      "agentId": "ag_gnome_r10_zh",
+      "localRoleName": "圣诞小矮人",
+      "cloudAgentName": "圣诞小矮人·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "en",
+      "agentId": "ag_gnome_r10_en",
+      "localRoleName": "Christmas Gnome",
+      "cloudAgentName": "Christmas Gnome·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r10",
+      "lang": "es",
+      "agentId": "ag_gnome_r10_es",
+      "localRoleName": "Gnomo de Navidad",
+      "cloudAgentName": "Gnomo de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "zh",
+      "agentId": "ag_gnome_r11_zh",
+      "localRoleName": "圣诞小矮人·姜饼款",
+      "cloudAgentName": "圣诞小矮人·姜饼款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "en",
+      "agentId": "ag_gnome_r11_en",
+      "localRoleName": "Christmas Gnome · Gingerbread",
+      "cloudAgentName": "Christmas Gnome · Gingerbread·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r11",
+      "lang": "es",
+      "agentId": "ag_gnome_r11_es",
+      "localRoleName": "Gnomo de Navidad · Galleta",
+      "cloudAgentName": "Gnomo de Navidad · Galleta·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "zh",
+      "agentId": "ag_gnome_r13_zh",
+      "localRoleName": "圣诞小矮人·点纹尖帽款",
+      "cloudAgentName": "圣诞小矮人·点纹尖帽款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "en",
+      "agentId": "ag_gnome_r13_en",
+      "localRoleName": "Christmas Gnome · Dotted Hat",
+      "cloudAgentName": "Christmas Gnome · Dotted Hat·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r13",
+      "lang": "es",
+      "agentId": "ag_gnome_r13_es",
+      "localRoleName": "Gnomo de Navidad · Gorro Punteado",
+      "cloudAgentName": "Gnomo de Navidad · Gorro Punteado·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "zh",
+      "agentId": "ag_gnome_r16_zh",
+      "localRoleName": "圣诞小矮人·挂件款",
+      "cloudAgentName": "圣诞小矮人·挂件款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "en",
+      "agentId": "ag_gnome_r16_en",
+      "localRoleName": "Christmas Gnome · Hanging",
+      "cloudAgentName": "Christmas Gnome · Hanging·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r16",
+      "lang": "es",
+      "agentId": "ag_gnome_r16_es",
+      "localRoleName": "Gnomo de Navidad · Colgante",
+      "cloudAgentName": "Gnomo de Navidad · Colgante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "zh",
+      "agentId": "ag_gnome_r19_zh",
+      "localRoleName": "圣诞小矮人·毛衣挂饰款",
+      "cloudAgentName": "圣诞小矮人·毛衣挂饰款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "en",
+      "agentId": "ag_gnome_r19_en",
+      "localRoleName": "Christmas Gnome · Sweater",
+      "cloudAgentName": "Christmas Gnome · Sweater·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r19",
+      "lang": "es",
+      "agentId": "ag_gnome_r19_es",
+      "localRoleName": "Gnomo de Navidad · Suéter",
+      "cloudAgentName": "Gnomo de Navidad · Suéter·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "zh",
+      "agentId": "ag_gnome_r20_zh",
+      "localRoleName": "圣诞小矮人·黄光锥款",
+      "cloudAgentName": "圣诞小矮人·黄光锥款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "en",
+      "agentId": "ag_gnome_r20_en",
+      "localRoleName": "Christmas Gnome · Yellow Glow",
+      "cloudAgentName": "Christmas Gnome · Yellow Glow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "gnome_r20",
+      "lang": "es",
+      "agentId": "ag_gnome_r20_es",
+      "localRoleName": "Gnomo de Navidad · Cono Amarillo",
+      "cloudAgentName": "Gnomo de Navidad · Cono Amarillo·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat",
+      "lang": "zh",
+      "agentId": "ag_hat_zh",
+      "localRoleName": "圣诞帽子",
+      "cloudAgentName": "圣诞帽子·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat",
+      "lang": "en",
+      "agentId": "ag_hat_en",
+      "localRoleName": "Christmas Hat",
+      "cloudAgentName": "Christmas Hat·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat",
+      "lang": "es",
+      "agentId": "ag_hat_es",
+      "localRoleName": "Gorro de Navidad",
+      "cloudAgentName": "Gorro de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat_r29",
+      "lang": "zh",
+      "agentId": "ag_hat_r29_zh",
+      "localRoleName": "圣诞帽子·发光挂饰款",
+      "cloudAgentName": "圣诞帽子·发光挂饰款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat_r29",
+      "lang": "en",
+      "agentId": "ag_hat_r29_en",
+      "localRoleName": "Christmas Hat · Glow Ornament",
+      "cloudAgentName": "Christmas Hat · Glow Ornament·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "hat_r29",
+      "lang": "es",
+      "agentId": "ag_hat_r29_es",
+      "localRoleName": "Gorro de Navidad · Adorno Luminoso",
+      "cloudAgentName": "Gorro de Navidad · Adorno Luminoso·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "zh",
+      "agentId": "ag_kangaroo_r18_zh",
+      "localRoleName": "圣诞袋鼠",
+      "cloudAgentName": "圣诞袋鼠·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "en",
+      "agentId": "ag_kangaroo_r18_en",
+      "localRoleName": "Christmas Kangaroo",
+      "cloudAgentName": "Christmas Kangaroo·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "kangaroo_r18",
+      "lang": "es",
+      "agentId": "ag_kangaroo_r18_es",
+      "localRoleName": "Canguro de Navidad",
+      "cloudAgentName": "Canguro de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "zh",
+      "agentId": "ag_mouse_r18_zh",
+      "localRoleName": "圣诞老鼠",
+      "cloudAgentName": "圣诞老鼠·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "en",
+      "agentId": "ag_mouse_r18_en",
+      "localRoleName": "Christmas Mouse",
+      "cloudAgentName": "Christmas Mouse·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mouse_r18",
+      "lang": "es",
+      "agentId": "ag_mouse_r18_es",
+      "localRoleName": "Ratón de Navidad",
+      "cloudAgentName": "Ratón de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mummy",
+      "lang": "zh",
+      "agentId": "ag_mummy_zh",
+      "localRoleName": "绷带怪",
+      "cloudAgentName": "绷带怪·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mummy",
+      "lang": "en",
+      "agentId": "ag_mummy_en",
+      "localRoleName": "Mummy",
+      "cloudAgentName": "Mummy·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "mummy",
+      "lang": "es",
+      "agentId": "ag_mummy_es",
+      "localRoleName": "Momia",
+      "cloudAgentName": "Momia·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "zh",
+      "agentId": "ag_one_eye_doorbell_zh",
+      "localRoleName": "独眼门铃怪",
+      "cloudAgentName": "独眼门铃怪·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "en",
+      "agentId": "ag_one_eye_doorbell_en",
+      "localRoleName": "One-Eyed Doorbell",
+      "cloudAgentName": "One-Eyed Doorbell·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "es",
+      "agentId": "ag_one_eye_doorbell_es",
+      "localRoleName": "Timbre Tuerto",
+      "cloudAgentName": "Timbre Tuerto·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "zh",
+      "agentId": "ag_pumpkin_hat_zh",
+      "localRoleName": "南瓜怪·吊饰款",
+      "cloudAgentName": "南瓜怪·吊饰款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "en",
+      "agentId": "ag_pumpkin_hat_en",
+      "localRoleName": "Pumpkin Monster · Hanging",
+      "cloudAgentName": "Pumpkin Monster · Hanging·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "es",
+      "agentId": "ag_pumpkin_hat_es",
+      "localRoleName": "Monstruo Calabaza · Colgante",
+      "cloudAgentName": "Monstruo Calabaza · Colgante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "zh",
+      "agentId": "ag_pumpkin_light_zh",
+      "localRoleName": "南瓜灯怪",
+      "cloudAgentName": "南瓜灯怪·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "en",
+      "agentId": "ag_pumpkin_light_en",
+      "localRoleName": "Jack-o'-Lantern",
+      "cloudAgentName": "Jack-o'-Lantern·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "es",
+      "agentId": "ag_pumpkin_light_es",
+      "localRoleName": "Calabaza Linterna",
+      "cloudAgentName": "Calabaza Linterna·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "zh",
+      "agentId": "ag_pumpkin_monster_zh",
+      "localRoleName": "南瓜怪",
+      "cloudAgentName": "南瓜怪·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "en",
+      "agentId": "ag_pumpkin_monster_en",
+      "localRoleName": "Pumpkin Monster",
+      "cloudAgentName": "Pumpkin Monster·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_monster",
+      "lang": "es",
+      "agentId": "ag_pumpkin_monster_es",
+      "localRoleName": "Monstruo Calabaza",
+      "cloudAgentName": "Monstruo Calabaza·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "zh",
+      "agentId": "ag_pumpkin_pillow_zh",
+      "localRoleName": "万圣幽灵",
+      "cloudAgentName": "万圣幽灵·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "en",
+      "agentId": "ag_pumpkin_pillow_en",
+      "localRoleName": "Halloween Ghost",
+      "cloudAgentName": "Halloween Ghost·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_pillow",
+      "lang": "es",
+      "agentId": "ag_pumpkin_pillow_es",
+      "localRoleName": "Fantasma de Halloween",
+      "cloudAgentName": "Fantasma de Halloween·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "zh",
+      "agentId": "ag_pumpkin_r23_zh",
+      "localRoleName": "南瓜怪·抱枕款",
+      "cloudAgentName": "南瓜怪·抱枕款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "en",
+      "agentId": "ag_pumpkin_r23_en",
+      "localRoleName": "Pumpkin Monster · Pillow",
+      "cloudAgentName": "Pumpkin Monster · Pillow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "pumpkin_r23",
+      "lang": "es",
+      "agentId": "ag_pumpkin_r23_es",
+      "localRoleName": "Monstruo Calabaza · Cojín",
+      "cloudAgentName": "Monstruo Calabaza · Cojín·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit",
+      "lang": "zh",
+      "agentId": "ag_rabbit_zh",
+      "localRoleName": "圣诞兔子",
+      "cloudAgentName": "圣诞兔子·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit",
+      "lang": "en",
+      "agentId": "ag_rabbit_en",
+      "localRoleName": "Christmas Rabbit",
+      "cloudAgentName": "Christmas Rabbit·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit",
+      "lang": "es",
+      "agentId": "ag_rabbit_es",
+      "localRoleName": "Conejo de Navidad",
+      "cloudAgentName": "Conejo de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "zh",
+      "agentId": "ag_rabbit_r26_zh",
+      "localRoleName": "圣诞兔子·发光款",
+      "cloudAgentName": "圣诞兔子·发光款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "en",
+      "agentId": "ag_rabbit_r26_en",
+      "localRoleName": "Christmas Rabbit · Glow",
+      "cloudAgentName": "Christmas Rabbit · Glow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "rabbit_r26",
+      "lang": "es",
+      "agentId": "ag_rabbit_r26_es",
+      "localRoleName": "Conejo de Navidad · Luminoso",
+      "cloudAgentName": "Conejo de Navidad · Luminoso·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer",
+      "lang": "zh",
+      "agentId": "ag_reindeer_zh",
+      "localRoleName": "圣诞麋鹿",
+      "cloudAgentName": "圣诞麋鹿·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer",
+      "lang": "en",
+      "agentId": "ag_reindeer_en",
+      "localRoleName": "Christmas Reindeer",
+      "cloudAgentName": "Christmas Reindeer·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer",
+      "lang": "es",
+      "agentId": "ag_reindeer_es",
+      "localRoleName": "Reno de Navidad",
+      "cloudAgentName": "Reno de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "zh",
+      "agentId": "ag_reindeer_r07_zh",
+      "localRoleName": "圣诞麋鹿·毛绒款",
+      "cloudAgentName": "圣诞麋鹿·毛绒款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "en",
+      "agentId": "ag_reindeer_r07_en",
+      "localRoleName": "Christmas Reindeer · Plush",
+      "cloudAgentName": "Christmas Reindeer · Plush·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "reindeer_r07",
+      "lang": "es",
+      "agentId": "ag_reindeer_r07_es",
+      "localRoleName": "Reno de Navidad · Peluche",
+      "cloudAgentName": "Reno de Navidad · Peluche·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa",
+      "lang": "zh",
+      "agentId": "ag_santa_zh",
+      "localRoleName": "圣诞老人",
+      "cloudAgentName": "圣诞老人·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa",
+      "lang": "en",
+      "agentId": "ag_santa_en",
+      "localRoleName": "Santa Claus",
+      "cloudAgentName": "Santa Claus·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa",
+      "lang": "es",
+      "agentId": "ag_santa_es",
+      "localRoleName": "Papá Noel",
+      "cloudAgentName": "Papá Noel·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r05",
+      "lang": "zh",
+      "agentId": "ag_santa_r05_zh",
+      "localRoleName": "圣诞老人·立式摆件",
+      "cloudAgentName": "圣诞老人·立式摆件·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r05",
+      "lang": "en",
+      "agentId": "ag_santa_r05_en",
+      "localRoleName": "Santa Claus · Standing",
+      "cloudAgentName": "Santa Claus · Standing·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r05",
+      "lang": "es",
+      "agentId": "ag_santa_r05_es",
+      "localRoleName": "Papá Noel · De Pie",
+      "cloudAgentName": "Papá Noel · De Pie·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r27",
+      "lang": "zh",
+      "agentId": "ag_santa_r27_zh",
+      "localRoleName": "圣诞老人·雪橇款",
+      "cloudAgentName": "圣诞老人·雪橇款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r27",
+      "lang": "en",
+      "agentId": "ag_santa_r27_en",
+      "localRoleName": "Santa Claus · Sleigh",
+      "cloudAgentName": "Santa Claus · Sleigh·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r27",
+      "lang": "es",
+      "agentId": "ag_santa_r27_es",
+      "localRoleName": "Papá Noel · Trineo",
+      "cloudAgentName": "Papá Noel · Trineo·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r30",
+      "lang": "zh",
+      "agentId": "ag_santa_r30_zh",
+      "localRoleName": "圣诞老人·电动扭动款",
+      "cloudAgentName": "圣诞老人·电动扭动款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r30",
+      "lang": "en",
+      "agentId": "ag_santa_r30_en",
+      "localRoleName": "Santa Claus · Dancing",
+      "cloudAgentName": "Santa Claus · Dancing·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "santa_r30",
+      "lang": "es",
+      "agentId": "ag_santa_r30_es",
+      "localRoleName": "Papá Noel · Bailarín",
+      "cloudAgentName": "Papá Noel · Bailarín·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton",
+      "lang": "zh",
+      "agentId": "ag_skeleton_zh",
+      "localRoleName": "骷髅怪",
+      "cloudAgentName": "骷髅怪·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton",
+      "lang": "en",
+      "agentId": "ag_skeleton_en",
+      "localRoleName": "Skeleton",
+      "cloudAgentName": "Skeleton·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton",
+      "lang": "es",
+      "agentId": "ag_skeleton_es",
+      "localRoleName": "Esqueleto",
+      "cloudAgentName": "Esqueleto·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "zh",
+      "agentId": "ag_skeleton_mirror_zh",
+      "localRoleName": "骷髅怪·魔镜款",
+      "cloudAgentName": "骷髅怪·魔镜款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "en",
+      "agentId": "ag_skeleton_mirror_en",
+      "localRoleName": "Skeleton · Mirror",
+      "cloudAgentName": "Skeleton · Mirror·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "es",
+      "agentId": "ag_skeleton_mirror_es",
+      "localRoleName": "Esqueleto · Espejo",
+      "cloudAgentName": "Esqueleto · Espejo·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "zh",
+      "agentId": "ag_skeleton_r24_zh",
+      "localRoleName": "骷髅怪·抱枕款",
+      "cloudAgentName": "骷髅怪·抱枕款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "en",
+      "agentId": "ag_skeleton_r24_en",
+      "localRoleName": "Skeleton · Pillow",
+      "cloudAgentName": "Skeleton · Pillow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r24",
+      "lang": "es",
+      "agentId": "ag_skeleton_r24_es",
+      "localRoleName": "Esqueleto · Cojín",
+      "cloudAgentName": "Esqueleto · Cojín·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "zh",
+      "agentId": "ag_skeleton_r31_zh",
+      "localRoleName": "骷髅怪·黑毛小鬼款",
+      "cloudAgentName": "骷髅怪·黑毛小鬼款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "en",
+      "agentId": "ag_skeleton_r31_en",
+      "localRoleName": "Skeleton · Little Imp",
+      "cloudAgentName": "Skeleton · Little Imp·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r31",
+      "lang": "es",
+      "agentId": "ag_skeleton_r31_es",
+      "localRoleName": "Esqueleto · Diablillo",
+      "cloudAgentName": "Esqueleto · Diablillo·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "zh",
+      "agentId": "ag_skeleton_r32_zh",
+      "localRoleName": "骷髅怪·绅士款",
+      "cloudAgentName": "骷髅怪·绅士款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "en",
+      "agentId": "ag_skeleton_r32_en",
+      "localRoleName": "Skeleton · Gentleman",
+      "cloudAgentName": "Skeleton · Gentleman·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "skeleton_r32",
+      "lang": "es",
+      "agentId": "ag_skeleton_r32_es",
+      "localRoleName": "Esqueleto · Caballero",
+      "cloudAgentName": "Esqueleto · Caballero·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman",
+      "lang": "zh",
+      "agentId": "ag_snowman_zh",
+      "localRoleName": "圣诞雪人",
+      "cloudAgentName": "圣诞雪人·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman",
+      "lang": "en",
+      "agentId": "ag_snowman_en",
+      "localRoleName": "Christmas Snowman",
+      "cloudAgentName": "Christmas Snowman·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman",
+      "lang": "es",
+      "agentId": "ag_snowman_es",
+      "localRoleName": "Muñeco de Nieve",
+      "cloudAgentName": "Muñeco de Nieve·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "zh",
+      "agentId": "ag_snowman_r15_zh",
+      "localRoleName": "圣诞雪人·发光款",
+      "cloudAgentName": "圣诞雪人·发光款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "en",
+      "agentId": "ag_snowman_r15_en",
+      "localRoleName": "Christmas Snowman · Glow",
+      "cloudAgentName": "Christmas Snowman · Glow·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r15",
+      "lang": "es",
+      "agentId": "ag_snowman_r15_es",
+      "localRoleName": "Muñeco de Nieve · Luminoso",
+      "cloudAgentName": "Muñeco de Nieve · Luminoso·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "zh",
+      "agentId": "ag_snowman_r22_zh",
+      "localRoleName": "圣诞雪人·挂件款",
+      "cloudAgentName": "圣诞雪人·挂件款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "en",
+      "agentId": "ag_snowman_r22_en",
+      "localRoleName": "Christmas Snowman · Hanging",
+      "cloudAgentName": "Christmas Snowman · Hanging·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r22",
+      "lang": "es",
+      "agentId": "ag_snowman_r22_es",
+      "localRoleName": "Muñeco de Nieve · Colgante",
+      "cloudAgentName": "Muñeco de Nieve · Colgante·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "zh",
+      "agentId": "ag_snowman_r28_zh",
+      "localRoleName": "圣诞雪人·球状发光款",
+      "cloudAgentName": "圣诞雪人·球状发光款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "en",
+      "agentId": "ag_snowman_r28_en",
+      "localRoleName": "Christmas Snowman · Glow Ball",
+      "cloudAgentName": "Christmas Snowman · Glow Ball·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "snowman_r28",
+      "lang": "es",
+      "agentId": "ag_snowman_r28_es",
+      "localRoleName": "Muñeco de Nieve · Bola Luminosa",
+      "cloudAgentName": "Muñeco de Nieve · Bola Luminosa·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "zh",
+      "agentId": "ag_swing_ghost_zh",
+      "localRoleName": "秋千幽灵",
+      "cloudAgentName": "秋千幽灵·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "en",
+      "agentId": "ag_swing_ghost_en",
+      "localRoleName": "Swing Ghost",
+      "cloudAgentName": "Swing Ghost·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "es",
+      "agentId": "ag_swing_ghost_es",
+      "localRoleName": "Fantasma del Columpio",
+      "cloudAgentName": "Fantasma del Columpio·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree",
+      "lang": "zh",
+      "agentId": "ag_tree_zh",
+      "localRoleName": "圣诞树",
+      "cloudAgentName": "圣诞树·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree",
+      "lang": "en",
+      "agentId": "ag_tree_en",
+      "localRoleName": "Christmas Tree",
+      "cloudAgentName": "Christmas Tree·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree",
+      "lang": "es",
+      "agentId": "ag_tree_es",
+      "localRoleName": "Árbol de Navidad",
+      "cloudAgentName": "Árbol de Navidad·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r09",
+      "lang": "zh",
+      "agentId": "ag_tree_r09_zh",
+      "localRoleName": "圣诞树·锥形款",
+      "cloudAgentName": "圣诞树·锥形款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r09",
+      "lang": "en",
+      "agentId": "ag_tree_r09_en",
+      "localRoleName": "Christmas Tree · Cone",
+      "cloudAgentName": "Christmas Tree · Cone·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r09",
+      "lang": "es",
+      "agentId": "ag_tree_r09_es",
+      "localRoleName": "Árbol de Navidad · Cono",
+      "cloudAgentName": "Árbol de Navidad · Cono·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r21",
+      "lang": "zh",
+      "agentId": "ag_tree_r21_zh",
+      "localRoleName": "圣诞树·带腿款",
+      "cloudAgentName": "圣诞树·带腿款·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r21",
+      "lang": "en",
+      "agentId": "ag_tree_r21_en",
+      "localRoleName": "Christmas Tree · With Legs",
+      "cloudAgentName": "Christmas Tree · With Legs·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "tree_r21",
+      "lang": "es",
+      "agentId": "ag_tree_r21_es",
+      "localRoleName": "Árbol de Navidad · Con Piernas",
+      "cloudAgentName": "Árbol de Navidad · Con Piernas·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_green",
+      "lang": "zh",
+      "agentId": "ag_witch_green_zh",
+      "localRoleName": "绿袍巫婆",
+      "cloudAgentName": "绿袍巫婆·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_green",
+      "lang": "en",
+      "agentId": "ag_witch_green_en",
+      "localRoleName": "Green Witch",
+      "cloudAgentName": "Green Witch·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_green",
+      "lang": "es",
+      "agentId": "ag_witch_green_es",
+      "localRoleName": "Bruja Verde",
+      "cloudAgentName": "Bruja Verde·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "zh",
+      "agentId": "ag_witch_tallhat_zh",
+      "localRoleName": "高帽巫婆",
+      "cloudAgentName": "高帽巫婆·中文",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "zh-CN",
+        "langCode": "zh-CN",
+        "language": "zh"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "en",
+      "agentId": "ag_witch_tallhat_en",
+      "localRoleName": "Tall-Hat Witch",
+      "cloudAgentName": "Tall-Hat Witch·English",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "en-US",
+        "langCode": "en-US",
+        "language": "en"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "es",
+      "agentId": "ag_witch_tallhat_es",
+      "localRoleName": "Bruja del Sombrero",
+      "cloudAgentName": "Bruja del Sombrero·Espanol",
+      "onlineExists": true,
+      "cloudLanguageFields": {
+        "ttsLanguage": "es-MX",
+        "langCode": "es-MX",
+        "language": "es"
+      },
+      "findings": [
+        "language_suffix_only"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,0 @@
-
-if defined LOUDCHK (
-    echo      本档是**音量拉满档**：开机日志应有 audio volume: 100 / 100 ^(codec gain -3.6dB, source ...^) volume default=100 pin=1
-    echo                    第 16 项会把 audio volume 那行抄进验收记录（只记录、不参与 PASS/FAIL）。
-    echo                    它管的是"第 1 层"（0~100 那个数）；第 2 层 codec/PA 基准、第 3 层音频文件响度都没动。
-)

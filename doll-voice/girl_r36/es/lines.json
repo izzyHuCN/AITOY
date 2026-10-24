@@ -1,0 +1,19 @@
+{
+ "_comment": "Chica de Navidad · De Pie (r36) · Paquete de voz táctil en español. Las claves son los nombres de archivo del firmware (main/doll_voice.cc). Personalidad: joven, tímida, dulce.",
+ "boot": "Ay… hola. Soy la chica de Navidad. Fuera está nevando.",
+ "wake": "Mm… estoy aquí.",
+ "nose_1": "Mi nariz es pequeña y está un poco roja del frío.",
+ "nose_long": "No me aprietes tanto, me da vergüenza.",
+ "hat_1": "Mi gorro tiene una campanita. Suena cuando camino.",
+ "belly_1": "Mi delantal tiene un arbolito de Navidad bordado.",
+ "belly_2": "Llevo caramelos en el bolsillo. Te daré uno.",
+ "belly_3": "No me hagas cosquillas… me río mucho.",
+ "belly_4": "Aquí hace calor. Acabo de hornear galletas.",
+ "neck_1": "Mi bufanda es suave. La tejió mi mamá.",
+ "hand_1": "Tengo un lápiz. Estoy escribiendo tarjetas.",
+ "hand_2": "Mi mano está fría. Sujétala un rato y se calienta.",
+ "foot_1": "Mis botas crujen en la nieve.",
+ "foot_2": "Camino despacio para no despertar al gato.",
+ "head_1": "Cayó nieve en mi pelo. Se derrite si la tocas.",
+ "head_2": "Acaríciame la cabeza. Me porto bien."
+}

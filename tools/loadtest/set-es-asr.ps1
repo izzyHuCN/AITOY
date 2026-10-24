@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  Choose which ASR the 7 SPANISH agents use (Chinese/English are untouched).
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File set-es-asr.ps1 -Provider qwen -ApiKey sk-xxx
@@ -40,7 +40,7 @@ $modelRow = @{
 }
 
 function Invoke-Sql([string]$sql) {
-    & docker exec $DB mysql -uroot -pxiaozhi_db_pw -e ("USE xiaozhi_esp32_server; " + $sql) 2>$null | Out-Null
+    & docker exec $DB mysql -uroot -pREDACTED -e ("USE xiaozhi_esp32_server; " + $sql) 2>$null | Out-Null
 }
 
 $row = $modelRow[$Provider]
@@ -61,12 +61,12 @@ if ($Provider -in @("qwen", "groq")) {
 
 # 2) point the Spanish agents at it
 Invoke-Sql ("UPDATE ai_agent SET asr_model_id='" + $row + "' WHERE id LIKE '%_es';")
-$n = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -e ("USE xiaozhi_esp32_server; SELECT COUNT(*) FROM ai_agent WHERE asr_model_id='" + $row + "';") 2>$null
+$n = & docker exec $DB mysql -uroot -pREDACTED -N -e ("USE xiaozhi_esp32_server; SELECT COUNT(*) FROM ai_agent WHERE asr_model_id='" + $row + "';") 2>$null
 Write-Host ("[2/4] {0} 个西语智能体 -> {1}" -f $n, $row)
 
 # 3) clear the console cache for that row and restart the voice server
 foreach ($k in @("server:config", "sys:params", "model:data:$row")) {
-    & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL $k 2>$null | Out-Null
+    & docker exec $RD redis-cli -a REDACTED --no-auth-warning DEL $k 2>$null | Out-Null
 }
 & docker compose -f $Compose restart $SRV 2>&1 | Select-Object -Last 1
 Start-Sleep -Seconds 18

@@ -1,0 +1,41 @@
+# 恢复项目
+
+## 1. 普通源码恢复
+
+在干净位置克隆本仓库，然后克隆：
+
+```powershell
+git clone https://github.com/izzyHuCN/xingyou_app.git app/flutter_app
+git clone https://github.com/izzyHuCN/aitoy-firmware.git _firmware
+git clone https://github.com/izzyHuCN/aitoy-archive.git _archive_catalog
+New-Item -ItemType Junction -Path esp-spot -Target (Join-Path $PWD '_firmware/esp-spot')
+```
+
+仓库需要 GitHub 私有仓库访问权限。若本机 Git 配置把 GitHub 转到镜像，先确保这些私有仓库走 GitHub 官方地址，不把凭据交给镜像。
+
+## 2. 完整原始资料与敏感配置
+
+从 aitoy-archive 的 `closeout-20261024` Release 下载 originals-index.json 和其中列出的全部分卷。解密密钥默认位于原电脑 `%USERPROFILE%\.aitoy-archive-key\identity.txt`；它不在 GitHub。更换或重装电脑前需自行安全迁移密钥，丢失后无法恢复加密资料。
+
+安装 Python、zstandard 及官方 age 工具，运行归档仓库的工具：
+
+```powershell
+python tools/restore_originals.py --index <下载目录>/originals-index.json --key <identity.txt路径> --age <age.exe路径> --destination <不存在的新目录> --report <验证报告.json>
+```
+
+脚本核对密文分卷 SHA-256、解密、解压并逐项校验内部文件清单。输出 originals/C 和 originals/D 保存原路径映射，含原始 Git 元数据、未提交文件、历史快照和签名材料。不要把它整体覆盖到正在使用的电脑用户目录。
+
+回收站来源的 AITOY_NEW 在来源映射中单独标明；这是已暂停的新路线，恢复不代表应继续采用它。
+
+## 3. 环境和数据
+
+- Flutter 3.47.5 / Dart 3.13.4；App 的锁文件使用 pub.flutter-io.cn。设置相同 PUB_HOSTED_URL 后运行 flutter pub get，再 flutter test。
+- ESP-IDF 精确 commit 和全部子模块在 aitoy-firmware/sdk/versions.json；本地改动在 esp-idf-local.patch，完整离线原件在加密包。必须恢复项目需要的 managed_components 和预编译组件，不能只拿一个 patch 当作完整 SDK。
+- 原脚本中存在 C:\AITOY 等绝对路径。可以恢复到该路径，或逐项改成新路径；不要让构建或检查误读仍存在的旧工作区。
+- app/flutter_app 的资产已在独立 App 仓库内提供，不依赖原电脑外部目录联接。
+- 恢复真实配置只写本地忽略文件。数据库先导入隔离测试实例，核对 schema 和凭据后再决定生产恢复。
+- Android 签名证书和口令从加密包取回，先验证证书，再构建需要保持签名连续性的版本。
+
+## 4. 验收
+
+先核对归档报告和清单；运行 App 测试、灯光门禁及语音包校验，再进行固件构建。实机测试、联网及部署需要重新确认设备和生产环境身份。本次归档不自动重建云端在线状态。

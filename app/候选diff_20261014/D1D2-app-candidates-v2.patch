@@ -1,0 +1,3182 @@
+diff --git a/lib/api/api_client.dart b/lib/api/api_client.dart
+index 5435a54..7123745 100644
+--- a/lib/api/api_client.dart
++++ b/lib/api/api_client.dart
+@@ -28,6 +28,8 @@ import 'package:dart_sm/dart_sm.dart';
+ import 'package:flutter/foundation.dart' show kReleaseMode;
+ import 'package:http/http.dart' as http;
+ 
++import '../config/api_address.dart';
++import 'device_data.dart';
+ import 'models.dart';
+ 
+ // -----------------------------------------------------------------------------
+@@ -52,8 +54,35 @@ class ApiConfig {
+   ///    http://10.0.2.2:8002/xiaozhi
+   static const String localDockerBaseUrl = 'http://127.0.0.1:8002/xiaozhi';
+ 
+-  /// 云服务器（**上线前必须替换**为真实域名/IP）
+-  static const String cloudBaseUrl = 'http://REPLACE_WITH_SERVER_HOST:8002/xiaozhi';
++  /// 调试默认的云地址：**联调路 B** `http://8.138.210.26/xiaozhi`（明文 HTTP）。
++  ///
++  /// 2026-10-14 用户拍板：调试默认就用它，不用每次去设置页手填。
++  /// 明文只在 **debug** 源集放行（`android/app/src/debug/res/xml/network_security_config.xml`）；
++  /// **release 源集没有这份配置** —— Android 9+ 默认禁明文，这是正确的安全姿态，不要扩。
++  static const String debugCloudBaseUrl = ApiAddress.debugCloudBaseUrl;
++
++  /// 正式云地址：**只来自构建配置**，不写死在代码里。
++  ///
++  ///   flutter build apk --release \
++  ///     --dart-define=AITOY_API_BASE_URL=https://<正式域名>/xiaozhi
++  ///
++  /// 缺 / 不合法时两道闸：① `tool/release_preflight.ps1` 在**打包前**拦下；
++  /// ② 真漏过去了，[ApiAddress.requireResolved] 让启动**明确失败**，不是静默连不上。
++  static const String productionBaseUrl = String.fromEnvironment(
++    ApiAddress.defineKey,
++  );
++
++  static bool get hasProductionBaseUrl => productionBaseUrl.trim().isNotEmpty;
++
++  /// 当前生效的云地址。
++  ///
++  /// ⚠️ **用户自定义地址在它之上优先**（设置页手填的那个，见 [ApiClient.baseUrl]）——
++  /// 这是既有行为，2026-10-14 明确保留。
++  static String get cloudBaseUrl => ApiAddress.defaultCloudBaseUrl(
++    isRelease: kReleaseMode,
++    productionBaseUrl: productionBaseUrl,
++    debugFallback: debugCloudBaseUrl,
++  );
+ 
+   /// 统一超时。极简 App 里转圈超过 15 秒用户就以为卡死了，宁可快速失败给重试按钮
+   static const Duration timeout = Duration(seconds: 15);
+@@ -99,6 +128,27 @@ class ApiPaths {
+   static const String deviceToolsList = '/device/tools/list'; // C7 `/…/{deviceId}`
+   static const String deviceToolsCall = '/device/tools/call'; // C8 POST `/…/{deviceId}`
+ 
++  // ---- 设备级（**新契约候选**，2026-10-14 用户拍板；不在 02 的 30 条里）----
++  //
++  // [Q1] 「我的设备」：**只认 token 身份**，服务端按 (user_id, device_id/MAC) 过滤 + 鉴权。
++  //      它替代的是「遍历商品目录里 90 个 agent 逐个查 `/device/bind/{agentId}`」那个**按 agent 切分**的
++  //      临时方案（只能当 debug 单账号过渡，见 lib/api/device_scope.dart）。
++  //      ⚠️ **2026-10-14 订正**：替代它的理由**不是越权**。现役 `GET /device/bind/{agentId}` 的实现是
++  //      `SecurityUser.getUser()` + `getUserDeviceList(user.getId(), agentId)`，**本来就按当前用户过滤**
++  //      （证据 `app\云侧交付_D1_设备归属_20261014\files\modules\device\controller\DeviceController.java:100-104`）。
++  //      真正的问题是：① 要遍历 90 次 ② 只看得到商品目录引用过的 agent ③ `agent_id` 为空的设备看不到 ④ 没有分页。
++  //      未实现时请返回 **404**（不要 200 + 空数组）——App 要能区分「没开通」与「真的没绑设备」。
++  static const String deviceMine = '/device/mine';
++
++  // [Q2] 设备级**数据**（会话 / 历史 / 记忆）—— 与 Q1 同一套归属：按 (user_id, MAC) 过滤 + 鉴权。
++  //
++  // 路径是**候选**（2026-10-14 按 `m00572` §3「方案 B：设备级路由」定），最终以主线现役 Java
++  // 代码的最小兼容改造为准；**改路径只改这两个常量 + 下面两个方法**。
++  // 未实现时同样请返回 **404**（不要 200 + 空数组）。历史明细必须校验 session 属于
++  // 「当前用户 + 指定设备」，不能只校验 session 存在。
++  static const String deviceChatHistory = '/device'; // Q2b GET `/device/{mac}/chat-history`
++  static const String deviceMemory = '/device'; // Q2c GET `/device/{mac}/memory`
++
+   // ---- 对话历史（02 §1.4）----
+   // D1（02 写的「对话历史总入口」）—— ⚠️ 2026-10-02 实测：部署的上游原版**没有**这个
+   // 路由，该路径被 catch-all 接成 `/agent/{id}` 返回业务码 10053「Agent not found」。
+@@ -145,17 +195,49 @@ class ApiException implements Exception {
+   final bool notImplementedYet;
+ 
+   /// 未认证 / 已过期 → 按 02 §0.4：**清 token → 回登录页**
++  @Deprecated(
++    '用 isSessionExpired / isForbidden：401 与 403 的处理不同（403 不许清 token）；'
++    '而且它只看传输层，认不出 HTTP 200 + body.code=401/403',
++  )
+   bool get isUnauthorized => statusCode == 401 || statusCode == 403;
++  // ⚠️ 上面这条把 401 与 403 混在一起（历史遗留），并且**只判断传输层状态码**。
++  //    按 2026-10-14 的决策（`m00572` §3）：401 才清 token 回登录页；
++  //    403 **不许**清用户 token，也不许把一次越权访问显示成「登录已过期」。
+ 
+-  /// 纯网络问题（提示「连不上服务器」+ 重试）
++  /// 业务错误码（响应体里的 `code`）是否等于给定值。
++  ///
++  /// ⚠️ **云侧现役很多错误是 HTTP 200 + `body.code = 401/403/404/501`**
++  /// （`DeviceController` 的失败语义注释原话：「body code 403 = 该设备不属于当前用户；
++  /// body code 401 = token 失效」，证据 `…\DeviceController.java:113`）。
++  /// 所以**只判断 HTTP statusCode 是不够的**：那会把 body 403 当成普通失败、
++  /// 让 body 404/501 绕过「未开通」口径（`m02054` §5）。
++  bool _codeIs(int value) => code == '$value';
++
++  /// **会话失效**（HTTP 401 **或**业务码 401）：清 token → 回登录页。
++  bool get isSessionExpired => statusCode == 401 || _codeIs(401);
++
++  /// **无权限**（HTTP 403 **或**业务码 403）：显示「没有权限查看」+ 返回，**不动 token**。
++  bool get isForbidden => statusCode == 403 || _codeIs(403);
++
++  /// 纯网络问题（提示「连不上服务器」+ 重试）。
++  ///
++  /// 只看**传输层**：HTTP 200 + `body.code=403` 是「服务端明确拒绝」，**不是**网络问题
++  /// —— 别把业务错误说成连不上。
+   bool get isNetworkError => statusCode == null;
+ 
+-  /// 服务端 5xx（提示「服务器开小差了，稍后再试」）
++  /// 服务端 5xx（提示「服务器开小差了，稍后再试」）。
++  ///
++  /// 同样只看传输层：云侧约定的业务码里没有 5xx（只有 401/403/404/501），
++  /// 不把任意数字都当 HTTP 状态用。
+   bool get isServerError => statusCode != null && statusCode! >= 500;
+ 
+-  /// 接口还没上线（404 / 501）→ 走降级路径，不要报「失败」
++  /// 接口还没上线（HTTP 404/501 **或**业务码 404/501）→ 走降级路径，不要报「失败」
+   bool get isMissing =>
+-      notImplementedYet || statusCode == 404 || statusCode == 501;
++      notImplementedYet ||
++      statusCode == 404 ||
++      statusCode == 501 ||
++      _codeIs(404) ||
++      _codeIs(501);
+ 
+   // ⚠️ 这里**不再**提供「人话」字符串（friendlyMessage 于 2026-09-30 移除）：
+   //    文案映射收口到 lib/l10n/l10n_error_text.dart 的 fromApiError / fromLoginError
+@@ -197,16 +279,19 @@ class ApiClient {
+        environment = environment ?? defaultEnvironment,
+        _token = token;
+ 
+-  /// 默认环境：**release 走云服务器，其它（debug/profile）走本地 Docker**。
++  /// 默认环境：**2026-10-14 起统一走 cloud**（用户拍板）。
++  ///
++  ///   · debug / profile → cloud 解析成**联调路 B**（[ApiConfig.debugCloudBaseUrl]）
++  ///   · release         → cloud 解析成**构建配置里的正式 HTTPS 地址**
+   ///
+-  /// 依据 `02_接口清单.md §3.3`：「debug 变体默认 LOCAL，release 默认 CLOUD」。
++  /// 本地 Docker 入口**没丢，只是不再是默认**：设置页手填
++  /// `http://127.0.0.1:8002/xiaozhi`（自定义地址优先），或显式传
++  /// `ApiClient(environment: ApiEnvironment.localDocker)`。
+   ///
+-  /// ⚠️ 骨架原本把默认值写死成 `ApiEnvironment.cloud`，而 `cloudBaseUrl` 是
+-  /// `http://REPLACE_WITH_SERVER_HOST:8002/xiaozhi`（**占位主机名**）——
+-  /// 结果开发时一登录就"连不上服务器"，而且后端一条请求都收不到，极难定位
+-  /// （2026-09-30 真机联调实测踩到）。
+-  static ApiEnvironment get defaultEnvironment =>
+-      kReleaseMode ? ApiEnvironment.cloud : ApiEnvironment.localDocker;
++  /// ⚠️ 历史（别重蹈）：骨架曾写死 cloud + 占位主机名 `REPLACE_WITH_SERVER_HOST`，
++  /// 开发时一登录就"连不上服务器"且后端一条请求都收不到（2026-09-30 实测）；
++  /// 之后一度改成「debug 默认 localDocker」。2026-10-14 因路 B 已可用，改回默认云。
++  static ApiEnvironment get defaultEnvironment => ApiEnvironment.cloud;
+ 
+   final http.Client _client;
+ 
+@@ -225,7 +310,7 @@ class ApiClient {
+ 
+   // ---- 基础属性 ------------------------------------------------------------
+ 
+-  /// 当前生效的 baseUrl。
++  /// 当前生效的 baseUrl（优先级：**用户自定义 > 环境**）。
+   /// 05 M0 判据 4：`grep -r "http://" lib/` 只应命中 ApiConfig 这一个地方。
+   String get baseUrl {
+     final String? custom = _customBaseUrl;
+@@ -234,7 +319,9 @@ class ApiClient {
+       case ApiEnvironment.localDocker:
+         return ApiConfig.localDockerBaseUrl;
+       case ApiEnvironment.cloud:
+-        return ApiConfig.cloudBaseUrl;
++        // 空串只可能出现在「正式包没给 --dart-define」时：
++        // 这里**不静默回落到联调地址**，让 requireResolved 明确抛错（发布门禁在打包前已经拦过一道）。
++        return ApiAddress.requireResolved(ApiConfig.cloudBaseUrl);
+     }
+   }
+ 
+@@ -431,6 +518,150 @@ class ApiClient {
+     return Agent.fromJson(_asMap(data).cast<String, dynamic>());
+   }
+ 
++  // ===========================================================================
++  // 设备级（Q1 `/device/mine` —— 新契约候选，见 lib/api/device_scope.dart）
++  // ===========================================================================
++
++  /// [Q1] 「我的设备」——**设备级**列表（正式路径）。
++  ///
++  /// 与 [fetchBoundDevices] 的区别：这里**只认 token 身份**（不传 userId、不按 agent 遍历），
++  /// 由服务端按 (user_id, device_id/MAC) 过滤并鉴权。返回的每台设备带自己的 agentId
++  /// （**可能为 null**：设备真实存在、但云端还没给它建 AI agent）。
++  ///
++  /// ⚠️ **故意不标 `pendingImplementation`**：
++  ///    - 未上线时上游返回 404 → [ApiException.isMissing] 自然成立，调用方按「正在开通中」处理；
++  ///    - 一旦上线，**5xx 必须是 5xx**。若这里标了 pendingImplementation，
++  ///      404 会被改写成 `notImplementedYet`，将来某个 5xx 也可能被误判成「没开通」而静默降级
++  ///      —— 那正是「服务端出错却悄悄用了不隔离的旧接口」（见 device_scope.dart 的规则③）。
++  Future<Paged<MyDevice>> fetchMyDevices({int page = 1, int limit = 50}) async {
++    final Object? data = await _request(
++      'GET',
++      ApiPaths.deviceMine,
++      query: <String, String>{'page': '$page', 'limit': '$limit'},
++    );
++
++    // 契约里推荐分页壳；但裸数组也认（少一层壳不该被当成「没有设备」）。
++    if (data is List) {
++      final List<MyDevice> rows = data
++          .map((Object? e) => MyDevice.fromJson(_asMap(e).cast<String, dynamic>()))
++          .toList(growable: false);
++      return Paged<MyDevice>(
++        items: rows,
++        total: rows.length,
++        page: page,
++        pageSize: limit == 0 ? 20 : limit,
++      );
++    }
++
++    return Paged<MyDevice>.fromJson(
++      _asMap(data).cast<String, dynamic>(),
++      MyDevice.fromJson,
++    );
++  }
++
++  // ===========================================================================
++  // 设备级**数据**（Q2 候选：历史 / 记忆）
++  //
++  // 与 Q1 的关系：列表（Q1）决定「有哪些设备」，详情（Q2）只按**这台设备的 MAC** 取数。
++  //   · 正式包**只走这里**：云未开 → 404 → 页面如实显示「正在开通中」，**零 B3/B4/B5 请求**
++  //     （不是「先请求、再靠前端过滤」，那仍然是泄漏）；
++  //   · 换语言（zh/en/es）不换数据源：历史按设备延续，消息自带它当时的 `agentId`；
++  //   · 同样**故意不标 `pendingImplementation`**（理由见 [fetchMyDevices]）。
++  // ===========================================================================
++
++  /// [Q2b] 一台设备的对话历史（跨会话、**跨语言**拍平成一条时间线）。
++  ///
++  /// 为什么不再按 agentId 取：同一台设备可能绑在任一语言的 agent 上，只查 zh 会让
++  /// en/es 设备「看起来没有历史」，而且切语言会把同一台设备劈成互不相见的两条记录
++  /// （`m00572` §1 / `m00962` §1）。
++  /// [snapshot] 首屏响应给的**快照令牌**（契约 §3.9.3 / `m02842` §4）：翻页时原样回传，
++  /// 服务端据此把后一页锚在同一快照上。没有它，「读第 1 页之后又来了一条新消息」
++  /// 会让 OFFSET 分页整体位移 —— 老行被挤到下一页（漏读）或重复读，
++  /// 这正是「静态两页 fixture 证明不了」的动态场景。
++  Future<DeviceHistoryPage> fetchDeviceChatHistory({
++    required String mac,
++    int page = 1,
++    int limit = 50,
++    String? snapshot,
++  }) async {
++    final Object? data = await _request(
++      'GET',
++      '${ApiPaths.deviceChatHistory}/${Uri.encodeComponent(normalizeMac(mac))}/chat-history',
++      query: <String, String>{
++        'page': '$page',
++        'limit': '$limit',
++        if (snapshot != null && snapshot.isNotEmpty) 'snapshot': snapshot,
++      },
++    );
++    return _parseDeviceHistory(data, page: page, limit: limit);
++  }
++
++  /// [Q2c] 一台设备的记忆（与语言解耦：人设/音色可以换，私有画像不跟着 agent 走）。
++  Future<MemorySummary> fetchDeviceMemory({required String mac}) async {
++    final Object? data = await _request(
++      'GET',
++      '${ApiPaths.deviceMemory}/${Uri.encodeComponent(normalizeMac(mac))}/memory',
++    );
++    final Map<String, dynamic> json = <String, dynamic>{..._asMap(data)};
++    // 服务端可能没带 MAC —— 用请求里的设备 MAC 补上，UI 才不会显示成「不知道是哪台」。
++    json['macAddress'] = mac;
++    return MemorySummary.fromJson(json);
++  }
++
++  /// 历史响应的容错解析：推荐分页壳 `{items,total,page,pageSize,hasMore}`，
++  /// 但**裸数组也认**（少一层壳不该被当成「没有历史」）。
++  DeviceHistoryPage _parseDeviceHistory(
++    Object? data, {
++    required int page,
++    required int limit,
++  }) {
++    List<ChatMessage> parse(Object? rows) => rows is List
++        ? rows
++              .map(
++                (Object? e) =>
++                    ChatMessage.fromJson(_asMap(e).cast<String, dynamic>()),
++              )
++              .toList(growable: false)
++        : const <ChatMessage>[];
++
++    if (data is List) {
++      final List<ChatMessage> rows = parse(data);
++      return DeviceHistoryPage(
++        messages: rows,
++        total: rows.length,
++        page: page,
++      );
++    }
++
++    final Map<String, Object?> m = _asMap(data);
++    final List<ChatMessage> messages = parse(
++      m['items'] ?? m['list'] ?? m['records'] ?? m['rows'] ?? m['messages'],
++    );
++    final int total = _asInt(m['total'], messages.length);
++    final int pageSize = _asInt(m['pageSize'] ?? m['page_size'] ?? m['limit'], limit);
++    final int current = _asInt(m['page'], page);
++    final bool hasMore =
++        _asBool(m['hasMore'] ?? m['has_more']) ??
++        (pageSize > 0 && current * pageSize < total);
++    // 快照令牌：服务端给了就原样带回给下一页（键名容错，别名见契约 §2.6）。
++    final Object? rawSnapshot =
++        m['snapshot'] ??
++        m['snapshotId'] ??
++        m['snapshot_id'] ??
++        m['nextCursor'] ??
++        m['next_cursor'];
++    final String? snapshot = rawSnapshot is String && rawSnapshot.isNotEmpty
++        ? rawSnapshot
++        : null;
++    return DeviceHistoryPage(
++      messages: messages,
++      hasMore: hasMore,
++      total: total,
++      page: current,
++      snapshot: snapshot,
++    );
++  }
++
+   // ===========================================================================
+   // 设备（02 §1.3 + 新增 N1/N2/N3）
+   // ===========================================================================
+@@ -483,13 +714,22 @@ class ApiClient {
+     return Device.fromJson(_asMap(data).cast<String, dynamic>());
+   }
+ 
+-  /// [C1] 某个 agent 下已绑定的设备列表（`GET /device/bind/{agentId}`）。
++  /// [C1] 某个 agent 下、**当前登录用户**已绑定的设备列表（`GET /device/bind/{agentId}`）。
+   ///
+-  /// 用途：「我的设备」的**临时组装**（2026-10-03）—— 上游没有「按用户查设备」的
++  /// 用途：「我的设备」的**临时组装**（2026-10-03）—— 上游没有「一次取当前用户全部设备」的
+   /// 普通用户接口（`/admin/device/all` 要超管），首页的做法是遍历目录里各型号的
+-  /// zh agent 逐个查、把非空的拼起来（见 `my_products_page.dart` 的 `_loadMyDevices`）。
+-  /// ⚠️ 本接口**不按用户过滤**（返回该 agent 下的全部已绑设备）——联调环境够用，
+-  /// **量产前云端应提供正式的「我的设备」接口**（已记入 `app/待云端配合.md`）。
++  /// agent 逐个查、把非空的拼起来（见 `device_repository.dart` 的 `_loadLegacyCompat`）。
++  ///
++  /// ⚠️ **2026-10-14 订正（此前这里写的话已撤回）**：以前写的是
++  ///     「本接口**不按用户过滤**（返回该 agent 下的全部已绑设备）」。**那句是错的。**
++  ///     现役实现（`DeviceController.getUserDevices`）：
++  ///     `UserDetail user = SecurityUser.getUser();`
++  ///     `List<UserShowDeviceListVO> devices = deviceService.getUserDeviceList(user.getId(), agentId);`
++  ///     —— 证据 `app\云侧交付_D1_设备归属_20261014\files\modules\device\controller\DeviceController.java:100-104`，
++  ///     `DeviceService.getUserDeviceList` 按用户筛选。当时看到「设备全在一个账号名下」，
++  ///     只是因为那个环境里**只有一个超管账号**，不能据此说这条接口会跨用户泄露。
++  ///     换 `/device/mine` 的理由是**确定性接入策略**（统一入口 / 次数 / `agent_id` 为空的设备 / 分页），
++  ///     而不是「旧接口不安全」。
+   Future<List<Device>> fetchBoundDevices(String agentId) async {
+     final Object? data = await _request(
+       'GET',
+@@ -926,3 +1166,32 @@ String _asString(Object? v, [String fallback = '']) {
+   if (v == null) return fallback;
+   return v.toString();
+ }
++
++int _asInt(Object? v, int fallback) {
++  if (v is int) return v;
++  if (v is num) return v.toInt();
++  if (v is String) return int.tryParse(v.trim()) ?? fallback;
++  return fallback;
++}
++
++/// 三态布尔：只认明确的 true/false（含 `"true"`/`1`/`"off"` 这类字符串写法），
++/// 其它一律 [null] —— **没有证据就不要当成 false**（在线状态同理，见 MyDevice.online）。
++bool? _asBool(Object? v) {
++  if (v is bool) return v;
++  if (v is num) return v != 0;
++  if (v is String) {
++    switch (v.trim().toLowerCase()) {
++      case 'true':
++      case '1':
++      case 'yes':
++      case 'on':
++        return true;
++      case 'false':
++      case '0':
++      case 'no':
++      case 'off':
++        return false;
++    }
++  }
++  return null;
++}
+diff --git a/lib/api/models.dart b/lib/api/models.dart
+index f69e1a3..78cd7ce 100644
+--- a/lib/api/models.dart
++++ b/lib/api/models.dart
+@@ -37,22 +37,148 @@ String _asString(Object? v, [String fallback = '']) {
+   return v.toString();
+ }
+ 
++/// `YYYYMMDD[HH[MM[SS]]]` 形状的**观察**（8/10/12/14 位纯数字 + 粗筛范围）。
++///
++/// ⚠️ 这**只是形状识别**（`m03538` §3 正名：保守**拒绝**策略），**不是**「无歧义事实」：
++/// 10 位纯数字既可能是 epoch 秒，也可能是 `YYYYMMDDHH` —— 客户端没有依据二选一，
++/// 所以**宁可不认**（返回 null），也不「凭数字长相」把它重解释成另一种单位。
++/// 服务端已声明单位的字段（`bindTime` / `createDateTimestamp` = 毫秒）按声明处理，
++/// 这里只负责把**可疑形状**挡掉。
++///
++/// 粗筛用 `日 ≤ 31` 只够排除明显不是日期的串；**真正的日历合法性**
++/// （2 月 30 日、闰年规则）由 [_daysInMonth] / [_strictYyyymmdd] 严格判定。
++bool _looksLikeCalendarDigits(String t) {
++  const List<int> lengths = <int>[8, 10, 12, 14];
++  if (!lengths.contains(t.length)) return false;
++  final int? year = int.tryParse(t.substring(0, 4));
++  final int? month = int.tryParse(t.substring(4, 6));
++  final int? day = int.tryParse(t.substring(6, 8));
++  if (year == null || month == null || day == null) return false;
++  if (year < 1970 || year > 2100) return false;
++  if (month < 1 || month > 12) return false;
++  if (day < 1 || day > 31) return false;
++  if (t.length >= 10) {
++    final int? hour = int.tryParse(t.substring(8, 10));
++    if (hour == null || hour > 23) return false;
++  }
++  if (t.length >= 12) {
++    final int? minute = int.tryParse(t.substring(10, 12));
++    if (minute == null || minute > 59) return false;
++  }
++  if (t.length >= 14) {
++    final int? second = int.tryParse(t.substring(12, 14));
++    if (second == null || second > 59) return false;
++  }
++  return true;
++}
++
++/// epoch **毫秒**的无歧义窗口：2001-09-09 ~ 2100-01-01
++const int _epochMsMin = 1000000000000;
++const int _epochMsMax = 4102444800000;
++
++/// epoch **秒**的无歧义窗口（与毫秒窗口同一量级）
++const int _epochSecMin = 1000000000;
++const int _epochSecMax = 4102444800;
++
++/// 纯数字串（整数也走这里）：`^-?\d+$` 之外都不是「数字」形态。
++final RegExp _digitsOnly = RegExp(r'^\d+$');
++
++/// 带分隔符日期文本的**年月日头**：`2026-02-30T…` / `2026-2-3 17:00` 都能抓到
++/// 前三个数字段，交给 [_daysInMonth] 做严格校验。
++final RegExp _isoHead = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)');
++
++/// 某年某月的天数；月份非法 → 0（调用方据此**拒绝**）。
++int _daysInMonth(int year, int month) {
++  if (month < 1 || month > 12) return 0;
++  const List<int> days = <int>[31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
++  if (month != 2) return days[month - 1];
++  final bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
++  return leap ? 29 : 28;
++}
++
++/// **严格**校验 `YYYYMMDD`（8 位纯数字）。
++///
++/// `m03538` §2：`日 ≤ 31` 不是日历合法性 —— `DateTime.tryParse('2026-02-30')`
++/// 会**自动滚动**到 3 月 2 日，那不是服务器确认的纪元。所以这里自己验年月日
++/// （含闰年规则），非法就返回 null，**绝不**把非法日归一化后接受。
++DateTime? _strictYyyymmdd(String t) {
++  if (t.length != 8) return null;
++  final int? y = int.tryParse(t.substring(0, 4));
++  final int? m = int.tryParse(t.substring(4, 6));
++  final int? d = int.tryParse(t.substring(6, 8));
++  if (y == null || m == null || d == null) return null;
++  if (y < 1970 || y > 2100) return null;
++  if (d < 1 || d > _daysInMonth(y, m)) return null;
++  return DateTime(y, m, d);
++}
++
++/// 纯数字（**整数与数字字符串共用**）的单位判定 —— 同一数值不允许因 JSON 类型不同而结果不同。
++///
++///   · 8 位  → 严格 `YYYYMMDD`（非法日历 ⇒ null）；
++///   · 10 位 → 像 `YYYYMMDDHH` ⇒ **保守拒绝**（null）；否则在**秒**窗口内按秒；
++///   · 13 位 → 在**毫秒**窗口内按毫秒；
++///   · 其它长度（含 12/14 位）⇒ null（单位未声明，不猜）。
++///
++/// `m03538` §1 / §3：整数分支**必须**套同一套窗口与单位规则；形状识别只是保守拒绝，
++/// 不叫「无歧义事实」；服务端已声明单位的字段（`bindTime` / `createDateTimestamp` = 毫秒）
++/// 按声明处理，这里不替它换单位。
++DateTime? _epochFromDigits(String digits) {
++  if (!_digitsOnly.hasMatch(digits)) return null;
++  if (digits.length == 8) return _strictYyyymmdd(digits);
++  final int? n = int.tryParse(digits);
++  if (n == null) return null;
++  if (digits.length == 10) {
++    if (_looksLikeCalendarDigits(digits)) return null;
++    if (n >= _epochSecMin && n <= _epochSecMax) {
++      return DateTime.fromMillisecondsSinceEpoch(n * 1000);
++    }
++    return null;
++  }
++  if (digits.length == 13) {
++    if (n >= _epochMsMin && n <= _epochMsMax) {
++      return DateTime.fromMillisecondsSinceEpoch(n);
++    }
++    return null;
++  }
++  return null;
++}
++
+ DateTime? _asDate(Object? v) {
+   if (v == null) return null;
+   if (v is DateTime) return v;
+   if (v is int) {
+-    // 容错：10 位是秒，13 位是毫秒
+-    final int ms = v < 100000000000 ? v * 1000 : v;
+-    return DateTime.tryParse(
+-      DateTime.fromMillisecondsSinceEpoch(ms).toIso8601String(),
+-    );
++    // **整数与数字字符串同一条路径**（`m03538` §1）：同一数值不允许因为 JSON 类型不同
++    // 而一个通过、一个拒绝。窗口/单位判定全在 [_epochFromDigits] 里，
++    // 超范围与异形值一律安静返回 null（**不抛**）。
++    return _epochFromDigits(v.toString());
+   }
+   if (v is String) {
+-    // 容错补丁（2026-10-02 实测 B5）：上游不少接口给「2026-10-02 17:13:46」
++    // 容错①（2026-10-14 `m03253` / `m03415`）：epoch 也可能被序列化成**数字字符串**
++    //（云候选 `bindTime` / `createDateTimestamp` 是 Java `Long`；有的序列化层会写成 "1780000000000"）。
++    // 只认**无歧义**的两种形态，且必须落在 epoch 窗口内：
++    //   · 13 位 = 毫秒，值 ∈ [1e12, 4102444800000]（2001-09-09 ~ 2100-01-01）；
++    //   · 10 位 = 秒，值 ∈ [1e9, 4102444800]，**且不像 `YYYYMMDDHH` 日期文本**。
++    // ⚠️ 「日期文本形状」的值**一律不当 epoch**，也**不交给 DateTime.parse 去猜**：
++    //   Dart 会把 `"2026100217"` 当成 **6 位年份 202610** 解析（实测），那是垃圾值。
++    //   10/12/14 位无分隔符形态**没有时区、也无法证明是 UTC** ⇒ 返回 null（认不出就不猜）；
++    //   只有 8 位 `YYYYMMDD`（合法日期写法）继续按日期解析。
++    // ⚠️ 客户端**不能**用这些规则「创造精度」：服务端只给到秒，就还是秒（见 `_bindingEpochOf`）。
++    final String t = v.trim();
++    // 纯数字（epoch 或日期文本）与**整数走同一函数** —— 同一个数值不允许两套规则。
++    if (_digitsOnly.hasMatch(t)) return _epochFromDigits(t);
++    // 带分隔符的日期文本：先**严格**校验 `YYYY-MM-DD` 头（`m03538` §2），
++    // 非法日历（`2026-02-30`、`2026-02-29`）⇒ null，不让 DateTime 自动滚动。
++    final Match? head = _isoHead.firstMatch(t);
++    if (head != null) {
++      final int y = int.parse(head.group(1)!);
++      final int mo = int.parse(head.group(2)!);
++      final int d = int.parse(head.group(3)!);
++      if (d < 1 || d > _daysInMonth(y, mo)) return null;
++    }
++    // 容错②（2026-10-02 实测 B5）：上游不少接口给「2026-10-02 17:13:46」
+     //（空格分隔，**不是** ISO8601）——DateTime.tryParse 直接吃会返回 null，
+     // 表现是时间线全空。把首个空格换成 T 再试一次即可。
+-    return DateTime.tryParse(v) ??
+-        DateTime.tryParse(v.replaceFirst(' ', 'T'));
++    return DateTime.tryParse(t) ?? DateTime.tryParse(t.replaceFirst(' ', 'T'));
+   }
+   return null;
+ }
+@@ -845,6 +971,205 @@ class Device {
+   static const Device empty = Device(mac: '');
+ }
+ 
++/// `_pick` + `_asString` 的「空串也算没有」版本（见 [MyDevice.fromJson]）。
++String? _optStr(Map<String, Object?> m, List<String> keys) {
++  final Object? v = _pick(m, keys);
++  if (v == null) return null;
++  final String s = _asString(v);
++  return s.isEmpty ? null : s;
++}
++
++// -----------------------------------------------------------------------------
++// MyDevice —— 「我的设备」的一条记录（Q1 `GET /device/mine` 契约候选）
++//
++// 为什么不复用 [Device]（**故意的**，见 app/云侧契约候选_设备归属_20261014.md §3）：
++//
++//   ① [online] 是**三态** `bool?`：true / false / **null = 未知**。
++//      旧 [Device.online] 是 `bool`（字段缺失时是 false）——「没数据」和「离线」分不开，
++//      首页只能索性不画状态（见 my_products_page.dart 的说明）。
++//      用户要求：**无证据不填 false**，所以设备级这条走三态（null = 不知道，不画徽章）。
++//
++//   ② [agentId] **可以为 null**：真实已绑定、但云端还没给它建 AI agent 的设备
++//      （典型是机器狗）——**设备不能因此从列表里消失**，只是 AI 页如实不可用。
++//
++//   ③ 归属键是 **(user_id, device_id/MAC)**，不是 agentId：同一台设备换语言/换人设
++//      仍然是同一条历史（跨语言连续，见 §1）。
++// -----------------------------------------------------------------------------
++class MyDevice {
++  const MyDevice({
++    required this.mac,
++    this.deviceId,
++    this.agentId,
++    this.alias,
++    this.online,
++    this.firmwareVersion,
++    this.modelId,
++    this.boundAt,
++    this.boundSince,
++    this.bindingEpoch,
++    this.lastSeenAt,
++  });
++
++  final String mac;
++  final String? deviceId;
++
++  /// 当前绑定的 AI agent；**可能为 null**（设备在、但还没有 AI 人设）。
++  final String? agentId;
++
++  /// 用户给设备起的别名（云端字段 alias / name）。
++  final String? alias;
++
++  /// **三态**在线状态：true / false / null(未知)。未知时不要显示成「离线」。
++  final bool? online;
++
++  final String? firmwareVersion;
++
++  /// 云端给的型号提示（有就用它去本地目录找图/名字；没有就按 agentId 反查）。
++  final String? modelId;
++
++  final DateTime? boundAt;
++
++  /// **绑定纪元**：当前这次绑定是从什么时候开始的（服务端字段 `boundSince`）。
++  ///
++  /// 用途（`m02054` §3）：解绑重绑之后，**当前时间线从新纪元开始** ——
++  /// 上一段绑定的会话不属于当前用户看得到的范围，App 据此解释「为什么历史从这里开始」。
++  /// 与「只切语言不算换纪元」不冲突：切语言不改绑定行，纪元不变 → 历史连续。
++  final DateTime? boundSince;
++
++  /// 缓存 scope 用的**绑定纪元标识**（`m03016` §1）。
++  ///
++  /// 两个来源，**优先用服务端明确给的 opaque 值**：
++  ///   · `bindingEpoch` / `binding_epoch`（服务端若给了等效 opaque 标识，原样用，前缀 `o:`）；
++  ///   · 否则由 [boundSince] 派生 `t<UTC 毫秒>` —— 同一个服务端值必然得到同一个键
++  ///     （`toUtc()` 之后取毫秒，与设备时区、与 ISO 串写法无关）。
++  ///
++  /// `null` = **纪元未确认**：此时客户端**不许** prime 缓存、也不许写缓存
++  /// （fail-closed，见 [ChatCache]）。**不许**拿「当前时间」「0」之类猜一个出来 ——
++  /// 那等于把「不知道属于谁的历史」当成自己的。
++  final String? bindingEpoch;
++
++  final DateTime? lastSeenAt;
++
++  factory MyDevice.fromJson(Map<String, dynamic> json) {
++    final Map<String, Object?> m = _asMap(json);
++    final DateTime? boundAt = _asDate(
++      _pick(m, <String>['boundAt', 'bound_at', 'bindTime', 'bind_time']),
++    );
++    // 绑定纪元（`m02054` §3）：重绑之后「当前时间线」从这一刻开始。
++    // 优先用服务端显式给的 `boundSince`，其次用它现役的绑定时间字段（createDate 等），
++    // 再没有就退回 boundAt —— 三者语义都是「这次绑定是什么时候开始的」。
++    // ⚠️ 服务端**没给**纪元时，App 不能自己假定「从很久以前开始」（详见云侧契约 §3 的 fail-closed）。
++    final DateTime? boundSince =
++        _asDate(
++          _pick(m, <String>[
++            'boundSince',
++            'bound_since',
++            'createDate',
++            'create_date',
++            'createDateTimestamp',
++            'create_date_timestamp',
++          ]),
++        ) ??
++        boundAt;
++    return MyDevice(
++      // 与 [Device] 同一套字段容错：上游 `mac` / `macAddress` / `mac_address` 三套都出现过
++      mac: _asString(
++        _pick(m, <String>['mac', 'macAddress', 'mac_address']),
++      ).toLowerCase(),
++      deviceId: _optStr(m, <String>['deviceId', 'device_id', 'id']),
++      agentId: _optStr(m, <String>['agentId', 'agent_id']),
++      alias: _optStr(m, <String>['alias', 'name', 'remark']),
++      online: _onlineOf(m),
++      firmwareVersion: _optStr(m, <String>[
++        'firmwareVersion',
++        'firmware_version',
++        'appVersion',
++        'app_version',
++      ]),
++      modelId: _optStr(m, <String>['modelId', 'model_id']),
++      boundAt: boundAt,
++      // 绑定纪元（`m02054` §3）：重绑之后「当前时间线」从这一刻开始。
++      // 缓存 scope 用 [bindingEpoch]（`m03016` §1）：服务端给 opaque 就用它，
++      // 否则由 boundSince 派生；两者都没有 → null（未确认，客户端不许 prime 缓存）。
++      boundSince: boundSince,
++      bindingEpoch: _bindingEpochOf(m, boundSince),
++      lastSeenAt: _asDate(
++        _pick(m, <String>[
++          'lastSeenAt',
++          'last_seen_at',
++          'lastConnectedAt',
++          'last_connected_at',
++        ]),
++      ),
++    );
++  }
++
++  /// 纪元标识（`m03016` §1）：**服务端 opaque 优先**，否则由绑定时间派生。
++  ///
++  /// 派生值必须是「同一个服务端值 → 同一个键」：所以先 `toUtc()` 再取毫秒
++  /// （服务端给的字符串带不带时区、写成什么格式，都不影响结果）。
++  /// 两者都没有 → `null`：**未确认就是未确认**，不许猜（不许用 now / 0 / mac 兜底）。
++  ///
++  /// ⚠️ **派生只按服务端给的精度**（`m03253`）：服务端若只给到**秒**，同一秒内的
++  /// 解绑 + 重绑会派生出**同一个键** —— 客户端**无法区分**，这不是客户端能修的 bug，
++  /// 也不许在测试/文档里写成「已解决」。要区分同秒重绑，必须由云侧下发**有依据的唯一
++  /// 绑定标识**（`bindingEpoch` = 绑定行 id / 版本号，或 `create_date` 提到毫秒 + 唯一约束）；
++  /// 给不出就得 fail-closed（见云侧契约 §3.7.1 与 fixture 的 `rules.epoch`）。
++  static String? _bindingEpochOf(Map<String, Object?> m, DateTime? boundSince) {
++    final String? opaque = _optStr(m, <String>[
++      'bindingEpoch',
++      'binding_epoch',
++    ]);
++    if (opaque != null && opaque.trim().isNotEmpty) {
++      return 'o:${opaque.trim()}';
++    }
++    if (boundSince == null) return null;
++    return 't${boundSince.toUtc().millisecondsSinceEpoch}';
++  }
++
++  /// 三态解析：**只认明确的 true/false**，其余（缺字段、null、'unknown'）一律 null。
++  ///
++  /// ⚠️ 这里**故意不用** `_asBool`：它会把 `"unknown"` 之类解成 false，
++  /// 于是「不知道」被画成「离线」——正是用户禁止的「无证据不填 false」。
++  static bool? _onlineOf(Map<String, Object?> m) {
++    if (!m.containsKey('online')) return null;
++    final Object? v = m['online'];
++    if (v is bool) return v;
++    if (v is num) return v != 0;
++    if (v is String) {
++      switch (v.trim().toLowerCase()) {
++        case 'true':
++        case '1':
++        case 'yes':
++        case 'online':
++          return true;
++        case 'false':
++        case '0':
++        case 'no':
++        case 'offline':
++          return false;
++      }
++    }
++    return null;
++  }
++
++  Map<String, dynamic> toJson() => <String, dynamic>{
++    'mac': mac,
++    'deviceId': deviceId,
++    'agentId': agentId,
++    'alias': alias,
++    'online': online,
++    'firmwareVersion': firmwareVersion,
++    'modelId': modelId,
++    'boundAt': boundAt?.toIso8601String(),
++    'boundSince': boundSince?.toIso8601String(),
++    'bindingEpoch': bindingEpoch,
++    'lastSeenAt': lastSeenAt?.toIso8601String(),
++  };
++
++  static const MyDevice empty = MyDevice(mac: '');
++}
++
+ // -----------------------------------------------------------------------------
+ // ChatMessage —— 一条对话记录（02_接口清单.md §1.4 对话历史）
+ //
+@@ -1035,8 +1360,11 @@ class Paged<T> {
+         .map((Object? e) => itemBuilder(_asMap(e).cast<String, dynamic>()))
+         .toList(growable: false);
+     final int total = _asInt(m['total'], items.length);
++    // `limit` 是云侧契约（`云侧契约候选_设备归属_20261014.md` §2.2 的 `GET /device/mine`）
++    // 用的键名，`/device/{mac}/chat-history` 那一侧也认它 —— 分页壳必须一起认，
++    // 否则 pageSize 会退化成 items.length，`hasMore` 在第 2 页之后算错（`m02613`）。
+     final int pageSize = _asInt(
+-      _pick(m, <String>['pageSize', 'page_size']),
++      _pick(m, <String>['pageSize', 'page_size', 'limit']),
+       items.isEmpty ? 20 : items.length,
+     );
+     return Paged<T>(
+diff --git a/lib/config/api_address.dart b/lib/config/api_address.dart
+new file mode 100644
+index 0000000..e725cf3
+--- /dev/null
++++ b/lib/config/api_address.dart
+@@ -0,0 +1,142 @@
++// 星优境鸿科技 App —— 云地址解析 + 「正式出包门禁」
++//
++// 为什么单独一个文件、而不是塞回 api_client.dart 的 ApiConfig：
++//   地址解析有两条**必须能被单测覆盖**的分支（debug / 正式），而 `flutter test` 永远跑在
++//   debug 下 —— 拿 `kReleaseMode` 直接判断就永远测不到正式分支。所以把规则抽成**纯函数**，
++//   `isRelease` 由调用方注入（生产代码传 `kReleaseMode`，测试传 true/false）。
++//
++// 2026-10-14 用户拍板的四条（本文件的全部依据）：
++//   1. 调试默认走**联调路 B** `http://8.138.210.26/xiaozhi`（明文，只在 debug 源集放行）；
++//   2. 正式云地址**只来自构建配置** `--dart-define=AITOY_API_BASE_URL=https://…`，不写死在代码里；
++//   3. 缺 / 错的正式地址必须在**出包门禁**被拦下，**不是**静默连接失败；
++//   4. **不扩大** release 明文豁免；也**不**把缺地址做成用户页面上的技术报错
++//      —— 这是打包配置前置，用户解决不了，不该由用户看到。
++//
++// 不允许出现的东西：把联调明文主机当正式地址、正式包走 8002、想"回落到联调地址免得报错"。
++library;
++
++/// 云地址的解析与校验。**纯函数，无 IO，无 Flutter 依赖。**
++class ApiAddress {
++  const ApiAddress._();
++
++  /// 构建配置键：正式云地址
++  static const String defineKey = 'AITOY_API_BASE_URL';
++
++  /// 联调路 B（**明文 HTTP**）——只允许 debug 用。
++  ///
++  /// nginx 反代到 80，路径前缀仍是 `/xiaozhi`（见 android/app/src/debug 的明文豁免）。
++  static const String debugCloudHost = '8.138.210.26';
++  static const String debugCloudBaseUrl = 'http://8.138.210.26/xiaozhi';
++
++  /// 正式包里**永远不允许**出现的主机（联调明文 / 环回 / 模拟器宿主机）。
++  /// 私网段（10./192.168./172.16-31./169.254.）由 [_isPrivateHost] 另行判定。
++  static const List<String> forbiddenProductionHosts = <String>[
++    '8.138.210.26', // 联调路 B：明文，且没有正式证书
++    '127.0.0.1',
++    'localhost',
++    '::1',
++    '0.0.0.0',
++    '10.0.2.2', // Android 模拟器访问宿主机
++  ];
++
++  /// 明文联调端口：正式包禁止（正式走 443 / 反代）。
++  static const int forbiddenProductionPort = 8002;
++
++  /// 解析「当前生效的云地址」。
++  ///
++  /// ⚠️ 这里**不处理**用户自定义地址 —— 那一层在 `ApiClient.baseUrl` 里优先
++  /// （用户手填的地址永远赢，这是既有行为，2026-10-14 明确保留）。
++  ///
++  /// - 有构建配置 → **任何模式都用它**（profile 也能借它拿到合法 HTTPS 地址）；
++  /// - 没有构建配置 + release → 返回空串，交给 [releaseGateProblems] / [requireResolved]
++  ///   去"明确失败"，**绝不回落到联调地址**（那会变成静默连不上）；
++  /// - 没有构建配置 + debug → 联调路 B。
++  static String defaultCloudBaseUrl({
++    required bool isRelease,
++    required String productionBaseUrl,
++    required String debugFallback,
++  }) {
++    final String configured = productionBaseUrl.trim();
++    if (configured.isNotEmpty) return configured;
++    if (isRelease) return '';
++    return debugFallback;
++  }
++
++  /// 校验"正式云地址"。返回**问题清单**（空 = 合格）。
++  static List<String> productionProblems(String raw) {
++    final String value = raw.trim();
++    final List<String> problems = <String>[];
++    if (value.isEmpty) {
++      problems.add('未提供构建配置 $defineKey（正式包没有云地址）');
++      return problems;
++    }
++    if (!value.startsWith('https://')) {
++      problems.add('必须是 https:// 地址（当前：$value）');
++    }
++    final Uri? uri = Uri.tryParse(value);
++    if (uri == null || uri.host.isEmpty) {
++      problems.add('无法解析出主机名（当前：$value）');
++      return problems;
++    }
++    final String host = uri.host.toLowerCase();
++    if (forbiddenProductionHosts.contains(host) || _isPrivateHost(host)) {
++      problems.add('不能指向联调 / 环回 / 私网主机：$host');
++    }
++    if (uri.hasPort && uri.port == forbiddenProductionPort) {
++      problems.add('不能使用端口 $forbiddenProductionPort（正式应走 443 / 反代）');
++    }
++    if (uri.path.isEmpty || uri.path == '/') {
++      problems.add('缺少部署前缀（应形如 https://<正式域名>/xiaozhi）');
++    }
++    return problems;
++  }
++
++  /// **出包门禁**：release 必须有合法的正式云地址；非 release 一律放行。
++  static List<String> releaseGateProblems({
++    required bool isRelease,
++    required String productionBaseUrl,
++  }) {
++    if (!isRelease) return const <String>[];
++    return productionProblems(productionBaseUrl);
++  }
++
++  /// 最后一道闸：解析结果为空 → **明确抛错**。
++  ///
++  /// 宁可启动即失败，也不要拿着空地址发请求 —— 那样后端一条日志都收不到，
++  /// 排查代价极高（2026-09-30 踩过同款坑：占位主机名 `REPLACE_WITH_SERVER_HOST`）。
++  static String requireResolved(String resolved) {
++    if (resolved.trim().isEmpty) {
++      throw StateError(
++        '缺少云地址：请用 --dart-define=$defineKey=https://<正式域名>/xiaozhi 出包',
++      );
++    }
++    return resolved;
++  }
++
++  static bool _isPrivateHost(String host) {
++    if (host.endsWith('.localhost') || host.endsWith('.local')) return true;
++    if (host.contains(':')) {
++      // IPv6：环回 / ULA(fc,fd) / 链路本地(fe80)
++      final String h = host.replaceAll('[', '').replaceAll(']', '');
++      return h == '::1' ||
++          h.startsWith('fc') ||
++          h.startsWith('fd') ||
++          h.startsWith('fe80');
++    }
++    final List<String> parts = host.split('.');
++    if (parts.length != 4) return false;
++    final List<int> octets = <int>[];
++    for (final String part in parts) {
++      final int? value = int.tryParse(part);
++      if (value == null || value < 0 || value > 255) return false;
++      octets.add(value);
++    }
++    final int a = octets[0];
++    final int b = octets[1];
++    if (a == 0 || a == 10 || a == 127) return true;
++    if (a == 192 && b == 168) return true;
++    if (a == 172 && b >= 16 && b <= 31) return true;
++    if (a == 169 && b == 254) return true;
++    return false;
++  }
++}
+diff --git a/lib/l10n/app_en.arb b/lib/l10n/app_en.arb
+index 0887efb..f73d8e9 100644
+--- a/lib/l10n/app_en.arb
++++ b/lib/l10n/app_en.arb
+@@ -44,6 +44,7 @@
+   "productLineEmpty": "This line is coming soon",
+   "productLineTitle": "Models",
+   "homeAddProduct": "Add product",
++  "homeLoadMore": "Load more devices",
+   "homeCatalog": "Catalog",
+   "homeModelCount": "{count, plural, =1{1 model} other{{count} models}}",
+   "@homeModelCount": { "placeholders": { "count": { "type": "int" } } },
+@@ -123,6 +124,7 @@
+   "detailNotBoundChatHint": "Set it up on Wi-Fi and you'll see what it has said here",
+   "detailNotBoundMemoryHint": "Link it first to see what it remembers",
+   "detailOpeningChatHint": "Chat history is being set up — your conversations will show up here once ready",
++  "detailOpenFromMyDevices": "Chat is saved per device — open this device from “My devices”",
+   "detailOpeningMemoryHint": "It's still getting to know you — this will appear once ready",
+   "detailNoChat": "No chats yet",
+   "detailNoChatHint": "Go say something to it",
+@@ -232,6 +234,7 @@
+   "errUnauthorized": "Your session expired, please sign in again",
+   "errServer": "The server had a problem — try again later",
+   "errNotOpen": "This feature is being set up",
++  "errForbidden": "You do not have permission to view these devices",
+   "errBadCredentials": "Wrong account or password, try again",
+   "errLoginFailed": "Sign-in failed, try again later",
+ 
+diff --git a/lib/l10n/app_es.arb b/lib/l10n/app_es.arb
+index 58421f9..0a1846e 100644
+--- a/lib/l10n/app_es.arb
++++ b/lib/l10n/app_es.arb
+@@ -44,6 +44,7 @@
+   "productLineEmpty": "Esta línea se está preparando",
+   "productLineTitle": "Modelos",
+   "homeAddProduct": "Agregar producto",
++  "homeLoadMore": "Cargar más dispositivos",
+   "homeCatalog": "Catálogo",
+   "homeModelCount": "{count, plural, =1{1 modelo} other{{count} modelos}}",
+   "@homeModelCount": { "placeholders": { "count": { "type": "int" } } },
+@@ -123,6 +124,7 @@
+   "detailNotBoundChatHint": "Conéctalo al Wi-Fi y aquí verás lo que ha dicho",
+   "detailNotBoundMemoryHint": "Después de vincularlo verás lo que recuerda",
+   "detailOpeningChatHint": "El historial se está preparando; cuando esté listo, vuestras charlas aparecerán aquí",
++  "detailOpenFromMyDevices": "El chat se guarda por dispositivo: ábrelo desde «Mis dispositivos»",
+   "detailOpeningMemoryHint": "Todavía está aprendiendo a recordarte; aparecerá aquí cuando esté listo",
+   "detailNoChat": "Aún no habéis hablado",
+   "detailNoChatHint": "Ve y dile algo",
+@@ -232,6 +234,7 @@
+   "errUnauthorized": "Tu sesión caducó, inicia sesión de nuevo",
+   "errServer": "El servidor tuvo un problema — inténtalo más tarde",
+   "errNotOpen": "Esta función se está preparando",
++  "errForbidden": "No tienes permiso para ver estos dispositivos",
+   "errBadCredentials": "Cuenta o contraseña incorrectas, inténtalo de nuevo",
+   "errLoginFailed": "Error al iniciar sesión, inténtalo más tarde",
+ 
+diff --git a/lib/l10n/app_zh.arb b/lib/l10n/app_zh.arb
+index e5db9a0..5edf7cb 100644
+--- a/lib/l10n/app_zh.arb
++++ b/lib/l10n/app_zh.arb
+@@ -44,6 +44,7 @@
+   "productLineEmpty": "这一线还在筹备中，敬请期待",
+   "productLineTitle": "型号列表",
+   "homeAddProduct": "添加产品",
++  "homeLoadMore": "加载更多设备",
+   "homeCatalog": "产品目录",
+   "homeModelCount": "{count} 个型号",
+   "@homeModelCount": { "placeholders": { "count": { "type": "int" } } },
+@@ -123,6 +124,7 @@
+   "detailNotBoundChatHint": "先把它配上网，这里就能看到它说过的话了",
+   "detailNotBoundMemoryHint": "绑定之后就能看到它记住了什么",
+   "detailOpeningChatHint": "对话记录还在准备，开通后你们聊过的都会出现在这里",
++  "detailOpenFromMyDevices": "对话按设备保存，请从「我的设备」点进这台设备",
+   "detailOpeningMemoryHint": "它还在学习怎么记住你，开通后会出现在这里",
+   "detailNoChat": "还没聊过呢",
+   "detailNoChatHint": "去和它说句话吧",
+@@ -232,6 +234,7 @@
+   "errUnauthorized": "登录状态过期了，请重新登录",
+   "errServer": "服务器开小差了，稍后再试",
+   "errNotOpen": "这个功能正在开通中",
++  "errForbidden": "没有权限查看这些设备",
+   "errBadCredentials": "账号或密码不对，再试一次",
+   "errLoginFailed": "登录失败，稍后再试",
+ 
+diff --git a/lib/l10n/gen/app_localizations.dart b/lib/l10n/gen/app_localizations.dart
+index 2146d0a..ed79597 100644
+--- a/lib/l10n/gen/app_localizations.dart
++++ b/lib/l10n/gen/app_localizations.dart
+@@ -333,6 +333,12 @@ abstract class AppL10n {
+   /// **'添加产品'**
+   String get homeAddProduct;
+ 
++  /// No description provided for @homeLoadMore.
++  ///
++  /// In zh, this message translates to:
++  /// **'加载更多设备'**
++  String get homeLoadMore;
++
+   /// No description provided for @homeCatalog.
+   ///
+   /// In zh, this message translates to:
+@@ -771,6 +777,12 @@ abstract class AppL10n {
+   /// **'对话记录还在准备，开通后你们聊过的都会出现在这里'**
+   String get detailOpeningChatHint;
+ 
++  /// No description provided for @detailOpenFromMyDevices.
++  ///
++  /// In zh, this message translates to:
++  /// **'对话按设备保存，请从「我的设备」点进这台设备'**
++  String get detailOpenFromMyDevices;
++
+   /// No description provided for @detailOpeningMemoryHint.
+   ///
+   /// In zh, this message translates to:
+@@ -1383,6 +1395,12 @@ abstract class AppL10n {
+   /// **'这个功能正在开通中'**
+   String get errNotOpen;
+ 
++  /// No description provided for @errForbidden.
++  ///
++  /// In zh, this message translates to:
++  /// **'没有权限查看这些设备'**
++  String get errForbidden;
++
+   /// No description provided for @errBadCredentials.
+   ///
+   /// In zh, this message translates to:
+diff --git a/lib/l10n/gen/app_localizations_en.dart b/lib/l10n/gen/app_localizations_en.dart
+index d43c405..0137bd8 100644
+--- a/lib/l10n/gen/app_localizations_en.dart
++++ b/lib/l10n/gen/app_localizations_en.dart
+@@ -127,6 +127,9 @@ class AppL10nEn extends AppL10n {
+   @override
+   String get homeAddProduct => 'Add product';
+ 
++  @override
++  String get homeLoadMore => 'Load more devices';
++
+   @override
+   String get homeCatalog => 'Catalog';
+ 
+@@ -377,6 +380,10 @@ class AppL10nEn extends AppL10n {
+   String get detailOpeningChatHint =>
+       'Chat history is being set up — your conversations will show up here once ready';
+ 
++  @override
++  String get detailOpenFromMyDevices =>
++      'Chat is saved per device — open this device from “My devices”';
++
+   @override
+   String get detailOpeningMemoryHint =>
+       'It\'s still getting to know you — this will appear once ready';
+@@ -705,6 +712,9 @@ class AppL10nEn extends AppL10n {
+   @override
+   String get errNotOpen => 'This feature is being set up';
+ 
++  @override
++  String get errForbidden => 'You do not have permission to view these devices';
++
+   @override
+   String get errBadCredentials => 'Wrong account or password, try again';
+ 
+diff --git a/lib/l10n/gen/app_localizations_es.dart b/lib/l10n/gen/app_localizations_es.dart
+index f4fd639..b1736f2 100644
+--- a/lib/l10n/gen/app_localizations_es.dart
++++ b/lib/l10n/gen/app_localizations_es.dart
+@@ -127,6 +127,9 @@ class AppL10nEs extends AppL10n {
+   @override
+   String get homeAddProduct => 'Agregar producto';
+ 
++  @override
++  String get homeLoadMore => 'Cargar más dispositivos';
++
+   @override
+   String get homeCatalog => 'Catálogo';
+ 
+@@ -377,6 +380,10 @@ class AppL10nEs extends AppL10n {
+   String get detailOpeningChatHint =>
+       'El historial se está preparando; cuando esté listo, vuestras charlas aparecerán aquí';
+ 
++  @override
++  String get detailOpenFromMyDevices =>
++      'El chat se guarda por dispositivo: ábrelo desde «Mis dispositivos»';
++
+   @override
+   String get detailOpeningMemoryHint =>
+       'Todavía está aprendiendo a recordarte; aparecerá aquí cuando esté listo';
+@@ -704,6 +711,9 @@ class AppL10nEs extends AppL10n {
+   @override
+   String get errNotOpen => 'Esta función se está preparando';
+ 
++  @override
++  String get errForbidden => 'No tienes permiso para ver estos dispositivos';
++
+   @override
+   String get errBadCredentials =>
+       'Cuenta o contraseña incorrectas, inténtalo de nuevo';
+diff --git a/lib/l10n/gen/app_localizations_zh.dart b/lib/l10n/gen/app_localizations_zh.dart
+index 0d7dfac..10b7948 100644
+--- a/lib/l10n/gen/app_localizations_zh.dart
++++ b/lib/l10n/gen/app_localizations_zh.dart
+@@ -125,6 +125,9 @@ class AppL10nZh extends AppL10n {
+   @override
+   String get homeAddProduct => '添加产品';
+ 
++  @override
++  String get homeLoadMore => '加载更多设备';
++
+   @override
+   String get homeCatalog => '产品目录';
+ 
+@@ -351,6 +354,9 @@ class AppL10nZh extends AppL10n {
+   @override
+   String get detailOpeningChatHint => '对话记录还在准备，开通后你们聊过的都会出现在这里';
+ 
++  @override
++  String get detailOpenFromMyDevices => '对话按设备保存，请从「我的设备」点进这台设备';
++
+   @override
+   String get detailOpeningMemoryHint => '它还在学习怎么记住你，开通后会出现在这里';
+ 
+@@ -664,6 +670,9 @@ class AppL10nZh extends AppL10n {
+   @override
+   String get errNotOpen => '这个功能正在开通中';
+ 
++  @override
++  String get errForbidden => '没有权限查看这些设备';
++
+   @override
+   String get errBadCredentials => '账号或密码不对，再试一次';
+ 
+diff --git a/lib/l10n/l10n_error_text.dart b/lib/l10n/l10n_error_text.dart
+index 80cd553..43f4945 100644
+--- a/lib/l10n/l10n_error_text.dart
++++ b/lib/l10n/l10n_error_text.dart
+@@ -20,9 +20,13 @@ extension ApiErrorText on AppL10n {
+   /// （01 §2.1），原始 message 走 ApiException.toString / debugPrint 排查。
+   String fromApiError(ApiException e) {
+     if (e.isNetworkError) return errNetwork;
+-    if (e.isUnauthorized) return errUnauthorized;
+-    if (e.isServerError) return errServer;
++    // 401（含 HTTP 200 + body.code=401）：登录失效
++    if (e.isSessionExpired) return errUnauthorized;
++    // 403（含 HTTP 200 + body.code=403）：没权限 —— **不是**登录失效，也不清 token
++    if (e.isForbidden) return errForbidden;
++    // 404/501 要排在 5xx 前面：HTTP 501 同时满足 isServerError，但它的语义是「没开通」
+     if (e.isMissing) return errNotOpen;
++    if (e.isServerError) return errServer;
+     return errServer;
+   }
+ 
+diff --git a/lib/main.dart b/lib/main.dart
+index a6d21b4..75f7463 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -20,7 +20,7 @@
+ //      只用 pumpWidget 会绕过上面这条启动逻辑，白屏 bug 就是那样漏掉的。
+ //      见 test/app_test.dart 的第一个测试。
+ 
+-import 'package:flutter/foundation.dart' show kDebugMode;
++import 'package:flutter/foundation.dart' show kDebugMode, kReleaseMode;
+ import 'package:flutter/material.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:provider/provider.dart';
+@@ -29,7 +29,11 @@ import 'l10n/gen/app_localizations.dart';
+ import 'state/locale_controller.dart';
+ 
+ import 'api/api_client.dart';
++import 'api/device_scope.dart';
++import 'config/api_address.dart';
+ import 'services/ble_service.dart';
++import 'services/device_data_repository.dart';
++import 'services/device_repository.dart';
+ import 'services/robot_dog_service.dart';
+ import 'pages/about_page.dart';
+ import 'pages/add_device_page.dart';
+@@ -54,6 +58,8 @@ class AppBoot {
+     required this.storage,
+     required this.api,
+     required this.catalog,
++    required this.devices,
++    required this.deviceData,
+     required this.ble,
+     required this.robotDog,
+     required this.locale,
+@@ -64,6 +70,16 @@ class AppBoot {
+   final ApiClient api;
+   final CatalogService catalog;
+ 
++  /// 「我的设备」数据源（2026-10-14）：**唯一出口** —— 走设备级接口还是那条
++  /// 显式开启的 debug 过渡路径，由它一处决定，页面不再自己挑接口。
++  /// 见 lib/services/device_repository.dart 与 lib/api/device_scope.dart。
++  final DeviceRepository devices;
++
++  /// 设备级**详情数据**（历史 / 记忆）数据源（2026-10-14，Q2）：
++  /// 与 [devices] 同一套口径（正式包只走设备级接口、不回落共享的 B3/B4/B5）。
++  /// 见 lib/services/device_data_repository.dart。
++  final DeviceDataRepository deviceData;
++
+   /// BLE 配网服务（M2）。测试里可以塞一个假的子类进来 —— 见 test/add_device_test.dart。
+   final BleService ble;
+ 
+@@ -101,6 +117,8 @@ Widget buildAppRoot(AppBoot boot, {String? initialRoute}) {
+       Provider<AppStorage>.value(value: boot.storage),
+       Provider<ApiClient>.value(value: boot.api),
+       Provider<CatalogService>.value(value: boot.catalog),
++      Provider<DeviceRepository>.value(value: boot.devices),
++      Provider<DeviceDataRepository>.value(value: boot.deviceData),
+       Provider<BleService>.value(value: boot.ble),
+       Provider<RobotDogLink>.value(value: boot.robotDog),
+       ChangeNotifierProvider<LocaleController>.value(value: boot.locale),
+@@ -128,6 +146,7 @@ Future<AppBoot> bootstrapApp({
+   http.Client? httpClient,
+   BleService? bleService,
+   RobotDogLink? robotDog,
++  DeviceScopeConfig? deviceScope,
+ }) async {
+   AppStorage storage;
+   try {
+@@ -139,11 +158,50 @@ Future<AppBoot> bootstrapApp({
+     );
+   }
+ 
++  // 【发布门禁】缺 / 不合法的正式云地址必须**在这里就明确失败**，不能变成"静默连不上"。
++  //
++  // 这是**打包配置前置**，不是用户能解决的问题 —— 所以不做成页面上的技术报错，
++  // 而是启动即抛 + `tool/release_preflight.ps1` 在打包前先拦一道。
++  // 判据用 [kReleaseMode]；规则本身是纯函数，由 test/api_address_test.dart 覆盖
++  // （`flutter test` 永远跑在 debug，所以正式分支只能靠纯函数 + 注入 isRelease 测）。
++  final List<String> configProblems = ApiAddress.releaseGateProblems(
++    isRelease: kReleaseMode,
++    productionBaseUrl: ApiConfig.productionBaseUrl,
++  );
++  if (configProblems.isNotEmpty) {
++    throw StateError(
++      '正式包构建配置不合法（发布门禁）：\n'
++      '  - ${configProblems.join('\n  - ')}\n'
++      '请用 --dart-define=${ApiAddress.defineKey}=https://<正式域名>/xiaozhi 重新出包。',
++    );
++  }
++
+   // [httpClient] 是给测试用的注入点：测试里不能真发 HTTP
+   // （FakeAsync 时区下真实 socket 操作不会完成，会把测试挂死）。
+   final ApiClient api = ApiClient(client: httpClient);
+   final CatalogService catalog = CatalogService();
+ 
++  // 「我的设备」数据源：**在这一处决定**走设备级接口还是那条 debug 过渡路径。
++  //   默认（含所有正式包）= 只认设备级接口；过渡路径必须由构建配置显式打开
++  //   （规则是纯函数，见 test/device_scope_test.dart）。
++  final DeviceRepository devices = DeviceRepository(
++    api: api,
++    config:
++        deviceScope ??
++        DeviceScopeConfig.fromEnvironment(isRelease: kReleaseMode),
++    isRelease: kReleaseMode,
++  );
++
++  // 设备级**详情数据**（历史 / 记忆）：与列表**同一套 config**，不另开口子 ——
++  // 否则会出现「列表说未开通、详情却读了共享数据」这种自相矛盾（`m00962`）。
++  final DeviceDataRepository deviceData = DeviceDataRepository(
++    api: api,
++    config:
++        deviceScope ??
++        DeviceScopeConfig.fromEnvironment(isRelease: kReleaseMode),
++    isRelease: kReleaseMode,
++  );
++
+   // 预载产品目录（best-effort，失败不阻塞启动）。
+   //   为什么在启动阶段做：① 首页是本地 JSON，本来就该**离线秒开**，不该先转圈；
+   //   ② 把异步 I/O 挪到 runApp 之前，页面首帧就有数据，渲染路径不再依赖运行时竞态。
+@@ -171,7 +229,15 @@ Future<AppBoot> bootstrapApp({
+   // 曾经因为 ApiClient 默认环境是 cloud（占位主机名 REPLACE_WITH_SERVER_HOST）
+   // 而拿着一个解析不了的域名发请求，后端连一条日志都没有，查了很久。
+   if (kDebugMode) {
+-    debugPrint('[启动] 环境=${api.environment.name}  baseUrl=${api.baseUrl}');
++    final String? custom = api.customBaseUrl;
++    final String source = (custom != null && custom.isNotEmpty)
++        ? '用户自定义（设置页）'
++        : (ApiConfig.hasProductionBaseUrl
++              ? '构建配置 ${ApiAddress.defineKey}'
++              : '调试默认（联调路 B）');
++    debugPrint(
++      '[启动] 环境=${api.environment.name}  baseUrl=${api.baseUrl}  地址来源=$source',
++    );
+   }
+ 
+   String? token;
+@@ -188,6 +254,8 @@ Future<AppBoot> bootstrapApp({
+     storage: storage,
+     api: api,
+     catalog: catalog,
++    devices: devices,
++    deviceData: deviceData,
+     ble: bleService ?? BleService(),
+     // 机器狗遥控：真 BLE 实现。构造器惰性，不碰插件（widget 测试安全）。
+     robotDog: robotDog ?? BleRobotDogLink(prefs: storage.prefs),
+@@ -221,6 +289,9 @@ class XingyouApp extends StatelessWidget {
+           // Gen2 预留（2026-10-05）：机器狗绑定进智控台后按 agentId 复用
+           // 对话/记忆页；玩偶侧现在不传它，行为不变。
+           agentId: args['agentId'] as String?,
++          // 绑定纪元（`m03016` §1）：缓存 scope 的第三维，由「我的设备」带进来；
++          // 缺省/为空 = 服务端没确认 → 详情页不读不写本地缓存（fail-closed）。
++          bindingEpoch: args['bindingEpoch'] as String?,
+         );
+       }
+       return const ProductDetailPage();
+diff --git a/lib/pages/my_products_page.dart b/lib/pages/my_products_page.dart
+index 00460da..79c1a7d 100644
+--- a/lib/pages/my_products_page.dart
++++ b/lib/pages/my_products_page.dart
+@@ -20,11 +20,11 @@ import 'package:flutter/material.dart';
+ import '../l10n/gen/app_localizations.dart';
+ import 'package:provider/provider.dart';
+ 
+-import '../api/api_client.dart';
+ import '../api/models.dart';
+ import '../routes.dart';
+ import '../services/ble_service.dart';
+ import '../services/catalog.dart';
++import '../services/device_repository.dart';
+ import '../theme/app_theme.dart';
+ import '../widgets/model_card.dart';
+ 
+@@ -43,27 +43,37 @@ class _MyProductsPageState extends State<MyProductsPage> {
+   /// 界面文案（中英双语）。State 里所有方法都能直接用 `l10n.xxx`。
+   AppL10n get l10n => AppL10n.of(context);
+   late final CatalogService _catalogService = context.read<CatalogService>();
+-  late final ApiClient _api = context.read<ApiClient>();
++
++  /// 「我的设备」的唯一取数入口（口径见 lib/api/device_scope.dart）。
++  late final DeviceRepository _devices = context.read<DeviceRepository>();
+ 
+   DeviceCatalog _catalog = DeviceCatalog.empty;
+   String? _error;
+ 
+-  /// 「我的设备」：本账号下已绑的玩偶（带对应型号，用于图/名字）。
++  /// 「我的设备」：**设备级**接口（Q1 `/device/mine`）返回的**真实设备**。
+   ///
+-  /// ⚠️ 临时组装（2026-10-03 建；**2026-10-13 改为三语**）：上游没有「按用户查设备」的
+-  /// **普通用户**接口（`/admin/device/all` 要超管；`/device/bind/{agentId}` 不按用户过滤）——
+-  /// 这里遍历目录里**每个型号每个语言**的 agent（28 型号 × {zh,en,es} + 4 个只登记在
+-  /// SKU 上的人设 = 90 个）逐个查、把非空的拼起来，最后按 mac 去重。
+-  /// 为什么要三语：同一台设备可能绑在任一语言的 agent 上（联调期 63:d4 会随云测在
+-  /// zh/en/es 之间切换），只查 zh 会让这台设备从「我的设备」里消失。
+-  /// 本地 90 个并发请求毫秒级；**量产前应换成云端的正式接口**（见待云端配合.md）。
++  /// 型号只是「能不能画图与名字」的补充 —— 本地目录里没有的设备**照样显示**
++  /// （通用卡片：设备别名 / 云端型号提示 / 短码），不会因为「商品目录没引用」就漏掉。
+   ///
+-  /// 每条记录带上「这台设备是在哪个 agent 下查到的」——**必须带**：详情页按 agentId
+-  /// 查历史/记忆，若回落成型号的 zh agent，绑在 en/es agent 上的设备会看到空历史。
+-  List<({Model model, Device device, String agentId})> _myDevices =
+-      const <({Model model, Device device, String agentId})>[];
++  /// 2026-10-14 改版（用户口径）：本页**不再自己遍历 90 个 agent**。取数口径统一在
++  /// lib/api/device_scope.dart：
++  ///   · 正式路径 = 设备级接口（服务端按 (user_id, device_id/MAC) 过滤 + 鉴权）；
++  ///   · 旧的「遍历目录里每个 agent 查 `/device/bind/{agentId}`」是**按 agent 切分**的取数方式
++  ///     （2026-10-14 订正：它**本来就按当前用户过滤**，「不按用户过滤」那句已撤回）
++  ///     → 只能在**显式开启的 debug 单账号兼容模式**下回落；
++  ///     正式包遇到 404 一律显示「正在开通中」，**绝不回落**；
++  ///   · 断网 / 5xx **同样不回落**（否则「服务端出错」会表现成「一切正常」）。
++  MyDevicesResult _deviceResult = MyDevicesResult.loading;
++  List<MyDeviceView> _myDevices = const <MyDeviceView>[];
+   bool _devicesLoading = true;
+ 
++  /// 设备列表分页（2026-10-14，`m00962` §列表分页）：
++  /// 「仓库说还有下一页」([_hasMoreDevices]) 与「首页真的取到了第二页」是两件事 ——
++  /// 按钮只在真的有下一页时出现，点了才请求 page+1。**不是**拿 90/177 个 agent 再遍历一遍。
++  int _devicePage = 1;
++  bool _hasMoreDevices = false;
++  bool _loadingMoreDevices = false;
++
+   @override
+   void initState() {
+     super.initState();
+@@ -106,85 +116,79 @@ class _MyProductsPageState extends State<MyProductsPage> {
+     await _loadMyDevices();
+   }
+ 
+-  /// 拉「我的设备」（见 [_myDevices] 的注释说明为什么是遍历）。
+-  /// 单个 agent 查询失败不拖垮其它（catch 成空列表）。
++  /// 拉「我的设备」。口径与降级规则都在 [DeviceRepository] / device_scope.dart，
++  /// 本页只把结果显示成三种：**列表 / 正在开通中（可重试）/ 出错（可重试）**。
+   Future<void> _loadMyDevices() async {
+-    final List<Model> models = _catalog.allModels;
+-    if (models.isEmpty) {
+-      if (mounted) setState(() => _devicesLoading = false);
+-      return;
+-    }
+-
+-    // 平铺成「(型号, agent)」对，一次性并发查（见 [_myDevices] 的三语说明）。
+-    final List<Future<List<({Model model, Device device, String agentId})>>>
+-        pending = <Future<List<({Model model, Device device, String agentId})>>>[
+-      for (final Model m in models)
+-        for (final String agentId in _agentIdsOf(m)) _loadDevicesOf(m, agentId),
+-    ];
+-    final List<List<({Model model, Device device, String agentId})>> results =
+-        await Future.wait(pending);
+-
++    final MyDevicesResult result = await _devices.load(catalog: _catalog);
+     if (!mounted) return;
+-    // 按 mac 去重（同一台设备一刻只绑一个 agent；去重是防御：型号与 SKU 共用 agent、
+-    // 或云端将来按 mac 返回多行时，同一台设备不至于在列表里出现两遍）。
+-    final Map<String, ({Model model, Device device, String agentId})> byMac =
+-        <String, ({Model model, Device device, String agentId})>{};
+-    for (final ({Model model, Device device, String agentId}) e
+-        in results.expand((e) => e)) {
+-      byMac.putIfAbsent(e.device.mac, () => e);
++
++    if (result.isLegacyCompat) {
++      // 诊断用（不进 UI）：提醒当前走的是旧的「遍历 agent 查 /device/bind」取数方式。
++      // （2026-10-14 订正：那条接口**本来就按当前用户过滤**，见 device_scope.dart 顶部注释。）
++      debugPrint('[设备] 来源=调试兼容模式（遍历 agent 查 /device/bind）');
+     }
+ 
+     setState(() {
+-      _myDevices = byMac.values.toList(growable: false);
++      _deviceResult = result;
++      _myDevices = result.devices;
+       _devicesLoading = false;
++      _devicePage = 1;
++      // 兼容模式一次就把设备全给了，没有下一页可言（旧接口没有分页）
++      _hasMoreDevices = result.isOk && !result.isLegacyCompat && result.hasMore;
+     });
+   }
+ 
+-  /// 该型号在**全部语言**下的 agent id：型号级 `agents` {zh,en,es}，外加该型号各
+-  /// SKU 级人设的 `agents`（4 个型号的人设只登记在 SKU 上，如 doll-row18 的
+-  /// kangaroo_r18），去重返回。完全没有 agent 的型号返回空列表（跳过查询）。
+-  List<String> _agentIdsOf(Model m) {
+-    final Set<String> ids = <String>{};
+-    for (final String v in m.agents.values) {
+-      if (v.isNotEmpty) ids.add(v);
+-    }
+-    for (final Sku s in m.skus) {
+-      for (final String v in s.agents.values) {
+-        if (v.isNotEmpty) ids.add(v);
+-      }
+-    }
+-    if (ids.isEmpty) {
+-      final String? zh = m.agentIdFor('zh');
+-      if (zh != null && zh.isNotEmpty) ids.add(zh);
++  /// 「加载更多设备」：走**服务端分页**（同一套口径，`page+1`）。
++  ///
++  /// 失败时保留已有列表、按钮还在（用户可再点一次）—— 超过 50 台时不会因此漏设备，
++  /// 也不能靠扩 90/177 并发遍历来"解决"。
++  Future<void> _loadMoreDevices() async {
++    if (_loadingMoreDevices || !_hasMoreDevices) return;
++    setState(() => _loadingMoreDevices = true);
++
++    final MyDevicesResult r = await _devices.load(
++      catalog: _catalog,
++      page: _devicePage + 1,
++    );
++    if (!mounted) return;
++
++    if (!r.isOk) {
++      setState(() => _loadingMoreDevices = false);
++      return;
+     }
+-    return ids.toList(growable: false);
+-  }
+ 
+-  /// 查某个 agent 下绑定的设备；失败静默成空列表（一个 agent 挂了不拖垮整屏）。
+-  Future<List<({Model model, Device device, String agentId})>> _loadDevicesOf(
+-    Model m,
+-    String agentId,
+-  ) async {
+-    try {
+-      final List<Device> devices = await _api.fetchBoundDevices(agentId);
+-      return devices
+-          .map((Device d) => (model: m, device: d, agentId: agentId))
+-          .toList(growable: false);
+-    } on ApiException {
+-      return const <({Model model, Device device, String agentId})>[];
++    // 去重：分页边界上同一台设备可能出现两次（按 mac 规范化后比较）
++    final Set<String> seen = <String>{
++      for (final MyDeviceView v in _myDevices) v.device.mac.toLowerCase(),
++    };
++    final List<MyDeviceView> merged = <MyDeviceView>[..._myDevices];
++    for (final MyDeviceView v in r.devices) {
++      if (seen.add(v.device.mac.toLowerCase())) merged.add(v);
+     }
++
++    setState(() {
++      _myDevices = merged;
++      _devicePage += 1;
++      _hasMoreDevices = !r.isLegacyCompat && r.hasMore;
++      _loadingMoreDevices = false;
++    });
+   }
+ 
+-  void _openDevice(Model model, Device device, String agentId) {
++  void _openDevice(MyDeviceView view) {
+     Navigator.of(context).pushNamed(
+       AppRoutes.productDetail,
+-      // 带 mac + **查到这台设备的 agentId** 进详情页（main.dart 的路由表认这个 Map 形状）。
+-      // agentId 必须传对语言：详情页按它查历史/记忆，传成型号的 zh agent
+-      // 会让绑在 en/es agent 上的设备显示空历史（2026-10-13 联调发现）。
++      // 带 mac + **这台设备当前的 agentId** 进详情页（main.dart 的路由表认这个 Map 形状）。
++      // agentId 可能是 null（设备真实存在、云端还没给它建 AI 人设）——详情页如实显示不可用；
++      // 这里**不要**拿型号的 zh agent 顶替：绑在 en/es agent 上的设备会因此显示空历史
++      // （2026-10-13 联调发现），而且换语言会把同一台设备的历史劈成两条。
+       arguments: <String, String?>{
+-        'modelId': model.modelId,
+-        'mac': device.mac,
+-        'agentId': device.agentId ?? agentId,
++        'modelId': view.model?.modelId,
++        'mac': view.device.mac,
++        'agentId': view.agentId,
++        // 绑定纪元（`m03016` §1）：本地缓存的 scope 是「用户 + MAC + 纪元」。
++        // 解绑重绑会换纪元 → 详情页首帧不 prime 上一段绑定的缓存；
++        // 服务端没给纪元时这里是 null → 详情页不读不写缓存，仍走正式接口由后端判。
++        'bindingEpoch': view.device.bindingEpoch,
+       },
+     );
+   }
+@@ -224,15 +228,27 @@ class _MyProductsPageState extends State<MyProductsPage> {
+         _SectionHeader(title: l10n.homeMyDevices),
+         if (_devicesLoading && _myDevices.isEmpty)
+           const _SyncingHint()
++        else if (!_deviceResult.isOk)
++          // 未开通 / 出错 / 403 / 401：**如实说**，并给一个明确的自救入口。
++          _DeviceNotice(result: _deviceResult, onRetry: _loadMyDevices)
+         else if (_myDevices.isEmpty)
+           _MyDevicesEmptyState(onAdd: _openAddDevice)
+         else ...<Widget>[
+-          for (final ({Model model, Device device, String agentId}) e
+-              in _myDevices)
+-            _DeviceCard(
+-              model: e.model,
+-              device: e.device,
+-              onTap: () => _openDevice(e.model, e.device, e.agentId),
++          for (final MyDeviceView view in _myDevices)
++            _DeviceCard(view: view, onTap: () => _openDevice(view)),
++          // 还有下一页（服务端分页）才显示；超过 50 台也不会漏设备
++          if (_hasMoreDevices)
++            Padding(
++              padding: const EdgeInsets.fromLTRB(
++                AppSpacing.pageHorizontal,
++                0,
++                AppSpacing.pageHorizontal,
++                AppSpacing.sm,
++              ),
++              child: OutlinedButton(
++                onPressed: _loadingMoreDevices ? null : _loadMoreDevices,
++                child: Text(l10n.homeLoadMore),
++              ),
+             ),
+           // 有设备时的「添加产品」次要入口（一屏一主任务：列表优先，按钮收小）
+           Padding(
+@@ -333,32 +349,44 @@ class _SyncingHint extends StatelessWidget {
+ 
+ /// 「我的设备」卡片：图 + 名字（用户起的别名优先）+ 型号与短码。
+ ///
+-/// ⚠️ **不显示"在线/离线"**：N1 设备状态接口云端还没有，`Device.online` 恒为
+-/// false（见 fromJson）——没有真数据就不画状态（不假装）。
++/// 三条规矩：
++///   · **未知商品照样画**：本地目录里没有这个型号时标题按
++///     别名 → 型号名 → 云端型号提示 → 短码 逐级回落，图走占位；
++///     「商品目录没引用」**不等于**这台设备不存在（见 2026-10-14 用户口径）。
++///   · **不假装在线**：设备级接口给的是**三态**（`MyDevice.online` = true/false/**null 未知**），
++///     只有明确的 true/false 才值得画徽章；null（没有证据）什么都不画。
++///     旧接口那条路径一律填 null（`Device.online` 缺字段时是 false，「不知道」与「离线」分不开）。
++///   · 短码放副标题最前：真机上行宽不够时截断会先吃掉短码，而它正是区分多台设备的关键。
+ class _DeviceCard extends StatelessWidget {
+-  const _DeviceCard({
+-    required this.model,
+-    required this.device,
+-    required this.onTap,
+-  });
+-
+-  final Model model;
+-  final Device device;
++  const _DeviceCard({required this.view, required this.onTap});
++
++  final MyDeviceView view;
+   final VoidCallback onTap;
+ 
+   @override
+   Widget build(BuildContext context) {
+     final TextTheme text = Theme.of(context).textTheme;
+     final String lang = AppL10n.of(context).localeName;
+-    final String? alias = device.name;
+-    final String title = (alias != null && alias.isNotEmpty)
+-        ? alias
+-        : model.nameFor(lang);
++    final MyDevice device = view.device;
++    final String shortCode = AitoyAdvData.shortCodeFromMac(device.mac);
++    final String? alias = device.alias;
++    final String? modelName = view.model?.nameFor(lang);
++    final String? modelHint = device.modelId;
++
++    final String title = <String?>[alias, modelName, modelHint, shortCode]
++        .firstWhere(
++          (String? s) => s != null && s.isNotEmpty,
++          orElse: () => '',
++        )!;
++
+     // ⚠️ 短码放最前：行的实际宽度放不下「长型号名 · 短码」时，
+     //    截断会把**短码**吃掉（真机上抓到的）——而短码正是区分多台的关键信息。
+     final String subtitle = <String>[
+-      AitoyAdvData.shortCodeFromMac(device.mac),
+-      model.nameFor(lang),
++      shortCode,
++      if (modelName != null && modelName.isNotEmpty) modelName,
++      // 目录里没有这个型号 → 把云端给的型号提示如实显示出来（有就显示，没有就只留短码）
++      if (view.model == null && modelHint != null && modelHint.isNotEmpty)
++        modelHint,
+     ].where((String s) => s.isNotEmpty).join(' · ');
+ 
+     return Padding(
+@@ -380,7 +408,7 @@ class _DeviceCard extends StatelessWidget {
+               children: <Widget>[
+                 ClipRRect(
+                   borderRadius: AppRadius.card,
+-                  child: ModelThumb(image: model.image),
++                  child: ModelThumb(image: view.model?.image),
+                 ),
+                 const SizedBox(width: AppSpacing.md),
+                 Expanded(
+@@ -413,6 +441,68 @@ class _DeviceCard extends StatelessWidget {
+   }
+ }
+ 
++/// 「我的设备」拿不到数据时的说明：**如实说 + 一个自救入口**（不假装、不回落）。
++///
++/// 四种情况**分开**，因为对用户是四件不同的事（2026-10-14 用户口径 §3）：
++///   · 404/501 未开通 → 「这个功能正在开通中」+ 重试；
++///   · 401 会话失效   → 「登录状态过期了，请重新登录」（清 token 由上层 AuthState 做）；
++///   · 403 无权限     → **不说成登录过期、不动 token**（越权访问不是登录失效）；
++///   · 断网 / 5xx     → 「连不上服务器」+ 重试。
++class _DeviceNotice extends StatelessWidget {
++  const _DeviceNotice({required this.result, required this.onRetry});
++
++  final MyDevicesResult result;
++  final Future<void> Function() onRetry;
++
++  @override
++  Widget build(BuildContext context) {
++    final AppL10n l10n = AppL10n.of(context);
++    final TextTheme text = Theme.of(context).textTheme;
++
++    final String message;
++    final IconData icon;
++    switch (result.status) {
++      case MyDevicesStatus.notProvisioned:
++        message = l10n.errNotOpen;
++        icon = Icons.cloud_sync_outlined;
++        break;
++      case MyDevicesStatus.sessionExpired:
++        message = l10n.errUnauthorized;
++        icon = Icons.lock_clock_outlined;
++        break;
++      case MyDevicesStatus.forbidden:
++        message = l10n.errForbidden;
++        icon = Icons.block_outlined;
++        break;
++      case MyDevicesStatus.failed:
++      case MyDevicesStatus.ok:
++        message = l10n.errNetwork;
++        icon = Icons.cloud_off_outlined;
++        break;
++    }
++
++    return Padding(
++      padding: const EdgeInsets.symmetric(
++        horizontal: AppSpacing.pageHorizontal,
++      ),
++      child: Column(
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: <Widget>[
++          Icon(icon, size: 40, color: AppColors.primary),
++          const SizedBox(height: AppSpacing.md),
++          Text(message, style: text.bodyMedium, textAlign: TextAlign.center),
++          const SizedBox(height: AppSpacing.md),
++          // 能自救的就给一个明确的下一步（01 §1 规则 6）
++          OutlinedButton(
++            onPressed: () => onRetry(),
++            child: Text(l10n.commonRetry),
++          ),
++        ],
++      ),
++    );
++  }
++}
++
+ /// 空态：一屏一个主动作 —— 只有一个大按钮「添加产品」（01 §2.2）
+ class _MyDevicesEmptyState extends StatelessWidget {
+   const _MyDevicesEmptyState({required this.onAdd});
+diff --git a/lib/pages/product_detail_page.dart b/lib/pages/product_detail_page.dart
+index 62de07a..a93f7bb 100644
+--- a/lib/pages/product_detail_page.dart
++++ b/lib/pages/product_detail_page.dart
+@@ -30,12 +30,20 @@ import '../api/api_client.dart';
+ import '../api/models.dart';
+ import '../routes.dart';
+ import '../services/catalog.dart';
++import '../api/device_data.dart';
+ import '../services/chat_cache.dart';
++import '../services/device_data_repository.dart';
+ import '../services/storage.dart';
+ import '../theme/app_theme.dart';
+ 
+ class ProductDetailPage extends StatefulWidget {
+-  const ProductDetailPage({super.key, this.modelId, this.mac, this.agentId});
++  const ProductDetailPage({
++    super.key,
++    this.modelId,
++    this.mac,
++    this.agentId,
++    this.bindingEpoch,
++  });
+ 
+   /// 型号 id，如 doll-row05（本地目录 data/products.json 里的 modelId）
+   final String? modelId;
+@@ -48,6 +56,13 @@ class ProductDetailPage extends StatefulWidget {
+   /// `my_products_page.dart` 的三语遍历）——传错语言会显示空历史。
+   final String? agentId;
+ 
++  /// **这段绑定的纪元**（服务端确认；`MyDevice.bindingEpoch`）。
++  ///
++  /// 缓存 scope 的第三维（`m03016` §1–§3）：由「我的设备」列表带进来；
++  /// 为空 = 服务端还没确认纪元 → **不读也不写**本地缓存（fail-closed），
++  /// 页面照样走正式设备级接口由后端判 epoch。
++  final String? bindingEpoch;
++
+   /// 路由名（**唯一真源**见 lib/routes.dart）
+   static const String routeName = AppRoutes.productDetail;
+ 
+@@ -59,31 +74,74 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+ 
+   /// 界面文案（中英双语）。State 里所有方法都能直接用 `l10n.xxx`。
+   AppL10n get l10n => AppL10n.of(context);
+-  late final ApiClient _api = context.read<ApiClient>();
++  /// 设备级取数（Q2）：**详情页的每一次取数都走它**，不再直接调 B3/B4/B5。
++  ///
++  /// 为什么：`fetchAgentChatHistory`/`fetchMemory` 按 agentId 取，**不按用户/设备过滤** ——
++  /// 列表已经改成设备级，详情却还读共享数据的话，等于白改（`m00962` §1）。
++  /// 现在「正式包不回落旧接口」这条口径由 [DeviceDataRepository] 一处决定。
++  late final DeviceDataRepository _repo = context.read<DeviceDataRepository>();
+   late final ChatCache _cache;
+   late final CatalogService _catalog = context.read<CatalogService>();
+ 
++  /// 取数目标：**设备**（有 MAC）还是**旧商品入口**（没有 MAC）。
++  ///
++  /// 它同时回答两件事（`m00962` §2 要求分开）：
++  ///   · 这台设备有没有 MAC → 能不能走设备级接口；
++  ///   · 这台设备有没有 AI 人设（agentId==null 是**明确没有**，不是"没传"）。
++  /// 所以 `agentId==null` **不再**回落成型号的 zh agent —— 那是「拿型号中文人设顶替」。
++  ///
++  /// 可变：同一路由被复用（A 设备 → B 设备）时由 [didUpdateWidget] 换掉。
++  late DeviceDetailTarget _activeTarget = DeviceDetailTarget.fromParts(
++    modelId: widget.modelId,
++    mac: widget.mac,
++    agentId: widget.agentId,
++    bindingEpoch: widget.bindingEpoch,
++    catalog: _catalog.catalog,
++  );
++
++  DeviceDetailTarget get _target => _activeTarget;
++
++  /// 缓存/取数的用户命名空间（登录账号）。见 [ChatCache.keyFor]。
++  String _accountKey = '';
++
++  /// 取数代次：目标切换/重进时 +1；**迟到的响应直接丢弃**，
++  /// 否则「点了 B、A 的结果才回来」会把 B 的屏幕写成 A 的内容（`m00962`）。
++  int _loadToken = 0;
++
++  /// 设备历史的服务端分页游标（「加载更多」用）。
++  int _chatPage = 1;
++  bool _serverHasMore = false;
++
++  /// 分页快照令牌（契约 §3.9.3）：首屏拿到后翻页**原样回传**，
++  /// 让服务端把整轮翻页锚在同一边界上 —— 否则「读完第 1 页之后又来了一条新消息」
++  /// 会让更早的行整体位移，出现重复或漏读（`m02842` §4）。
++  String? _historySnapshot;
++
+   int _tab = 0;
+ 
+   // ---- 对话 Tab ----
+   List<ChatMessage> _messages = const <ChatMessage>[];
+   bool _loadingChat = false;
+-  /// 「加载更早」已停用（见 _loadMore 的注释）→ 恒 false，保留只为其渲染分支
+-  final bool _loadingMore = false;
++  /// 「加载更早」的进行中标记（设备级接口支持分页后才真正用得上）
++  bool _loadingMore = false;
+   bool _fromCache = false;
+   /// 原始异常（人话在渲染时用 l10n.fromApiError 翻 —— 不在这里存中文）
+   ApiException? _chatError;
+-  /// 云端明确说"没有这个功能"（404）→ 与"还没聊过"分开显示
++  /// 云端明确说"没有这个功能"（404/501）→ 与"还没聊过"分开显示
+   bool _chatNotOpen = false;
+ 
+-  /// B4+B5 一次拉齐 → `_total == _messages.length`，`_hasMore` 恒 false。
+-  /// 字段保留：将来会话多了改「会话列表 → 明细」两级 UI 时恢复真实分页。
+-  int _total = 0;
+-  bool get _hasMore => _messages.length < _total;
++  /// 设备级接口的分页大小（与仓库默认一致）。
++  static const int _pageSize = 50;
++
++  /// 服务端是否还有更早的历史（**不是** `_messages.length < _total`：
++  /// 本地已按 id 去重，条数对不上是正常的）。
++  bool get _hasMore => _serverHasMore;
+ 
+   // ---- 记忆 Tab ----
+   MemorySummary? _memory;
+   bool _loadingMemory = false;
++  /// 记忆取数的代次（与对话分开，互不作废）
++  int _memToken = 0;
+   /// 原始异常（人话在渲染时用 l10n.fromApiError 翻 —— 不在这里存中文）
+   ApiException? _memoryError;
+   bool _memoryNotOpen = false;
+@@ -101,7 +159,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+   @override
+   void initState() {
+     super.initState();
+-    _cache = ChatCache(context.read<AppStorage>().prefs);
++    final PrefsStore prefs = context.read<AppStorage>().prefs;
++    _cache = ChatCache(prefs);
++    _accountKey = ChatCache.accountKeyOf(prefs);
+ 
+     // 首屏先上缓存（01 §3.2：不等网络），再拉最新的
+     _primeFromCache();
+@@ -109,6 +169,48 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+     _startPolling();
+   }
+ 
++  /// 目标变了（同一路由被复用：从 A 设备跳到 B 设备 / 换账号）→ **必须整页重置**。
++  ///
++  /// 不做这件事的后果：上一台设备的消息还挂在屏幕上，用户以为那就是 B 的数据
++  /// （`m00962`：切账号/解绑/目标设备时不能显示其它 owner 的旧结果）。
++  @override
++  void didUpdateWidget(covariant ProductDetailPage oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    final bool same =
++        oldWidget.modelId == widget.modelId &&
++        oldWidget.mac == widget.mac &&
++        oldWidget.agentId == widget.agentId &&
++        oldWidget.bindingEpoch == widget.bindingEpoch;
++    if (same) return;
++
++    final DeviceDetailTarget next = DeviceDetailTarget.fromParts(
++      modelId: widget.modelId,
++      mac: widget.mac,
++      agentId: widget.agentId,
++      bindingEpoch: widget.bindingEpoch,
++      catalog: _catalog.catalog,
++    );
++    if (next.sameTarget(_target)) return;
++
++    _loadToken++; // 让在途响应作废（晚到的结果不许覆盖新目标）
++    setState(() {
++      _messages = const <ChatMessage>[];
++      _serverHasMore = false;
++      _chatPage = 1;
++      _historySnapshot = null;
++      _chatError = null;
++      _chatNotOpen = false;
++      _fromCache = false;
++      _memory = null;
++      _memoryError = null;
++      _memoryNotOpen = false;
++    });
++    _activeTarget = next;
++    _primeFromCache();
++    _loadChat();
++    if (_tab == 1) _loadMemory();
++  }
++
+   @override
+   void dispose() {
+     _pollTimer?.cancel();
+@@ -127,39 +229,82 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+   Future<void> _silentRefreshChat() async {
+     if (!_ready || _loadingChat) return;
+     if (_tab != 0) return; // 只在「对话」Tab 活跃时轮询（记忆 Tab 不刷它）
+-    try {
+-      final List<ChatMessage> all = await _api.fetchAgentChatHistory(
+-        agentId: _agentId!,
+-      );
+-      if (!mounted || all.length == _messages.length) return; // 没变化就不重建
++    final int token = _loadToken;
++    final DeviceDataResult<DeviceHistoryPage> r = await _repo.loadHistory(
++      target: _target,
++      page: 1,
++      limit: _pageSize,
++    );
++    // 迟到 / 换了目标 / 用户已经翻到更早的页：一律丢弃
++    if (!mounted || token != _loadToken || _chatPage != 1) return;
++    if (!r.isOk) {
++      // 轮询失败一般静默（临时抖动不该弹错打断用户看历史）；
++      // 但「不再属于你（403）」与「能力没开」不能静默地继续显示旧内容（`m03016` §4）。
++      if (r.error?.isForbidden == true) {
++        _withdrawChatContent(error: r.error);
++      } else if (r.isNotProvisioned) {
++        _withdrawChatContent(notOpen: true);
++      }
++      return;
++    }
+ 
+-      // 更新前是否停在底部（对话是正序、新消息在尾部）
+-      final bool atBottom =
+-          _scroll.hasClients &&
+-          (_scroll.position.maxScrollExtent - _scroll.offset) < 80;
++    final List<ChatMessage> all = r.data!.messages;
++    if (all.length == _messages.length) return; // 没变化就不重建
+ 
+-      setState(() {
+-        _messages = all;
+-        _total = all.length;
++    // 更新前是否停在底部（对话是正序、新消息在尾部）
++    final bool atBottom =
++        _scroll.hasClients &&
++        (_scroll.position.maxScrollExtent - _scroll.offset) < 80;
++
++    setState(() {
++      _messages = all;
++      _serverHasMore = r.data!.hasMore;
++    });
++    unawaited(_writeCache(all));
++
++    if (atBottom) {
++      // 等列表用新数据重建完再滚，否则滚的还是旧 extent
++      WidgetsBinding.instance.addPostFrameCallback((Duration _) {
++        if (!mounted || !_scroll.hasClients) return;
++        _scroll.animateTo(
++          _scroll.position.maxScrollExtent,
++          duration: const Duration(milliseconds: 250),
++          curve: Curves.easeOut,
++        );
+       });
+-      unawaited(_cache.write(agentId: _agentId!, mac: _mac ?? '', messages: all));
+-
+-      if (atBottom) {
+-        // 等列表用新数据重建完再滚，否则滚的还是旧 extent
+-        WidgetsBinding.instance.addPostFrameCallback((Duration _) {
+-          if (!mounted || !_scroll.hasClients) return;
+-          _scroll.animateTo(
+-            _scroll.position.maxScrollExtent,
+-            duration: const Duration(milliseconds: 250),
+-            curve: Curves.easeOut,
+-          );
+-        });
+-      }
+-    } on ApiException {
+-      // 轮询失败静默（临时网络抖动不该弹错打断用户看历史）
+     }
+   }
+ 
++  /// 缓存归属是「用户 + 设备 + **绑定纪元**」：没有设备、或纪元未确认都**不写**
++  /// （`m00962` §3 / `m03016` §1）。
++  Future<void> _writeCache(List<ChatMessage> messages) async {
++    final String? mac = _target.mac;
++    if (mac == null || mac.isEmpty) return;
++    await _cache.write(
++      accountKey: _accountKey,
++      mac: mac,
++      bindingEpoch: _target.bindingEpoch,
++      messages: messages,
++    );
++  }
++
++  /// 服务端说「这段历史不再属于你 / 该能力没开」时：**先撤内容，再给理由**。
++  ///
++  /// `m03016` §4：403（归属/纪元变了）与未开通都**不能**拿本地缓存绕过 ——
++  /// 所以撤的包括缓存 prime 出来的那一份（`_fromCache=false`），
++  /// 也顺手把分页游标清掉（旧快照对新纪元没有意义）。
++  void _withdrawChatContent({ApiException? error, bool notOpen = false}) {
++    setState(() {
++      _messages = const <ChatMessage>[];
++      _serverHasMore = false;
++      _chatPage = 1;
++      _historySnapshot = null;
++      _fromCache = false;
++      _chatNotOpen = notOpen;
++      _chatError = notOpen ? null : error;
++    });
++  }
++
+   // ---- 解析 agent / mac ---------------------------------------------------
+ 
+   Model? get _model {
+@@ -168,17 +313,15 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+     return _catalog.catalog.findModel(id);
+   }
+ 
+-  String? get _agentId =>
+-      widget.agentId ?? _model?.agentIdFor('zh');
+-
+-  String? get _mac => widget.mac;
+-
+-  /// agentId 拿到就能拉历史（2026-10-02 起 **mac 不再必需**）。
++  /// 有没有可查的取数路径：走设备级接口，或（仅 debug 兼容模式）走旧路径。
+   ///
+-  /// 为什么放开：上游原版没有「按 mac 查历史」的接口（D1 不存在），
+-  /// B4/B5 按 agentId 查，设备归属由云端按登录用户关联——
+-  /// 没配过网的手机也能看该 agent 的历史（联调阶段这是刚需）。
+-  bool get _ready => _agentId != null;
++  /// ⚠️ 2026-10-14 起**不再**「有 agentId 就能查」：旧的 B3/B4/B5 按 agentId 取，
++  /// 不按用户/设备过滤（同一 agent 下的用户会互相看到）。正式包必须按设备取
++  /// （`m00572` §2 / `m00962` §1）。
++  bool get _ready => _target.canUseDevicePath || _target.canUseLegacyPath;
++
++  /// 旧商品入口（没带 MAC）：正式口径下按设备取数做不了 → 引导去「我的设备」。
++  bool get _noDevice => !_target.canUseDevicePath;
+ 
+   /// 页面标题：型号名（随界面语言；拿不到就退回 id，再拿不到才用通用标题）
+   String _title(AppL10n l10n) =>
+@@ -187,10 +330,15 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+   // ---- 对话 ---------------------------------------------------------------
+ 
+   void _primeFromCache() {
+-    if (!_ready) return;
++    final String? mac = _target.mac;
++    if (mac == null || mac.isEmpty) return; // 缓存按设备归属，没有设备就没有缓存可读
++    // 纪元未确认 → **不 prime**（`m03016` §2）：宁可在首帧显示"正在加载"，
++    // 也不许把上一段绑定的内容当成这一段的。软读由 ChatCache 再兜一层。
++    if (ChatCache.normalizeEpoch(_target.bindingEpoch) == null) return;
+     final List<ChatMessage> cached = _cache.read(
+-      agentId: _agentId!,
+-      mac: _mac ?? '',
++      accountKey: _accountKey,
++      mac: mac,
++      bindingEpoch: _target.bindingEpoch,
+     );
+     if (cached.isEmpty) return;
+     setState(() {
+@@ -201,90 +349,140 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+ 
+   Future<void> _loadChat() async {
+     if (!_ready) return;
+-
++    final int token = ++_loadToken;
+     setState(() {
+       _loadingChat = true;
+       _chatError = null;
+     });
+ 
+-    try {
+-      // B4 会话列表 + 逐会话 B5 明细（上游原版没有 02 里写的 D1 总入口）
+-      final List<ChatMessage> all = await _api.fetchAgentChatHistory(
+-        agentId: _agentId!,
+-      );
+-      if (!mounted) return;
++    final DeviceDataResult<DeviceHistoryPage> r = await _repo.loadHistory(
++      target: _target,
++      page: 1,
++      limit: _pageSize,
++    );
++    // 迟到的响应：直接丢弃（否则 A 的结果会覆盖已经切过去的 B）
++    if (!mounted || token != _loadToken) return;
+ 
++    if (r.isOk) {
++      final DeviceHistoryPage page = r.data!;
+       setState(() {
+-        _messages = all;
+-        _total = all.length; // 一次拉齐 → _hasMore 恒 false
++        _messages = page.messages;
++        _chatPage = 1;
++        // 空页 = 读完了（不是未实现）：即使服务端说 hasMore，也不让按钮变成死循环。
++        _serverHasMore = page.hasMore && page.messages.isNotEmpty;
++        // 首屏的快照令牌留着给后续页用（服务端没给就是 null，退化成纯 OFFSET）。
++        _historySnapshot = page.snapshot;
+         _fromCache = false;
+         _chatNotOpen = false;
+         _loadingChat = false;
+       });
+-
+-      // 拉到真数据了就更新缓存（下次弱网时首屏有得看）
+-      await _cache.write(
+-        agentId: _agentId!,
+-        mac: _mac ?? '',
+-        messages: all,
+-      );
+-    } on ApiException catch (e) {
+-      if (!mounted) return;
+-      setState(() {
+-        _loadingChat = false;
+-        if (e.isMissing) {
+-          // 云端还没开这个功能（红线 1）——**不是失败**，别让用户以为坏了
+-          _chatNotOpen = true;
+-        } else if (_messages.isEmpty) {
+-          // 有缓存时不清空、也不顶掉内容（05 M3 判据 5），只提示
+-          _chatError = e;
+-        } else {
+-          _chatError = e;
+-        }
+-      });
++      await _writeCache(page.messages);
++      return;
+     }
++
++    setState(() {
++      _loadingChat = false;
++      if (r.isNotProvisioned) {
++        // 云端还没开设备级接口 —— **不是失败**（红线 1），而且**不许**改读共享旧接口。
++        _withdrawChatContent(notOpen: true);
++      } else if (r.error?.isForbidden == true) {
++        // 403 = 这台设备/这段绑定不再属于当前用户（`m03016` §4）：
++        // 必须**先撤**已显示的内容（含刚从缓存 prime 出来的），不能一概保留。
++        _withdrawChatContent(error: r.error);
++      } else {
++        // 断网/5xx：有缓存时不清空、也不顶掉内容（05 M3 判据 5），只提示
++        _chatError = r.error;
++      }
++    });
+   }
+ 
+-  /// 「加载更早」—— **已停用**（2026-10-02）。
++  /// 「加载更早」：设备级接口支持分页（`page`/`limit`），这里取下一页并**按 id 去重**。
+   ///
+-  /// 上游的对话是「会话（B4）→ 明细（B5）」两级结构，`fetchAgentChatHistory`
+-  /// 一次把最近 [maxSessions] 个会话拉齐、拍平成时间线，没有「更早一页」可分。
+-  /// `_hasMore` 恒 false → 列表底部的按钮自然不出现，本方法是空操作。
+-  /// 将来会话攒多了、改做「会话列表 → 点进看明细」两级 UI 时，在这里实现分页。
+-  Future<void> _loadMore() async {}
++  /// 2026-10-14 重做：以前是空操作（旧的 B4+B5 一次拉齐、没有「更早一页」可分）。
++  /// 设备级历史是真正分页的，所以按钮恢复可用；分页边界重叠时靠 id 去重，
++  /// 不会出现重复行。
++  Future<void> _loadMore() async {
++    if (!_ready || _loadingMore || !_serverHasMore) return;
++    final int token = _loadToken;
++    final int nextPage = _chatPage + 1;
++    setState(() => _loadingMore = true);
++
++    final DeviceDataResult<DeviceHistoryPage> r = await _repo.loadHistory(
++      target: _target,
++      page: nextPage,
++      limit: _pageSize,
++      snapshot: _historySnapshot,
++    );
++    if (!mounted || token != _loadToken) return;
++
++    if (!r.isOk) {
++      // 失败分两种，**不许混同**（`m03016` §4 + `m03253`）：
++      //   · 403（翻页途中设备被解绑 / 纪元变了 / 归属不再成立）→ **撤回优先**：
++      //     这批内容已经不再被授权，先撤下再报错，不能拿旧内容充数；
++      //   · 断网 / 5xx / 未开通（**同 owner、同纪元**下的暂时性失败）→ 保留已有内容，
++      //     按钮还在，用户可以再点一次（05 M3 判据 5）—— 保留的是**仍然合法**的内容。
++      // 判据是「授权还在不在」，不是「请求成没成功」。
++      if (r.error?.isForbidden == true) {
++        _withdrawChatContent(error: r.error);
++      } else {
++        setState(() => _loadingMore = false);
++      }
++      return;
++    }
++
++    final Map<String, ChatMessage> byId = <String, ChatMessage>{
++      for (final ChatMessage m in _messages) m.id: m,
++    };
++    for (final ChatMessage m in r.data!.messages) {
++      byId.putIfAbsent(m.id, () => m);
++    }
++
++    setState(() {
++      _messages = byId.values.toList(growable: false);
++      _chatPage = nextPage;
++      // 相邻页允许重叠（靠上面的 id 去重），但**空尾页必须停**：那是「读完了」，
++      // 不是「未实现」，更不能让「加载更早」一直转下去。
++      _serverHasMore = r.data!.hasMore && r.data!.messages.isNotEmpty;
++      _loadingMore = false;
++    });
++  }
+ 
+   // ---- 记忆 ---------------------------------------------------------------
+ 
+   Future<void> _loadMemory() async {
+     if (!_ready) return;
++    final int token = ++_memToken;
+ 
+     setState(() {
+       _loadingMemory = true;
+       _memoryError = null;
+     });
+ 
+-    try {
+-      final MemorySummary m = await _api.fetchMemory(
+-        agentId: _agentId!,
+-        mac: _mac ?? '',
+-      );
+-      if (!mounted) return;
++    final DeviceDataResult<MemorySummary> r = await _repo.loadMemory(
++      target: _target,
++    );
++    if (!mounted || token != _memToken) return;
++
++    if (r.isOk) {
+       setState(() {
+-        _memory = m;
++        _memory = r.data;
+         _memoryNotOpen = false;
+         _loadingMemory = false;
+       });
+-    } on ApiException catch (e) {
+-      if (!mounted) return;
+-      setState(() {
+-        _loadingMemory = false;
+-        if (e.isMissing) {
+-          _memoryNotOpen = true; // N5 还没实现（02 §2）
+-        } else {
+-          _memoryError = e;
+-        }
+-      });
++      return;
+     }
++
++    setState(() {
++      _loadingMemory = false;
++      if (r.isNotProvisioned) {
++        // 设备级记忆接口还没开（旧 N5/B3 的 summaryMemory 是 agent 级共享数据，
++        // **不能**拿来顶替成"这台设备的记忆"）
++        _memory = null;
++        _memoryNotOpen = true;
++      } else {
++        _memoryError = r.error;
++      }
++    });
+   }
+ 
+   void _onTabChanged(int i) {
+@@ -351,10 +549,21 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+ 
+     if (_chatNotOpen) {
+       // 红线 1：**不能显示空列表让用户以为没聊过**
++      //
++      // 三种"看不到"要分开说（`m00962` §2）：
++      //   · 旧商品入口（没带 MAC）→ 告诉他从「我的设备」进（设备级取数需要一台设备）；
++      //   · 有设备、但服务端明确说它还没有 AI 人设（agentId 为空）→ 「还没绑定设备」，
++      //     不能拿"正在开通中"糊过去（那是把"没绑"说成"没上线"）；
++      //   · 有设备也有 agent，只是设备级接口还没开 → 「正在开通中」。
++      final bool noAgent = !_target.hasAgent;
+       return _EmptyState(
+-        icon: Icons.hourglass_empty,
+-        title: l10n.commonComingSoon,
+-        detail: l10n.detailOpeningChatHint,
++        icon: (_noDevice || noAgent) ? Icons.link_off : Icons.hourglass_empty,
++        title: (_noDevice || noAgent)
++            ? l10n.detailNotBound
++            : l10n.commonComingSoon,
++        detail: _noDevice
++            ? l10n.detailOpenFromMyDevices
++            : (noAgent ? l10n.detailNotBoundChatHint : l10n.detailOpeningChatHint),
+       );
+     }
+ 
+@@ -424,10 +633,17 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
+       return const Center(child: CircularProgressIndicator());
+     }
+     if (_memoryNotOpen) {
++      final bool noAgent = !_target.hasAgent;
+       return _EmptyState(
+-        icon: Icons.hourglass_empty,
+-        title: l10n.commonComingSoon,
+-        detail: l10n.detailOpeningMemoryHint,
++        icon: (_noDevice || noAgent) ? Icons.link_off : Icons.hourglass_empty,
++        title: (_noDevice || noAgent)
++            ? l10n.detailNotBound
++            : l10n.commonComingSoon,
++        detail: _noDevice
++            ? l10n.detailOpenFromMyDevices
++            : (noAgent
++                  ? l10n.detailNotBoundMemoryHint
++                  : l10n.detailOpeningMemoryHint),
+       );
+     }
+     if (_memoryError != null && _memory == null) {
+diff --git a/lib/pages/settings_page.dart b/lib/pages/settings_page.dart
+index c4cb2bb..8ce1493 100644
+--- a/lib/pages/settings_page.dart
++++ b/lib/pages/settings_page.dart
+@@ -278,6 +278,10 @@ class _LanguageTile extends StatelessWidget {
+     final String current = switch (controller.code) {
+       'zh' => l10n.settingsLanguageChinese,
+       'en' => l10n.settingsLanguageEnglish,
++      // ⚠️ 这里曾经漏了 'es' → 选「Español」后语言行仍显示「跟随系统」/「Seguir al sistema」。
++      //    2026-10-14 vivo NEX A 真机走查抓到（界面已是西语，只有这一行是系统项）。
++      //    同一个 switch 的下方选项列表本来就有 ('es', …)，只有这个摘要分支漏了。
++      'es' => l10n.settingsLanguageSpanish,
+       _ => l10n.settingsLanguageFollowSystem,
+     };
+ 
+diff --git a/lib/services/chat_cache.dart b/lib/services/chat_cache.dart
+index 6dd7815..c080227 100644
+--- a/lib/services/chat_cache.dart
++++ b/lib/services/chat_cache.dart
+@@ -1,9 +1,36 @@
+-// 星优境鸿科技 App —— 对话历史本地缓存
++// 星优境鸿科技 App —— 对话历史本地缓存（v3：用户 + 设备 + **绑定纪元**）
+ //
+ // 为什么需要（05 M3 判据 5）：
+ //   断网时要**先显示缓存** + 顶部提示"网络不太好"，而不是把已有内容清空。
+ //   对应 01 §3.2 的「首屏不等网络：先渲染缓存，再刷新」。
+ //
++// ⚠️ v1 → v2 的归属变更（2026-10-14，`m00572` §1 + `m00962` §3）：
++//   v1 键 = `chat_cache:<agentId>@<mac>` —— **没有用户维度**，而且换语言（zh/en/es）
++//   就换键 → 同一台设备的历史被劈成互不相见的三份；更糟的是同一部手机上换账号后，
++//   新账号可能读到上一位用户的缓存（本地没有服务端那层鉴权）。
++//   v2 键 = `chat_cache:<用户>|<mac>`：
++//     · **按认证用户命名空间**（[accountKeyOf]）：换账号 = 换键，绝不串；
++//     · **按设备（MAC）**，不再按 agentId：换语言/换人设仍然是同一条设备时间线；
++//     · 每条消息自带它当时的 `agentId`（服务端返回），UI 想标就标，不靠键去区分。
++//
++// ⚠️ v2 → v3 的**纪元**变更（2026-10-14 第 12 轮，`m03016` §1–§4）：
++//   v2 键只有「用户 + MAC」——同一账号**解绑重绑**（换了绑定纪元）后，
++//   上一段绑定的缓存仍然命中：那是**上一个 owner 时段**的内容，不该在首帧出现
++//   （云端已经按绑定时段过滤，本地却把过滤又绕过去了）。
++//   v3 键 = `chat_cache:<用户>|<mac>|<纪元>`（见 [keyFor]）：
++//     · 纪元 = 服务端确认的绑定纪元（`boundSince` / opaque `bindingEpoch`）；
++//     · **纪元未确认（null）→ 不读也不写**（fail-closed）：不许先显示旧的
++//       (user|mac) 缓存，也不许拿「当前时间」「0」猜一个出来；
++//     · 换语言不改纪元 → 仍是同一条设备时间线（v2 的这条性质保留）；
++//     · v2 的无纪元键**不迁入新 scope**（[epochlessKeyFor] 只用于识别/清理）：
++//       那些数据证明不了属于哪一段绑定，迁进去等于伪造归属。
++//
++//   服务端返回 403（不是你的 / 纪元已变）时，页面必须**撤回**已显示的内容，
++//   不能拿本地缓存绕过服务端的「不可用」（见 `product_detail_page.dart` 的 `_loadChat`）。
++//
++// v1 的旧键**不读、不迁、不写**：那些数据无法证明属于谁（没有用户维度），
++// 迁进新用户空间等于伪造归属。旧键留在设备上自然过期，需要清理时单独做（见文档待办）。
++//
+ // 存哪：走 `AppStorage.prefs`（shared_preferences 那一层）。
+ //   - **不放 secure storage**：对话量会涨、读写频繁，secure storage 每次都要过
+ //     Keychain/Keystore，不合适；
+@@ -12,8 +39,6 @@
+ //   - ⚠️ 隐私提醒：对话内容本身是隐私（可能是儿童语音转写）。它在云端本来就是
+ //     明文可读的，本地缓存不是**新增**的暴露面，但也不该无限涨。
+ //     所以这里硬性只留最近 [maxCachedMessages] 条。
+-//
+-// 键名放在 StorageKeys 里（那里是非敏感格式字符串的唯一出处）。
+ 
+ import 'dart:convert';
+ 
+@@ -28,20 +53,81 @@ class ChatCache {
+   /// 单台设备最多缓存多少条（够首屏，且不会无限涨）
+   static const int maxCachedMessages = 50;
+ 
+-  /// 一台设备一个键：`chat_cache:<agentId>@<mac>`
++  /// 一台设备的**某一段绑定**一个键：`chat_cache:<用户>|<mac>|<纪元>`
++  ///
++  /// [accountKey] 由 [accountKeyOf] 归一化；为空串时用 `anon` 兜底
++  /// （**匿名兜底不是共享桶**：它只会在还没有登录账号信息时被用到，
++  ///  而此时 App 也拿不到 token，取不到任何数据）。
+   ///
+-  /// 归属键是 **agentId + macAddress**（02 §1.4），不是 deviceId ——
+-  /// 同一台设备换绑角色后，历史是不同的两份。
+-  static String keyFor({required String agentId, required String mac}) =>
++  /// [bindingEpoch] **必须非空**：纪元未确认时不要调用它 ——
++  /// [read]/[write] 会在纪元为空时直接返回/跳过（fail-closed）。
++  static String keyFor({
++    required String accountKey,
++    required String mac,
++    required String bindingEpoch,
++  }) {
++    final String? epoch = normalizeEpoch(bindingEpoch);
++    assert(
++      epoch != null,
++      'ChatCache.keyFor 需要一个**已确认**的绑定纪元；未确认时不要读写缓存（fail-closed）',
++    );
++    final String user = normalizeAccountKey(accountKey);
++    return '${StorageKeys.chatCache}:$user|${normalizeMacKey(mac)}|${epoch ?? ''}';
++  }
++
++  /// v2 键（**无纪元**：只用于识别/清理，**不读不写、不迁入 v3**）：
++  /// `chat_cache:<用户>|<mac>`
++  static String epochlessKeyFor({
++    required String accountKey,
++    required String mac,
++  }) =>
++      '${StorageKeys.chatCache}:${normalizeAccountKey(accountKey)}|'
++      '${normalizeMacKey(mac)}';
++
++  /// v1 键（**只用于识别/清理，不读不写**）：`chat_cache:<agentId>@<mac>`
++  static String legacyKeyFor({required String agentId, required String mac}) =>
+       '${StorageKeys.chatCache}:$agentId@${normalizeMacKey(mac)}';
+ 
++  /// 用户命名空间：小写去空白（`IzzyHu` 与 `izzyhu` 是同一个账号）；
++  /// 空 → `anon`。
++  static String normalizeAccountKey(String accountKey) {
++    final String k = accountKey.trim().toLowerCase();
++    return k.isEmpty ? 'anon' : k;
++  }
++
++  /// 纪元的归一化：去空白；**空 → null**（= 未确认，不许猜）。
++  static String? normalizeEpoch(String? bindingEpoch) {
++    final String? raw = bindingEpoch;
++    if (raw == null) return null;
++    final String k = raw.trim();
++    return k.isEmpty ? null : k;
++  }
++
++  /// 从存储里取「当前登录账号」：登录成功时写入的 [StorageKeys.lastUsername]。
++  ///
++  /// 用账号名而不是 `/user/info` 的 id：冷启动时并没有拉用户信息（token 一恢复就
++  /// 直接进首页），拿不到 id 会让命名空间在「登录后」和「冷启动后」不一致 ——
++  /// 那才是真正的串号风险。账号名是登录时写下的、换账号会被覆盖。
++  static String accountKeyOf(PrefsStore prefs) =>
++      prefs.getString(StorageKeys.lastUsername) ?? '';
++
+   /// MAC 只用来拼键，统一小写去分隔符，避免 `D0:CF:...` 与 `d0cf...` 变成两份缓存
+   static String normalizeMacKey(String mac) =>
+       mac.toLowerCase().replaceAll(':', '').replaceAll('-', '');
+ 
+-  /// 读缓存；没有或损坏都返回**空列表**（缓存坏了不该让页面崩）。
+-  List<ChatMessage> read({required String agentId, required String mac}) {
+-    final String? raw = _prefs.getString(keyFor(agentId: agentId, mac: mac));
++  /// 读缓存；**纪元未确认 → 直接返回空**（不许先显示上一段绑定的内容）。
++  /// 没有缓存或缓存损坏也返回**空列表**（缓存坏了不该让页面崩）。
++  List<ChatMessage> read({
++    required String accountKey,
++    required String mac,
++    required String? bindingEpoch,
++  }) {
++    final String? epoch = normalizeEpoch(bindingEpoch);
++    if (epoch == null) return const <ChatMessage>[];
++
++    final String? raw = _prefs.getString(
++      keyFor(accountKey: accountKey, mac: mac, bindingEpoch: epoch),
++    );
+     if (raw == null || raw.isEmpty) return const <ChatMessage>[];
+ 
+     try {
+@@ -64,20 +150,26 @@ class ChatCache {
+ 
+   /// 写缓存：只留最新的 [maxCachedMessages] 条。
+   ///
++  /// **纪元未确认 → 不写**（写进去就成了「归属不明的历史」，下次可能被当成自己的）。
++  ///
+   /// 列表是**新 → 旧**倒序（01 §2.4：滚动加载"更早的"对话），所以取前 N 个
+   /// 就是最新那批。
+   Future<void> write({
+-    required String agentId,
++    required String accountKey,
+     required String mac,
++    required String? bindingEpoch,
+     required List<ChatMessage> messages,
+   }) async {
++    final String? epoch = normalizeEpoch(bindingEpoch);
++    if (epoch == null) return;
++
+     final List<ChatMessage> kept = messages.length > maxCachedMessages
+         ? messages.sublist(0, maxCachedMessages)
+         : messages;
+ 
+     try {
+       await _prefs.setString(
+-        keyFor(agentId: agentId, mac: mac),
++        keyFor(accountKey: accountKey, mac: mac, bindingEpoch: epoch),
+         jsonEncode(kept.map((ChatMessage m) => m.toJson()).toList()),
+       );
+     } catch (_) {
+@@ -85,7 +177,25 @@ class ChatCache {
+     }
+   }
+ 
+-  /// 清缓存（解绑 / 清空数据时用，对应 02 §N6 的合规要求）
+-  Future<void> clear({required String agentId, required String mac}) =>
+-      _prefs.remove(keyFor(agentId: agentId, mac: mac));
++  /// 清**这一段绑定**的缓存（解绑 / 清空数据时用，对应 02 §N6 的合规要求）。
++  Future<void> clear({
++    required String accountKey,
++    required String mac,
++    required String? bindingEpoch,
++  }) async {
++    final String? epoch = normalizeEpoch(bindingEpoch);
++    if (epoch == null) return;
++    await _prefs.remove(
++      keyFor(accountKey: accountKey, mac: mac, bindingEpoch: epoch),
++    );
++  }
++
++  /// 清掉**无纪元**的 v2 键（只清这一台设备、这一个账号）。
++  ///
++  /// ⚠️ **只在明确的清理动作里调用**，绝不在读路径上顺手调用：
++  /// 它既不读也不迁，旧数据留在设备上是被隔离的，清不清是产品决定（合规清理时用）。
++  Future<void> clearEpochless({
++    required String accountKey,
++    required String mac,
++  }) => _prefs.remove(epochlessKeyFor(accountKey: accountKey, mac: mac));
+ }
+diff --git a/lib/services/storage.dart b/lib/services/storage.dart
+index 8b7580b..72fea66 100644
+--- a/lib/services/storage.dart
++++ b/lib/services/storage.dart
+@@ -48,7 +48,10 @@ class StorageKeys {
+   /// 配网流程的断点（01 §4.4 ⑨：中途退出 App，重进要能续做）
+   static const String provisioningCheckpoint = 'provisioning_checkpoint';
+ 
+-  /// 对话历史本地缓存的**前缀**（后面拼 `<agentId>@<mac>`，见 `ChatCache.keyFor`）。
++  /// 对话历史本地缓存的**前缀**。
++  ///
++  /// v2（2026-10-14）后面拼 `<用户>|<mac>`，见 `ChatCache.keyFor` —— 归属键是
++  /// **登录账号 + 设备 MAC**（不再按 agentId：换语言不能把同一台设备劈成两份）。
+   /// 用途：01 §3.2「首屏不等网络」—— 弱网/断网先渲染缓存再刷新（05 M3 判据 5）。
+   static const String chatCache = 'chat_cache';
+ 
+diff --git a/test/about_help_test.dart b/test/about_help_test.dart
+index ce3a670..e5b1601 100644
+--- a/test/about_help_test.dart
++++ b/test/about_help_test.dart
+@@ -19,6 +19,8 @@ import 'package:xingyou_app/main.dart' as app;
+ import 'package:xingyou_app/routes.dart';
+ import 'package:xingyou_app/services/ble_service.dart';
+ import 'package:xingyou_app/services/catalog.dart';
++import 'package:xingyou_app/services/device_data_repository.dart';
++import 'package:xingyou_app/services/device_repository.dart';
+ import 'package:xingyou_app/services/robot_dog_service.dart';
+ import 'package:xingyou_app/services/storage.dart';
+ import 'package:xingyou_app/state/locale_controller.dart';
+@@ -44,10 +46,14 @@ Future<Widget> _appUnderTest(String initialRoute, {String? localeCode}) async {
+     prefs: prefs,
+   );
+ 
++  // 设备取数出口：这几页都不查设备，给一个**不会发请求**的构造即可（构造器不发请求）
++  final ApiClient api = ApiClient();
+   final app.AppBoot boot = app.AppBoot(
+     storage: storage,
+-    api: ApiClient(),
++    api: api,
+     catalog: CatalogService(),
++    devices: DeviceRepository(api: api),
++    deviceData: DeviceDataRepository(api: api),
+     ble: BleService(),
+     // 遥控通道：真实现的构造器是惰性的（不碰插件），测试里可直接 new
+     robotDog: BleRobotDogLink(),
+@@ -208,6 +214,32 @@ void main() {
+     expect(find.text('找不到玩偶'), findsOneWidget);
+   });
+ 
++  testWidgets('设置页：界面语言选「Español」后，语言行摘要必须也是 Español（真机走查抓到的漏分支）', (
++    WidgetTester tester,
++  ) async {
++    _tallViewport(tester);
++    await tester.pumpWidget(
++      await _appUnderTest(AppRoutes.settings, localeCode: 'es'),
++    );
++    await tester.pumpAndSettle();
++
++    // 页面本身是西语（`AppL10n` 对 es 一直是齐的）
++    expect(find.text('Ajustes'), findsOneWidget);
++    // 但摘要行曾经落到 `_ =>` 分支 → 显示「跟随系统」。
++    // 2026-10-14 vivo NEX A 真机走查第 4 项抓到：界面已经是西语，只有这一行写着
++    // 「Seguir al sistema」（截图 w04_settings_es.png）。
++    expect(
++      find.text('Español'),
++      findsOneWidget,
++      reason: '选了西语，摘要行就该写 Español',
++    );
++    expect(
++      find.text('Seguir al sistema'),
++      findsNothing,
++      reason: '没打开对话框时，页面上不该出现「跟随系统」这一项',
++    );
++  });
++
+   testWidgets('中英双语：英文界面下关于页是英文（公司法定名称不翻译）', (
+     WidgetTester tester,
+   ) async {
+diff --git a/test/api_address_test.dart b/test/api_address_test.dart
+new file mode 100644
+index 0000000..9e404f1
+--- /dev/null
++++ b/test/api_address_test.dart
+@@ -0,0 +1,205 @@
++// 云地址解析 + 「正式出包门禁」的**定向测试**（2026-10-14 用户要求）。
++//
++// 覆盖四条判据：
++//   ① debug 默认走联调路 B `http://8.138.210.26/xiaozhi`
++//   ② 正式地址必须是合法 HTTPS
++//   ③ 用户自定义地址优先（本地 Docker 调试入口没丢）
++//   ④ 缺 / 错的生产地址在**发布门禁**被拦下 —— 不是静默连接失败
++//
++// ⚠️ `flutter test` 永远跑在 debug，所以要覆盖「正式包」分支，只能把 `isRelease` **注入纯函数**
++//    （`ApiAddress.*`）—— 这正是把规则抽成纯函数的原因。
++//    想把「已给构建配置」的路径也跑一遍：
++//      flutter test --dart-define=AITOY_API_BASE_URL=https://api.example.com/xiaozhi \
++//        test/api_address_test.dart
++
++import 'package:flutter_test/flutter_test.dart';
++import 'package:xingyou_app/api/api_client.dart';
++import 'package:xingyou_app/config/api_address.dart';
++
++void main() {
++  group('云地址解析（纯函数，isRelease 注入）', () {
++    test('① debug 默认 = 联调路 B', () {
++      expect(
++        ApiAddress.defaultCloudBaseUrl(
++          isRelease: false,
++          productionBaseUrl: '',
++          debugFallback: ApiAddress.debugCloudBaseUrl,
++        ),
++        'http://8.138.210.26/xiaozhi',
++      );
++    });
++
++    test('debug 下若显式给了构建配置，构建配置优先于联调回落', () {
++      expect(
++        ApiAddress.defaultCloudBaseUrl(
++          isRelease: false,
++          productionBaseUrl: 'https://api.example.com/xiaozhi',
++          debugFallback: ApiAddress.debugCloudBaseUrl,
++        ),
++        'https://api.example.com/xiaozhi',
++      );
++    });
++
++    test('② release 给合法 HTTPS → 用它', () {
++      expect(
++        ApiAddress.defaultCloudBaseUrl(
++          isRelease: true,
++          productionBaseUrl: 'https://api.example.com/xiaozhi',
++          debugFallback: ApiAddress.debugCloudBaseUrl,
++        ),
++        'https://api.example.com/xiaozhi',
++      );
++    });
++
++    test('④ release 缺构建配置 → 空串，**绝不回落**联调地址', () {
++      final String resolved = ApiAddress.defaultCloudBaseUrl(
++        isRelease: true,
++        productionBaseUrl: '',
++        debugFallback: ApiAddress.debugCloudBaseUrl,
++      );
++      expect(resolved, isEmpty);
++      // 关键：不能是联调明文地址（那会变成"静默连不上"）
++      expect(resolved, isNot(ApiAddress.debugCloudBaseUrl));
++    });
++  });
++
++  group('② 正式地址校验：合格的只有一个答案', () {
++    test('合法 HTTPS + 部署前缀 → 无问题', () {
++      expect(
++        ApiAddress.productionProblems('https://api.xingyoujinghong.com/xiaozhi'),
++        isEmpty,
++      );
++    });
++
++    test('④ 缺配置 / 空串 → 被拦', () {
++      expect(ApiAddress.productionProblems(''), isNotEmpty);
++      expect(ApiAddress.productionProblems('   '), isNotEmpty);
++    });
++
++    test('明文 http:// → 被拦（不扩大 release 明文豁免）', () {
++      final List<String> problems = ApiAddress.productionProblems(
++        'http://api.xingyoujinghong.com/xiaozhi',
++      );
++      expect(problems, isNotEmpty);
++      expect(problems.join(), contains('https://'));
++    });
++
++    test('联调路 B 主机即使写成 https 也被拦（没有正式证书链）', () {
++      expect(
++        ApiAddress.productionProblems('https://8.138.210.26/xiaozhi'),
++        isNotEmpty,
++      );
++    });
++
++    test('端口 8002 → 被拦（正式走 443 / 反代）', () {
++      expect(
++        ApiAddress.productionProblems('https://api.example.com:8002/xiaozhi'),
++        isNotEmpty,
++      );
++    });
++
++    test('环回 / 私网 / 模拟器宿主机 / .local → 被拦', () {
++      const List<String> bad = <String>[
++        'https://127.0.0.1/xiaozhi',
++        'https://localhost/xiaozhi',
++        'https://10.0.2.2/xiaozhi',
++        'https://192.168.0.104/xiaozhi',
++        'https://10.1.2.3/xiaozhi',
++        'https://172.20.5.6/xiaozhi',
++        'https://169.254.1.1/xiaozhi',
++        'https://mac.local/xiaozhi',
++        'https://[::1]/xiaozhi',
++      ];
++      for (final String url in bad) {
++        expect(
++          ApiAddress.productionProblems(url),
++          isNotEmpty,
++          reason: '应被拦下：$url',
++        );
++      }
++    });
++
++    test('缺部署前缀（只有域名根）→ 被拦', () {
++      expect(
++        ApiAddress.productionProblems('https://api.example.com'),
++        isNotEmpty,
++      );
++      expect(
++        ApiAddress.productionProblems('https://api.example.com/'),
++        isNotEmpty,
++      );
++    });
++  });
++
++  group('④ 出包门禁（releaseGateProblems）', () {
++    test('非 release 一律放行（不打扰 debug 联调）', () {
++      expect(
++        ApiAddress.releaseGateProblems(
++          isRelease: false,
++          productionBaseUrl: '',
++        ),
++        isEmpty,
++      );
++    });
++
++    test('release + 缺地址 → 门禁拦下', () {
++      expect(
++        ApiAddress.releaseGateProblems(
++          isRelease: true,
++          productionBaseUrl: '',
++        ),
++        isNotEmpty,
++      );
++    });
++
++    test('release + 合法地址 → 放行', () {
++      expect(
++        ApiAddress.releaseGateProblems(
++          isRelease: true,
++          productionBaseUrl: 'https://api.xingyoujinghong.com/xiaozhi',
++        ),
++        isEmpty,
++      );
++    });
++
++    test('解析为空时 requireResolved **明确抛错**（非静默失败）', () {
++      expect(() => ApiAddress.requireResolved(''), throwsStateError);
++      expect(
++        () => ApiAddress.requireResolved('https://ok.example.com/xiaozhi'),
++        returnsNormally,
++      );
++    });
++  });
++
++  group('③ ApiClient：用户自定义地址优先（既有行为，2026-10-14 保留）', () {
++    test('默认环境 = cloud', () {
++      expect(ApiClient().environment, ApiEnvironment.cloud);
++    });
++
++    test('ApiConfig.cloudBaseUrl 与"是否给了构建配置"一致', () {
++      final String expected = ApiConfig.hasProductionBaseUrl
++          ? ApiConfig.productionBaseUrl
++          : ApiAddress.debugCloudBaseUrl;
++      expect(ApiConfig.cloudBaseUrl, expected);
++    });
++
++    test('自定义地址覆盖环境默认；清空后回到默认', () {
++      final ApiClient api = ApiClient();
++      api.customBaseUrl = 'http://192.168.0.104:8002/xiaozhi';
++      expect(api.baseUrl, 'http://192.168.0.104:8002/xiaozhi');
++      api.customBaseUrl = null;
++      expect(api.baseUrl, ApiConfig.cloudBaseUrl);
++    });
++
++    test('自定义地址末尾斜杠会被去掉（登录路径不能出现 //）', () {
++      final ApiClient api = ApiClient();
++      api.customBaseUrl = 'http://8.138.210.26/xiaozhi/';
++      expect(api.baseUrl, 'http://8.138.210.26/xiaozhi');
++    });
++
++    test('本地 Docker 调试入口仍在（显式 environment 即可）', () {
++      final ApiClient api = ApiClient(environment: ApiEnvironment.localDocker);
++      expect(api.baseUrl, 'http://127.0.0.1:8002/xiaozhi');
++    });
++  });
++}
+diff --git a/test/app_test.dart b/test/app_test.dart
+index 3e5462f..610ef12 100644
+--- a/test/app_test.dart
++++ b/test/app_test.dart
+@@ -32,6 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:http/testing.dart';
+ 
++import 'package:xingyou_app/api/device_scope.dart';
+ import 'package:xingyou_app/api/models.dart';
+ import 'package:xingyou_app/main.dart' as app;
+ import 'package:xingyou_app/routes.dart';
+@@ -63,6 +64,16 @@ http.Client _mockHttp() => MockClient((http.Request request) async {
+   );
+ });
+ 
++/// 显式开启的 debug 过渡口径（**只有单账号联调才允许**，见 lib/api/device_scope.dart）。
++///
++/// 下面两条老用例测的是「遍历 agent 查 `/device/bind/{agentId}`」那条路径，
++/// 而正式口径只认设备级接口（`GET /device/mine`）——所以这里**显式打开**兼容模式，
++/// 等于把「这条用例测的是过渡路径」写在代码里。
++const DeviceScopeConfig _legacyCompat = DeviceScopeConfig(
++  allowLegacyDebugCompat: true,
++  legacyCompatReason: 'test：单账号联调过渡路径',
++);
++
+ /// 有 AppBar 的页面 → 该页标题。
+ /// 登录页是整屏表单（没有 AppBar），单独验；改页面文案时同步改这里。
+ const Map<String, String> _routeTitles = <String, String>{
+@@ -93,11 +104,13 @@ Future<app.AppBoot> _boot(
+   WidgetTester tester, {
+   AppStorage? storage,
+   http.Client? httpClient,
++  DeviceScopeConfig? deviceScope,
+ }) async {
+   final app.AppBoot? boot = await tester.runAsync(
+     () => app.bootstrapApp(
+       openStorage: () async => storage ?? _memoryStorage(),
+       httpClient: httpClient ?? _mockHttp(),
++      deviceScope: deviceScope,
+     ),
+   );
+   return boot!;
+@@ -331,6 +344,12 @@ void main() {
+       final Map<String, String> json = <String, String>{
+         'content-type': 'application/json',
+       };
++      // 2026-10-14 口径 §2：设备级接口未上线（404）——本用例专测**显式开启的兼容模式**
++      // 下那条旧遍历，所以必须先给出 404：否则「200 + 空」会被当成「真的没绑设备」，
++      // 旧路径根本不会被走到（这正是正式口径期望的行为）。
++      if (p.contains('/device/mine')) {
++        return http.Response('{"code":404,"msg":"not found"}', 404, headers: json);
++      }
+       if (p.contains('/device/bind/ag_santa_r05_zh')) {
+         return http.Response(
+           '{"code":0,"msg":"success","data":[{"id":"dev_x","macAddress":"d0:cf:13:31:64:48","alias":null,"deviceType":"esp-spot","board":"esp-spot","appVersion":"2.0.5"}]}',
+@@ -355,7 +374,7 @@ void main() {
+ 
+     await tester.pumpWidget(
+       app.buildAppRoot(
+-        await _boot(tester, httpClient: client),
++        await _boot(tester, httpClient: client, deviceScope: _legacyCompat),
+         initialRoute: AppRoutes.myProducts,
+       ),
+     );
+@@ -379,6 +398,57 @@ void main() {
+     );
+   });
+ 
++  testWidgets('首页「我的设备」：设备级接口未上线 → 如实说「正在开通中」，且不回落旧接口', (
++    WidgetTester tester,
++  ) async {
++    // 2026-10-14 用户口径 §2：正式口径下 `/device/mine` 返回 404 就显示「正在开通中」，
++    // **不许**偷偷回落到那条「遍历目录里 90 个 agent」的旧接口。
++    final List<String> requested = <String>[];
++    final http.Client client = MockClient((http.Request request) async {
++      final String p = request.url.path;
++      requested.add(p);
++      final Map<String, String> json = <String, String>{
++        'content-type': 'application/json',
++      };
++      if (p.contains('/device/mine')) {
++        return http.Response('{"code":404,"msg":"not found"}', 404, headers: json);
++      }
++      if (p.contains('/device/bind/')) {
++        // 故意**返回一台设备**：万一有人把回落逻辑改回来，下面的断言就会红。
++        return http.Response(
++          '{"code":0,"msg":"success","data":[{"id":"dev_x","macAddress":"d0:cf:13:31:64:48","alias":null}]}',
++          200,
++          headers: json,
++        );
++      }
++      return http.Response(
++        '{"code":0,"msg":"success","data":{}}',
++        200,
++        headers: json,
++      );
++    });
++
++    await tester.pumpWidget(
++      app.buildAppRoot(
++        await _boot(tester, httpClient: client),
++        initialRoute: AppRoutes.myProducts,
++      ),
++    );
++    await tester.pumpAndSettle();
++
++    expect(find.text('这个功能正在开通中'), findsOneWidget);
++    expect(
++      find.text('还没有产品'),
++      findsNothing,
++      reason: '「没开通」与「还没绑设备」必须分开显示（用户口径 §3）',
++    );
++    expect(
++      requested.where((String p) => p.contains('/device/bind/')),
++      isEmpty,
++      reason: '默认口径绝不回落到遍历 90 个 agent 的旧接口',
++    );
++  });
++
+   testWidgets('首页「我的设备」：绑在 en/es agent 上的设备也要查得到，详情页按该 agent 查历史', (
+     WidgetTester tester,
+   ) async {
+@@ -392,6 +462,10 @@ void main() {
+       final Map<String, String> json = <String, String>{
+         'content-type': 'application/json',
+       };
++      // 同上：先给设备级接口一个 404，才轮到设备级路径 → 兼容模式的旧遍历
++      if (p.contains('/device/mine')) {
++        return http.Response('{"code":404,"msg":"not found"}', 404, headers: json);
++      }
+       if (p.contains('/device/bind/ag_santa_r05_es')) {
+         return http.Response(
+           '{"code":0,"msg":"success","data":[{"id":"dev_es","macAddress":"d0:cf:13:31:64:48","alias":null,"deviceType":"esp-spot","board":"esp-spot","appVersion":"2.0.5"}]}',
+@@ -399,6 +473,10 @@ void main() {
+           headers: json,
+         );
+       }
++      // 设备级**详情数据**（Q2）也先给 404 → 详情页才会按设备实际的 es agent 查历史
++      if (p.contains('/device/')) {
++        return http.Response('{"code":404,"msg":"not found"}', 404, headers: json);
++      }
+       // 其它 agent 一律没有设备；历史/会话接口给「通但空」
+       return http.Response(
+         '{"code":0,"msg":"success","data":[]}',
+@@ -409,7 +487,7 @@ void main() {
+ 
+     await tester.pumpWidget(
+       app.buildAppRoot(
+-        await _boot(tester, httpClient: client),
++        await _boot(tester, httpClient: client, deviceScope: _legacyCompat),
+         initialRoute: AppRoutes.myProducts,
+       ),
+     );
+@@ -479,6 +557,10 @@ void main() {
+       final Map<String, String> json = <String, String>{
+         'content-type': 'application/json',
+       };
++      // 本条走的是「首页点设备卡 → 详情页」的真实路径，所以要用兼容模式的旧遍历拿到设备
++      if (p.contains('/device/mine')) {
++        return http.Response('{"code":404,"msg":"not found"}', 404, headers: json);
++      }
+       if (p.contains('/device/bind/ag_santa_r05_zh')) {
+         return http.Response(
+           '{"code":0,"msg":"success","data":[{"id":"dev_zh","macAddress":"d0:cf:13:31:64:48","alias":null,"deviceType":"esp-spot","board":"esp-spot","appVersion":"2.0.5"}]}',
+@@ -494,7 +576,7 @@ void main() {
+     });
+     await tester.pumpWidget(
+       app.buildAppRoot(
+-        await _boot(tester, httpClient: client),
++        await _boot(tester, httpClient: client, deviceScope: _legacyCompat),
+         initialRoute: AppRoutes.myProducts,
+       ),
+     );
+diff --git a/test/product_detail_test.dart b/test/product_detail_test.dart
+index 48822a8..6dbbe82 100644
+--- a/test/product_detail_test.dart
++++ b/test/product_detail_test.dart
+@@ -19,16 +19,31 @@ import 'package:http/testing.dart';
+ import 'package:provider/provider.dart';
+ 
+ import 'package:xingyou_app/api/api_client.dart';
++import 'package:xingyou_app/api/device_scope.dart';
+ import 'package:xingyou_app/api/models.dart';
+ import 'package:xingyou_app/l10n/gen/app_localizations.dart';
+ import 'package:xingyou_app/pages/product_detail_page.dart';
+ import 'package:xingyou_app/services/catalog.dart';
+ import 'package:xingyou_app/services/chat_cache.dart';
++import 'package:xingyou_app/services/device_data_repository.dart';
+ import 'package:xingyou_app/services/storage.dart';
+ 
++/// 本文件里那些「按 agentId 读历史/记忆」的用例，测的是**显式开启的 debug 单账号
++/// 兼容模式**（2026-10-14 口径收紧后，正式包默认不回落旧接口）。
++/// 正式口径由新用例「生产口径…」与 `test/device_data_repository_test.dart` 钉死。
++const DeviceScopeConfig kLegacyCompat = DeviceScopeConfig(
++  allowLegacyDebugCompat: true,
++  legacyCompatReason: 'test：单账号调试过渡路径',
++);
++
+ const String kAgent = 'ag_santa_r05_zh';
+ const String kMac = 'd0:cf:13:31:64:4c';
+ 
++/// 本文件用的绑定纪元（`m03016`）：缓存 scope = 用户 + MAC + 纪元。
++/// 页面与预置缓存必须给**同一个**值，否则（正确地）不 prime —— 见
++/// `test/chat_cache_epoch_test.dart` 的 fail-closed 用例。
++const String kEpoch = 't1760000000000';
++
+ /// 造一个只应答 会话列表/会话明细/记忆 三类接口的假后端。
+ ///
+ /// 路径匹配顺序很重要：B5 是 `/agent/{id}/chat-history/{sid}`，
+@@ -40,6 +55,11 @@ http.Client _fakeBackend({
+ }) {
+   return MockClient((http.Request req) async {
+     final String p = req.url.path;
++    // 设备级接口（Q2）在本文件里一律「未开通」= 404 → 兼容模式下才回落旧路径。
++    // 这正是 2026-10-14 定的口径：**只有 404/501 才回落**，且只有显式开启时才回落。
++    if (p.contains('/device/')) {
++      return _json('{"code":404,"msg":"not found"}', 404);
++    }
+     if (p.endsWith('/sessions')) return sessions();
+     if (p.contains('/chat-history/')) {
+       return messages?.call() ??
+@@ -104,12 +124,25 @@ Widget _detail(
+   http.Client client, {
+   String? mac = kMac,
+   String? agentId = kAgent,
++  String? bindingEpoch = kEpoch,
+   AppStorage? storage,
++  DeviceScopeConfig config = kLegacyCompat,
++  String modelId = 'doll-row05',
+ }) {
++  final ApiClient api = ApiClient(client: client);
+   return MultiProvider(
+     providers: [
+-      Provider<ApiClient>.value(value: ApiClient(client: client)),
++      Provider<ApiClient>.value(value: api),
+       Provider<CatalogService>.value(value: CatalogService()),
++      // 详情页的取数出口（Q2）。默认给**兼容模式**，让本文件既有的「旧路径渲染」
++      // 用例继续有效；正式口径的用例自己传 config: DeviceScopeConfig.production。
++      Provider<DeviceDataRepository>.value(
++        value: DeviceDataRepository(
++          api: api,
++          config: config,
++          isRelease: false,
++        ),
++      ),
+       Provider<AppStorage>.value(
+         value:
+             storage ??
+@@ -128,9 +161,10 @@ Widget _detail(
+       supportedLocales: AppL10n.supportedLocales,
+       // 直接传 mac/agentId，绕开"要先绑定才有 mac"那一步
+       home: ProductDetailPage(
+-        modelId: 'doll-row05',
++        modelId: modelId,
+         mac: mac,
+         agentId: agentId,
++        bindingEpoch: bindingEpoch,
+       ),
+     ),
+   );
+@@ -463,8 +497,11 @@ void main() {
+       prefs: InMemoryPrefsStore(),
+     );
+     await ChatCache(storage.prefs).write(
+-      agentId: kAgent,
++      // v3 归属键 = 用户 + 设备 + **绑定纪元**（没有账号信息时归一化成 anon）。
++      // 纪元必须与服务端确认的一致：不确认就不该有可命中的缓存（fail-closed）。
++      accountKey: '',
+       mac: kMac,
++      bindingEpoch: kEpoch,
+       messages: <ChatMessage>[
+         ChatMessage(
+           id: 'cached',
+diff --git a/tool/release_preflight.ps1 b/tool/release_preflight.ps1
+new file mode 100644
+index 0000000..eec85e8
+--- /dev/null
++++ b/tool/release_preflight.ps1
+@@ -0,0 +1,112 @@
++﻿<#
++  星优境鸿科技 App —— 正式出包门禁（release preflight）
++  ============================================================================
++  用途：打 release 包**之前**先跑这个。地址不合格 → 退出码 1，直接挡住打包。
++
++  背景（2026-10-14 用户拍板）：
++    · 正式云地址只来自构建配置 `--dart-define=AITOY_API_BASE_URL=https://…`；
++    · 缺 / 错地址必须在**门禁**被拦，**不能**变成"App 装上去才发现连不上"；
++    · **不扩大** release 明文豁免（release 源集没有 network_security_config）。
++
++  规则与 Dart 侧 `lib/config/api_address.dart` 的 `productionProblems()` 一一对应；
++  本脚本额外再跑一遍那套规则的单元测试，避免"脚本放行、代码却拒了"。
++
++  用法：
++    powershell -NoProfile -ExecutionPolicy Bypass -File tool\release_preflight.ps1 -ApiBaseUrl https://api.example.com/xiaozhi
++    powershell -NoProfile -ExecutionPolicy Bypass -File tool\release_preflight.ps1 -ApiBaseUrl https://api.example.com/xiaozhi -Build
++  退出码：0 = 可以出包；1 = 被拦（原因已打印）。
++#>
++[CmdletBinding()]
++param(
++    [Parameter(Mandatory = $true)]
++    [string]$ApiBaseUrl,
++
++    # 加 -Build 则在门禁通过后直接执行 flutter build（默认只校验 + 打印命令）
++    [switch]$Build,
++
++    [string]$Flutter = 'flutter'
++)
++
++$ErrorActionPreference = 'Stop'
++$problems = New-Object System.Collections.Generic.List[string]
++
++$value = $ApiBaseUrl.Trim()
++$defineKey = 'AITOY_API_BASE_URL'
++$forbiddenHosts = @('8.138.210.26', '127.0.0.1', 'localhost', '::1', '0.0.0.0', '10.0.2.2')
++
++if ([string]::IsNullOrWhiteSpace($value)) {
++    $problems.Add("未提供构建配置 $defineKey（正式包没有云地址）")
++}
++else {
++    if (-not $value.StartsWith('https://')) {
++        $problems.Add("必须是 https:// 地址（当前：$value）")
++    }
++
++    $uri = $null
++    if (-not [Uri]::TryCreate($value, [UriKind]::Absolute, [ref]$uri)) {
++        $problems.Add("无法解析为合法 URL（当前：$value）")
++    }
++    else {
++        $host_ = $uri.Host.ToLowerInvariant()
++        if ($forbiddenHosts -contains $host_) {
++            $problems.Add("不能指向联调 / 环回 / 模拟器宿主机：$host_")
++        }
++        if ($host_ -match '\.(localhost|local)$') {
++            $problems.Add("不能指向 .local / .localhost 主机：$host_")
++        }
++        if ($host_ -match '^\d{1,3}(\.\d{1,3}){3}$') {
++            $octets = $host_.Split('.') | ForEach-Object { [int]$_ }
++            $a = $octets[0]; $b = $octets[1]
++            $isPrivate =
++                ($a -eq 0 -or $a -eq 10 -or $a -eq 127) -or
++                ($a -eq 192 -and $b -eq 168) -or
++                ($a -eq 172 -and $b -ge 16 -and $b -le 31) -or
++                ($a -eq 169 -and $b -eq 254)
++            if ($isPrivate -and -not ($forbiddenHosts -contains $host_)) {
++                $problems.Add("不能指向环回 / 私网 IP：$host_")
++            }
++        }
++        if ($host_.Contains(':')) {
++            $problems.Add("不能用 IPv6 字面量出战（当前：$host_）")
++        }
++        if ($uri.Port -eq 8002) {
++            $problems.Add("不能使用端口 8002（正式应走 443 / 反代）")
++        }
++        if ($uri.AbsolutePath -eq '/' -or [string]::IsNullOrEmpty($uri.AbsolutePath)) {
++            $problems.Add("缺少部署前缀（应形如 https://<正式域名>/xiaozhi）")
++        }
++    }
++}
++
++if ($problems.Count -gt 0) {
++    Write-Host ''
++    Write-Host '✗ 发布门禁未通过 —— 不允许出 release 包：' -ForegroundColor Red
++    foreach ($p in $problems) { Write-Host "    - $p" -ForegroundColor Red }
++    Write-Host ''
++    Write-Host '正确用法：' -ForegroundColor Yellow
++    Write-Host "    powershell -NoProfile -ExecutionPolicy Bypass -File tool\release_preflight.ps1 -ApiBaseUrl https://<正式域名>/xiaozhi -Build"
++    Write-Host ''
++    exit 1
++}
++
++Write-Host '✓ 地址合法：' -NoNewline -ForegroundColor Green
++Write-Host $value
++
++# 再跑一遍 Dart 侧同一套规则的单元测试（. 地址解析 / 门禁 判据）
++Write-Host '· 跑地址与门禁单元测试…'
++& $Flutter test --no-pub "--dart-define=$defineKey=$value" test/api_address_test.dart
++if ($LASTEXITCODE -ne 0) {
++    Write-Host '✗ 地址/门禁单元测试未通过 —— 仍然不允许出包。' -ForegroundColor Red
++    exit 1
++}
++
++$buildCmd = "$Flutter build apk --release --dart-define=$defineKey=$value"
++Write-Host '✓ 门禁通过。'
++Write-Host "  出包命令：$buildCmd"
++
++if ($Build) {
++    Write-Host '· 开始构建（release）…'
++    & $Flutter build apk --release "--dart-define=$defineKey=$value"
++    exit $LASTEXITCODE
++}
++exit 0

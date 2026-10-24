@@ -1,0 +1,48 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261010001827
+用户名: IZZYHU\26922
+RunAs 用户: IZZYHU\26922
+配置名称: 
+计算机: IZZYHU (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\loadtest\prep-group.ps1 -Role skeleton_r31 -Lang en -Line console -Port COM5
+进程 ID: 9948
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+  板子 MAC：d0:cf:13:31:64:4c（自动识别；要指定就加 -DeviceId）
+============================================================
+  准备一组：skeleton_r31 / en   线路=console
+  日志：C:\AITOY\tools\loadtest\logs\prep-skeleton_r31-en-20261010-001827.log
+============================================================
+
+  产品档：skeleton_r31（四触点 IO3=belly / IO9=head / IO13=hand / IO14=foot，档位 v1b）-> 走产品档固件 profile-en-skeleton_r31
+[1/4] 固件：先实测板子现状（抓 25 秒开机日志；会复位板子）
+      OTA server in use: http://192.168.0.104:8002/xiaozhi/ota/   -> 自建智控台 8002（火山音色）
+      voice pack: 16/16 clips present；3 bgm track(s)
+      板上当前唤醒词：sheng dan lao ren（显示名 圣诞老人）—— 不在 voices.json 里
+      固件音素化语言（推断）：cn   <- 命令词全部音素化通过（0 条 invalid）-> 固件语言 == 包语言 cn
+      [警告] 测量超时的触点已隔离：IO14；其余触点继续工作。
+             烧录/映射校验成功不代表全部触点验收通过，需检查该触点的电极/线束/引脚。
+      板上四触点（实测）：日志里没有产品档那行（板子现在是通用固件）
+      [需重刷] 实测固件唤醒语言 = cn，本项要 en（profile-en-skeleton_r31）
+[1/4] 烧固件 -> profile-en-skeleton_r31
+      [提示] 要编译 + 烧录，约 3~5 分钟；下面只滚动关键行（编译细节省略）。
+         期间板子会自己重启一次，属正常。
+         烧完固件必须再烧资源包（本项第 2 步会自动做），否则第 5 个触摸点/触摸语音会丢。
+      [失败] 固件没烧：被保护闸拦下了（不是板子深睡）。脚本原话：
+             确实要动它：先 set "AITOY_ALLOW_PROTECTED=1" 再跑本脚本（显式点名才放行）。
+             这块是受保护的台架板；确实要烧它，先 set "AITOY_ALLOW_PROTECTED=1" 再重跑本项。
+      [OK] 固件含 BGM 触摸点（二进制里有 bgm=IO）
+
+[失败] 应用烧录未完成，本次停止；未写资源包、未修改绑定。
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261010001906
+**********************

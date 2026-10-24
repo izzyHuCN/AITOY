@@ -26,6 +26,7 @@ import argparse
 import io
 import json
 import os
+import re
 import struct
 import sys
 
@@ -90,11 +91,9 @@ def read_builder_threshold(path: str):
                 stripped = line.strip()
                 if stripped.startswith("#"):
                     continue
-                marker = "[int]$Threshold"
-                if marker in stripped:
-                    digits = "".join(ch for ch in stripped.split("=", 1)[-1] if ch.isdigit())
-                    if digits:
-                        return int(digits) / 100.0
+                match = re.search(r"\[int\]\$Threshold\s*=\s*(\d+)", stripped)
+                if match:
+                    return int(match.group(1)) / 100.0
     except OSError:
         pass
     return None
@@ -120,6 +119,9 @@ def main() -> int:
     expect_threshold = args.expect_threshold
     if expect_threshold is None:
         expect_threshold = read_builder_threshold(args.build_pack)
+    if expect_threshold is None:
+        print("[FAIL] 无法读取打包默认唤醒阈值，不能跳过阈值检查")
+        return 1
 
     with io.open(args.table, encoding="utf-8") as fh:
         table = json.load(fh)
@@ -140,6 +142,14 @@ def main() -> int:
         return 1
 
     bad: list[str] = []
+    if not args.limit:
+        expected_names = {f"{role}-{lang}-assets.bin" for role in voices
+                          if not role.startswith("_") for lang in ("zh", "en", "es")}
+        actual_names = {os.path.basename(p) for p in packs}
+        for name in sorted(expected_names - actual_names):
+            bad.append(f"缺少资源包 {name}")
+        for name in sorted(actual_names - expected_names):
+            bad.append(f"未知资源包 {name}")
     checked = 0
     thr_ok = 0
     thr_values: dict[float, int] = {}

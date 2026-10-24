@@ -1,5 +1,31 @@
 # AITOY 状态总表（单一真源）
 
+> **2026-10-13 夜中文灯控补齐**：云端中文自然表达路由补丁8f6be13e…已部署，本地源码同sha同步。用户短复测“完美通过”：长句蓝/红、礼貌长句蓝、关灯与后续普通聊天正常；串口session3a46a432…命令段无闲聊TTS。中文本轮收口，下一步先中文兔子计算/日期/倒计时工具试用，再英文/西语及全量推广；装配收音与长期稳定性不因本次功能通过而提前标绿。
+
+> **2026-10-13 夜录音取证**：真实上行录音已回传，云端观察点已恢复关闭态。1006帧音频与1006条VAD逐帧完整关联，四工件SHA匹配；用户确认本轮一米“故事请求”“继续讲”均有回应，随后听检未改音量的原录音，确认略小声但句子完整、未截断。本轮未复现之前的漏字，暂保持增益/VAD/ASR；装壳/填棉与长期稳定性仍待验。详见 [本轮离线分析](中文兔子_一米录音分析_20261013.md)。
+
+> **2026-10-13 晚接手快照**：见 [Codex 接手记录](交接_20261013_Codex接手.md)。现有本地角色/资源为 **59 角色、177 套**；云端万圣 D2 已入库，路 B 公网智控台已上线，App 无板测试报告 155 全过。当前主线是 **rabbit_r26 三语云端真板正式复测及间歇无响应定位 → App 真机历史/记忆验收 → 展位约 60 台流水线**。本轮重新核验：24 档固件门禁、灯光词表门禁、177 包内容门禁全过；不代表真板验收完成。以下带日期条目和旧正文数字保留历史沿革，当前状态以本快照关联的真源/证据为准。
+
+> 2026-10-13 下午 **板侧 C1/C2/C3 完成 + 补丁入库**：**C1** 修复 `build-test-profile.bat` 自检 6/6 假失败（`findstr /x` 对 LF-only 行尾的 `sdkconfig.console-test-v1b` 恒不命中 → 改 `/r` 锚定；单档 en-bear_teddy 复现 + 无编译隔离验证）后 24 档全量重编 **24/24 全绿**（`--jobs 2`）。**C2** 门禁三连全过（check-profile-bins 24/24 · check-sensitivity PASS14/FAIL0/SKIP1[MySQL 段因 Docker 关闭] · check-lighting-phrases OK）；顺带修复唤醒词表滞后——`aitoy_wake_words.json` 用真源工具重生成 = **wake-177**（177 条/91 键，sha `b78224c5…`，与云端 B3 现役表逐字节同源）。**C3** 发光款灯圈落地启动：rabbit_r26 行 `led=8x8`（IO8×8；代码级自启灯效引擎+限亮 24，`esp_spot_board_push.cc:1094` 条件编译），zh/en 定向重编 + 门禁复跑 `led=8x8` OK；其余 9 款随产品立项预置。**入库 commit `cd83e64`**（16 文件：sitecustomize v10 收编 + cost_guard v2 + lighting/reply_limit/connection + wake-177 表 + 判据修复 bat + tools 三件 + README 对照表）。云端同日下午：候选 6 竞态修复闭环（三语复跑 9/9 单次通过）、天气插件凭据（sitecustomize v10）部署 + 三语抽查 6/6、安全中心两条"非常用地登录"经全量审计定性误报（我方密钥/动态出口）。**本地环境同日下午恢复并补全**：Docker 重启四容器健康 + 门禁第 7 段补跑 **PASS 15 / FAIL 0 / SKIP 0**（七段全绿终态）+ **本地天气补丁（同款 sitecustomize v10 + `data/aitoy_weather.json` 两键）落地**——五项验证：注入日志 ✓ / 容器内双钩子 ✓ / 和风直连 200·广州 ✓ / 真实调用返回北京天气文案 ✓ / 四容器健康 ✓；`.gitignore` 加固防 key 入库；凭证文件 ACL 已收窄至仅当前用户（icacls，容器可读性复验 200）。执行权归属：本地天气=板侧线自办（云端=harness）。
+
+> 2026-10-13 **万圣 9 角色批次制作完成**：文案 54 文件 + 音色定案（试听两轮通过，含"共用音色"双巫婆）+ voices.json 50→**59 角色** + BGM 万圣池轮转 + 录音 27 槽（27×12 条 ogg）+ 打包 27 包（82.93MB）+ **内容门禁 177/177 ALL OK** + 用户试听"没有问题"。菜单编号 a-17~a-25 自动就位。云端上云流程见大同步方案批次 D2。**大同步（批次 B/C/D2 + 两轮验证）前置全部就绪，待发车。**
+
+> 2026-10-13 凌晨 **三语验收全清 + 灯光路由上云**：63:d4 依次过 zh→en→es（云端人设对话 / 云端口令静默执行 / 本地离线链 / 150 字按句收尾 / 错语言反例）；**云端已上"灯光路由批次"**（aitoy_lighting.py 新增 + receiveAudioHandle/REDACTED/connection.py 合入；sha 全对、可回滚 9al）+ 150 字上限（10-12 夜）；板子走 MiFi（MIFI-37FA）连云端，链路回合 ~1.1s、无卡段。**下一步=大批量上云**（正式方案 `_tmp/cloud-expo-20261015/docs/大批量上云方案_正式_20261012.md`；0:04 起跑 10 路 30 分钟轮验证）。**万圣 9 角色**：文案 54 文件 + 音色定案 + voices.json 入册 + BGM 分配完成，待录音（regen 流水线就绪）。详见 [_tmp/v6-tune-20261011/trilingual-acceptance.md](../_tmp/v6-tune-20261011/trilingual-acceptance.md)。
+
+> 2026-10-12 控制语音中文化完成并验收：云端语言隔离（`LIGHT_GROUPS` en=67/zh=52 词形、guard 文案按语言、热词按语言 `hotwords_for`）与**单次回复 500→150 字**已在本地方言容器生效（容器内断言验证）；板侧 `custom_wake_word.cc` 新增 cn 本地词表（**拼音 20 条**：开灯/关灯/六色灯/亮一点/暗一点/呼吸灯/颜色轮换/灯圈自动模式/交替闪烁/流水灯/心跳灯/爆闪/彩虹呼吸/分区双色，`revision=5`），r6 固件 `lamp-cn-r6-pinyin.bin` SHA `5e1a15e9…` 上板；**本地 20 条 + 云端 + "lights on" 反例（待机不响应）三组用户实测全部通过**。门禁（`tools/check-lighting-phrases.py`）扩展语言隔离断言。云端同步批次随迁移后执行；推广 149 套未做。详见 [_tmp/v6-tune-20261011/zh-control-batch.md](../_tmp/v6-tune-20261011/zh-control-batch.md)。
+
+> 2026-10-11 晚 光圈中文版上板并验收通过：63:d4 已烧 `lamp-cn-r4-ring8.bin`（SHA `57fe737a…`，CN multinet + r4 词表 + 2.25x + WS→111）+ `gnome_r10-zh` 资源包，绑定 `ag_gnome_r10_zh`（回读确认）；开机证据 `Command: sheng dan xiao ai ren / 圣诞小矮人`、`mn7_cn`、`IDLE@6450ms`、IO14 照常隔离、无 panic；用户实测"完美通过"。中文板本地灯光词表尚未装（设计如此，下一步"控制语音中文化"落地），中文口令走云端。详见 [_tmp/v6-tune-20261011/flash-cn/STATE.json](../_tmp/v6-tune-20261011/flash-cn/STATE.json) 与 [中文版小节](../_tmp/lighting-stability-20261010/NOTES.md)。
+
+> 2026-10-11 v6 灯圈试验版验收通过：本地栈已在成本护栏保护下恢复（账本 cost-usage.sqlite3 已记账 TTS 242/20000、ASR 50s/3600s，护栏在运行容器生效）。v6 串口证据：名字 0.284 一次命中（到开口 690ms）、red light 0.126 贴线 applied、lights off 0.881 applied，用户两次确认成功。v6 定稿为当前试验版，仍不推广 149 套、不纳入云迁移。短口令现场用完整说法。详见 [v6 定稿记录](../_tmp/lighting-stability-20261010/NOTES.md)。
+
+> 2026-10-09 全150套统一发布完成：触摸0.045、唤醒0.14、本地接管v3；28份构建产物与150真实菜单严格核对通过。正常角色烧录使用菜单1/5/15；详见[发布说明](../artifacts/统一发布_20261009/README.md)。光圈8灯尚未并入。
+
+> 2026-10-09 追加：63:d4已保留本地接管v3，用户确认触摸/BGM互相打断及触摸词之间接管正常；唤醒按要求0.18→0.15→0.14微调，最后值已启动核对；冷启动及通道关闭后直接叫名均实测通过，无需KEY启动。见[调整记录](排查_20261009_本地互相打断与唤醒微调.md)。
+
+> 2026-10-09 最新：COM10 / 63:d4裸板五触摸通道（含IO14）与麦克回录检查通过，已按用户选择保留圣诞小熊0.045完整验收版，应用/资源写入及启动核对通过，待实物验收。详见[本次记录](排查_20261009_姜饼人板硬件与完整烧录.md)。
+
+> 2026-10-08 记录：新板64:f4的5个触点在0.045微调版已获用户确认，但麦克输入仍异常；旧板64:4c的4个触点与中文圣诞老人云端对话可用，IO14仍隔离。已纠正单次500字与每日额度的混淆：每日额度0，单次回复硬上限500。上一轮24/24重编不代表本轮0.045与优先级v2已全量验收。详见 [本次排查记录](排查_20261008_触摸失效与工作流程.md) 和 [本轮续记](排查_20261008_触摸微调与单次回复限制.md)。
+
 > 生成：2026-10-06 · 维护规则：**先改真源，再改这里**。数字只在真源里产生，本文只做投影；
 > 历史文档里与本文件冲突的数字，以本文件 + 真源为准。
 
@@ -24,8 +50,8 @@
 | 已注册设备 | **5** | MySQL `ai_device` |
 | 容器 | **4 个 Up**：`xiaozhi-esp32-server` / `-web` / `-db` / `-redis` | `docker ps` |
 | 端口 | 8000 设备语音 WS · 8002 智控台+签到+OTA · 8003 视觉辅助；3306/6379 **只在容器内网** | `deploy\docker-compose.cloud.yml` |
-| 固件灵敏度档 | **v1b**（touch 0.050 / sens level 9 / 播放音量 100）= FINAL | `tools\touch-levels.txt` |
-| 固件产品档 | **11 行 / 10 个 product_tag**（含 1 行 A/B 存档 `cookie_r25_bgm`） | `tools\touch-profiles.txt` |
+| 固件灵敏度档 | **v1b**（touch 0.045 / sens9 / 音量100 / wake0.14 / 本地接管v3）= FINAL | `tools\touch-levels.txt` |
+| 固件产品档 | **12 行 / 12 个档位 tag**（10 款产品 + `cookie_r25_bgm` A/B 档 + `bear_r33t` 试验档） | `tools\touch-profiles.txt` |
 | 工作区当前固件 | `console-cn` + 档位 `skeleton_r31` | `.flashed-firmware.txt` / `.flashed-profile.txt` |
 | 资源包 | **150 个 / 454.73 MB**（50 角色 × 3 语；含 10-05 新增 5 款产品） | `doll-voice\packs\` + `doll-voice\_packs-summary.csv`；验收 `doll-voice\verify-pack-contents.py` |
 | 机器狗线 | App 侧 151 测试全绿；固件**未上板验证** | `app\robotdog\ToyDogUnified_ESP32S3\ToyDogUnified\` |
@@ -39,7 +65,7 @@
 | `d0:cf:13:31:64:48` | santa_r05（圣诞老人） | `ag_santa_r05_zh` | ✅ 一致 |
 | `d0:cf:13:31:64:4c` | **elf（圣诞精灵）** | `ag_bear_zh` | ⚠️ 绑定疑似写错：台账与对账 CSV 都登记为 elf，绑定却是「基础款小熊」 |
 | `d0:cf:13:31:64:f4` | bear_r08（圣诞小熊） | `ag_bear_r08_zh` | ✅ 一致 |
-| `d0:cf:13:31:63:d4` | cookie_r25（圣诞饼干） | `ag_cookie_r25_zh` | ✅ 一致 |
+| `d0:cf:13:31:63:d4` | bear_r08（圣诞小熊，原姜饼人板） | `ag_bear_r08_zh` | ✅ 2026-10-09按用户选择改烧，待实物验收 |
 | `d0:cf:13:31:65:38` | rabbit_r26（台账） | `ag_skeleton_r31_zh` | ⚠️ 台账滞后：该板已改烧 `skeleton_r31`（骷髅黑毛小鬼），与负责人口述的 5 块一致 |
 
 补充（2026-10-06 实测修正）：`Get-PnpDevice -Class Ports` **不加 `-PresentOnly` 会把幽灵设备一起列** —— 共列 8 个（COM3~COM10），但当时**只有 1 块板插着**：在场仅 `COM8`（`present=True status=OK`，即 `65:38`），其余 7 个（COM5/7/9/10 的 ESP32-S3 与 COM3/4/6 的 CH340）都是以前插过的残留（`present=False status=Unknown`）。探针已改成 `-PresentOnly`（`tools\find-com-port.ps1`、`tools\find-board-mac.ps1`），`check-com-port.ps1` 的第 2/3 节现在把「在场」与「残留」分开列。上面这张表里 5 块板是**台账身份**，不代表此刻都插着。
@@ -89,7 +115,7 @@
 
 | 项 | 动作 | 结果 |
 | --- | --- | --- |
-| P0-2a | 重跑 `deploy\export-local.ps1`（`deploy\out\` 从 09-26 旧快照换成现役） | `db.sql` 331,587 → **1,142,624 B**（150 智能体）、`patches\voice_fx.json` 1,753 B/10 条 → **25,833 B / 135 条配方**、`patches\huoshan_double_stream_apikey.py` 2,923 → **11,595 B**（补回原生 pitch/回声/退避）、新增 `patches\aitoy_tts_fx.py` 4,999 B、`out\.env` 941 B、`docker-compose.full.yml` 4,644 B、总 **58.6 MB**；`export_exit=0` |
+| P0-2a | 重跑 `deploy\export-local.ps1`（`deploy\out\` 从 09-26 旧快照换成现役） | `db.sql` 331,587 → **1,142,624 B**（150 智能体）、`patches\voice_fx.json` 1,753 B/10 条 → **25,833 B / 135 条配方**、`patches\REDACTED.py` 2,923 → **11,595 B**（补回原生 pitch/回声/退避）、新增 `patches\aitoy_tts_fx.py` 4,999 B、`out\.env` 941 B、`docker-compose.full.yml` 4,644 B、总 **58.6 MB**；`export_exit=0` |
 | P0-2b | `xiaozhi-server\make-seed-sql.ps1` 头注/自检里写死的 135 → **从库里现查**（新增 live-count 块 + 截断 WARN）；重导 `seed_agents.sql` | 735,619 → **805,663 B**，头注 = `150 智能体 + 305 音色 + 5 设备绑定`；旧文件自动备份 `seed_agents.backup-20261006-1100.sql`；`seed_exit=0` |
 | P0-2c | 部署自检不再写死数字：`export-local.ps1` 导出时写 `out\expected.txt`（`AI_AGENT` / `AI_TTS_VOICE` / `AI_DEVICE`），`first-deploy.ps1` 第 5 步读它并与云端实际行数逐个比、不等即 throw | 删掉 `if ($agents -ne "21")` 硬断言；`out\expected.txt` = `AI_AGENT=150` / `AI_TTS_VOICE=305` / `AI_DEVICE=5`；两文件 `parseErrors=0`、`.ps1` BOM 保留 |
 | 顺带 | 同根因扫描（**读文件的编码坑**）：`Get-Content` 读无 BOM 的 UTF-8 中文文件会按 GBK 解、**还会吃掉换行** → 行数少算（实测 `deploy\.env` 3 条报成 2 条） | 已修 `deploy\export-local.ps1`（`.env` 计数）、`deploy\first-deploy.ps1`（`expected.txt` 读取）改 `ReadAllText` + UTF8；48 个自有 `.ps1` 全扫：其余 `Get-Content` 命中都是日志/状态文件（非 CJK），14 处 CJK 写出（`Export-Csv` / `WriteAllText`）已显式 `-Encoding UTF8` → 无需改 |
@@ -163,7 +189,7 @@
 | B4 | 打断优先级仲裁：云端 > 触摸 > BGM（云端会话期触摸/BGM 一律抑制，只记日志不抢话） | `doll_voice.h/.cc` 的 `PlaySource` + `IsCloudSessionActive/CurrentSource/StopLocalAudio`；验收脚本 `tools\test-priority.ps1` + 菜单第 18 项；bin 里 3 处 `suppressed: cloud session active`、旧抢占日志 0 处 |
 | B5 | 灵敏度统一：四触点 0.050/sens9/filter-on/3、**BGM 点独立 0.080**（`DOLL_BGM_TOUCH_THRESHOLD` + static_assert + 可 grep 的字面量）、唤醒 0.180、上行麦克风 **36 dB**、通用档模板六键补平；新增门禁 `tools\check-sensitivity.ps1`（七段）+ 菜单第 19 项；全档固件强制重编（en 12/12 ✅、zh 进行中） | esp-spot 提交 `eeae1b9` + 父仓 `738f6f2`；门禁首跑 `PASS 14 / FAIL 4 / SKIP 1`，4 条 FAIL 全是"旧 bin 缺新字面量" |
 | B7 | 皇家卫兵三语「憨憨笨笨」音色：Round 11 试听包 18 候选 → 用户点号（zh 最后一个 / en 倒数第二个 / es 第三个）→ `voices.json` 三行改为 `saturn_zh_male_tiancaitongzhuo_tob` -6/1.00 ・ `ICL_uranus_en_male_noah_tob` -6/0.96 ・ `en_male_fernando-martinez_uranus_bigtts` -8/0.94 | 试听包 `音色试听15_第11轮_bear33_三语憨憨_20261007\`；重录 3 套 + 重打 3 包（3.09/3.24/3.20 MB）+ `verify-pack-contents.py` 150/150 ALL OK + 云端 `apply-voice-matrix.ps1` 同步 3 个智能体；提交 `8bc146a` |
-| 口径变更 | 单次回复上限 `sys_params 105` 12000 → **500 字**（用户 2026-10-07 定）；`<brevity_directive>` 补该硬上限 | 改前真值 `xiaozhi-server\b3-db-before-20261007-160518.json`；提示词补丁新 md5 `2a792cd3fa5dd1547c60bf364e8c21fd`（容器内一致） |
+| 口径变更 | 历史误配：`sys_params 105` 曾设500，但实际是每日累计额度；2026-10-08已纠正为0，单次500由回复限流器实施 | 改前真值 `xiaozhi-server\b3-db-before-20261007-160518.json`；提示词补丁新 md5 `2a792cd3fa5dd1547c60bf364e8c21fd`（容器内一致） |
 | B8 | 菜单：第 17/18/19 项 + 口径 135/45 → 150/50（只改活界面）；第 8/14 项从"指向不存在的脚本"改成真实命令；`135套验收清单.md` 归档 `_archive\老文档\`；4 个修复脚本沉淀进 `tools\aitoy-*.py` | 提交 `1dcb031` / `d828e23` / `7be027e`；`check-docs-consistency` 回到 `PASS 4 / FAIL 0 / SKIP 3` |
 | 顺带修的 bug | `doll-voice\regen-all-volc.ps1` 的片段数门槛写死 10（现役 16）⇒ 把所有成功的重录误判 FAIL；菜单入口指向不存在的 `start-server.bat` / `run-test.bat` | 改成 16 后重录 3 套全 OK；菜单改调 `docker compose` / `flash-idf55.bat`+`monitor-idf55.bat` |
 | 顺带教训 | 用 `write` 工具写 `.ps1` **必丢 UTF-8 BOM**，PS 5.1 会把中文按 GBK 解 ⇒ 整份脚本语法崩（`[澶辫触]` 那种乱码）；`.bat` 同理必须按 GBK 写回 | 本轮又踩两次：`_tmp\flash-when-ready-rabbit.ps1`（11 条语法错）与 `ESP-Spot测试菜单.bat`（写成 UTF-8 后 72908 → 84593 字节）—— 都已按铁律 8 修正 |
@@ -223,8 +249,32 @@
 
 24. **灵敏度只有一套口径，门 = `tools\check-sensitivity.ps1`**（2026-10-07 玩偶线改造 B5 落地）：四个触点 **0.050 / sens 9 / filter-on / debounce 3 / volume 100**（11 个产品档 + 两个通用档模板 `sdkconfig.console` / `-en` 全对齐）；**BGM 点（第 5 触点 IO7）单独 0.080**（`main\boards\esp-spot\config.h` 的 `DOLL_BGM_TOUCH_THRESHOLD` + `static_assert` + 开机日志 `DOLL_BGM_SENS_TAG`，`AddBgmPad()` 改用它）；唤醒词 **0.180**（`doll-voice\build-pack.ps1`，150 包实测一致）；上行麦克风 **36 dB**（`main\audio\codecs\es8311_audio_codec.cc`，旧值 30，量程 0~42）；云端 VAD `0.4 / 400ms` + `302=20 / 105=12000 / 311=true`（`xiaozhi-server\b3-apply-server-params.py` + `b3-db-before.json` 带回滚 SQL）。**动任何一个都要重跑这条门禁**：七段只读核对，`-Db off` 可离线跑、`-Strict` 把 SKIP 也算失败。
 25. **菜单新增第 18/19 项**（2026-10-07）：第 18 项 = 打断优先级验收（`tools\test-priority.ps1`，4 条必过 + 1 条反向判据，抓 150 秒串口日志、按提示做 4 步手测）；第 19 项 = 灵敏度口径门禁（`tools\check-sensitivity.ps1`）。第 17 项 = 一键烧录（自动认板：没登记 / 受保护板一律拒绝）。菜单口径已同步成 **150 套 / 50 角色**，历史陈述（带日期那几条）与交接文档故意不动。
-26. **改固件源码后必须全量重编 22 份产品档固件**（11 个 tag × zh/en）：`powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\build-all-profile-fw.ps1 -Force`（`-Force` 先删旧 bin 再编，编失败不留旧固件冒充成功）。单份日志 `_tmp\build-<lang>-<tag>.log`、汇总 `_tmp\build-profile-summary.csv`，一份 5~16 分钟。改了 `config.h` / `es8311_audio_codec.cc` / `esp_spot_board_push.cc` 这类文件**不重编 = 板上还是旧口径**，`tools\check-sensitivity.ps1` 第 6 段会当场把旧 bin 报出来。
+26. **改固件源码后必须全量重编当前档位表的全部固件**（当前 12 个 tag × zh/en = 24 份）：`powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\build-all-profile-fw.ps1 -Force`（`-Force` 先删旧 bin 再编，编失败不留旧固件冒充成功）。单份日志 `_tmp\build-<lang>-<tag>.log`、汇总 `_tmp\build-profile-summary.csv`，一份 5~16 分钟。改了 `config.h` / `es8311_audio_codec.cc` / `esp_spot_board_push.cc` 这类文件**不重编 = 板上还是旧口径**，`tools\check-sensitivity.ps1` 第 6 段会当场把旧 bin 报出来。
   27. **玩偶"没反应"的第一判据：先看设备状态是不是 `idle`**（2026-10-08 上午定，血的教训）：抓开机日志，只要看到 `STATE: activating` + `E EspTcp: Failed to connect to <本机IP>:8002, code=0x71` + `Check new version failed, retry in 10/20/40/… seconds` 就是**本地云服务没起**（Docker Desktop 没启动 ⇒ `xiaozhi-esp32-server` 等四容器全下线 ⇒ 8002 的 OTA/激活接口不可达）⇒ **activating 状态下固件既不处理触摸、也不处理唤醒**，症状与"固件坏 / 板子坏"一模一样（我因此误判了一整晚，改了固件、换了板子、写了探针，全打偏）。起服务：`Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"` → 等到 `docker server` 起来 → `cd C:\AITOY\xiaozhi-server; docker compose -f docker-compose.full.yml up -d` → 确认 8000 / 8002 / 8003 三个口都在 LISTENING。顺序永远是：**先看设备状态 → 再看固件日志 → 最后才怀疑硬件**。配套只读体检工具 `tools\touch-raw-check.ps1`（一键烧项目自带 `example\simple_touch` 标定例程、逐通道统计原始值 min/max/跨度，直接判"手指按上去信号有没有进芯片"）。
 
    28. **自动判据只锚 `[OK]` + 一个稳定关键字，别锚整句**（2026-10-08 定，这是第三次撞上"假失败"）：`tools\auto-flash.ps1` 第 6 步用四条 ASCII 哨兵核对四步是否真跑完，其中找的是 `[OK] 四步都跑完了`，而 `tools\loadtest\prep-group.ps1:634` 现在打的是 `[OK] 全部完成 —— 按上面的体验卡 ①->④ 走一遍即可` ⇒ **整句对不上 ⇒ 四步实际全绿也 exit 1**（2026-10-08 上午烧 elf 台架板时撞上，`exit code 1` 吓人但烧录完全成功）。已放宽成 `\[OK\]\s*(四步都跑完了|全部完成)`（云端那条同时接受 `云端绑定|云端包`），并用**当次真实日志** `tools\loadtest\logs\auto-flash-20261008-100201.log` 回放验证。**两条配套规矩**：① 写判据只认 `[OK]` + 关键字，绝不复述整句（上游改一个标点就全线假失败）；② 看到"明明全绿却报 FAIL"，**先拿当次真实日志回放判据**再怀疑流程 —— 这次回放当场推翻了我"云端绑定写成云端包"的猜测（那条本来就命中，真凶只有"四步收尾"一句）。
 
+
+
+## 2026-10-08 触摸失效复核（Codex）
+
+本次真机确认：IO14 异常测量阻塞 SCAN_DONE，所有触摸 FSM 因而不再接收数据。临时排除 IO14 后，其余四通道实时采样与 0.050 档触发恢复。已加测量超时恢复与逐通道隔离，通用中文产品固件编译通过并临时上板：IO14 明确报错，IO3/IO9/IO13 触摸语音与 IO7 BGM 实际播放。IO14 自身异常来源仍待检查；不能把隔离后的恢复写成五触点全部验收通过。
+
+旧“raw 固定=接线/硬件坏”“raw 动 1 个数=硬件正常”两种判据均作废。判定必须先确认采样有效；产品固件与标定例程共享 IDF/lowlevel/FSM，不能拿两者同症状排除共同软件故障。工具 `tools/analyze-touch-log.py` 和 `tools/touch-raw-check.ps1 -AnalyzeLog` 已固化回放判据。详见 [本次排查记录](排查_20261008_触摸失效与工作流程.md)。24/24 变体重编已完成并确认包含故障隔离标记，受保护板已按用户正式授权保留修复版；完整证据见该记录。
+
+
+## 2026-10-10 灯圈语音控制 v2 与冷启动修复（DSH）
+
+**展示板现状**：MAC `d0:cf:13:31:63:d4` / COM10 / `gnome_r10`·en，在板固件 = 批 2 灯效版 `sha256 09EBEFD4292ADA232C854547D0A120190FB86CA2E27ED139FBE06B94DEDD8615`（2,954,416 B），上一版 `FA174F02…`（批 1 触发放行版）与再上一版 `DE595BA4…`（shared-afe-v2）分别留作回滚锚点，备份在 `_tmp\app-flash-backups\20261010-142642-806\` 与 `-140808-090\`。
+
+**板侧（esp-spot，加法式，未动既有语义）**：
+- `main\led\circular_strip.{h,cc}`：`ApplyLighting(action, color, brightness, color2, repeat, interval_ms)` 六参重载（旧三参调用点行为不变）；新增 8 个效果 `alternating` / `split` / `heartbeat` / `chase` / `chase_reverse` / `rainbow_breathe` / `strobe` / `flash_n` 与 `faster` / `slower`（×0.7 / ×1.4，clamp 50–2000 ms，无动画时报 `no_active_effect` 并拒改 NVS）；默认节拍集中在 `LightingIntervalMsLocked()`（strobe 80 / heartbeat·chase·chase_reverse 100 / flash_n 150 / alternating 400 / 其余 250 ms）；`RenderLightingNoLock()` 逐像素渲染（static·breathe·cycle 数学与旧版逐位一致）；`GetLightingStatus()` JSON 扩到 768 B，新增 `color2` / `interval_ms` / `repeat`。
+- `main\boards\esp-spot\esp_spot_board_push.cc`：MCP `self.light_ring.set` 增 `color2` / `repeat`(0–20) / `interval`(0 或 50–2000)，`color` 与 `color2` 双色校验，非法参数抛 `Invalid light ring action, color or parameter`。另有既有故障触点治理：测量超时 0x3fffff + **连续** 3 次超时才隔离单通道（`touch IO%lu quarantined…`），新增本地口令 `release pads` 一键解除隔离（`TouchGuardReleaseQuarantined`：fsm_stop → mask 放回 → fsm_start，失败自动回滚）。
+- `main\audio\wake_words\custom_wake_word.cc`：本地 MultiNet 三段式安装（角色词 → 14 条灯光口令 → `release pads` → 6 条效果口令），每段独立回退，日志 `Shared AFE commands: 14 lighting + pads + effects`；断网也能用这 20 条英文命令。
+- `main\application.cc`：`lighting:<op>` 本地就地生效（不开会话、不静音麦克风），`pads:release` 走 `Board::RequestTouchPadRelease()`。
+
+**云端（`xiaozhi-server\patches\aitoy_lighting.py`，bind-mount，改动后已 recreate 容器）**：口令表扩到 119 种词形（含中文 开灯/关灯/交替闪烁/流水灯/心跳灯/爆闪/彩虹呼吸/交替闪红蓝/红蓝交替闪烁/双色分区红蓝/闪 N 下/快一点/慢一点）；英文数字词 one–twenty 与 `split|separate … A and B` 已补；裸速度词只在 60 秒灯光上下文内生效，普通聊天不劫持（`灯坏了` / `这个红灯真好看` / `turn off the music` 均 null）；`_confirmed` 按 mode/color/color2/repeat/brightness 逐项校验设备回执；**成功不播报**（以灯光变化为反馈），失败只播一句；不劫持时不影响正常对话与 TTS。
+
+**验证证据**：离线 24 项测试全绿（`tests\test_lighting.py` 20 / `test_reply_limit.py` 2 / `test_asr_lighting_context.py` 2）；新门禁 `python tools\check-lighting-phrases.py` → 板侧 19 动作 / 本地 21 短语 / 云端 119 词形一致，exit 0；容器内夹具 `_tmp\lighting-v2-20261010\test_actual_effects_router.py` 走真实 `startToChat` + MCP 14 条命令 → `PASS … no success speech; mismatch answered`；启动核对日志 `_tmp\lighting-v2-20261010\verify-lighting-v2-boot.log`（`led output budget: count=8 max_rgb_sum=24`、`Shared AFE commands: 14 lighting + pads + effects`、`STATE: idle` @5880 ms、`Recognition resumed at 6342 ms`、无 panic；唯一 error 是既有的 `i2c.master: this port has not been initialized`）。
+
+**遗留**：① IO14 仍每次开机 2060 ms 被隔离（baseline raw 1961908，其余通道 13213–18016）——引脚通路电气异常，非阈值问题，本板先隔离、等新板；② 改动**尚未传播到 150 套发布件**（`propagated_to_150=false`），按铁律 26 传播时须 `tools\build-all-profile-fw.ps1 -Force` 全量重编 24 份并跑 `check-profile-bins.py` + `check-sensitivity.ps1`；③ 灯效默认亮度预算仍是 `max_rgb_sum=24`，`strobe` 80 ms 的电流与发热未实测；④ 中文档位暂无本地词表（中文口令一律走云端）；⑤ 真机语音验收清单见 [灯效扩充 v2 方案](方案_20261010_灯光效果扩充_v2.md) §10、口令表见 [云端灯圈口令](云端灯圈口令_20261010.md)。

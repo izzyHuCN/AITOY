@@ -45,7 +45,7 @@
 1. 智控台界面：设备管理 → 编辑 → 选智能体 → 保存；
 2. 命令行（我常用，秒级）：
 ```powershell
-docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -e "use xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_zh' WHERE mac_address='d0:cf:13:31:64:4c';"
+docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -e "use xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_zh' WHERE mac_address='d0:cf:13:31:64:4c';"
 ```
 `agent_id` 命名规则：`ag_<角色>_<语言>`，例如 `ag_santa_zh`、`ag_bear_en`、`ag_pumpkin_monster_es`。
 
@@ -107,8 +107,8 @@ docker compose -f docker-compose.full.yml restart xiaozhi-esp32-server
 ASR duration    volc.seedasr.sauc.duration     DENIED  requested resource not granted
 ASR concurrent  volc.seedasr.sauc.concurrent   DENIED  requested resource not granted
 ASR bigasr v1   volc.bigasr.sauc.duration      DENIED  requested resource not granted
-TTS 2.0         seed-tts-2.0                   DENIED  requested resource not granted
-TTS 1.0         volc.service_type.10029        DENIED  requested resource not granted
+TTS 2.0         REDACTED                   DENIED  requested resource not granted
+TTS 1.0         REDACTED        DENIED  requested resource not granted
 ```
 
 **判断依据**：同一把 Key、同一套请求头在 22:42 还能正常识别+合成；错误是"资源未授权"而不是"Key 无效"；

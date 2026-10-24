@@ -1,0 +1,15 @@
+上游基线文件行尾普查（补丁落地前的真实字节，2026-10-14）
+========================================================================
+repo : xinnan-tech/xiaozhi-esp32-server  commit 65a3fae9fc12dcce4bfb9e73c7b7ddbe39d41829
+path : main/manager-api/src/main/java/xiaozhi/
+
+被补丁修改的 5 个文件:
+  LF-only  modules/device/controller/DeviceController.java                  9563B  lines= 216  crlf=   0  lfOnly=216  sha256=c14760f15dd5cca7ae326b5dc56a06ae681a56a45382ee5c143bca05313b2298
+  LF-only  modules/device/service/DeviceService.java                        3635B  lines= 140  crlf=   0  lfOnly=140  sha256=e7e5c174531fafb084d152b7861cdbf4ea206c73a7c94245b7951417b3839598
+  LF-only  modules/device/service/impl/DeviceServiceImpl.java              36790B  lines= 884  crlf=   0  lfOnly=884  sha256=26f5d6acbc8680232da1d8f2d8b5ad43eeaee04d4c35323f7c0f31505ce76743
+  MIXED    modules/agent/service/AgentChatHistoryService.java               2521B  lines=  90  crlf=  70  lfOnly= 20  sha256=adbf7e0aabc00d9830c7a8727acbe44658e8fa1f9aabc2e4588c2eacb4fe78ce
+  LF-only  modules/agent/service/impl/AgentChatHistoryServiceImpl.java      9413B  lines= 213  crlf=   0  lfOnly=213  sha256=738c2127023b59dc7e150c1bb7fa86c960cac05bb849b07bdab704c56870a0c4
+
+新增（包内新建，纯 LF）: modules/device/vo/DeviceMineVO.java, modules/device/vo/DeviceSessionVO.java
+
+结论: modules/agent/service/AgentChatHistoryService.java 自身为混合行尾 ⇒ 补丁必须按原始字节对齐，不能用 --ignore-cr-at-eol（本机 git 2.55.0 windows 不支持该开关）。

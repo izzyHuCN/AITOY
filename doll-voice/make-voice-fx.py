@@ -33,7 +33,7 @@ def collapse_equivalent(recipes: list, where: str) -> list:
     """同键且 pitch/fx 一致 => 等价，只留第一条；同键而 pitch 或 fx 不同 => 报冲突并退出。
 
     为什么"同键即等价"：云端两条腿查配方都是线性扫、**首个命中就用**
-    （xiaozhi-server/patches/huoshan_double_stream_apikey.py、deploy/out/patches/edge_tts_postprocess.py），
+    （xiaozhi-server/patches/REDACTED.py、deploy/out/patches/edge_tts_postprocess.py），
     后一条永远轮不到 —— 所以同键 + pitch/fx 相同就是同一条配方，
     多出来的只是复用型 SKU「逐字段复制基线」的复制痕迹，不该当成错误。
     """
@@ -104,7 +104,7 @@ def build() -> dict:
                     "fx": fx,
                 })
     # 键必须唯一**且参数一致**。云端两条腿查配方都是线性扫、首个命中即用
-    # （xiaozhi-server\patches\huoshan_double_stream_apikey.py、deploy\out\patches\edge_tts_postprocess.py），
+    # （xiaozhi-server\patches\REDACTED.py、deploy\out\patches\edge_tts_postprocess.py），
     # 所以 (voice, rate) 相同 + pitch/fx 也相同 = 两条配方完全等价，合并成一条即可
     # （复用型 SKU「逐字段复制基线」必然产生这种同键条目，那不是错误，不该让 --check 红灯）。
     # 只有同键而 pitch 或 fx 不同，才是真二义：仍然报冲突并退出（保住抓真二义的能力）。

@@ -1,7 +1,0 @@
-#  播放音量（"audio volume:" 那行 = 三层音量里的**第 1 层**，0~100 的那级）：
-#  抄进验收记录，方便核对"这份固件烧的是不是音量拉满档"，**不参与 PASS/FAIL**。
-#  实测值来自 NVS 或这份固件的编译期默认（见 audio_codec.cc 的 Start()）；
-#  同一行末尾的 "volume default=<n> pin=<0|1>" 是编译期字面量，可证明固件这一档。
-$script:A1dVolume = "未观察到（开机日志里没有 audio volume 那行 —— 板上固件早于「音量日志」这个特性？）"
-$volLines = @(Get-MatchedLines $bootText 'audio volume:')
-if ($volLines.Count -gt 0) { $script:A1dVolume = [string]$volLines[0] }

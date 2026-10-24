@@ -1,4 +1,5 @@
-﻿# ===================================================================
+﻿# 2026-10-09: latest-request replaces playback blocking and cross-pad burst blocking by user request.
+# ===================================================================
 #  产品档对账（一款产品一块板）：tools\touch-profiles.txt 是唯一真源，本脚本保证
 #  "产品档表 <-> 生成器 build-test-profile.bat <-> 引用的档位 tag <-> 角色 slug"
 #  四个地方说的是同一件事，任一处不一致就报错。
@@ -45,7 +46,7 @@
 #       该档位的阈值串、sens level，以及音乐点的开机串（bgm=IO<n> / bgm=none ...；
 #       bgm=hold 另加 ", bgm=hold1s" —— 非 hold 的档不许有它）；
 #       filter=on 还要有整行 "touch filter: on (blank 300ms, debounce 3, cooldown
-#       500ms, burst 250ms, playing-guard)"（并单独查一次 ", playing-guard"—— 第 4 层
+#       500ms, latest-request)"（并单独查一次 ", latest-request"—— 第 4 层
 #       播放期屏蔽的证据，防它被静默摘掉），filter=off 反过来不许有这半行
 #       （一行过滤代码都不许编进去）
 #       led 非空还要有 ", led=IO<n> x<n>"（缺省反过来不许有 ", led=IO"）；
@@ -62,7 +63,7 @@
 #
 #  退出码：0 = 全一致；1 = 有不一致（明细见输出）；2 = 真源文件缺失/读不到
 # ===================================================================
-param([string]$Root = "C:\AITOY")
+param([string]$Root = "C:\AITOY", [switch]$SourceOnly)
 
 $ErrorActionPreference = "Continue"
 $bad = 0
@@ -271,20 +272,33 @@ if (-not (Test-Path -LiteralPath $genPath)) {
     #   b) 烧之前先认板子 MAC（tools\find-board-mac.ps1），受保护的那块
     #      d0:cf:13:31:64:4c 要拒绝（AITOY_ALLOW_PROTECTED=1 才放行）
     #   c) 认不出板子 MAC / 认不到串口就别烧（绝不猜是哪一块、绝不猜口）
-    $genCmdLines = @(($genTxt -split "\r?\n") | Where-Object { $_ -notmatch '^\s*(REM|rem|::)' })
+    # 检查可执行代码；注释和 echo 的说明文字不算烧录命令。
+    $genCmdLines = @(($genTxt -split "\r?\n") | Where-Object { $_ -notmatch '^\s*(REM\b|::|@?echo\b)' })
     $genCmd = $genCmdLines -join "`n"
+    $hasSafeFlash = $genCmd -match '(?im)^\s*powershell[^\r\n]*-File\s+"[^"\r\n]*flash-app-safe\.ps1"[^\r\n]*-Port\s+[^\r\n]+-App\s+'
+    $hasIdfFlash = $genCmd -match '(?im)idf\.py[^\r\n]*\bflash\b'
     $erases = ($genCmd -match "(?m)(idf\.py|esptool)[^\r\n]*\berase[-_]flash\b") -or ($genCmd -match "(?m)^\s*erase[-_]flash\b")
-    $hasMacGate = ($genCmd -match "d0:cf:13:31:64:4c") -and ($genCmd -match "find-board-mac")
-    $hasFlash   = ($genCmd -match "(?m)idf\.py.*\bflash\b")
-    if ($erases) {
-        Bad "生成器里有 erase-flash —— 只许覆盖 app 分区（设备里的配网/NVS 不能被抹掉）"
-    } elseif (-not $hasMacGate) {
-        Bad "生成器里没有旧测试板保护闸（受保护 MAC d0:cf:13:31:64:4c + tools\find-board-mac.ps1）—— 烧之前必须先认板子"
-    } elseif (-not $hasFlash) {
-        Bad "生成器里没有 flash 这条路 —— 菜单第 15 项要靠 build-test-profile.bat <产品tag> flash <COMx>"
-    } else {
-        Ok "生成器：编译 + flash 一条路，且不 erase-flash、带旧测试板保护闸（受保护 MAC 拒绝）"
+    $helperPath = Join-Path $Root "tools\flash-app-safe.ps1"
+    $helperCmd = ""
+    if (Test-Path -LiteralPath $helperPath) {
+        $helperText = [IO.File]::ReadAllText($helperPath)
+        $helperCmd = @(($helperText -split "\r?\n") | Where-Object { $_ -notmatch '^\s*#' }) -join "`n"
     }
+    $helperErases = $helperCmd -match '\berase[-_]flash\b'
+    $hasMacGate = ($helperCmd -match "d0:cf:13:31:64:4c") -and
+                  ($helperCmd -match "read_mac") -and
+                  ($helperCmd -match 'if\s*\(-not\s+\$match\.Success\)\s*\{\s*throw') -and
+                  ($helperCmd -match 'if\s*\(\$protected\s+-and\s+\$env:AITOY_ALLOW_PROTECTED\s+-ne\s+''1''\)\s*\{\s*throw')
+    $hasAppOnly = ($helperCmd -match "flash-app-safe-layout\.py") -and
+                  ($helperCmd -match 'Invoke-Esp @\(''read_flash'',\$offset') -and
+                  ($helperCmd -match 'Invoke-Esp @\(''write_flash'',\$offset,\$App\)') -and
+                  ($helperCmd -match 'Invoke-Esp @\(''verify_flash'',\$offset,\$App\)')
+    if ($erases -or $helperErases) { Bad "生成器/helper 中有 erase-flash 命令，拒绝" }
+    elseif ($hasIdfFlash) { Bad "生成器仍执行 idf.py flash，会覆盖资源或 OTA 状态，必须走 flash-app-safe.ps1" }
+    elseif (-not $hasSafeFlash) { Bad "生成器未调用 flash-app-safe.ps1 -Port ... -App ..." }
+    elseif (-not $hasMacGate) { Bad "安全 helper 缺真实 MAC 读取失败拒绝或受保护 MAC 拒绝闸" }
+    elseif (-not $hasAppOnly) { Bad "安全 helper 缺活动应用布局判断、原应用备份、写入或校验" }
+    else { Ok "生成器：使用安全应用烧录 helper；真实 MAC 保护、活动应用备份写入校验齐全，无 idf.py flash/擦除命令" }
 
     foreach ($r in $rows) {
         $env:AITOY_PROFILE_PROBE = "1"
@@ -444,7 +458,9 @@ foreach ($r in $rows) {
         if ($pinOk) { Ok ("产品档 $($r.Tag)：sdkconfig.console-$($r.Tag) 里四个引脚功能与真源一致，老测试映射开关是关的") }
 
         $bin = Join-Path $XZ ("build-" + $r.Tag + "\xiaozhi.bin")
-        if (-not (Test-Path -LiteralPath $bin)) {
+        if ($SourceOnly) {
+            Skip ("产品档 $($r.Tag)：SourceOnly 跳过旧构建产物")
+        } elseif (-not (Test-Path -LiteralPath $bin)) {
             Skip ("产品档 $($r.Tag)：build-$($r.Tag)\xiaozhi.bin 不在（还没编过）")
         } else {
             $bytes = [System.IO.File]::ReadAllBytes($bin)
@@ -452,7 +468,9 @@ foreach ($r in $rows) {
             $m = Get-ProfileMap $r
             $okMap = $btxt.Contains($m)
             $okThr = $btxt.Contains("touch sensitivity: threshold=" + $lv.Text)
-            $okSens = $btxt.Contains("sens level " + $lv.Sens)
+            $okSens = $btxt.Contains("sens level " + $lv.Sens + ")")
+            $okRevision = $btxt.Contains("local arbitration revision=3: cloud first; touch/bgm latest request wins")
+            $okGuard = $btxt.Contains("touch fault guard enabled: measurement timeout=4194303, repeated faults isolated per pad")
             # 第 5 个 pad：off = 开机日志那行必须是 bgm=none (BGM pad disabled by config)；
             #           on  = 必须是 bgm=IO<正整数>（通道号就是 IO 号）。
             if ($r.Bgm -eq "off") { $okBgm = $btxt.Contains("bgm=none (BGM pad disabled by config)") }
@@ -462,13 +480,13 @@ foreach ($r in $rows) {
             if ($r.Bgm -eq "hold") { $okHold = $btxt.Contains(", bgm=hold1s") }
             else { $okHold = -not $btxt.Contains(", bgm=hold") }
             # 第 11 列 filter：on = 整行 "touch filter: on (blank 300ms, debounce 3,
-            #   cooldown 500ms, burst 250ms, playing-guard)" 必须在（与 config.h 的
-            #   DOLL_TOUCH_FILTER_TAG 一字不差），且 ", playing-guard" 单独也要在
-            #   （第 4 层：播放期屏蔽 —— 新加的一层，单独一条自检防它被静默摘掉）；
+            #   cooldown 500ms, latest-request)" 必须在（与 config.h 的
+            #   DOLL_TOUCH_FILTER_TAG 一字不差），且 ", latest-request" 单独也要在
+            #   （本地最新请求接管标识，防旧播放期屏蔽固件混入）；
             #   off = "touch filter: on (" 这半行不许出现（一行过滤代码都不许编进去）。
             if ($r.Filter -eq "on") {
-                $okFilter = $btxt.Contains("touch filter: on (blank 300ms, debounce 3, cooldown 500ms, burst 250ms, playing-guard)") `
-                            -and $btxt.Contains(", playing-guard")
+                $okFilter = $btxt.Contains("touch filter: on (blank 300ms, debounce 3, cooldown 500ms, latest-request)") `
+                            -and $btxt.Contains(", latest-request")
             }
             else { $okFilter = -not $btxt.Contains("touch filter: on (") }
             # 第 12 列 led：非空 = bin 里必须有开机日志后缀 ", led=IO45 x12"（与 config.h 的
@@ -481,10 +499,12 @@ foreach ($r in $rows) {
                 $disabledLine = $btxt.Contains("Deep sleep disabled (CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=0) - test build")
                 if ($r.Sleep -eq "off") { $okSleep = $disabledLine } else { $okSleep = -not $disabledLine }
             } else { $okSleep = $true }
-            if ($okMap -and $okThr -and $okSens -and $okBgm -and $okFilter -and $okHold -and $okLed -and $okSleep) {
+            if ($okMap -and $okThr -and $okSens -and $okBgm -and $okFilter -and $okHold -and $okLed -and $okSleep -and $okRevision -and $okGuard) {
                 Ok ("产品档 $($r.Tag)：build-$($r.Tag)\xiaozhi.bin 里有真实映射串、threshold=$($lv.Text)、sens level $($lv.Sens)、音乐点串（bgm=$($r.Bgm)）、音乐点长按串、触摸过滤串（filter=$($r.Filter)）、灯环串（led=$($r.Led)）与深睡串（sleep=$($r.Sleep)）")
             } else {
                 $miss = @()
+                if (-not $okRevision) { $miss += "本地接管 v3" }
+                if (-not $okGuard) { $miss += "触摸测量超时隔离保护" }
                 if (-not $okMap) { $miss += "真实映射串" }
                 if (-not $okThr) { $miss += "threshold=$($lv.Text)" }
                 if (-not $okSens) { $miss += "sens level $($lv.Sens)" }
@@ -646,6 +666,18 @@ if (-not (Test-Path -LiteralPath $cfgPath)) {
             foreach ($h in $badHere) { Bad ("产品档 $($r.Tag)：config.h 的 DOLL_PAD_TABLE 与真源表不一致 —— " + $h) }
         }
     }
+}
+
+# 源码门禁同时检查本地接管修订与测量超时保护；SourceOnly 也执行。
+$sourceMarkers = @(
+    @{ File = "main\doll_voice.cc"; Marker = "local arbitration revision=3: cloud first; touch/bgm latest request wins"; Name = "本地接管 v3" },
+    @{ File = "main\boards\esp-spot\esp_spot_board_push.cc"; Marker = "touch fault guard enabled: measurement timeout=4194303, repeated faults isolated per pad"; Name = "触摸测量超时隔离保护" },
+    @{ File = "main\boards\esp-spot\config.h"; Marker = '"ms, latest-request)"'; Name = "latest-request 标记" }
+)
+foreach ($entry in $sourceMarkers) {
+    $sourceFile = Join-Path $XZ $entry.File
+    if ((Test-Path -LiteralPath $sourceFile) -and [IO.File]::ReadAllText($sourceFile).Contains($entry.Marker)) { Ok ("源码门禁：" + $entry.Name) }
+    else { Bad ("源码缺已验收功能：" + $entry.Name) }
 }
 
 Write-Host ""

@@ -140,6 +140,23 @@ $PLAN = [ordered]@{
         @{ f = (Join-Path $C "Christmas Magic Story.mp3");                                      a = "ZhenyaVegasMusic"; t = "Christmas Magic Story" },
         @{ f = (Join-Path $S "Merry Christmas (leberch).mp3");                                  a = "leberch";          t = "Merry Christmas" }
     )
+    # ---- 2026-10-22 新增三人设（r36–r38）----
+    #  圣诞女孩 / 圣诞小丑 ← 圣诞组（$C/$S）；万圣红眼木头骷髅杯 ← 万圣组（$H）。BGM 不许串。
+    girl_r36 = @(
+        @{ f = (Join-Path $C "Jingle Bells.mp3");                                              a = "brolefilmer";      t = "Jingle Bells" },
+        @{ f = (Join-Path $C "Playful Christmas - Holiday Classical Kids Optimistic.mp3");      a = "Sonican";          t = "Playful Christmas - Holiday, Classical, Kids, Optimistic" },
+        @{ f = (Join-Path $S "We Wish You A Merry Christmas (NastelBom).mp3");                  a = "NastelBom";        t = "We Wish You A Merry Christmas" }
+    )
+    clown_r37 = @(
+        @{ f = (Join-Path $C "Jingle Bells.mp3");                                              a = "brolefilmer";      t = "Jingle Bells" },
+        @{ f = (Join-Path $C "Christmas Magic Story.mp3");                                      a = "ZhenyaVegasMusic"; t = "Christmas Magic Story" },
+        @{ f = (Join-Path $S "Merry Christmas (leberch).mp3");                                  a = "leberch";          t = "Merry Christmas" }
+    )
+    skull_cup_r38 = @(
+        @{ f = (Join-Path $H "Halloween - Halloween Music.mp3");                                a = "Tatamusic";        t = "Halloween - Halloween Music" },
+        @{ f = (Join-Path $H "Spooky Halloween (SOULFULJAMTRACKS).mp3");                        a = "SOULFULJAMTRACKS"; t = "Spooky Halloween" },
+        @{ f = (Join-Path $H "Spooky Halloween (The_Mountain).mp3");                            a = "The_Mountain";     t = "Spooky Halloween" }
+    )
 }
 
 $af = ("loudnorm=I={0}:TP=-1.5:LRA=11" -f $Loudness)

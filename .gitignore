@@ -60,3 +60,18 @@ _serial-*.log
 # 误重定向产生的杂项（内容是控制台报错文本）
 /0
 /BGM：*
+
+# 本地天气凭据（含 key，永不入库；2026-10-13 候选7 本地落地）
+xiaozhi-server/data/aitoy_weather.json
+
+# Archive: credentials and restored plaintext never belong in Git
+.env*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+identity.txt
+originals/
+.archive-key/
+**/__pycache__/

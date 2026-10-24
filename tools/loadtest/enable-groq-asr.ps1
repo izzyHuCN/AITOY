@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  Turn on Spanish speech recognition by pointing the 7 Spanish agents
 #  at the console's Groq Whisper row (the Volcengine streaming ASR only
 #  understands Chinese/English).
@@ -25,16 +25,16 @@ $DB = "xiaozhi-esp32-server-db"
 $RD = "xiaozhi-esp32-server-redis"
 
 function Invoke-Sql([string]$sql) {
-    & docker exec $DB mysql -uroot -pxiaozhi_db_pw -e ("USE xiaozhi_esp32_server; " + $sql) 2>$null | Out-Null
+    & docker exec $DB mysql -uroot -pREDACTED -e ("USE xiaozhi_esp32_server; " + $sql) 2>$null | Out-Null
 }
 
 function Clear-ConsoleCache {
     foreach ($k in @("server:config", "sys:params")) {
-        & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL $k 2>$null | Out-Null
+        & docker exec $RD redis-cli -a REDACTED --no-auth-warning DEL $k 2>$null | Out-Null
     }
-    $keys = & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning KEYS "model:data:*" 2>$null
-    foreach ($k in $keys) { & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL $k 2>$null | Out-Null }
-    & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL "timbre:details:ASR_GroqASR" 2>$null | Out-Null
+    $keys = & docker exec $RD redis-cli -a REDACTED --no-auth-warning KEYS "model:data:*" 2>$null
+    foreach ($k in $keys) { & docker exec $RD redis-cli -a REDACTED --no-auth-warning DEL $k 2>$null | Out-Null }
+    & docker exec $RD redis-cli -a REDACTED --no-auth-warning DEL "timbre:details:ASR_GroqASR" 2>$null | Out-Null
 }
 
 if ($Disable) {
@@ -58,7 +58,7 @@ Write-Host ("[1/3] ASR_GroqASR 已写入 key（模型 {0}）" -f $ModelName)
 
 # 2) point the Spanish agents at it (per-agent, so zh/en are untouched)
 Invoke-Sql "UPDATE ai_agent SET asr_model_id='ASR_GroqASR' WHERE id LIKE '%_es';"
-$count = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -e "USE xiaozhi_esp32_server; SELECT COUNT(*) FROM ai_agent WHERE asr_model_id='ASR_GroqASR';" 2>$null
+$count = & docker exec $DB mysql -uroot -pREDACTED -N -e "USE xiaozhi_esp32_server; SELECT COUNT(*) FROM ai_agent WHERE asr_model_id='ASR_GroqASR';" 2>$null
 Write-Host ("[2/3] 已把 {0} 个智能体（西语）切到 Groq Whisper" -f $count)
 
 # 3) clear cache + restart console so the new rows are served

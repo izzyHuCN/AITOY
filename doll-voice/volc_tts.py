@@ -4,7 +4,7 @@
 
 为什么要复刻云端那套协议：本地语音包和云端对话必须是同一把嗓子，所以本地这条腿
 必须走**同一个 endpoint、同一套鉴权头、同一个 resource_id + speaker + req_params**。
-云端实现见 xiaozhi-server\\patches\\huoshan_double_stream_apikey.py（上游
+云端实现见 xiaozhi-server\\patches\\REDACTED.py（上游
 core/providers/tts/huoshan_double_stream.py）。本文件是它在离线合成场景下的最小复刻：
 只做「发一段文本 → 收全音频 → 落盘」，不含流式回调与 Opus 编码。
 
@@ -464,7 +464,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, help="输出文件路径（前缀；扩展名按 --format 补）")
     ap.add_argument("--format", default="mp3", choices=["mp3", "wav", "pcm", "ogg_opus"])
     ap.add_argument("--sample-rate", type=int, default=24000)
-    ap.add_argument("--resource-id", default="seed-tts-2.0", help="seed-tts-2.0（2.0 uranus 音色）/ volc.service_type.10029（1.0 moon 音色）")
+    ap.add_argument("--resource-id", default="REDACTED", help="REDACTED（2.0 uranus 音色）/ REDACTED（1.0 moon 音色）")
     ap.add_argument("--auth", default="apikey", choices=["apikey", "classic"], help="apikey=单 Key（新版控制台）；classic=旧版 appid+access_token")
     ap.add_argument("--appid", default="", help="classic 鉴权用（新版单 Key 鉴权不需要）")
     ap.add_argument("--speech-rate", type=int, default=0, help="火山标度，不是 edge 的百分比")

@@ -12,17 +12,16 @@
 #   tools\touch-raw-check.ps1 -NoFlash                 # 只抓（板上已经是例程）
 #   tools\touch-raw-check.ps1 -Out C:\AITOY\_tmp\logs\x.log
 #
-# 判定口径（脚本自己算，不看固件）：
-#   跨度 = max - min
-#   跨度 > 0 的通道数 >= 1  -> 触摸信号进得到芯片（硬件通），问题在固件逻辑
-#   跨度 = 0（全部 0）      -> 手指按上去信号没进芯片（线/铜片/该通道硬件）
-#   某个通道读数远大于其它（例如 30 万以上）-> 该通道饱和/被拉死，单独列出
+# 判定先检查采样健康：扫描完成计数 / FSM 有效数据 / 读数覆盖时长。
+# raw 有波动不等于手指触发；raw 冻结不等于硬件故障。
+# -AnalyzeLog <日志> 只回放已有日志，不探测端口、不烧录、不复位。
 
 param(
     [string]$Port = '',
     [int]$Seconds = 180,
     [string]$Out = '',
-    [switch]$NoFlash
+    [switch]$NoFlash,
+    [string]$AnalyzeLog = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,6 +31,22 @@ $BUILD = Join-Path $EX 'build'
 $PY = 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe'
 $MON = Join-Path $ROOT 'tools\serial-monitor.ps1'
 $FIND = Join-Path $ROOT 'tools\find-com-port.ps1'
+$ANALYZER = Join-Path $ROOT 'tools\analyze-touch-log.py'
+function Invoke-TouchAnalysis([string]$LogPath) {
+    $json = & $PY $ANALYZER $LogPath --json
+    $code = $LASTEXITCODE
+    if (-not $json) { Write-Host '  [失败] 日志分析器没有输出'; exit 6 }
+    $report = ($json -join "`n") | ConvertFrom-Json
+    Write-Host '  通道       样本       最小       最大       跨度    覆盖秒数'
+    foreach ($property in $report.channels.PSObject.Properties) {
+        $row = $property.Value
+        Write-Host ('  {0,-8} {1,6} {2,10} {3,10} {4,10} {5,9:N1}' -f $property.Name, $row.samples, $row.min, $row.max, $row.span, ($row.duration_ms / 1000.0))
+    }
+    Write-Host ('  [{0}] {1}' -f $report.code, $report.conclusion)
+    exit $code
+}
+if ($AnalyzeLog) { Invoke-TouchAnalysis $AnalyzeLog }
+
 
 if (-not $Out) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -76,53 +91,44 @@ if (-not $NoFlash) {
     Write-Host '  烧录      : OK（hash verified）'
 }
 
-# 3) 抓串口
-Write-Host ('  开始抓取  : ' + $Seconds + ' 秒 —— 现在请依次按住 IO13 / IO14 / IO3 / IO9 / IO7（各 2 秒）')
-& powershell -NoProfile -ExecutionPolicy Bypass -File $MON -Port $Port -Duration $Seconds -Reset -Out $Out | Out-Null
+# 3) 预检：先确认"读数正在流"，再让用户动手
+#    （2026-10-08 血的教训：有一次窗口里例程只打印了 2.5 秒就再没输出，
+#      整轮 4 分钟白抓 —— 用户在那边认真做动作，这边一个字都没记下来。）
+$pre = Join-Path ([System.IO.Path]::GetDirectoryName($Out)) '_preflight.log'
+$okPre = $false
+for ($try = 1; $try -le 3; $try++) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $MON -Port $Port -Duration 12 -Reset -Out $pre | Out-Null
+    $n = 0
+    if (Test-Path $pre) {
+        $n = @(Get-Content $pre -Encoding UTF8 -ErrorAction SilentlyContinue | Select-String -Pattern 'touch_cal:.*IO\d+').Count
+    }
+    Write-Host ('  预检第 ' + $try + ' 次: 12 秒里收到 ' + $n + ' 行读数')
+    if ($n -ge 5) {
+        $preText = [System.IO.File]::ReadAllText($pre, [System.Text.Encoding]::UTF8)
+        $rows = @($preText -split "`r?`n" | Where-Object { $_ -match 'touch_cal:.*IO\d+[-\w]*\s+\d+\s+\d+\s+[+-]?\d+(\.\d+)?%' })
+        $invalid = @($rows | Where-Object { $_ -match '\s-100\.00%' }).Count
+        if ($rows.Count -gt 0 -and $invalid -eq $rows.Count) {
+            Write-Host '  [失败] FSM 平滑值持续为零（-100%），打印在滚动不代表采样在工作。'
+            Write-Host '         先检查扫描完成计数、中断和超时恢复；本次不要求用户做触摸动作。'
+            exit 8
+        }
+        $okPre = $true
+        break
+    }
+    Start-Sleep -Seconds 2
+}
+if (-not $okPre) {
+    Write-Host '  [失败] 例程没有在持续输出读数 —— 不浪费你的时间，先不开窗口。'
+    Write-Host '         请检查：板子是否在跑（灯亮）、串口线是否插紧、有没有别的程序占着串口。'
+    exit 7
+}
+Write-Host '  预检      : 通过（读数在流）'
+
+# 4) 抓串口
+Write-Host ('  开始抓取  : ' + $Seconds + ' 秒 —— 现在请按提示动手（4 分钟版看聊天里的时间表）')
+& powershell -NoProfile -ExecutionPolicy Bypass -File $MON -Port $Port -Duration $Seconds -Out $Out | Out-Null
 if (-not (Test-Path $Out)) { Write-Host '  [失败] 没抓到日志'; exit 5 }
 Write-Host ('  日志      : ' + $Out + '（' + (Get-Item $Out).Length + ' 字节）')
 
-# 4) 统计
-$text = Get-Content $Out -Encoding UTF8 -ErrorAction SilentlyContinue
-$stat = @{}
-foreach ($l in $text) {
-    if ($l -notmatch 'touch_cal:') { continue }
-    foreach ($m in [regex]::Matches($l, '(IO\d+)[-\w]*\s+(\d+)\s+(\d+)')) {
-        $ch = $m.Groups[1].Value
-        $cur = [int64]$m.Groups[2].Value
-        if (-not $stat.ContainsKey($ch)) { $stat[$ch] = New-Object System.Collections.ArrayList }
-        [void]$stat[$ch].Add($cur)
-    }
-}
-if ($stat.Count -eq 0) {
-    Write-Host '  [失败] 日志里没有 touch_cal 读数行（板子没跑起来？口选错？）'
-    exit 6
-}
-
-Write-Host ''
-Write-Host '  通道        样本   最小        最大        跨度'
-Write-Host '  ------------------------------------------------------------------'
-$moving = 0
-$saturated = @()
-foreach ($ch in ($stat.Keys | Sort-Object)) {
-    $v = $stat[$ch]
-    $mn = ($v | Measure-Object -Minimum).Minimum
-    $mx = ($v | Measure-Object -Maximum).Maximum
-    $span = $mx - $mn
-    if ($span -gt 0) { $moving++ }
-    if ($mx -gt 200000) { $saturated += $ch }
-    Write-Host ('  {0,-10} {1,6}   {2,-11} {3,-11} {4}' -f $ch, $v.Count, $mn, $mx, $span)
-}
-Write-Host ''
-if ($moving -gt 0) {
-    Write-Host ('  [结论] 有 ' + $moving + ' 个通道读数随手指变化 -> 触摸信号进得到芯片；')
-    Write-Host '         若产品固件仍无反应，问题在固件逻辑（映射/过滤/状态机），不在硬件。'
-} else {
-    Write-Host '  [结论] 所有通道读数在抓取期间完全没变 -> 手指按上去信号没进芯片。'
-    Write-Host '         请确认：手指直接压在引脚/铜片上（不是导线绝缘皮上）；'
-    Write-Host '         换一块板子跑同一个脚本做对照（-Port COMx）。'
-}
-if ($saturated.Count -gt 0) {
-    Write-Host ('  [注意] 这些通道读数离群（>20 万），像被拉死/饱和: ' + ($saturated -join ', '))
-}
-exit 0
+# 5) 回放统一判据：没有有效采样证据时，不归因硬件。
+Invoke-TouchAnalysis $Out

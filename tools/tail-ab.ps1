@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  尾音对比样本：同一句渲染三个版本，供人耳判定"哪个修好了"
 #
 #     powershell -NoProfile -File C:\AITOY\tools\tail-ab.ps1
@@ -37,7 +37,7 @@ function Get-VolcKey {
     $ErrorActionPreference = "Continue"
     try {
         $sql = "USE xiaozhi_esp32_server; SELECT JSON_UNQUOTE(JSON_EXTRACT(config_json,'$.access_token')) FROM ai_model_config WHERE id='TTS_HuoshanApiKey';"
-        $raw = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -B -e $sql 2>$null
+        $raw = & docker exec $DB mysql -uroot -pREDACTED -N -B -e $sql 2>$null
         $k = ($raw | Where-Object { $_ -and $_.Trim().Length -gt 10 } | Select-Object -First 1)
         if ($k) { return $k.Trim() }
     } finally { $ErrorActionPreference = $prev }

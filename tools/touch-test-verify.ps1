@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  玩偶触摸测试 · 自动验收（测试菜单第 16 项）
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\touch-test-verify.ps1
@@ -385,7 +385,7 @@ Say ""
 
 # ===================================================================
 #  本次档位：菜单第 15 项写在 _tmp\touch-level.txt 里（真源 tools\touch-levels.txt）。
-#  没有这个文件 = 第 15 项还没选过档：按默认 v2 判定，并且明说（不假装知道烧的是哪一档）。
+#  没有这个文件 = 第 15 项还没选过档：按默认 v1b 判定，并且明说（不假装知道烧的是哪一档）。
 # ===================================================================
 $Lv = @{ Tag = ""; Thresh = ""; Text = ""; Sens = ""; Builddir = ""; Src = ""; Volume = ""; VolPin = "" }
 $LvDefault = $false
@@ -411,8 +411,20 @@ if ($LevelFile -and (Test-Path -LiteralPath $LevelFile)) {
 if ([string]::IsNullOrWhiteSpace($Lv.Tag)) {
     $LvDefault = $true
     $Lv.Src = "（没有 $LevelFile -> 按默认档 v1b 判定）"
-    $Lv.Tag = "v1b"; $Lv.Thresh = "0.050"; $Lv.Text = "0.050"; $Lv.Sens = "9"; $Lv.Builddir = "build-test-v1b"
+    $Lv.Tag = "v1b"; $Lv.Thresh = "0.045"; $Lv.Text = "0.045"; $Lv.Sens = "9"; $Lv.Builddir = "build-test-v1b"
     $Lv.Volume = "100"; $Lv.VolPin = "1"
+    # 无选档文件时仍以当前真源 v1b 为准，避免未来更新又漏改验收默认。
+    if (Test-Path -LiteralPath $LevelTable) {
+        foreach ($row in [IO.File]::ReadAllLines($LevelTable)) {
+            if ($row.Trim().StartsWith("#")) { continue }
+            $fields = $row -split "\|"
+            if ($fields.Count -ge 8 -and $fields[1].Trim() -eq "v1b") {
+                $Lv.Thresh = $fields[2].Trim(); $Lv.Text = $fields[3].Trim()
+                $Lv.Sens = $fields[4].Trim(); $Lv.Builddir = $fields[5].Trim()
+                break
+            }
+        }
+    }
 }
 Say ("  [档位] {0}   阈值 {1}   sens level {2}   产物 {3}\xiaozhi.bin" -f $Lv.Tag, $Lv.Thresh, $Lv.Sens, $Lv.Builddir)
 if ($Lv.Volume -ne "") { Say ("  [音量] 第 1 层播放音量 = {0} / 100（pin={1}；第 15 项记录的那个数；只记录、不参与 PASS/FAIL）" -f $Lv.Volume, $(if ($Lv.VolPin -eq "") { "?" } else { $Lv.VolPin })) }
@@ -485,7 +497,7 @@ if ($macWhy -ne "") {
     $cloudWhy = $macWhy
 } elseif (Get-Command docker -ErrorAction SilentlyContinue) {
     $q = "SELECT agent_id FROM ai_device WHERE mac_address='$DeviceId'"
-    $o = & docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e $q 2>$null
+    $o = & docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e $q 2>$null
     $code = $LASTEXITCODE
     foreach ($ln in @($o)) { if ("$ln".Trim() -ne "") { $cloudAgent = "$ln".Trim() } }
     if ($code -ne 0) { $cloudWhy = "docker exec 查询失败（服务器没起？先跑菜单第 8 项）" }

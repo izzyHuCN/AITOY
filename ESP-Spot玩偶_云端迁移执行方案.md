@@ -57,9 +57,9 @@ powershell -File C:\AITOY\deploy\first-deploy.ps1 -Server <公网IP>
 **验收**：
 ```bash
 docker compose -f /opt/xiaozhi/docker-compose.full.yml ps          # 4 个容器 Up
-docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N \
+docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N \
   -e "USE xiaozhi_esp32_server; SELECT COUNT(*) FROM ai_agent;"     # = 135
-docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N \
+docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N \
   -e "USE xiaozhi_esp32_server; SELECT mac_address, agent_id FROM ai_device;"   # 板子绑定仍在
 ```
 

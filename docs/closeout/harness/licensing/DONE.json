@@ -1,0 +1,186 @@
+{
+  "batch": 2,
+  "batch_title": "第二批 素材来源和许可核对",
+  "task_file": "C:\\AITOY-CLOSEOUT-20261024\\control\\HARNESS_TASK_2.md",
+  "status": "completed",
+  "completed_at": "2026-10-24T13:34:00+08:00",
+  "output_dir": "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\batch2",
+
+  "files_read": {
+    "count": 57,
+    "bytes": 74675,
+    "note": "只统计被打开并读取正文的文本文件；二进制音频未解码、未验听。",
+    "breakdown": [
+      { "root": "D:\\总\\BGM全量_20260928", "count": 46, "items": "00_说明.txt + 45× 02_ogg原文件\\<角色>\\来源与许可.txt" },
+      { "root": "C:\\AITOY\\BGM素材", "count": 8, "items": "README.md、圣诞小孩候选\\README.md、3× 候选表_*.csv、3× 素材清单.csv" },
+      { "root": "C:\\AITOY\\christmas-assets", "count": 1, "items": "README.md" },
+      { "root": "D:\\总\\机械狗最终版_实体遥控与网页操控\\动作音频", "count": 2, "items": "source-license-ledger.csv、selection-confirmed.md（批一已读，本批复用）" }
+    ]
+  },
+
+  "files_listed_not_read": {
+    "count": 285,
+    "roots": [
+      { "root": "D:\\总\\BGM全量_20260928", "listed": 227, "unread": 181, "items": "135× bgm_N.ogg、45× 试听 mp3、01_清单.csv" },
+      { "root": "C:\\AITOY\\BGM素材", "listed": 42, "unread": 34, "items": "17× 完整原曲 mp3、17× clip\\*.mp3" },
+      { "root": "C:\\AITOY\\christmas-assets", "listed": 73, "unread": 72, "items": "5× ogg、apply-voice.bat、check_ogg_structure.py、captures\\、各类 CSV/MD 报表" }
+    ],
+    "reason": "二进制音频与验证报表不含许可声明；本批目标是来源与许可核对，故只列目录不读正文。"
+  },
+
+  "outputs": [
+    {
+      "path": "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\batch2\\LICENSES.csv",
+      "bytes": 158909,
+      "sha256": "8898a3dd6f6eec67c6644c6607426b71032232241ad2ffffa17872bdb3bfd901",
+      "purpose": "机器可读许可台账",
+      "rows_data": 244,
+      "rows_header": 1,
+      "columns": ["source_path", "source_platform", "asset_identifier", "license_evidence_path", "private_backup_status", "public_redistribution_status", "notes"],
+      "columns_in_required_order": true,
+      "encoding": "UTF-8 with BOM",
+      "empty_cells": 0,
+      "integrity_check": { "source_path_missing_on_disk": 0, "license_evidence_path_missing_on_disk": 0 }
+    },
+    {
+      "path": "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\batch2\\LICENSING.md",
+      "bytes": 21989,
+      "sha256": "d91371bfd23e1ef51bf87e7e83d30ea66daae01f17d9c6c08f3ab385460db9bc",
+      "purpose": "人读的来源/许可说明：素材族、公有再分发限制、必须保留的署名",
+      "sections": 9
+    },
+    {
+      "path": "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\batch2\\DONE.json",
+      "bytes": null,
+      "sha256": null,
+      "purpose": "本批完成记录（自引用，不计算自身哈希）"
+    }
+  ],
+
+  "errors": [],
+
+  "warnings": [
+    "45 个角色目录只有 15 套不同的授权文本；30 个 SKU 目录的文本由基线角色整份复制，第一行角色名未改（例：02_ogg原文件\\gnome_r10\\来源与许可.txt 仍写 'beard 的背景音乐……'）。曲目内容确实相同，但逐角色举证时会名实不符。",
+    "同一首 brolefilmer 曲目出现两种标题字面：'Jingle Bells'（21 个目录）与 'Jingle Bells - Free Music Archive/Pixabay'（19 个目录），来源页同为 christmas-jingle-bells-12255/。无法从文件本身判定是同一录音的不同标题写法还是不同发行版本。",
+    "C:\\AITOY\\BGM素材\\README.md 自述 '已结案…别当配置真源'，其建议分配表与盘上入库有出入（建议 bear 第 3 首为 Merry Christmas/JoyInSound，盘上为 We Wish You A Merry Christmas/NastelBom）。本批以 来源与许可.txt 为准并记录差异。",
+    "17 个 clip 剪版全部恰好 481,114 B，本批未验听，无法确认确为 '掠前奏+淡入淡出' 的实际成品。",
+    "christmas-assets\\original\\ 三个 '原厂' 提示音无厂商名、无许可声明，再分发状态记 unknown。",
+    "动作音频台账中 C3-alt-menu-awesomeness.mp3（Menu Music / mrpoly）其许可列自评 '再分发权存疑, 不推荐交付'；本批确认该曲未进入任何交付物。",
+    "台账中 A4-trick-5-action-chiptunes.zip 与 F1-nes-shooter-WAV.zip 下载不完整、未交付，不对其主张许可事实。",
+    "台账引用的 _source-downloads\\、_dsp-masters\\ 原件目录不在本批读取范围，原件是否仍在盘记 unknown。",
+    "未找到 Pixabay / ccMixter / OpenGameArt 官方许可页的本地副本，只有项目内转述；本批按规则不联网，对外举证前需另行存档官方页面。",
+    "45 角色 × 16 条 × 3 语语音仅按交付包 README 字面记 '直接制作的原声'，未核生成链（doll-voice\\ 不在本批范围），不断言权利清洁。"
+  ],
+
+  "source_immutability": {
+    "checked_roots": ["D:\\总\\BGM全量_20260928", "C:\\AITOY\\BGM素材", "C:\\AITOY\\christmas-assets"],
+    "files_checked": 342,
+    "changed_since_batch_start": 0,
+    "batch_start_reference": "2026-10-24T13:24:00+08:00",
+    "newest_mtime_in_roots": "2026-10-07T19:05:45+08:00",
+    "conclusion": "三个来源目录在本批执行期间零修改"
+  },
+
+  "read_scope": {
+    "granted_by_task_2": ["D:\\总\\BGM全量_20260928", "C:\\AITOY\\BGM素材", "C:\\AITOY\\christmas-assets"],
+    "from_batch_1": [
+      "D:\\总\\机械狗最终版_实体遥控与网页操控\\动作音频\\source-license-ledger.csv",
+      "D:\\总\\机械狗最终版_实体遥控与网页操控\\动作音频\\selection-confirmed.md",
+      "D:\\总\\机械狗最终版_实体遥控与网页操控\\动作音频\\署名与许可说明.md",
+      "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\_work\\recs.xml（批一哈希台账，用于包内副本同源核对）"
+    ],
+    "written_paths": ["C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\batch2\\*", "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness\\_work\\batch2_licenses_v2.ps1"]
+  },
+
+  "not_performed": [
+    "未联网、未登录任何外部平台（Pixabay / ccMixter / OpenGameArt 页面均未在线核对）",
+    "未解压任何压缩包（含 A4/F1 两个不完整 zip）",
+    "未执行任何来源目录里的脚本（apply-voice.bat、check_ogg_structure.py、fetch-bgm.ps1 均只记路径）",
+    "未转码、未验听、未编辑任何音频",
+    "未修改、移动、删除任何来源文件",
+    "未上传任何内容",
+    "未读取密钥、凭据、私钥、.env",
+    "未寻找新素材（本批明确不抓取）",
+    "未作出任何法律结论或合规承诺；表内 unknown 即字面缺失"
+  ],
+
+  "coverage": {
+    "pixabay_unique_tracks_delivered": 17,
+    "pixabay_licence_files_read": 45,
+    "pixabay_unique_licence_texts": 15,
+    "pixabay_role_dirs": 45,
+    "pixabay_ogg_files": 135,
+    "pixabay_ogg_unique_contents": 45,
+    "pixabay_audition_mp3": 45,
+    "bgm_full_local_originals": 17,
+    "bgm_full_clip_cuts": 17,
+    "action_audio_ledger_rows": 22,
+    "action_audio_actually_delivered_embedded": 14,
+    "delivery_pack_bgm_ogg_total": 405,
+    "delivery_pack_bgm_ogg_unique_sha256": 45,
+    "delivery_pack_licence_files_total": 45,
+    "delivery_pack_licence_files_unique_sha256": 15,
+    "delivery_pack_licence_set_identical_to_bgm_full": true,
+    "christmas_assets_audio_files": 5,
+    "christmas_assets_generated_chimes": 2,
+    "christmas_assets_stock_prompts": 3
+  },
+
+  "csv_summary": {
+    "platform_tally": {
+      "Pixabay": 214,
+      "本地原创(DSH DSP)": 10,
+      "OpenGameArt": 9,
+      "ccMixter": 3,
+      "Pixabay（bgm）/ 自制（语音）": 3,
+      "unknown（原厂提示音）": 3,
+      "本地程序生成": 2
+    },
+    "redistribution_tally": {
+      "Pixabay 原生（可商用、免署名；不可转售/再分发原曲）": 200,
+      "Pixabay（经 素材清单.csv 取得来源页）": 17,
+      "视同 CC0（本地原创，无第三方权利）": 10,
+      "CC0 1.0": 8,
+      "unknown（文档未给出再分发条款）": 5,
+      "CC BY 3.0（必须保留署名）": 3,
+      "页面标 CC0 但含 Apple Loops，再分发存疑": 1
+    },
+    "row_composition": {
+      "02_ogg原文件 authoritative": 135,
+      "03_mp3试听 audition": 45,
+      "BGM素材 full original mp3": 17,
+      "BGM素材 clip cuts": 17,
+      "christmas-assets audio": 5,
+      "action-audio ledger": 22,
+      "delivery pack coverage rows": 3
+    }
+  },
+
+  "key_findings": [
+    "Pixabay 族（玩偶 BGM）的许可字面一致且可追溯：可商用、免署名；限制是 '不可把原曲当素材转售或再分发'。逐曲来源页只存在于 C:\\AITOY\\BGM素材\\*\\素材清单.csv，不在交付目录内。",
+    "CC BY 3.0 三条（Reverie/_ghost、181007 nanoloop Cm7 01/Morusque、Spinnin'/AlexBeroza）用即必须署名，且完整署名文本只存在于 动作音频\\署名与许可说明.md（7 行）。外发只给固件会丢失署名义务的履行载体。",
+    "三语交付包与 BGM全量 的 BGM 内容、授权文本集合均为哈希级同源（405 ogg→45 唯一；45 文本→15 唯一），故 §2 结论整体适用于三个交付包。",
+    "45 角色目录的授权文本存在系统性复制缺陷（30 个 SKU 文本沿用基线角色名），属文档缺陷而非曲目差异，需在对外举证前修。",
+    "动作音频台账里 22 条候选中只有 14 条真正进入成品；1 条（C3 menu-awesomeness）自评再分发存疑且未交付，2 条 zip 下载不完整，8 条 CC0 中 6 条未进成品。",
+    "所有 unknown 均为 '文件里没写'，不是 '查不到'；本批未联网，故官方许可页状态仍未核。"
+  ],
+
+  "batch1_untouched": {
+    "path": "C:\\AITOY-CLOSEOUT-20261024\\reports\\harness",
+    "files": [
+      { "name": "files.jsonl", "bytes": 5277445 },
+      { "name": "FINDINGS.md", "bytes": 34112 },
+      { "name": "DONE.json", "bytes": 5976 }
+    ],
+    "modified": false
+  },
+
+  "next_batch_suggestions": [
+    "若要对外交付，先补一份按角色命名的 30 份授权文本，或改用一份统一的 'BGM 授权汇总表' 替代逐目录文本。",
+    "为 CC BY 三条准备一份可随包分发的 NOTICE 文件，并把 动作音频\\署名与许可说明.md 纳入交付清单（不只是固件）。",
+    "对外举证前存档 Pixabay / ccMixter / OpenGameArt 官方许可页快照（本批不联网故未做）。",
+    "核实 christmas-assets\\original\\ 三个原厂提示音的厂商与许可来源。",
+    "核实 45 角色 3 语语音的生成链（doll-voice\\），确认不含第三方采样。",
+    "决定 'Jingle Bells' 两种标题字面的统一写法。"
+  ]
+}

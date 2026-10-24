@@ -1,4 +1,0 @@
-a1|中）|off
-a2|中） |off
-a3|中|off
-a4|中中|off

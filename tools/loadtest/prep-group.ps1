@@ -31,6 +31,7 @@ param(
     # 串口：不写 = 自动识别板子（唯一实现 tools\find-com-port.ps1）；写了就用你给的（显式优先）
     [string]$Port = "",
     [switch]$SkipPack,
+    [switch]$PlanOnly,
     # 云端绑定：不传 -Server = 本机自建栈（现状）；传了 = 把绑定写到云服务器
     [string]$Server = "",
     [string]$User = "",
@@ -39,11 +40,15 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+if ($Line -ne "console") {
+    [Console]::Error.WriteLine("[拒绝] official 是旧线路，未包含当前验收配置；请使用 -Line console 完整角色发布。")
+    exit 2
+}
 # 子进程（build-console.bat / flash-assets.bat / idf.py）输出是 GBK。后台作业没有控制台时
 # [Console]::OutputEncoding 不是 936，中文会被解成乱码 —— 2026-10-06 实测：桩件里同一句
 # "[OK] 资源包已写入" 变成 "��Դ����д��"，把判成功的中文正则直接打成假失败。
 # 判定已改成认 ASCII 哨兵（PACK_FLASHED），这里再把编码显式指一下，让进度也是人话。
-try { [Console]::OutputEncoding = [Text.Encoding]::GetEncoding(936) } catch { }
+try { [Console]::OutputEncoding = if ($PlanOnly) { New-Object Text.UTF8Encoding($false) } else { [Text.Encoding]::GetEncoding(936) } } catch { }
 $Root = "C:\AITOY"
 $XZ = "$Root\esp-spot\example\xiaozhi_wakeword_up"
 $state = "$Root\.flashed-firmware.txt"
@@ -107,6 +112,34 @@ function Get-ProductProfile([string]$RoleSlug) {
     foreach ($r in $script:ProdRows) { if ($r.Role -ceq $RoleSlug) { return $r } }
     return $null
 }
+# The normal flash flow and read-only 150-suite validation share this exact resolver.
+function Resolve-PrepRolePlan([string]$RoleSlug, [string]$Language) {
+    Initialize-ProductProfiles
+    $profile = Get-ProductProfile $RoleSlug
+    $fwLang = if ($Language -eq 'zh') { 'zh' } else { 'en' }
+    $base = if ($fwLang -eq 'zh') { 'console-cn' } else { 'console-en' }
+    if ($null -ne $profile) {
+        $build = if ($fwLang -eq 'zh') { 'build-' + $profile.Tag } else { 'build-en-' + $profile.Tag }
+        $sdk = if ($fwLang -eq 'zh') { 'sdkconfig.console-' + $profile.Tag } else { 'sdkconfig.console-en-' + $profile.Tag }
+        $pads = $profile.Pads
+        $need = if ($fwLang -eq 'zh') { 'profile-' + $profile.Tag } else { 'profile-en-' + $profile.Tag }
+    } else {
+        $build = if ($fwLang -eq 'zh') { 'build-console' } else { 'build-console-en' }
+        $sdk = if ($fwLang -eq 'zh') { 'sdkconfig.console' } else { 'sdkconfig.console-en' }
+        $pads = @('nose', 'hat', 'belly', 'neck')
+        $need = $base
+    }
+    return [pscustomobject][ordered]@{
+        role = $RoleSlug; lang = $Language; line = 'console'
+        profile = $(if ($null -ne $profile) { $profile.Tag } else { $null })
+        firmware_lang = $fwLang; bin = Join-Path $XZ ($build + '\xiaozhi.bin')
+        sdk = Join-Path $XZ $sdk; pack = Join-Path $Root ('doll-voice\packs\' + $RoleSlug + '-' + $Language + '-assets.bin')
+        agent_code = 'ag_' + $RoleSlug + '_' + $Language
+        mapping = [ordered]@{ IO3=$pads[0]; IO9=$pads[1]; IO13=$pads[2]; IO14=$pads[3] }
+        build_dir = $build; need_base = $base; need = $need; profile_definition = $profile
+    }
+}
+
 function Get-PadClipCount([string]$fn) {
     # 与固件/生成器一致的轮播条数：belly 4 / hand·foot·head·nose 2 / hat·neck 1 / off·default 0
     switch ($fn.ToLower()) {
@@ -164,7 +197,13 @@ if ($allRoles -notcontains $Role) {
         "  提示：角色名是上面清单里括号外的英文词（如 beard = 圣诞胡须），不确定先跑 tools\list-roles.ps1",
         "  没刷固件、没烧包、没改云端绑定 —— 把角色名改对后重跑本项即可。"))
 }
-$packPath = "$Root\doll-voice\packs\{0}-{1}-assets.bin" -f $Role, $Lang
+$releasePlan = Resolve-PrepRolePlan $Role $Lang
+if ($PlanOnly) {
+    $releasePlan | Select-Object role,lang,line,profile,firmware_lang,bin,sdk,pack,agent_code,mapping | ConvertTo-Json -Depth 6 -Compress
+    exit 0
+}
+
+$packPath = $releasePlan.pack
 if (-not $SkipPack -and -not (Test-Path -LiteralPath $packPath)) {
     Fail-Usage ("资源包还没打：{0}" -f $packPath) @(
         ("  先生成这个包：powershell -File C:\AITOY\doll-voice\build-all-packs.ps1 -Only {0}-{1}" -f $Role, $Lang),
@@ -220,22 +259,16 @@ Say ("  日志：{0}" -f $log)
 Say "============================================================"
 Say ""
 
-$needBase = if ($Line -eq "console") { if ($Lang -eq "zh") { "console-cn" } else { "console-en" } }
-            else { if ($Lang -eq "zh") { "official-cn" } else { "official-en" } }
+$needBase = $releasePlan.need_base
 $have = if (Test-Path $state) { (Get-Content $state -Raw).Trim() } else { "" }
 $needLang = if ($Lang -eq "zh") { "cn" } else { "en" }
-
-# ---- 产品档（2026-10-05 起第 1 项也认它，见文件上方说明）----
-Initialize-ProductProfiles
-$prof = Get-ProductProfile $Role
+$prof = $releasePlan.profile_definition
 $profStatePath = "$Root\.flashed-profile.txt"
 $profHave = if (Test-Path $profStatePath) { (Get-Content $profStatePath -Raw).Trim() } else { "" }
-# 2026-10-06：产品档固件现在也有英文唤醒版（build-en-<tag>），所以判定不再限定 cn。
-$profWanted = ($null -ne $prof) -and ($needBase -like "console-*")
+$profWanted = $null -ne $prof
 $profEn = $profWanted -and ($Lang -ne "zh")
-$profBuildDir = if ($null -eq $prof) { "" } elseif ($profEn) { "build-en-" + $prof.Tag } else { "build-" + $prof.Tag }
-$need = $needBase
-if ($profWanted) { $need = $(if ($profEn) { "profile-en-" } else { "profile-" }) + $prof.Tag }
+$profBuildDir = $releasePlan.build_dir
+$need = $releasePlan.need
 if ($null -ne $prof) {
     if ($profWanted) {
         Say ("  产品档：{0}（四触点 IO3={1} / IO9={2} / IO13={3} / IO14={4}，档位 {5}）-> 走产品档固件 {6}" -f `
@@ -263,6 +296,33 @@ function Get-PrepBootLog([string]$tag, [int]$Duration = 25) {
     return $p
 }
 
+# 真实测量故障与“固件烧录成功”分开报告，避免把映射校验当触点验收。
+function Show-PrepTouchFaults($BootFacts) {
+    $pads = @([regex]::Matches($BootFacts.Text, 'touch (IO\d+) quarantined') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    if ($pads.Count -gt 0) {
+        Say ('      [警告] 测量超时的触点已隔离：' + ($pads -join ', ') + '；其余触点继续工作。')
+        Say '             烧录/映射校验成功不代表全部触点验收通过，需检查该触点的电极/线束/引脚。'
+    }
+}
+
+# Release behavior must match the accepted revision, not merely the old guard.
+$script:PrepWrittenAppSha = ''
+function Test-PrepReleaseFirmware([string]$Text) {
+    $baseOk = ($Text -match 'local arbitration revision=3:') -and
+              ($Text -match 'touch sensitivity: threshold=0\.045\s+milli=45\b') -and
+              ($Text -match 'sens level 9') -and ($Text -match 'latest-request')
+    if (-not $baseOk) { return $false }
+    if ($Text -match 'bgm=hold1s') { return $true }
+    # Generic log lacks the product-only suffix: require a fresh verified write.
+    if ($profWanted -or $script:PrepWrittenAppSha -eq '') { return $false }
+    if ($Text -notmatch 'bgm touch sensitivity: threshold=0\.080') { return $false }
+    $header = Join-Path (Split-Path -Parent $releasePlan.bin) 'config\sdkconfig.h'
+    if (-not (Test-Path -LiteralPath $header) -or -not (Test-Path -LiteralPath $releasePlan.bin)) { return $false }
+    $compiled = [IO.File]::ReadAllLines($header)
+    if ($compiled -notcontains '#define CONFIG_ESP_SPOT_BGM_HOLD_MS 1000' -or
+        $compiled -notcontains '#define CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL 7') { return $false }
+    return (Get-FileHash -LiteralPath $releasePlan.bin -Algorithm SHA256).Hash -eq $script:PrepWrittenAppSha
+}
 # 固件编译进去的"音素化语言"（要重刷固件的唯一依据）。
 # 注意：name:mn7_xx 是**包**的语言（模型随包走），不能拿来当固件语言 ——
 # 判据见 doll-identity.ps1 里 Get-DollFirmwareLang 的注释（0 条 invalid => 固件==包语言；
@@ -281,6 +341,7 @@ $facts = Get-DollBootFacts -Path $probe
 $fwMeasured = ""
 $langOk = $false
 $lineOk = $false
+$touchGuardOk = $false
 $stateOk = ($have -eq $needBase) -and ($profHave -eq $(if ($profWanted) { $prof.Tag } else { "" }))
 $measured = $false
 if ($facts.Ok) {
@@ -319,6 +380,11 @@ if ($facts.Ok) {
     }
     $langOk = ($fwMeasured -ne "" -and $fwMeasured -eq $needLang)
     $lineOk = ($facts.Line -eq $Line)
+    Show-PrepTouchFaults $facts
+    $touchGuardOk = ($facts.Text -match 'touch fault guard enabled:')
+    if (-not $touchGuardOk) {
+        Say '      [需重刷] 当前固件缺触摸测量超时恢复/故障隔离，单通道异常可能拖停全部触点'
+    }
     # 四触点映射：产品档目标要求日志里那行恰等于产品档的映射；通用固件目标要求**没有**那行
     # （板子若还带着某款产品档的映射，哪怕语言/线路都对，也得重刷成通用固件）。
     $padsMeasured = Get-MeasuredPadsLine $facts.Text
@@ -341,8 +407,8 @@ if ($facts.Ok) {
 }
 
 if ($measured) {
-    if ($langOk -and $lineOk -and $stateOk -and $padsOk) {
-        Say ("      [OK] 实测 = {0}（线路 {1} OK、语言 {2} OK、四触点 OK、状态文件 {3} OK）-> 跳过固件重刷" -f $need, $Line, $needLang, $have)
+    if ($langOk -and $lineOk -and $stateOk -and $padsOk -and $touchGuardOk -and (Test-PrepReleaseFirmware $facts.Text)) {
+        Say ("      [OK] 实测 = {0}（线路 {1} OK、语言 {2} OK、四触点映射 OK、故障隔离 OK、状态文件 {3} OK）-> 跳过固件重刷" -f $need, $Line, $needLang, $have)
         Say "           依据：实测启动日志（不是 .flashed-firmware.txt）"
     } elseif (-not $langOk) {
         Say ("      [需重刷] 实测固件唤醒语言 = {0}，本项要 {1}（{2}）" -f $(if ($fwMeasured -ne "") { $fwMeasured } else { "测不到" }), $needLang, $need)
@@ -350,6 +416,8 @@ if ($measured) {
         Say ("      [需重刷] 实测线路 = {0}，本项要 {1}（{2}）" -f (Format-DollLineName $facts.Line), $Line, $need)
     } elseif (-not $padsOk) {
         Say ("      [需重刷] 四触点映射与目标不符（要 {0}）" -f $need)
+    } elseif (-not $touchGuardOk) {
+        Say '      [需重刷] 语言和映射一致，但当前固件没有触摸故障隔离修复'
     } else {
         Say ("      [需重刷] 实测与所需固件一致，但状态文件记的是「{0}」（要 {1}）—— 这条记录不可信，按本项重刷一次并改成实测值" -f $have, $needBase)
     }
@@ -360,8 +428,8 @@ if ($measured) {
         Say ("      [跳过重刷] 没能实测，状态文件记录与所需一致：{0}" -f $have)
     }
 }
-$needReflash = (-not $stateOk)
-if ($measured) { $needReflash = -not ($langOk -and $lineOk -and $stateOk -and $padsOk) }
+$needReflash = $true # No measured release evidence: never trust the cross-board state file alone.
+if ($measured) { $needReflash = -not ($langOk -and $lineOk -and $stateOk -and $padsOk -and $touchGuardOk -and (Test-PrepReleaseFirmware $facts.Text)) }
 
 if ($needReflash) {
     Say ("[1/4] 烧固件 -> {0}" -f $need)
@@ -392,7 +460,9 @@ if ($needReflash) {
         }
     }
     $fwCode = $LASTEXITCODE
-    $fwOk = ($fwCode -eq 0) -and (($fwLines -join "`n") -match "\[OK\]|Hash of data verified|Leaving")
+    $writeStamp = [regex]::Match(($fwLines -join "`n"), '\[OK\]\s+APP_FLASHED\s+ota_[01]\s+SHA256=([0-9A-Fa-f]{64})')
+    $fwOk = ($fwCode -eq 0) -and $writeStamp.Success
+    if ($fwOk) { $script:PrepWrittenAppSha = $writeStamp.Groups[1].Value }
     if ($fwOk) {
         # 状态文件只在"实测确认"之后才写：刷完再抓一次日志，确认线路与唤醒语言都对得上。
         # （避免再出现"文件说 en、板子实际 cn"这种假记录）
@@ -404,11 +474,12 @@ if ($needReflash) {
         $confPads = ""
         $confOk = $false
         if ($facts2.Ok) {
+            Show-PrepTouchFaults $facts2
             $confLang = Get-MeasuredFwLang $facts2
             $confLine = $facts2.Line
             $confPads = Get-MeasuredPadsLine $facts2.Text
             $confPadsOk = if ($profWanted) { $confPads -eq (Get-ProfilePadsLine $prof) } else { $confPads -eq "" }
-            $confOk = ($confLang -eq $needLang) -and ($confLine -eq $Line) -and $confPadsOk
+            $confOk = ($confLang -eq $needLang) -and ($confLine -eq $Line) -and $confPadsOk -and ($facts2.Text -match 'touch fault guard enabled:') -and (Test-PrepReleaseFirmware $facts2.Text)
         }
         if ($confOk) {
             Set-Content -Path $state -Value $needBase -Encoding ASCII
@@ -449,7 +520,7 @@ $binMap = @{
     "console-cn"  = "build-console\xiaozhi.bin";    "console-en"  = "build-console-en\xiaozhi.bin"
     "official-cn" = "build\xiaozhi.bin";             "official-en" = "build-en\xiaozhi.bin"
 }
-$fwBin = if ($need -like "profile-*") { Join-Path $XZ ("{0}\xiaozhi.bin" -f $profBuildDir) } else { Join-Path $XZ $binMap[$need] }
+$fwBin = $releasePlan.bin
 if (Test-Path $fwBin) {
     $bytes = [System.IO.File]::ReadAllBytes($fwBin)
     $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
@@ -465,6 +536,13 @@ if (Test-Path $fwBin) {
     Say ("      [提示] 找不到固件文件 {0}，跳过 BGM 通道预检" -f $fwBin)
 }
 Say ""
+
+# Do not continue with resource/binding writes after a real app failure or gate refusal.
+if ($failed.Contains("固件烧录")) {
+    Say "[失败] 应用烧录未完成，本次停止；未写资源包、未修改绑定。"
+    try { Stop-Transcript | Out-Null } catch { }
+    exit 1
+}
 
 # 2) voice pack for this role/lang
 #     flash-assets.bat 烧完包会**自动**把云端绑定切到 ag_<角色>_<语言>（本地身份与云端
@@ -485,6 +563,29 @@ if (-not $SkipPack) {
     Say "[2/4] -SkipPack：不再烧包"
 }
 Say ""
+
+# Language can only be inferred reliably after the matching resource pack is loaded.
+# Recheck the complete pair before binding, including the new wake threshold.
+if ($failed.Contains("固件实测确认") -or (-not $SkipPack -and $pkOk)) {
+    $finalProbe = Get-PrepBootLog "complete" -Duration 45
+    $finalFacts = Get-DollBootFacts -Path $finalProbe
+    $finalPads = Get-MeasuredPadsLine $finalFacts.Text
+    $finalPadsOk = if ($profWanted) { $finalPads -eq (Get-ProfilePadsLine $prof) } else { $finalPads -eq "" }
+    $finalOk = $finalFacts.Ok -and ((Get-MeasuredFwLang $finalFacts) -eq $needLang) -and
+               ($finalFacts.Line -eq $Line) -and $finalPadsOk -and
+               (Test-PrepReleaseFirmware $finalFacts.Text) -and
+               ($finalFacts.Text -match 'touch fault guard enabled:')
+    if ($finalOk) {
+        [void]$failed.Remove("固件实测确认")
+        Set-Content -Path $state -Value $needBase -Encoding ASCII
+        Set-Content -Path $profStatePath -Value $(if ($profWanted) { $prof.Tag } else { "" }) -Encoding ASCII
+        Show-PrepTouchFaults $finalFacts
+        Say ('      [OK] 固件已实测符合完整角色配置；应用与资源配对通过：' + $finalProbe)
+    } elseif (-not $failed.Contains("固件实测确认")) {
+        [void]$failed.Add("固件实测确认")
+        Say ('      [失败] 完整固件与资源配对启动未通过：' + $finalProbe)
+    }
+}
 
 # 3) agent binding —— 只有前面都成功才动云端。
 # 否则会留下"设备还是上一套、云端已换成新一套"的错配（听感上就是两副嗓子 / 干脆没反应）。
@@ -641,3 +742,6 @@ if ($failed.Count -eq 0) {
     Say "============================================================"
 }
 try { Stop-Transcript | Out-Null } catch { }
+
+if ($failed.Count -gt 0) { exit 1 }
+exit 0

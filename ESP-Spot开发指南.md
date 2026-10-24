@@ -161,9 +161,9 @@ powershell -File prep-group.ps1 -Role santa -Lang en -Line official         :: �
 docker desktop start                                   :: Docker 默认不自启
 cd C:\AITOY\xiaozhi-server; docker compose -f docker-compose.full.yml up -d
 :: 换角色 = 改一行绑定（不用重启娃娃，下次连接生效）
-docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_zh' WHERE mac_address='d0:cf:13:31:64:4c';"
+docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_zh' WHERE mac_address='d0:cf:13:31:64:4c';"
 :: 改了智控台的模型/音色行 → 清缓存（否则接口返回旧值）
-docker exec xiaozhi-esp32-server-redis redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL server:config sys:params model:data:* timbre:details:*
+docker exec xiaozhi-esp32-server-redis redis-cli -a REDACTED --no-auth-warning DEL server:config sys:params model:data:* timbre:details:*
 :: 西语 ASR 四选一（百炼 / 离线 Vosk / Groq / 豆包）
 powershell -File C:\AITOY\tools\loadtest\set-es-asr.ps1 -Provider qwen -ApiKey sk-xxx
 ```

@@ -40,7 +40,7 @@ assets = [
     'doll-voice/make-bgm.ps1', 'doll-voice/fetch-bgm.ps1', 'doll-voice/check-echo.ps1',
     'doll-voice/make-voice-fx.py', 'doll-voice/show-pack.py', 'doll-voice/verify-packs.ps1',
     'xiaozhi-server/patches/voice_fx.json', 'xiaozhi-server/patches/aitoy_tts_fx.py',
-    'xiaozhi-server/patches/huoshan_double_stream_apikey.py',
+    'xiaozhi-server/patches/REDACTED.py',
     'tools/serial-monitor.ps1', 'tools/free-serial-port.ps1', 'tools/ps1-bom-check.ps1',
     'tools/list-roles.ps1',
     '下一步任务_新增8角色_提示词.md',

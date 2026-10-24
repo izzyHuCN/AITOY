@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  批量新建智能体（ai_agent 插行）—— 幂等：已存在的跳过，不会覆盖
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File add-agents.ps1
@@ -153,7 +153,7 @@ if ($created.Count -eq 0) { Write-Host "没有需要新建的智能体，收工�
 [System.IO.File]::WriteAllText($SQLFILE, ($sql -join "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
 $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
 if ($T.Mode -eq "local") {
-    $cmd = 'docker exec -i {0} mysql -uroot -pxiaozhi_db_pw --default-character-set=utf8mb4 < "{1}"' -f $T.Db, $SQLFILE
+    $cmd = 'docker exec -i {0} mysql -uroot -pREDACTED --default-character-set=utf8mb4 < "{1}"' -f $T.Db, $SQLFILE
     & cmd /c $cmd 2>&1 | Where-Object { $_ -notmatch "Using a password" } | ForEach-Object { Write-Host ("  " + $_) }
     $code = $LASTEXITCODE
 } else {

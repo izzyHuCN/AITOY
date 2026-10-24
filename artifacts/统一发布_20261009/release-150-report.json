@@ -1,0 +1,4209 @@
+{
+  "mode": "strict_release",
+  "count": 150,
+  "ok": true,
+  "failed": 0,
+  "unique_firmware_count": 22,
+  "plans": [
+    {
+      "slot": "santa-zh",
+      "errors": [],
+      "plan": {
+        "role": "santa",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa-zh-assets.bin",
+        "agent_code": "ag_santa_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "a2b64d7432c6849834bc56d1c54b0bf6ef92433bdab1e28ee108e56048141bb5",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa-en",
+      "errors": [],
+      "plan": {
+        "role": "santa",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa-en-assets.bin",
+        "agent_code": "ag_santa_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "0c287efd62abe037630ba38e4bfc1b6108ceebcfa2f89075fad1d7e79ea437a6",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa-es",
+      "errors": [],
+      "plan": {
+        "role": "santa",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa-es-assets.bin",
+        "agent_code": "ag_santa_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "9d808d3404a254e472db482478f8e4f58451b9492d1f6b23ace07bbd16b71c7c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "child-zh",
+      "errors": [],
+      "plan": {
+        "role": "child",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\child-zh-assets.bin",
+        "agent_code": "ag_child_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "22a0334c7dd852b6b2615879959129ac384aea47f6482754fabe70c66c23b62c",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "child-en",
+      "errors": [],
+      "plan": {
+        "role": "child",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\child-en-assets.bin",
+        "agent_code": "ag_child_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "fd5c6713e846640768817e03dfd0c9f1e74217268dea055499ca9b5438de98a2",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "child-es",
+      "errors": [],
+      "plan": {
+        "role": "child",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\child-es-assets.bin",
+        "agent_code": "ag_child_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f7f08e4292a5e0415d3e179de20976d69eb8b98853228355685923894bb7224c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear-zh",
+      "errors": [],
+      "plan": {
+        "role": "bear",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear-zh-assets.bin",
+        "agent_code": "ag_bear_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f1b8a38917aa85b1c69233c1a0150903ff0b57b672a9e3339e1e064a0b0ce470",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear-en",
+      "errors": [],
+      "plan": {
+        "role": "bear",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear-en-assets.bin",
+        "agent_code": "ag_bear_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "0c277cb2391abaff78d85fdfe1c08011740450fe3e73aae51bee478761c5e832",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear-es",
+      "errors": [],
+      "plan": {
+        "role": "bear",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear-es-assets.bin",
+        "agent_code": "ag_bear_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "9210e16d363b48238d98e4482b7f7d93215c48f8035a0587e6950b15ee57e95e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer-zh",
+      "errors": [],
+      "plan": {
+        "role": "reindeer",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer-zh-assets.bin",
+        "agent_code": "ag_reindeer_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "dc23edefe0dcdc343c5328729345637b5c404aa741df29ca7d21de2a437eba98",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer-en",
+      "errors": [],
+      "plan": {
+        "role": "reindeer",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer-en-assets.bin",
+        "agent_code": "ag_reindeer_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2725a7ee5748af781c98f7438ea398ecba9b83111839f49e12cd050fb6fe1da5",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer-es",
+      "errors": [],
+      "plan": {
+        "role": "reindeer",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer-es-assets.bin",
+        "agent_code": "ag_reindeer_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "01cfd184e07ac83eda29e90e48b672e95309d9a8ac9cb2262bd551afa6130850",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "duck-zh",
+      "errors": [],
+      "plan": {
+        "role": "duck",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\duck-zh-assets.bin",
+        "agent_code": "ag_duck_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "8caafcbaf5498c481d2ebdae661e4d81bddf16c5a056120d7411ddc46ff43058",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "duck-en",
+      "errors": [],
+      "plan": {
+        "role": "duck",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\duck-en-assets.bin",
+        "agent_code": "ag_duck_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "3df4c7904fd18263449b9e52a011cc9bb0ff872b9031ba85dfad0b3fd4567886",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "duck-es",
+      "errors": [],
+      "plan": {
+        "role": "duck",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\duck-es-assets.bin",
+        "agent_code": "ag_duck_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "ff700ed62184b14437cc2518233c48a92f0dfed3537b337ef86f0d9d04ecb26e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_pillow-zh",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_pillow",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_pillow-zh-assets.bin",
+        "agent_code": "ag_pumpkin_pillow_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "40ff778e483baf5b411a91367c19fa9f8e3538df82814d50f29279b938a3b3d0",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_pillow-en",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_pillow",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_pillow-en-assets.bin",
+        "agent_code": "ag_pumpkin_pillow_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "e4fb640c8116626cf8180a7c8d59a32dbc73486cc5ee2ee9c745b91e80fb7146",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_pillow-es",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_pillow",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_pillow-es-assets.bin",
+        "agent_code": "ag_pumpkin_pillow_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "273b95fe1bdcbc237ddd8d6cd7e56929a9e8d5fd74e0e19549592a834a70ea29",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_monster-zh",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_monster",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_monster-zh-assets.bin",
+        "agent_code": "ag_pumpkin_monster_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6f9136874ecb7bc1bb96c8f1404a8c30d5d6352d15094703b337eec363652cdb",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_monster-en",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_monster",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_monster-en-assets.bin",
+        "agent_code": "ag_pumpkin_monster_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "7151b807027916be690516b3ffed52d17e421a94c99c40032f39331342201e58",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_monster-es",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_monster",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_monster-es-assets.bin",
+        "agent_code": "ag_pumpkin_monster_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "465941e435f1b9a1d772e8594b55e37def607150cf75147b72891d14b749557e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf-zh",
+      "errors": [],
+      "plan": {
+        "role": "elf",
+        "lang": "zh",
+        "line": "console",
+        "profile": "elf",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-elf\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-elf",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf-zh-assets.bin",
+        "agent_code": "ag_elf_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hand",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "1cf749eab1689b62a06944252c7f25fd8ad9db1c855991c7b1e3a8c3f1db56d6",
+      "firmware": {
+        "sha256": "ed0e92b0b9335e0b5ee899adb34b7beed520407c312e07f90a156f71edc2eab3",
+        "bytes": 2306704,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf-en",
+      "errors": [],
+      "plan": {
+        "role": "elf",
+        "lang": "en",
+        "line": "console",
+        "profile": "elf",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-elf\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-elf",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf-en-assets.bin",
+        "agent_code": "ag_elf_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hand",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "9cba125d6df7f9ca7f8de4afac64c5724157b35405f3d783dff341e7fd2b1f97",
+      "firmware": {
+        "sha256": "d7908e0c8179293718cb0a3f7902be20459ff20e35021d24390243353672d647",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf-es",
+      "errors": [],
+      "plan": {
+        "role": "elf",
+        "lang": "es",
+        "line": "console",
+        "profile": "elf",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-elf\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-elf",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf-es-assets.bin",
+        "agent_code": "ag_elf_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hand",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "e34c5ecf96865e0589c9fcf56097eac79420ae60bb202e769fdb57660e5c0446",
+      "firmware": {
+        "sha256": "d7908e0c8179293718cb0a3f7902be20459ff20e35021d24390243353672d647",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat-zh",
+      "errors": [],
+      "plan": {
+        "role": "hat",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat-zh-assets.bin",
+        "agent_code": "ag_hat_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "8c887b18cd8b38207c5286b75d96a7ddd11825e10449ce47b902ad891e60987a",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat-en",
+      "errors": [],
+      "plan": {
+        "role": "hat",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat-en-assets.bin",
+        "agent_code": "ag_hat_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "a5d86cfb3290caf0a1f83ccede717fbce1f3d2fad7d5e3da08d62232b604f525",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat-es",
+      "errors": [],
+      "plan": {
+        "role": "hat",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat-es-assets.bin",
+        "agent_code": "ag_hat_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "bea5adaae7005762f0ae2a7392849e4ece6f614698774ce3ad7e23cc99cf9a15",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman-zh",
+      "errors": [],
+      "plan": {
+        "role": "snowman",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman-zh-assets.bin",
+        "agent_code": "ag_snowman_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "8846c9794e7e98caa261dc355a0e5b1e0e1e25a45440e5c56f5e146013c6347f",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman-en",
+      "errors": [],
+      "plan": {
+        "role": "snowman",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman-en-assets.bin",
+        "agent_code": "ag_snowman_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "5afcd00b832f8ffc631ef7cd8f678a25c14a009dc4a89c978530ad200b8d675f",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman-es",
+      "errors": [],
+      "plan": {
+        "role": "snowman",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman-es-assets.bin",
+        "agent_code": "ag_snowman_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "aae572cc6f41dcbb015b4cb1056bbd29e3bf151aa2dc4978b2487cc9dd6bde2a",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit-zh",
+      "errors": [],
+      "plan": {
+        "role": "rabbit",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit-zh-assets.bin",
+        "agent_code": "ag_rabbit_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6b1d64eeaa03af863c68f36ef2a350cf4ec32a106632fbaddd66335ac089635e",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit-en",
+      "errors": [],
+      "plan": {
+        "role": "rabbit",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit-en-assets.bin",
+        "agent_code": "ag_rabbit_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6d52ec8c3e9c701171656eb7a6ddb9874c1298c70517aeeb135ccda325d10e44",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit-es",
+      "errors": [],
+      "plan": {
+        "role": "rabbit",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit-es-assets.bin",
+        "agent_code": "ag_rabbit_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "35a16e6f2af441391f0443560e6098aba8c71c9422f47468f3276eaa5f001cdc",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie-zh",
+      "errors": [],
+      "plan": {
+        "role": "cookie",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie-zh-assets.bin",
+        "agent_code": "ag_cookie_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f7302857a8a0e2b92b7aff7f13440e93981adb33ca63942c77fff48a7f7b3cff",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie-en",
+      "errors": [],
+      "plan": {
+        "role": "cookie",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie-en-assets.bin",
+        "agent_code": "ag_cookie_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "1c1c7c6baaeca0d465d83aa4f9c6b52ef531610250f6f11b66c433c4b4c94109",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie-es",
+      "errors": [],
+      "plan": {
+        "role": "cookie",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie-es-assets.bin",
+        "agent_code": "ag_cookie_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "453b1d49bb3f806190096acc601212030d792593363718eb3877933b24114425",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton-zh",
+      "errors": [],
+      "plan": {
+        "role": "skeleton",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton-zh-assets.bin",
+        "agent_code": "ag_skeleton_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "b6800e3f1ec8b6dca189a5506680bb1638e5ac0743936a5d0d34ae7094f60da0",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton-en",
+      "errors": [],
+      "plan": {
+        "role": "skeleton",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton-en-assets.bin",
+        "agent_code": "ag_skeleton_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "a2a0523a3951aa373c781269ca0a583d6ef154076323afb9400e8a4144fd48b9",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton-es",
+      "errors": [],
+      "plan": {
+        "role": "skeleton",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton-es-assets.bin",
+        "agent_code": "ag_skeleton_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "5f4b0e96ba19b95068edb37083b58a9e5a121dc7e6d93a7c7393c553949ce9be",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree-zh",
+      "errors": [],
+      "plan": {
+        "role": "tree",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree-zh-assets.bin",
+        "agent_code": "ag_tree_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "b393ae733264cedae9c258e6cee89d37068c079058cb2961ac883548c73338db",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree-en",
+      "errors": [],
+      "plan": {
+        "role": "tree",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree-en-assets.bin",
+        "agent_code": "ag_tree_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "caf458be03a6f8f3bbbd07522a96e9e677faa1ac7845f322c2ccac4fa85b7229",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree-es",
+      "errors": [],
+      "plan": {
+        "role": "tree",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree-es-assets.bin",
+        "agent_code": "ag_tree_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "93291f8db4be7190cb91c64c95a813f4b033ff1b13805f1cb8ea937336eda03b",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard-zh",
+      "errors": [],
+      "plan": {
+        "role": "beard",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard-zh-assets.bin",
+        "agent_code": "ag_beard_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "a55c384176210cbbc2109b76aba9100b1b8388a17133eb36d4ff8d2d52667408",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard-en",
+      "errors": [],
+      "plan": {
+        "role": "beard",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard-en-assets.bin",
+        "agent_code": "ag_beard_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "bc5336f8aa7fc6d3304a20865427bf0da77f0ba2cc96ded9b9f72fbb8214f846",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard-es",
+      "errors": [],
+      "plan": {
+        "role": "beard",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard-es-assets.bin",
+        "agent_code": "ag_beard_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "fdad7289819fad26344a66fdbb26d4fa671252d3417668fc3734c5c472a5b05c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r05-zh",
+      "errors": [],
+      "plan": {
+        "role": "santa_r05",
+        "lang": "zh",
+        "line": "console",
+        "profile": "santa",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-santa\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-santa",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r05-zh-assets.bin",
+        "agent_code": "ag_santa_r05_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "53b425132d101e81698d50c6e1a567ec2bf3bce52f83031aaa0c76b6f16f4fc2",
+      "firmware": {
+        "sha256": "3f5787d077d775f740455a9a08f2225c05f6259bae1d98d7b8a9aab83b71a5c4",
+        "bytes": 2306560,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r05-en",
+      "errors": [],
+      "plan": {
+        "role": "santa_r05",
+        "lang": "en",
+        "line": "console",
+        "profile": "santa",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-santa\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-santa",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r05-en-assets.bin",
+        "agent_code": "ag_santa_r05_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "57d4abf6f56b98c01bc7117b9d2e2b5063ac0cd10891123607ce5004bca134fd",
+      "firmware": {
+        "sha256": "ac3c9f058f826072e0a5b1a9510bfa81b5f5f17d18befe627aad49bbd7a51ab1",
+        "bytes": 2928128,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r05-es",
+      "errors": [],
+      "plan": {
+        "role": "santa_r05",
+        "lang": "es",
+        "line": "console",
+        "profile": "santa",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-santa\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-santa",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r05-es-assets.bin",
+        "agent_code": "ag_santa_r05_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "7fb7e8bafb70cd014c5517c1d352c53782e35ed88fb5b084d44c4217cf9efd4c",
+      "firmware": {
+        "sha256": "ac3c9f058f826072e0a5b1a9510bfa81b5f5f17d18befe627aad49bbd7a51ab1",
+        "bytes": 2928128,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r06-zh",
+      "errors": [],
+      "plan": {
+        "role": "elf_r06",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r06-zh-assets.bin",
+        "agent_code": "ag_elf_r06_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "4925de2239306d4c4dd243c17ace1e634b4a0fd1e4896f2096fabdbd23b3e87b",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r06-en",
+      "errors": [],
+      "plan": {
+        "role": "elf_r06",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r06-en-assets.bin",
+        "agent_code": "ag_elf_r06_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "e3755a0131f4218be2153e4eabb43b1ebf22af3403401fdedc7c8f3a4a4b6861",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r06-es",
+      "errors": [],
+      "plan": {
+        "role": "elf_r06",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r06-es-assets.bin",
+        "agent_code": "ag_elf_r06_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6c30fdff6e884b31057a3c7905fba1f1528471fdd8eb1f5322a4064b0c93bc6e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer_r07-zh",
+      "errors": [],
+      "plan": {
+        "role": "reindeer_r07",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer_r07-zh-assets.bin",
+        "agent_code": "ag_reindeer_r07_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "712dc719ac9ad3ad604ac6b9cfd2f40d1dd57d05d77c46071824039e8a5ab38d",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer_r07-en",
+      "errors": [],
+      "plan": {
+        "role": "reindeer_r07",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer_r07-en-assets.bin",
+        "agent_code": "ag_reindeer_r07_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "11e6d1e2422c51bee3ead399429ff1df340b70f36605999f2e11a0bdd38c9346",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "reindeer_r07-es",
+      "errors": [],
+      "plan": {
+        "role": "reindeer_r07",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\reindeer_r07-es-assets.bin",
+        "agent_code": "ag_reindeer_r07_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "5adc178c23376c29ef5a4df7125c3e57e0ec1a18edb7e15d53b0ddde1af90abf",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r08-zh",
+      "errors": [],
+      "plan": {
+        "role": "bear_r08",
+        "lang": "zh",
+        "line": "console",
+        "profile": "bear_teddy",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-bear_teddy\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-bear_teddy",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r08-zh-assets.bin",
+        "agent_code": "ag_bear_r08_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "4e76827acf30dfb7f9ebca49ce0f286ae2fd5f6d6798ed4538854456fd91a3f1",
+      "firmware": {
+        "sha256": "b260e889c00178cde0ec8a7edacee551615d4e072cc6cc71ab9d2f851080c0a4",
+        "bytes": 2306720,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r08-en",
+      "errors": [],
+      "plan": {
+        "role": "bear_r08",
+        "lang": "en",
+        "line": "console",
+        "profile": "bear_teddy",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_teddy\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-bear_teddy",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r08-en-assets.bin",
+        "agent_code": "ag_bear_r08_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "ac3729db3441949d5e6012f28eab9742dfa7b21d740064e70ef26820624985f1",
+      "firmware": {
+        "sha256": "9a5007d452e0abe04acf68e0705ac627fb2031c39b9e1736bdd9a2979f3376ed",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r08-es",
+      "errors": [],
+      "plan": {
+        "role": "bear_r08",
+        "lang": "es",
+        "line": "console",
+        "profile": "bear_teddy",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_teddy\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-bear_teddy",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r08-es-assets.bin",
+        "agent_code": "ag_bear_r08_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "dbd3d732c59c912427ed4ab2c9986dbac911c75a834e211ac1873a289b13a180",
+      "firmware": {
+        "sha256": "9a5007d452e0abe04acf68e0705ac627fb2031c39b9e1736bdd9a2979f3376ed",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r09-zh",
+      "errors": [],
+      "plan": {
+        "role": "tree_r09",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r09-zh-assets.bin",
+        "agent_code": "ag_tree_r09_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6eebcb632310f16258da619db74536c20cd932808dee825e9c305e6f275ac006",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r09-en",
+      "errors": [],
+      "plan": {
+        "role": "tree_r09",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r09-en-assets.bin",
+        "agent_code": "ag_tree_r09_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "3bebf8eece4f2002934366642bcce47e1edbff0195205f928ccb8e90feeda1ff",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r09-es",
+      "errors": [],
+      "plan": {
+        "role": "tree_r09",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r09-es-assets.bin",
+        "agent_code": "ag_tree_r09_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "136a4a97e1070404d523c76abed24a7ce75efada9f5116f3b6d993322eceb7ba",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r12-zh",
+      "errors": [],
+      "plan": {
+        "role": "elf_r12",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r12-zh-assets.bin",
+        "agent_code": "ag_elf_r12_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "411b2ee3d5396412707f416859c1ed7eb9aaacae8a76a40bdc6dd50870533e01",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r12-en",
+      "errors": [],
+      "plan": {
+        "role": "elf_r12",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r12-en-assets.bin",
+        "agent_code": "ag_elf_r12_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "94f93260382d0b230b46240f36d1df6ce20203cfe19dfd630d9badfb89f4c7c7",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_r12-es",
+      "errors": [],
+      "plan": {
+        "role": "elf_r12",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_r12-es-assets.bin",
+        "agent_code": "ag_elf_r12_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "31d9a6d2d737d894858817409eb84890abe4e8e4400708a6761275059a091a42",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r15-zh",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r15",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r15-zh-assets.bin",
+        "agent_code": "ag_snowman_r15_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2b18aa4434e29381004f90aaa8fbe408b36b5409924232d878712dff7e2ea25e",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r15-en",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r15",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r15-en-assets.bin",
+        "agent_code": "ag_snowman_r15_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "fb4f6a8721c6c35ac08722b6cc6c838ffeeca00187c452d175596fb69bfa2e4b",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r15-es",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r15",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r15-es-assets.bin",
+        "agent_code": "ag_snowman_r15_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "25761802ff140c1122e22913037c94d1decc74587e62c86d07cf202965194acc",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r17-zh",
+      "errors": [],
+      "plan": {
+        "role": "beard_r17",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r17-zh-assets.bin",
+        "agent_code": "ag_beard_r17_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "ce98f9930841ac6814e8340a9030ddfdc344ec35aca5f0bc05dc038ad5789d8a",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r17-en",
+      "errors": [],
+      "plan": {
+        "role": "beard_r17",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r17-en-assets.bin",
+        "agent_code": "ag_beard_r17_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "9ed58e6b244dc089c0ce952fb096d558fb2fdd54a6c48c598f00e1dad9e316bc",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r17-es",
+      "errors": [],
+      "plan": {
+        "role": "beard_r17",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r17-es-assets.bin",
+        "agent_code": "ag_beard_r17_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "98bc197463ef5ba869e5516256b39c9a992e1b30ecbc64dbf906f89a68c1a6a9",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r19-zh",
+      "errors": [],
+      "plan": {
+        "role": "beard_r19",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r19-zh-assets.bin",
+        "agent_code": "ag_beard_r19_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "7eaf2cd12fb4e8c8c0d1933fc131c4f0ad59c6f51493192ac2114e9f9701d1d7",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r19-en",
+      "errors": [],
+      "plan": {
+        "role": "beard_r19",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r19-en-assets.bin",
+        "agent_code": "ag_beard_r19_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "741174cf42f56c04bec8e893b85de60f71dae1c3d78b1eaacdee543b90769c18",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r19-es",
+      "errors": [],
+      "plan": {
+        "role": "beard_r19",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r19-es-assets.bin",
+        "agent_code": "ag_beard_r19_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "038c9cb4227f9b9977385b6caa1cebaca445a8671e200a84ab703443a42c8307",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r20-zh",
+      "errors": [],
+      "plan": {
+        "role": "beard_r20",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r20-zh-assets.bin",
+        "agent_code": "ag_beard_r20_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f29118a1d5b940599b6bd84598cad6d16df8d0fc319af5451e18f8910fe0547e",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r20-en",
+      "errors": [],
+      "plan": {
+        "role": "beard_r20",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r20-en-assets.bin",
+        "agent_code": "ag_beard_r20_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2a38add65488ab090d34ec25c7750488ab4656bd10361832979b18ee4ee0c5ef",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r20-es",
+      "errors": [],
+      "plan": {
+        "role": "beard_r20",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r20-es-assets.bin",
+        "agent_code": "ag_beard_r20_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "95bb0c66072252a3f174484a4c5f2f628eeaf1c2c5e96abb62e392a75076b60c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r21-zh",
+      "errors": [],
+      "plan": {
+        "role": "tree_r21",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r21-zh-assets.bin",
+        "agent_code": "ag_tree_r21_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6881a03d219001639497df549f7de09e514f09a0bd006ebe202947a7126f9bc1",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r21-en",
+      "errors": [],
+      "plan": {
+        "role": "tree_r21",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r21-en-assets.bin",
+        "agent_code": "ag_tree_r21_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "3b8d966f2a9f725b5b43d06b015acd0f33b1712671a815695aec61390dbd1a4b",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "tree_r21-es",
+      "errors": [],
+      "plan": {
+        "role": "tree_r21",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\tree_r21-es-assets.bin",
+        "agent_code": "ag_tree_r21_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "0f4984ca8cb0ffc96fec7e113bfcc500ebe07594ca665542f88a0e2489b1e293",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r22-zh",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r22",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r22-zh-assets.bin",
+        "agent_code": "ag_snowman_r22_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "4df77912bd61ce3729097c9bbb09fe20c93327a85765a458f637ad67a847ec3d",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r22-en",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r22",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r22-en-assets.bin",
+        "agent_code": "ag_snowman_r22_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "7381c4f35dbec48aac10654af299c2e2b2cc2c5b41d58b99fa7320c57a1536f9",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r22-es",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r22",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r22-es-assets.bin",
+        "agent_code": "ag_snowman_r22_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "846ea47b52fcfc2f5b1a0ebba0448551cea6cf011ec3c5e5739eb1b10d172705",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_r23-zh",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_r23",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_r23-zh-assets.bin",
+        "agent_code": "ag_pumpkin_r23_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "24047b400be61bca2154ea315426859b3130e731ed156e9497a679f73bc93187",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_r23-en",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_r23",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_r23-en-assets.bin",
+        "agent_code": "ag_pumpkin_r23_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2bf6ee96cd854fc40c1e03d0850b175d589a6602858e05d7c4ac0429d7fb2c92",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "pumpkin_r23-es",
+      "errors": [],
+      "plan": {
+        "role": "pumpkin_r23",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\pumpkin_r23-es-assets.bin",
+        "agent_code": "ag_pumpkin_r23_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "bffcdada695c71fcb9a7b7948b69b1aa8f436217ea6e676c1d2f98374d3d892d",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r24-zh",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r24",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r24-zh-assets.bin",
+        "agent_code": "ag_skeleton_r24_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2b16aed3fd439844ff1bbb3010e71fb02d8ec558b652d26416a9a1ed3652fadc",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r24-en",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r24",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r24-en-assets.bin",
+        "agent_code": "ag_skeleton_r24_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "577306bd85472a842b809d850d9e05213b3f0fecee764f26d0a50d3a51251f9f",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r24-es",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r24",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r24-es-assets.bin",
+        "agent_code": "ag_skeleton_r24_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "4e42fada2a7c84e95d4a4fabb20d063bdbacfc5893c9eef7b89cc68fa60bd79e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie_r25-zh",
+      "errors": [],
+      "plan": {
+        "role": "cookie_r25",
+        "lang": "zh",
+        "line": "console",
+        "profile": "cookie_r25",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-cookie_r25\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-cookie_r25",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie_r25-zh-assets.bin",
+        "agent_code": "ag_cookie_r25_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "9ba1ac02cbb958da94ee5ca44c4fe452bf28ce03833d039415621e6d09b57c4b",
+      "firmware": {
+        "sha256": "6f6533c19bd6390ca515d8e0bffe473068c4e2030cd3aeb3200e136607251802",
+        "bytes": 2306704,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie_r25-en",
+      "errors": [],
+      "plan": {
+        "role": "cookie_r25",
+        "lang": "en",
+        "line": "console",
+        "profile": "cookie_r25",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-cookie_r25\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-cookie_r25",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie_r25-en-assets.bin",
+        "agent_code": "ag_cookie_r25_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "9c688a6b45f952d3953164b61c0629ba96549b2a985e4b8ae44a11bd4f4213f7",
+      "firmware": {
+        "sha256": "e1b9e77ce64e93d205968f08b9a5cdc94288115f0485f462c3bd94da05c81b51",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "cookie_r25-es",
+      "errors": [],
+      "plan": {
+        "role": "cookie_r25",
+        "lang": "es",
+        "line": "console",
+        "profile": "cookie_r25",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-cookie_r25\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-cookie_r25",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\cookie_r25-es-assets.bin",
+        "agent_code": "ag_cookie_r25_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hat",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "bf665dd108e637cde0eacb8bc18f82b3d39eab7e98ec385dda7829defffb7e37",
+      "firmware": {
+        "sha256": "e1b9e77ce64e93d205968f08b9a5cdc94288115f0485f462c3bd94da05c81b51",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit_r26-zh",
+      "errors": [],
+      "plan": {
+        "role": "rabbit_r26",
+        "lang": "zh",
+        "line": "console",
+        "profile": "rabbit_r26",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-rabbit_r26\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-rabbit_r26",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit_r26-zh-assets.bin",
+        "agent_code": "ag_rabbit_r26_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "1227b9fe27fc365c285516ee9e4b6e4ff92c3844afca132acc417150cb777183",
+      "firmware": {
+        "sha256": "c04967f083b972ee9fa3e24bd07e5169e04d1cd7769a7996df68fa729fe838c2",
+        "bytes": 2306720,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit_r26-en",
+      "errors": [],
+      "plan": {
+        "role": "rabbit_r26",
+        "lang": "en",
+        "line": "console",
+        "profile": "rabbit_r26",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-rabbit_r26\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-rabbit_r26",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit_r26-en-assets.bin",
+        "agent_code": "ag_rabbit_r26_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "2a7264a280a86ef28bb9f431f707c94bc396a5746494c7aa5cd4d9d0f65a9346",
+      "firmware": {
+        "sha256": "db2f9ecb070810c0d9de2d378a27595cfd0004026ac06b0f6907d33ae1b64d61",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "rabbit_r26-es",
+      "errors": [],
+      "plan": {
+        "role": "rabbit_r26",
+        "lang": "es",
+        "line": "console",
+        "profile": "rabbit_r26",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-rabbit_r26\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-rabbit_r26",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\rabbit_r26-es-assets.bin",
+        "agent_code": "ag_rabbit_r26_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "06c7cbd9cc1097378306a93e28682c911b766ca2dcb6525c8f815bc52134862f",
+      "firmware": {
+        "sha256": "db2f9ecb070810c0d9de2d378a27595cfd0004026ac06b0f6907d33ae1b64d61",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r27-zh",
+      "errors": [],
+      "plan": {
+        "role": "santa_r27",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r27-zh-assets.bin",
+        "agent_code": "ag_santa_r27_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "1833ad493667f3e391cd623b6a6e8211d530459123d326e47b3d8b5dfcf9d0c1",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r27-en",
+      "errors": [],
+      "plan": {
+        "role": "santa_r27",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r27-en-assets.bin",
+        "agent_code": "ag_santa_r27_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "baa060ddabf43823f8fd80b20677d52286d82c76c095b45d46a67db899b9505f",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r27-es",
+      "errors": [],
+      "plan": {
+        "role": "santa_r27",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r27-es-assets.bin",
+        "agent_code": "ag_santa_r27_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "845a56116b3a1b23ee0ff4d5b8520f5bbfeae1a1defef27b07428bebd8e69d6c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r28-zh",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r28",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r28-zh-assets.bin",
+        "agent_code": "ag_snowman_r28_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "954571c41a9e89793b2de5103cf50d5952e1219d6ed57792433b7950e6343a26",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r28-en",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r28",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r28-en-assets.bin",
+        "agent_code": "ag_snowman_r28_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "2410f7924801d5153f9b8a65d19f4b2526b72e234643b5758e4523befe220349",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "snowman_r28-es",
+      "errors": [],
+      "plan": {
+        "role": "snowman_r28",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\snowman_r28-es-assets.bin",
+        "agent_code": "ag_snowman_r28_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "cc5e4b6d06928960d10a9ad015083ab7122f818013c24bc7fb28aa21a683b389",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r29-zh",
+      "errors": [],
+      "plan": {
+        "role": "beard_r29",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r29-zh-assets.bin",
+        "agent_code": "ag_beard_r29_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "7ea5ea50147c86e12b76a798ccd364ccec996c97fe9fe1ee2187b05921333c11",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r29-en",
+      "errors": [],
+      "plan": {
+        "role": "beard_r29",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r29-en-assets.bin",
+        "agent_code": "ag_beard_r29_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6dcab57580f4aa6268555b9b514b301acb3cfc7d624ae7db1314e3bcb223b24a",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "beard_r29-es",
+      "errors": [],
+      "plan": {
+        "role": "beard_r29",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\beard_r29-es-assets.bin",
+        "agent_code": "ag_beard_r29_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "764e20276bfbd28054553560c77657e5dc5f0f8b00d1908d0e55092f9b15172c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat_r29-zh",
+      "errors": [],
+      "plan": {
+        "role": "hat_r29",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat_r29-zh-assets.bin",
+        "agent_code": "ag_hat_r29_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "134428313b75153a64370859242e2351f9520a9a4d67a55340e337c5c0da10f9",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat_r29-en",
+      "errors": [],
+      "plan": {
+        "role": "hat_r29",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat_r29-en-assets.bin",
+        "agent_code": "ag_hat_r29_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "aa3bc2dd2a5c9d52fdc0576b4648dda9197418aa4358aeba6396842f4e6dd8c1",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "hat_r29-es",
+      "errors": [],
+      "plan": {
+        "role": "hat_r29",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\hat_r29-es-assets.bin",
+        "agent_code": "ag_hat_r29_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "7bad7109f5510ef9ff4281630a411e5ecfe0e9913de54958fe99d7ae30ca86e7",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r30-zh",
+      "errors": [],
+      "plan": {
+        "role": "santa_r30",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r30-zh-assets.bin",
+        "agent_code": "ag_santa_r30_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "1cf1e92157cc334ac6e979be41270ac08e5a7cfc3dae3c2fe29ab0d9cb4cb4c4",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r30-en",
+      "errors": [],
+      "plan": {
+        "role": "santa_r30",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r30-en-assets.bin",
+        "agent_code": "ag_santa_r30_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "72b01b15aea824fa4dee6d00ae6116630265b5c3fc7c51f9c617112fae102463",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "santa_r30-es",
+      "errors": [],
+      "plan": {
+        "role": "santa_r30",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\santa_r30-es-assets.bin",
+        "agent_code": "ag_santa_r30_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "452924e4954faf72e7b944c571ed03dab14ccde053eb8b8971bb72c44eebcf98",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r10-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r10",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r10-zh-assets.bin",
+        "agent_code": "ag_gnome_r10_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f2f93d6fb1b0a915333e02c03e6cccf9bcdd375bc15aff0e995097c99fce2a08",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r10-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r10",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r10-en-assets.bin",
+        "agent_code": "ag_gnome_r10_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "14d132eaa26ab72dc467c2cd2248e5b212d38a492cf8b91a8641f9db84a3821b",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r10-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r10",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r10-es-assets.bin",
+        "agent_code": "ag_gnome_r10_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "141edff933e03fe7d66554c8b9da534725e1b83ad21721fafb2a98b08caf8982",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "mouse_r18-zh",
+      "errors": [],
+      "plan": {
+        "role": "mouse_r18",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\mouse_r18-zh-assets.bin",
+        "agent_code": "ag_mouse_r18_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "b797bc14f36ccc11f95df4fbbb8175cd43dc71e23d6f1c0f91555198c58887be",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "mouse_r18-en",
+      "errors": [],
+      "plan": {
+        "role": "mouse_r18",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\mouse_r18-en-assets.bin",
+        "agent_code": "ag_mouse_r18_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "4039d5369efe6c554c29acd4451aa9d2a29db921f3a2e29163a77a873739ba97",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "mouse_r18-es",
+      "errors": [],
+      "plan": {
+        "role": "mouse_r18",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\mouse_r18-es-assets.bin",
+        "agent_code": "ag_mouse_r18_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "577232023e83cd7d78e11109d2de13bcd5bfd20be9ecd604eb31e0ca84f19f91",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "kangaroo_r18-zh",
+      "errors": [],
+      "plan": {
+        "role": "kangaroo_r18",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\kangaroo_r18-zh-assets.bin",
+        "agent_code": "ag_kangaroo_r18_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "a644ba5939abf765d4249fe8fb48f25eaf0efef70f4ea6abf6aca6c0421775b9",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "kangaroo_r18-en",
+      "errors": [],
+      "plan": {
+        "role": "kangaroo_r18",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\kangaroo_r18-en-assets.bin",
+        "agent_code": "ag_kangaroo_r18_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f588de14d456c255cb58baf764a089ed89774914aad29317540bc09f7f85e6b7",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "kangaroo_r18-es",
+      "errors": [],
+      "plan": {
+        "role": "kangaroo_r18",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\kangaroo_r18-es-assets.bin",
+        "agent_code": "ag_kangaroo_r18_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "b1ce61dd98bf15ad22a3ab5705019b59d6adb176f040102cb965a80f460c6568",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_elder_r14-zh",
+      "errors": [],
+      "plan": {
+        "role": "elf_elder_r14",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_elder_r14-zh-assets.bin",
+        "agent_code": "ag_elf_elder_r14_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "4e76e73df42421137eadad676931b78b5b28e40e6ced24a600aed3dea9b4abde",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_elder_r14-en",
+      "errors": [],
+      "plan": {
+        "role": "elf_elder_r14",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_elder_r14-en-assets.bin",
+        "agent_code": "ag_elf_elder_r14_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "41304c4d82a39e0317caec779668f3b51aeb4b6f3fc4618a3b2f54e3e113d3ad",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "elf_elder_r14-es",
+      "errors": [],
+      "plan": {
+        "role": "elf_elder_r14",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\elf_elder_r14-es-assets.bin",
+        "agent_code": "ag_elf_elder_r14_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "92dedb5674fe34fd852dc423bfbe4bbca7962928dfa3553216977082f5f84c16",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r11-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r11",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r11-zh-assets.bin",
+        "agent_code": "ag_gnome_r11_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "cc6a1e58dca1a0c452151ecf9d7c1d76e2b0a45c0b47de7890db4781fca4994f",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r11-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r11",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r11-en-assets.bin",
+        "agent_code": "ag_gnome_r11_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "df798b6ddc874e6f7c42560dc1c7821bfd5efcd51586b34ac2a044f0af135287",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r11-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r11",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r11-es-assets.bin",
+        "agent_code": "ag_gnome_r11_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "0c12d57c2d89357ccf33c2f94616a286615ea493691ffa829f773a14e39d088e",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r13-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r13",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r13-zh-assets.bin",
+        "agent_code": "ag_gnome_r13_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "1a9ceaf43f42507798fac5ed4ddbf71faf6c7204bd8bdc1b6bc8eee81fe37f6a",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r13-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r13",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r13-en-assets.bin",
+        "agent_code": "ag_gnome_r13_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "f95521ca10e156df5c090a43b06efff199d4616d1eefb2e68675395670c6ed3c",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r13-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r13",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r13-es-assets.bin",
+        "agent_code": "ag_gnome_r13_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "3896ab825cb37e06d5f3a27e073acbf5bb449274e469c89c6956c9d0f654b334",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r16-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r16",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r16-zh-assets.bin",
+        "agent_code": "ag_gnome_r16_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "097327df84ad9a2ed6a9dae69e8c2e276ba584a5b1ba7fcc35d91d8f0d69a298",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r16-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r16",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r16-en-assets.bin",
+        "agent_code": "ag_gnome_r16_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "3ebd2e0bc677a82eb1b690786527e48e24598b5289ed0d312940b459d9fda8a2",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r16-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r16",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r16-es-assets.bin",
+        "agent_code": "ag_gnome_r16_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "8cb284e06820cff858fb20fc35c287750590c53dc77afd955dc8c6ba90cd295d",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r19-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r19",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r19-zh-assets.bin",
+        "agent_code": "ag_gnome_r19_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "b2a3187e2fccf5b94e5af9e0c3cbfedc38d5af8df6902327853874668228b20e",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r19-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r19",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r19-en-assets.bin",
+        "agent_code": "ag_gnome_r19_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6f18d8bedc2bb2ddf6b8dea343d4111c85406fff169fad7bc8a18fa1f559ee64",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r19-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r19",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r19-es-assets.bin",
+        "agent_code": "ag_gnome_r19_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "23eef00eff98dabcb5af000bcfa653868cdfa0e0b294a085fd67d4d9ef5ff6fe",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r20-zh",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r20",
+        "lang": "zh",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r20-zh-assets.bin",
+        "agent_code": "ag_gnome_r20_zh",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "6f7a595d43bd9510efe98d3399d9e6d425ef21f46b90b2e1671da362a53e0ce9",
+      "firmware": {
+        "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r20-en",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r20",
+        "lang": "en",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r20-en-assets.bin",
+        "agent_code": "ag_gnome_r20_en",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "ec06776b754246b8a57f9191b96716d0954c079ed25e3be74bf92f8208ce07ec",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "gnome_r20-es",
+      "errors": [],
+      "plan": {
+        "role": "gnome_r20",
+        "lang": "es",
+        "line": "console",
+        "profile": null,
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\gnome_r20-es-assets.bin",
+        "agent_code": "ag_gnome_r20_es",
+        "mapping": {
+          "IO3": "nose",
+          "IO9": "hat",
+          "IO13": "belly",
+          "IO14": "neck"
+        }
+      },
+      "pack_sha256": "372ae4a8855358dd869920ce7ced393bc961da072f24e4c75c00b7be1a3e1ea3",
+      "firmware": {
+        "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r31-zh",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r31",
+        "lang": "zh",
+        "line": "console",
+        "profile": "skeleton_r31",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-skeleton_r31\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-skeleton_r31",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r31-zh-assets.bin",
+        "agent_code": "ag_skeleton_r31_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "c40f803f10e8c545235464b50184a960eeafd0893544ada34b9b41ecfbc6c1d8",
+      "firmware": {
+        "sha256": "27263e958f94a2ded4952b7928a5c1e54e67ba597f99e92afbc3b2342124207a",
+        "bytes": 2306720,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r31-en",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r31",
+        "lang": "en",
+        "line": "console",
+        "profile": "skeleton_r31",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r31\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-skeleton_r31",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r31-en-assets.bin",
+        "agent_code": "ag_skeleton_r31_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "acd0cb29d8b402155e78b849814fcc4f2dd2b0f2369e8146d4c90dcde767e3dc",
+      "firmware": {
+        "sha256": "2f36d13cbe0f06878f64d190a0d9a3e43cc769a13265b43372babdd8503593d4",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r31-es",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r31",
+        "lang": "es",
+        "line": "console",
+        "profile": "skeleton_r31",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r31\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-skeleton_r31",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r31-es-assets.bin",
+        "agent_code": "ag_skeleton_r31_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "b52e57a137baa9dbe9148be032ba99fe357f2b194b4afb5be52d4ab8600c3f96",
+      "firmware": {
+        "sha256": "2f36d13cbe0f06878f64d190a0d9a3e43cc769a13265b43372babdd8503593d4",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r32-zh",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r32",
+        "lang": "zh",
+        "line": "console",
+        "profile": "skeleton_r32",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-skeleton_r32\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-skeleton_r32",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r32-zh-assets.bin",
+        "agent_code": "ag_skeleton_r32_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "f6f9faed74321ff305c251b984bb504e42812b6c61a09620d6502c9f8dbbd95a",
+      "firmware": {
+        "sha256": "0a2da9a9e59d145669871b1746ccf8b10295bc85061b60e0c5be82c1b8db0122",
+        "bytes": 2306720,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r32-en",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r32",
+        "lang": "en",
+        "line": "console",
+        "profile": "skeleton_r32",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r32\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-skeleton_r32",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r32-en-assets.bin",
+        "agent_code": "ag_skeleton_r32_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "56ffef4648df8a304cef234b5780c8408ef84a8ae31184dbbf1ee7ef21eeb740",
+      "firmware": {
+        "sha256": "0017a066e742f2ba7fc4bf130b78f289463194e6c53e0195bc0524e102a6a590",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "skeleton_r32-es",
+      "errors": [],
+      "plan": {
+        "role": "skeleton_r32",
+        "lang": "es",
+        "line": "console",
+        "profile": "skeleton_r32",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r32\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-skeleton_r32",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\skeleton_r32-es-assets.bin",
+        "agent_code": "ag_skeleton_r32_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "head",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "6ec27628b1fd89696af68a02aa3f9485c5161c82b32c5c9aa7cae39dd1ce1e16",
+      "firmware": {
+        "sha256": "0017a066e742f2ba7fc4bf130b78f289463194e6c53e0195bc0524e102a6a590",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r33-zh",
+      "errors": [],
+      "plan": {
+        "role": "bear_r33",
+        "lang": "zh",
+        "line": "console",
+        "profile": "bear_r33",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-bear_r33\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-bear_r33",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r33-zh-assets.bin",
+        "agent_code": "ag_bear_r33_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "9609cb23503a7d9acc531db9ae1b40beab2359f696b618c23a58c7cc068403f0",
+      "firmware": {
+        "sha256": "d89e6bb27022ba9b35c60a085990c4b977316970dca2945285d6a1280ea52736",
+        "bytes": 2306704,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r33-en",
+      "errors": [],
+      "plan": {
+        "role": "bear_r33",
+        "lang": "en",
+        "line": "console",
+        "profile": "bear_r33",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_r33\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-bear_r33",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r33-en-assets.bin",
+        "agent_code": "ag_bear_r33_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "1383b3befb350c03050433868d0974f26e168ac7588862b167c1766391767fa0",
+      "firmware": {
+        "sha256": "b18522dc295921de3daa20e1f6551b2b2ff71c13a28c8386b437dda5633d7007",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "bear_r33-es",
+      "errors": [],
+      "plan": {
+        "role": "bear_r33",
+        "lang": "es",
+        "line": "console",
+        "profile": "bear_r33",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_r33\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-bear_r33",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\bear_r33-es-assets.bin",
+        "agent_code": "ag_bear_r33_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "hand",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "ef18725e35245c521b07991322ed8fa7454811f863d3dd8d3427c45cc90d30c8",
+      "firmware": {
+        "sha256": "b18522dc295921de3daa20e1f6551b2b2ff71c13a28c8386b437dda5633d7007",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "dachshund_r34-zh",
+      "errors": [],
+      "plan": {
+        "role": "dachshund_r34",
+        "lang": "zh",
+        "line": "console",
+        "profile": "dachshund_r34",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-dachshund_r34\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-dachshund_r34",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\dachshund_r34-zh-assets.bin",
+        "agent_code": "ag_dachshund_r34_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "nose",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "26ebeb4a8d9603b2fdaab7d7b8d28d6bcfc9729e6bbacc07bd240e8b3679ed43",
+      "firmware": {
+        "sha256": "70ec85fa0ee59dcdd97143a2ab3a8565124f7cc84142faee5e751e139a9a5397",
+        "bytes": 2306704,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "dachshund_r34-en",
+      "errors": [],
+      "plan": {
+        "role": "dachshund_r34",
+        "lang": "en",
+        "line": "console",
+        "profile": "dachshund_r34",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-dachshund_r34\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-dachshund_r34",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\dachshund_r34-en-assets.bin",
+        "agent_code": "ag_dachshund_r34_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "nose",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "f04d60c3810ff079123d3e990d86441cf5d3afab92289a67993a1deedf01ee03",
+      "firmware": {
+        "sha256": "d9ce57a0eb4f5e0635bd96448e2e3e3be219c037c0dab192afe0b72b565fc27a",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "dachshund_r34-es",
+      "errors": [],
+      "plan": {
+        "role": "dachshund_r34",
+        "lang": "es",
+        "line": "console",
+        "profile": "dachshund_r34",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-dachshund_r34\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-dachshund_r34",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\dachshund_r34-es-assets.bin",
+        "agent_code": "ag_dachshund_r34_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "hat",
+          "IO13": "nose",
+          "IO14": "foot"
+        }
+      },
+      "pack_sha256": "f56944f2750dbec6bb94928e59cf7d3794609b650f2827d589eaa05da3e37dce",
+      "firmware": {
+        "sha256": "d9ce57a0eb4f5e0635bd96448e2e3e3be219c037c0dab192afe0b72b565fc27a",
+        "bytes": 2928256,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "broom_r35-zh",
+      "errors": [],
+      "plan": {
+        "role": "broom_r35",
+        "lang": "zh",
+        "line": "console",
+        "profile": "broom_r35",
+        "firmware_lang": "zh",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-broom_r35\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-broom_r35",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\broom_r35-zh-assets.bin",
+        "agent_code": "ag_broom_r35_zh",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "off",
+          "IO13": "off",
+          "IO14": "off"
+        }
+      },
+      "pack_sha256": "0fcc4acd95d771578a828446c7e1b68ca5e7d9bbb1673b2178964a5acecd57e2",
+      "firmware": {
+        "sha256": "7a7e84c9adc394abf8028e3e781d7d442ba7958f155216f672c83016c13d0121",
+        "bytes": 2306688,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "broom_r35-en",
+      "errors": [],
+      "plan": {
+        "role": "broom_r35",
+        "lang": "en",
+        "line": "console",
+        "profile": "broom_r35",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-broom_r35\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-broom_r35",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\broom_r35-en-assets.bin",
+        "agent_code": "ag_broom_r35_en",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "off",
+          "IO13": "off",
+          "IO14": "off"
+        }
+      },
+      "pack_sha256": "7b4129b793ab88ce736fd95bda787b7c66c3d5797582c29340ca5b6dcefad999",
+      "firmware": {
+        "sha256": "e10d30bd4ecf60b6f8ff6cc5c6a852fb3734b9e32b1d937b99ce4d5beffc9e38",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    },
+    {
+      "slot": "broom_r35-es",
+      "errors": [],
+      "plan": {
+        "role": "broom_r35",
+        "lang": "es",
+        "line": "console",
+        "profile": "broom_r35",
+        "firmware_lang": "en",
+        "bin": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-broom_r35\\xiaozhi.bin",
+        "sdk": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\sdkconfig.console-en-broom_r35",
+        "pack": "C:\\AITOY\\doll-voice\\packs\\broom_r35-es-assets.bin",
+        "agent_code": "ag_broom_r35_es",
+        "mapping": {
+          "IO3": "belly",
+          "IO9": "off",
+          "IO13": "off",
+          "IO14": "off"
+        }
+      },
+      "pack_sha256": "8e562d0a9452cbd546eef58134c5e63f50e0fd241d3be215f37b54426d1d5572",
+      "firmware": {
+        "sha256": "e10d30bd4ecf60b6f8ff6cc5c6a852fb3734b9e32b1d937b99ce4d5beffc9e38",
+        "bytes": 2928224,
+        "errors": []
+      },
+      "ok": true
+    }
+  ]
+}

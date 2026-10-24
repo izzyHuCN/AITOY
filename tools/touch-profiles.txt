@@ -1,175 +1,343 @@
-# ===================================================================
-#  ESP-Spot 产品档真源 —— 一款产品一块板
-#
-#  为什么有这一支：同一块板（同一套四个触摸引脚 IO3/IO9/IO13/IO14）要装进不同的
-#  产品里，每个产品四个触点答的台词不一样（例：小熊 = 手/脚/肚子/头）。以前这件事
-#  只有"生产映射 / 测试映射"两个全局开关，加一款产品就要改固件代码。现在每款产品
-#  就是这张表里的一行：哪四个功能 + 用哪一档灵敏度 + 第 5 个触点（音乐点 IO7）开不开，
-#  编出来的 bin 自己会在开机日志里把**真实映射**打出来（"touch pads ready (profile):
-#  IO3=belly(4) ... bgm=IO7" 或 "... bgm=none (BGM pad disabled by config)"）。
-#
-#  改产品档 = 只改这一张表，然后跑
-#      build-test-profile.bat <产品tag>                     编 + 自检 -> build-<产品tag>\
-#      powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\check-profiles.ps1
-#  对账："本表 <-> 生成器 <-> 引用的档位 tag 真的在 touch-levels.txt 里 <-> 角色 slug
-#        真的在 doll-voice\voices.json 里"。任一处不一致就报错（见 check-profiles.ps1）。
-#
-#  ENCODING RULE: 本文件是 UTF-8 + CRLF。数据行的**第 9 列**（备注）可以写中文；
-#  其余各列请保持 ASCII —— cmd 的 for /f 与 PowerShell 都要按 | 切列，
-#  备注不参与解析（生成器只取第 1~8 列 + 第 10 列；第 8 列还会再按 | 切一刀）。
-#
-#  fields (pipe separated, '#' lines and blank lines are comments):
-#    product_tag   产品档名：build-test-profile.bat 的第一个参数，产物目录 build-<它>\，
-#                  sdkconfig 是 sdkconfig.console-<它>。只许 [A-Za-z0-9_]
-#    role_slug     角色 slug：必须能在 doll-voice\voices.json 里找到（唯一真源），
-#                  烧资源包/绑智能体用它（flash-assets.bat <slug> <语言>）
-#    lang          语言：zh / en / es（与 voices.json 里的语言键一致）
-#    level_tag     灵敏度档位：必须能在 tools\touch-levels.txt 的 tag 列里找到；
-#                  阈值/摇晃/音量的**真值**都在那一档的 sdkconfig 里（本表不重复写）
-#    io3/io9/io13/io14   该引脚的触摸功能，取值（与 Kconfig 的枚举一致）：
-#                  default(=0，= 今天生产映射里该引脚的功能) / hand / foot / belly /
-#                  head / nose / hat / neck / off
-#                  轮播条数：hand 2 / foot 2 / belly 4 / head 2 / nose 2 / hat 1 /
-#                  neck 1 / off 0（nose 的 2 = 短按 nose_1.ogg + 长按 nose_long.ogg）
-#    remark        备注（第 9 列，中文，随便写，不参与解析；不要写 | ）
-#    bgm           第 10 列（**可省，缺省 = on**）：第 5 个触点（音乐点，IO7）怎么触发。
-#                  on   = 照旧：继承档位 sdkconfig 的 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL
-#                         （今天四个档的底子都是 7 = IO7），点（摸）它就随机放 bgm_1..3.ogg
-#                  off  = 生成 sdkconfig 时显式写 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=0：
-#                         第 5 个 pad 连通道都不注册 —— 不自触发、不放 bgm，也就不会
-#                         AbortSpeaking/StopListening 打断正在播的触摸语音。
-#                         开机日志打 "bgm=none (BGM pad disabled by config)"。
-#                  hold = 音乐点照开（通道同 on），但**长按 1 秒才放**（短按什么都不做）：
-#                         生成器额外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（Kconfig：
-#                         ESP_SPOT_BGM_HOLD_MS，0 = 点一下就放 = on 的行为）。
-#                         **hold 必须同时 filter=on**（config.h 有 #error 守卫）：IO7
-#                         浮空时"空闲 15 秒关功放"的电源瞬变会把它顶起来、连续 active
-#                         ≥2 秒（2026-10-03 实测 7/7 次都在关功放后 2050~2060ms），
-#                         长按档靠第 1 层的电源切换时刻戳把这个假按下按"按下时刻"识别
-#                         出来（board 文件 OnBgmPress 那一套：OnBgmHoldPress），那个
-#                         时刻戳只在过滤开的档里存在。
-#                         病根：喇叭信号耦合进触摸长线 -> 音乐点被伪触发 -> 原回调
-#                         AbortSpeaking + StopListening 把正在说的东西掐断，**云端 TTS
-#                         也在内**（第 4 层 playing-guard 只挡本地 clip，管不到它）。
-#                         长按档把"放歌 + 接管"只挂在 BUTTON_LONG_PRESS_START 上：耦合
-#                         尖刺是毫秒级，iot_button 要求通道连续 active 满 2000ms
-#                         （400 个 5ms tick）才发这个事件 —— 结构上到不了，不会再误触。
-#                         开机日志在 "(threshold ...)" 后面多 ", bgm=hold1s"（生成器自检 9
-#                         与 tools\check-profiles.ps1 都按它判）。
-#                  不写第 10 列的老行 = on，行为与加这一列之前**逐字节一样**。
-#                  什么时候用 off：IO7 还没接线 / 线松了（浮空通道读噪声会自触发），
-#                  或者这一款产品不要背景音乐。接线修好后把 off 改回 on 重编重烧即可。
-#    filter        第 11 列（**可省，缺省 = off**）：触摸噪声过滤开不开（四层，见
-#                  main\boards\esp-spot\config.h 的"触摸过滤（四层，2026-10-02）"与
-#                  main\Kconfig.projbuild 的 ESP_SPOT_TOUCH_FILTER）。
-#                  on  = 生成 sdkconfig 时显式写 CONFIG_ESP_SPOT_TOUCH_FILTER=y 与
-#                        CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3：层 1 电源瞬变消隐
-#                        （关/开功放前后 300ms 不认触摸）、层 2 连续 3 次采样才算
-#                        按下（约 33ms）、层 3 每触点冷却 500ms + 250ms 内两个不同
-#                        pad = 噪声突发、整段窗口忽略、层 4 本地 clip 播放期间屏蔽
-#                        触摸（讲完再听：播放本身的声耦合不该再掐断正在播的语音）。
-#                        开机日志多一行
-#                        "touch filter: on (blank 300ms, debounce 3, cooldown 500ms,
-#                        burst 250ms, playing-guard)"（整行字面量，bin 里可 grep；
-#                        生成器第 8 条自检 + tools\check-profiles.ps1 都按它判，
-#                        并单独查一次 ", playing-guard" 这半行）。
-#                  off = 什么都不写（= 缺省）：一行过滤代码都不编，bin 与本列存在
-#                        之前逐字节一样（四个老产品档就在这条路上）。
-#                  什么时候用 on：这块板"放着不动自己播语音"（电源瞬变打进触摸通道，
-#                  随机部位误触发）—— 先例就是 cookie_r25 那块板 d0:cf:13:31:63:d4。
-#    led           第 12 列（**可省，缺省 = 板载单颗**）：状态灯 / 灯环（WS2812 链）的
-#                  数据脚与颗数，写 <GPIO>x<颗数>（如 45x12 = IO45 上挂 12 颗的环）。
-#                  生成器写 CONFIG_ESP_SPOT_LED_GPIO / CONFIG_ESP_SPOT_LED_COUNT；
-#                  缺省 = 11x1（板载单颗状态灯，行为与加这一列之前**逐字节一样**）。
-#                  开机日志在 "(threshold ...)"（hold 档再加 ", bgm=hold1s"）后面多
-#                  ", led=IO45 x12"（生成器自检 10 与 tools\check-profiles.ps1 都按它判；
-#                  缺省档 = 空串，那一行一个字都不差）。灯光效果用固件现成的状态机
-#                  （待机渐暗 / 唤醒红 / 说话绿 / 联网闪 —— CircularStrip::OnStateChanged），
-#                  这一列只管"点在哪、有几颗"，不写新灯效。多颗档熄灯会把整条链熄掉
-#                  （1 颗档展开成与今天逐字相同的调用，老档 bin 才不变）。
-#                  硬件（2026-10-03 santa 板）：外接灯圈 5V 接 VBAT、GND 接 GND、
-#                  DIN 接该 GPIO；IO45 = 官方板载灯环脚（演示工程 rotate_ctrl 用它
-#                  驱动 16 颗，实测通过）。灯圈只用"数据进"那组线，级联用的 DO 组不接。
-#    sleep         第 13 列（**可省，缺省 = 不写**）：待机多久没动静就进**深睡**（秒）。
-#                  写 <秒数>（5~3600，如 120 = 2 分钟）或 off（显式写 0 = 不睡，测试用）。
-#                  生成器写 CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT；缺省 = 继承档位
-#                  sdkconfig 里的值（v1b 测试档 = 0 = 不睡）。开机日志两种之一：
-#                  "Deep sleep timer enabled, timeout=120s" /
-#                  "Deep sleep disabled (CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=0) - test build"；
-#                  生成器自检 11 与 tools\check-profiles.ps1 按它判。
-#                  ⚠️ 深睡 = 芯片断电休眠（最省电），**唤醒词叫不醒**（麦克风与识别算法
-#                  都停了）—— 只能"摇一摇 / 敲一下 / 按 KEY"叫醒；醒来是重启（约几秒
-#                  重连），之后唤醒词/触摸/云对话全部正常待命。2 分钟内发生任何动作
-#                  （摸触点/按 KEY/摇一摇/说话）都会重新计时。要"唤醒词也能叫醒"就
-#                  把这一列写 off（回到浅待机：功放 15 秒空闲自动断电，唤醒词随时可用，
-#                  省电少得多）。
-#
-#  现有产品档：santa / bear_teddy / cookie_r25 / elf / rabbit_r26（+ 备用行 cookie_r25_bgm）
-#  2026-10-05 新增五款新产品（用户定的触摸部位）：skeleton_r31 / skeleton_r32 / bear_r33 /
-#  dachshund_r34 / broom_r35 —— 设定照"四块板统一加固版"（bgm=hold + filter=on + sleep=off）；
-#  五款都还没有灯环（第 12 列留空 = 板载单颗状态灯）。
-#  （santa 这条的 role 自 2026-10-03 起 = santa_r05 —— 这块板云端绑的是
-#   ag_santa_r05_zh，只有 role 写 santa_r05 烧录时才不会把绑定改回 ag_santa_zh。）
-#  2026-10-02：cookie_r25 那块板（d0:cf:13:31:63:d4）的 IO7 音乐点没接线、浮空自触发
-#  （放着不动半分钟就自己放 bgm，而 BGM 一响会让路 = AbortSpeaking + StopListening，
-#  把正在播的触摸语音打断），所以它这一行的第 10 列改成 off。四个触点一个没动。
-#  2026-10-02 晚：IO7 关掉后瞬变换到别的触点（90 秒 4 次 / 120 秒 6 次、周期 ~19 秒，
-#  正好是空闲 15 秒关功放那一口气）—— 给它这一行第 11 列加 filter=on 治根。
-#  2026-10-02 夜（第二现象）：静止 325 秒零触发，但"播放时"喇叭信号耦合进贴身的
-#  触摸长线（音量 100）→ 别的触点被伪触发 → 每条新触摸语音掐断上一条 → 级联残缺
-#  语音。filter 加第 4 层"播放期屏蔽"（本地 clip 播放期间拒绝新触摸，讲完再听）。
-#  2026-10-02 深夜：音乐点重开（第 10 列改回 on）—— filter 四层（含 playing-guard）已
-#  在肚子上验证静止 306 秒零事件；本次改完必须靠长时静止验证（≥300 秒）亲眼见到
-#  "bgm pad=0 / play bgm=0 / touch 总数=0" 才算过关，否则回退备用方案（音乐点改长按 1 秒）。
-#  2026-10-02 深夜（二）：备用方案扶正 —— 用户报"BGM 会打断触摸词与云端对话"。机理：
-#  第 4 层 playing-guard 只覆盖本地 clip（doll_voice::IsLocalAudioPlaying()），**云端 TTS
-#  期间不生效**；音乐点被播放声耦合触发后 AbortSpeaking/StopListening 就把对话掐了。
-#  所以 cookie_r25 本行第 10 列 on -> hold（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）：
-#  短按什么都不做、长按 1 秒照旧放歌+接管。其余四档（santa / bear_teddy / elf /
-#  cookie_r25_bgm）一个字段都没动 = 掩码后逐字节相同（_tmp\_bin_identity_check.py）。
-#  2026-10-03：santa 板（d0:cf:13:31:64:48）两处改 —— IO3 由 nose 改 belly、
-#  role 由 santa 改 santa_r05（保 ag_santa_r05_zh 绑定，说明见上），并启用第 12 列
-#  led=45x12（外接 12 颗 WS2812 灯圈接 IO45，固件走现成状态机）。其余四个老档
-#  （bear_teddy / cookie_r25 / elf / cookie_r25_bgm）一个字段都没动 = 掩码后
-#  逐字节相同（_tmp\_bin_identity_check.py）。鼻子两条（nose_1/nose_long）仍留在
-#  每个资源包里，只是 santa 这块板不再有"鼻子"触点；16 条/套的包内容不变。
-#  2026-10-03（二）：① **摇一摇唤醒修复**（全档共同的固件改动）—— MOTION_EVT_SHAKE
-#  以前被 OnMotionEvent 的 default 丢掉，而推/拉带陀螺门（旋转 >58dps 不算），摇晃时
-#  旋转远超 → "晃得再剧烈也不醒"；现在 SHAKE 与推/拉走同一条上行唤醒（日志
-#  "IMU shake detected"，验收 A4 认 push|shake）。其余四档未重编，下次重编时生效。
-#  ② 新增第 13 列 sleep：santa 行 = 120（待机 2 分钟进深睡；摇/敲/按 KEY 唤醒，
-#  唤醒词叫不醒 —— 见上面 sleep 列的说明）。
-#  2026-10-03（三）：**四块板统一口径**（用户验收 santa 通过后要求"其他三个换一摸一样"）：
-#  bear_teddy / elf / cookie_r25 三行都加 sleep=120；cookie_r25 的 bgm 由 hold 改回 on、
-#  filter 由 on 改回 off（用户要求"规范化成与其它三块一致"）。
-#  2026-10-03（四）：**cookie 的"规范化"被实机否掉** —— 改成 on/off 后静止 170 秒自激 31 次
-#  （15.5 秒起 bgm pad / foot / belly 自己触发、自己放 bgm 与台词；见 _tmp\cookie-normalized-static.log），
-#  老毛病原样复现 → cookie_r25 本行已改回 hold + on（加固版）。**其它三块（santa/bear_teddy/elf）
-#  仍是 on/off，是否有同样的隐患未逐块长测；把加固版推广成四块统一 = 待用户决定**（改法：三行
-#  第 10 列写 hold、第 11 列写 on，重建重烧）。
-#  2026-10-04：**用户拍板：四块全部加固版**（santa / bear_teddy / elf 的 bgm on→hold、
-#  filter off→on；cookie 本来就是）。起因：santa 板实机静止 45 秒自激 **56 次**（音乐点
-#  连环自己触发、自己放 BGM；唤醒词其实检到了，但立刻被自激打断 + 播放期间麦克风静音 →
-#  表现为"唤醒词与云对话失灵"）。加固后每块板都要复跑"静止 170 秒自激=0"的判据。
-#  代价（已知）：音乐点要按住 2 秒才放；说话/播台词期间摸它"讲完再听"。
-#  2026-10-04（二）：**取消自动深睡**（四行第 13 列 120 → off）。起因：用户实测"2 分钟后睡着
-#  很死：叫它、晃它都醒不来"，且深睡中摸它本来就没反应 → 被当成"触摸失灵"。省电改为**物理
-#  开关断电**（电池正极串一个 SPST 开关：关=真断电，开=待命；见交接文档/开发指南的说明）。
-#  深睡机制本身保留（写 <秒数> 就能启用），但"深睡后摇/敲能不能唤醒"这块板尚未验证通过。
-product_tag|role_slug|lang|level_tag|io3|io9|io13|io14|remark|bgm|filter|led|sleep
-santa|santa_r05|zh|v1b|belly|hat|hand|foot|圣诞老人·立式摆件（IO3=肚子；2026-10-03 由 nose 改 belly、role 改 santa_r05 保 ag_santa_r05_zh 绑定、加灯环 12 颗 @IO45；2026-10-04 四块统一**加固版** bgm=hold + filter=on —— 这块板实机 45 秒自激 56 次把唤醒词/云对话打断成"失灵"；同天**取消自动深睡**（sleep=off）—— 深睡后用户摇/敲都唤不醒，且深睡中摸它本来就没反应，易被当成"触摸失灵"；省电改由物理开关断电）|hold|on|45x12|off
-bear_teddy|bear_r08|zh|v1b|belly|head|hand|foot|圣诞小熊·泰迪款（四触点=手/脚/肚子/头）；2026-10-04 四块统一**加固版**（bgm=hold + filter=on）+ **取消自动深睡**（sleep=off，开机后一直待命，配物理开关断电）|hold|on||off
-cookie_r25|cookie_r25|zh|v1b|belly|head|hat|foot|圣诞饼干·姜饼人款（四触点=肚子/头/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测：改回 on/off 后静止 170 秒自激 31 次，必须保留）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on||off
-elf|elf|zh|v1b|belly|hand|hat|foot|圣诞精灵·中文（四触点=肚子/手/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测自激 4 次/170 秒）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on||off
-# 备用行 cookie_r25_bgm：四触点与 cookie_r25 完全一样、音乐点也开着，但第 10 列是 on
-#   （点一下就放）、第 11 列没写（filter=off）。2026-10-02 深夜起 cookie_r25 本行已是
-#   bgm=hold（长按 1 秒）+ filter=on；本行保留作**老档对照/回归基线** —— 它与
-#   santa / bear_teddy / elf 一样，改完掩码后必须逐字节相同（五档编译时一起编），平时不烧。
-cookie_r25_bgm|cookie_r25|zh|v1b|belly|head|hat|foot|（老档对照：bgm=on（点一下就放）+ 无过滤；cookie_r25 本行自 2026-10-02 深夜起 bgm=hold（长按 1 秒）+ filter=on）|on
-rabbit_r26|rabbit_r26|zh|v1b|belly|head|hand|foot|圣诞兔子·发光款（四触点=肚子/头/手/脚；照 2026-10-04 统一加固版 bgm=hold + filter=on + sleep=off）；灯环参数留空待确认（发光款内发光是否走 IO45 灯环）|hold|on||off
-skeleton_r31|skeleton_r31|zh|v1b|belly|head|hand|foot|骷髅怪·黑毛小鬼款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
-skeleton_r32|skeleton_r32|zh|v1b|belly|head|hand|foot|骷髅怪·绅士款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
-bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
-bear_r33t|bear_r33|zh|v1c|belly|hat|hand|foot|2026-10-07 touch/shake MORE sensitive test - THIS BOARD ONLY (bear_r33 pads, level v1c)|on|||off
-dachshund_r34|dachshund_r34|zh|v1b|belly|hat|nose|foot|腊肠犬·厨师款（四触点=肚子/帽子/鼻子/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on||off
-broom_r35|broom_r35|zh|v1b|belly|off|off|off|魔法扫把（只有一个触点=肚子、其余三路 off；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off；音乐点若没接线可把第 10 列改 off）|hold|on||off
+# ===================================================================
+
+#  ESP-Spot 产品档真源 —— 一款产品一块板
+#  2026-10-09：所有产品入口统一已验收 v1b=0.045、bgm=hold、filter=on、sleep=off。
+#  角色、语言、触点映射及灯环参数各自保留；实验入口保留名称，但参数同已验收版。
+
+#
+
+#  为什么有这一支：同一块板（同一套四个触摸引脚 IO3/IO9/IO13/IO14）要装进不同的
+
+#  产品里，每个产品四个触点答的台词不一样（例：小熊 = 手/脚/肚子/头）。以前这件事
+
+#  只有"生产映射 / 测试映射"两个全局开关，加一款产品就要改固件代码。现在每款产品
+
+#  就是这张表里的一行：哪四个功能 + 用哪一档灵敏度 + 第 5 个触点（音乐点 IO7）开不开，
+
+#  编出来的 bin 自己会在开机日志里把**真实映射**打出来（"touch pads ready (profile):
+
+#  IO3=belly(4) ... bgm=IO7" 或 "... bgm=none (BGM pad disabled by config)"）。
+
+#
+
+#  改产品档 = 只改这一张表，然后跑
+
+#      build-test-profile.bat <产品tag>                     编 + 自检 -> build-<产品tag>\
+
+#      powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\tools\check-profiles.ps1
+
+#  对账："本表 <-> 生成器 <-> 引用的档位 tag 真的在 touch-levels.txt 里 <-> 角色 slug
+
+#        真的在 doll-voice\voices.json 里"。任一处不一致就报错（见 check-profiles.ps1）。
+
+#
+
+#  ENCODING RULE: 本文件是 UTF-8 + CRLF。数据行的**第 9 列**（备注）可以写中文；
+
+#  其余各列请保持 ASCII —— cmd 的 for /f 与 PowerShell 都要按 | 切列，
+
+#  备注不参与解析（生成器只取第 1~8 列 + 第 10 列；第 8 列还会再按 | 切一刀）。
+
+#
+
+#  fields (pipe separated, '#' lines and blank lines are comments):
+
+#    product_tag   产品档名：build-test-profile.bat 的第一个参数，产物目录 build-<它>\，
+
+#                  sdkconfig 是 sdkconfig.console-<它>。只许 [A-Za-z0-9_]
+
+#    role_slug     角色 slug：必须能在 doll-voice\voices.json 里找到（唯一真源），
+
+#                  烧资源包/绑智能体用它（flash-assets.bat <slug> <语言>）
+
+#    lang          语言：zh / en / es（与 voices.json 里的语言键一致）
+
+#    level_tag     灵敏度档位：必须能在 tools\touch-levels.txt 的 tag 列里找到；
+
+#                  阈值/摇晃/音量的**真值**都在那一档的 sdkconfig 里（本表不重复写）
+
+#    io3/io9/io13/io14   该引脚的触摸功能，取值（与 Kconfig 的枚举一致）：
+
+#                  default(=0，= 今天生产映射里该引脚的功能) / hand / foot / belly /
+
+#                  head / nose / hat / neck / off
+
+#                  轮播条数：hand 2 / foot 2 / belly 4 / head 2 / nose 2 / hat 1 /
+
+#                  neck 1 / off 0（nose 的 2 = 短按 nose_1.ogg + 长按 nose_long.ogg）
+
+#    remark        备注（第 9 列，中文，随便写，不参与解析；不要写 | ）
+
+#    bgm           第 10 列（**可省，缺省 = on**）：第 5 个触点（音乐点，IO7）怎么触发。
+
+#                  on   = 照旧：继承档位 sdkconfig 的 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL
+
+#                         （今天四个档的底子都是 7 = IO7），点（摸）它就随机放 bgm_1..3.ogg
+
+#                  off  = 生成 sdkconfig 时显式写 CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL=0：
+
+#                         第 5 个 pad 连通道都不注册 —— 不自触发、不放 bgm，也就不会
+
+#                         AbortSpeaking/StopListening 打断正在播的触摸语音。
+
+#                         开机日志打 "bgm=none (BGM pad disabled by config)"。
+
+#                  hold = 音乐点照开（通道同 on），但**长按 1 秒才放**（短按什么都不做）：
+
+#                         生成器额外写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000（Kconfig：
+
+#                         ESP_SPOT_BGM_HOLD_MS，0 = 点一下就放 = on 的行为）。
+
+#                         **hold 必须同时 filter=on**（config.h 有 #error 守卫）：IO7
+
+#                         浮空时"空闲 15 秒关功放"的电源瞬变会把它顶起来、连续 active
+
+#                         ≥2 秒（2026-10-03 实测 7/7 次都在关功放后 2050~2060ms），
+
+#                         长按档靠第 1 层的电源切换时刻戳把这个假按下按"按下时刻"识别
+
+#                         出来（board 文件 OnBgmPress 那一套：OnBgmHoldPress），那个
+
+#                         时刻戳只在过滤开的档里存在。
+
+#                         病根：喇叭信号耦合进触摸长线 -> 音乐点被伪触发 -> 原回调
+
+#                         AbortSpeaking + StopListening 把正在说的东西掐断，**云端 TTS
+
+#                         也在内**（第 4 层 playing-guard 只挡本地 clip，管不到它）。
+
+#                         长按档把"放歌 + 接管"只挂在 BUTTON_LONG_PRESS_START 上：耦合
+
+#                         尖刺是毫秒级，iot_button 要求通道连续 active 满 1000ms
+
+#                         （200 个 5ms tick）才发这个事件 —— 结构上到不了，不会再误触。
+
+#                         开机日志在 "(threshold ...)" 后面多 ", bgm=hold1s"（生成器自检 9
+
+#                         与 tools\check-profiles.ps1 都按它判）。
+
+#                  不写第 10 列的老行 = on，行为与加这一列之前**逐字节一样**。
+
+#                  什么时候用 off：IO7 还没接线 / 线松了（浮空通道读噪声会自触发），
+
+#                  或者这一款产品不要背景音乐。接线修好后把 off 改回 on 重编重烧即可。
+
+#    filter        第 11 列（**可省，缺省 = off**）：触摸噪声过滤开不开（四层，见
+
+#                  main\boards\esp-spot\config.h 的"触摸过滤（四层，2026-10-02）"与
+
+#                  main\Kconfig.projbuild 的 ESP_SPOT_TOUCH_FILTER）。
+
+#                  on  = 生成 sdkconfig 时显式写 CONFIG_ESP_SPOT_TOUCH_FILTER=y 与
+
+#                        CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE=3：层 1 电源瞬变消隐
+
+#                        （关/开功放前后 300ms 不认触摸）、层 2 连续 3 次采样判按下
+#                        （约 33ms）、层 3 每触点冷却与电源瞬变保护；云端忙时屏蔽本地。
+#                        2026-10-09 已验收：触摸词之间、触摸与 BGM 允许最新请求
+#                        立即截断并接管；摇晃不能打断触摸、BGM 或云端。
+#                        固件包含 latest-request 本地仲裁标记，生成器与检查器核对。
+
+#                  off = 什么都不写（= 缺省）：一行过滤代码都不编，bin 与本列存在
+
+#                        之前逐字节一样（四个老产品档就在这条路上）。
+
+#                  什么时候用 on：这块板"放着不动自己播语音"（电源瞬变打进触摸通道，
+
+#                  随机部位误触发）—— 先例就是 cookie_r25 那块板 d0:cf:13:31:63:d4。
+
+#    led           第 12 列（**可省，缺省 = 板载单颗**）：状态灯 / 灯环（WS2812 链）的
+
+#                  数据脚与颗数，写 <GPIO>x<颗数>（如 45x12 = IO45 上挂 12 颗的环）。
+
+#                  生成器写 CONFIG_ESP_SPOT_LED_GPIO / CONFIG_ESP_SPOT_LED_COUNT；
+
+#                  缺省 = 11x1（板载单颗状态灯，行为与加这一列之前**逐字节一样**）。
+
+#                  开机日志在 "(threshold ...)"（hold 档再加 ", bgm=hold1s"）后面多
+
+#                  ", led=IO45 x12"（生成器自检 10 与 tools\check-profiles.ps1 都按它判；
+
+#                  缺省档 = 空串，那一行一个字都不差）。灯光效果用固件现成的状态机
+
+#                  （待机渐暗 / 唤醒红 / 说话绿 / 联网闪 —— CircularStrip::OnStateChanged），
+
+#                  这一列只管"点在哪、有几颗"，不写新灯效。多颗档熄灯会把整条链熄掉
+
+#                  （1 颗档展开成与今天逐字相同的调用，老档 bin 才不变）。
+
+#                  硬件（2026-10-03 santa 板）：外接灯圈 5V 接 VBAT、GND 接 GND、
+
+#                  DIN 接该 GPIO；IO45 = 官方板载灯环脚（演示工程 rotate_ctrl 用它
+
+#                  驱动 16 颗，实测通过）。灯圈只用"数据进"那组线，级联用的 DO 组不接。
+
+#    sleep         第 13 列（**可省，缺省 = 不写**）：待机多久没动静就进**深睡**（秒）。
+
+#                  写 <秒数>（5~3600，如 120 = 2 分钟）或 off（显式写 0 = 不睡，测试用）。
+
+#                  生成器写 CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT；缺省 = 继承档位
+
+#                  sdkconfig 里的值（v1b 测试档 = 0 = 不睡）。开机日志两种之一：
+
+#                  "Deep sleep timer enabled, timeout=120s" /
+
+#                  "Deep sleep disabled (CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT=0) - test build"；
+
+#                  生成器自检 11 与 tools\check-profiles.ps1 按它判。
+
+#                  ⚠️ 深睡 = 芯片断电休眠（最省电），**唤醒词叫不醒**（麦克风与识别算法
+
+#                  都停了）—— 只能"摇一摇 / 敲一下 / 按 KEY"叫醒；醒来是重启（约几秒
+
+#                  重连），之后唤醒词/触摸/云对话全部正常待命。2 分钟内发生任何动作
+
+#                  （摸触点/按 KEY/摇一摇/说话）都会重新计时。要"唤醒词也能叫醒"就
+
+#                  把这一列写 off（回到浅待机：功放 15 秒空闲自动断电，唤醒词随时可用，
+
+#                  省电少得多）。
+
+#
+
+#  现有产品档：santa / bear_teddy / cookie_r25 / elf / rabbit_r26（+ 备用行 cookie_r25_bgm）
+
+#  2026-10-05 新增五款新产品（用户定的触摸部位）：skeleton_r31 / skeleton_r32 / bear_r33 /
+
+#  dachshund_r34 / broom_r35 —— 设定照"四块板统一加固版"（bgm=hold + filter=on + sleep=off）；
+
+#  五款都还没有灯环（第 12 列留空 = 板载单颗状态灯）。
+
+#  （santa 这条的 role 自 2026-10-03 起 = santa_r05 —— 这块板云端绑的是
+
+#   ag_santa_r05_zh，只有 role 写 santa_r05 烧录时才不会把绑定改回 ag_santa_zh。）
+
+#  2026-10-02：cookie_r25 那块板（d0:cf:13:31:63:d4）的 IO7 音乐点没接线、浮空自触发
+
+#  （放着不动半分钟就自己放 bgm，而 BGM 一响会让路 = AbortSpeaking + StopListening，
+
+#  把正在播的触摸语音打断），所以它这一行的第 10 列改成 off。四个触点一个没动。
+
+#  2026-10-02 晚：IO7 关掉后瞬变换到别的触点（90 秒 4 次 / 120 秒 6 次、周期 ~19 秒，
+
+#  正好是空闲 15 秒关功放那一口气）—— 给它这一行第 11 列加 filter=on 治根。
+
+#  2026-10-02 夜（第二现象）：静止 325 秒零触发，但"播放时"喇叭信号耦合进贴身的
+
+#  触摸长线（音量 100）→ 别的触点被伪触发 → 每条新触摸语音掐断上一条 → 级联残缺
+
+#  语音。filter 加第 4 层"播放期屏蔽"（本地 clip 播放期间拒绝新触摸，讲完再听）。
+
+#  2026-10-02 深夜：音乐点重开（第 10 列改回 on）—— filter 四层（含 playing-guard）已
+
+#  在肚子上验证静止 306 秒零事件；本次改完必须靠长时静止验证（≥300 秒）亲眼见到
+
+#  "bgm pad=0 / play bgm=0 / touch 总数=0" 才算过关，否则回退备用方案（音乐点改长按 1 秒）。
+
+#  2026-10-02 深夜（二）：备用方案扶正 —— 用户报"BGM 会打断触摸词与云端对话"。机理：
+
+#  第 4 层 playing-guard 只覆盖本地 clip（doll_voice::IsLocalAudioPlaying()），**云端 TTS
+
+#  期间不生效**；音乐点被播放声耦合触发后 AbortSpeaking/StopListening 就把对话掐了。
+
+#  所以 cookie_r25 本行第 10 列 on -> hold（生成器写 CONFIG_ESP_SPOT_BGM_HOLD_MS=1000）：
+
+#  短按什么都不做、长按 1 秒照旧放歌+接管。其余四档（santa / bear_teddy / elf /
+
+#  cookie_r25_bgm）一个字段都没动 = 掩码后逐字节相同（_tmp\_bin_identity_check.py）。
+
+#  2026-10-03：santa 板（d0:cf:13:31:64:48）两处改 —— IO3 由 nose 改 belly、
+
+#  role 由 santa 改 santa_r05（保 ag_santa_r05_zh 绑定，说明见上），并启用第 12 列
+
+#  led=45x12（外接 12 颗 WS2812 灯圈接 IO45，固件走现成状态机）。其余四个老档
+
+#  （bear_teddy / cookie_r25 / elf / cookie_r25_bgm）一个字段都没动 = 掩码后
+
+#  逐字节相同（_tmp\_bin_identity_check.py）。鼻子两条（nose_1/nose_long）仍留在
+
+#  每个资源包里，只是 santa 这块板不再有"鼻子"触点；16 条/套的包内容不变。
+
+#  2026-10-03（二）：① **摇一摇唤醒修复**（全档共同的固件改动）—— MOTION_EVT_SHAKE
+
+#  以前被 OnMotionEvent 的 default 丢掉，而推/拉带陀螺门（旋转 >58dps 不算），摇晃时
+
+#  旋转远超 → "晃得再剧烈也不醒"；现在 SHAKE 与推/拉走同一条上行唤醒（日志
+
+#  "IMU shake detected"，验收 A4 认 push|shake）。其余四档未重编，下次重编时生效。
+
+#  ② 新增第 13 列 sleep：santa 行 = 120（待机 2 分钟进深睡；摇/敲/按 KEY 唤醒，
+
+#  唤醒词叫不醒 —— 见上面 sleep 列的说明）。
+
+#  2026-10-03（三）：**四块板统一口径**（用户验收 santa 通过后要求"其他三个换一摸一样"）：
+
+#  bear_teddy / elf / cookie_r25 三行都加 sleep=120；cookie_r25 的 bgm 由 hold 改回 on、
+
+#  filter 由 on 改回 off（用户要求"规范化成与其它三块一致"）。
+
+#  2026-10-03（四）：**cookie 的"规范化"被实机否掉** —— 改成 on/off 后静止 170 秒自激 31 次
+
+#  （15.5 秒起 bgm pad / foot / belly 自己触发、自己放 bgm 与台词；见 _tmp\cookie-normalized-static.log），
+
+#  老毛病原样复现 → cookie_r25 本行已改回 hold + on（加固版）。**其它三块（santa/bear_teddy/elf）
+
+#  仍是 on/off，是否有同样的隐患未逐块长测；把加固版推广成四块统一 = 待用户决定**（改法：三行
+
+#  第 10 列写 hold、第 11 列写 on，重建重烧）。
+
+#  2026-10-04：**用户拍板：四块全部加固版**（santa / bear_teddy / elf 的 bgm on→hold、
+
+#  filter off→on；cookie 本来就是）。起因：santa 板实机静止 45 秒自激 **56 次**（音乐点
+
+#  连环自己触发、自己放 BGM；唤醒词其实检到了，但立刻被自激打断 + 播放期间麦克风静音 →
+
+#  表现为"唤醒词与云对话失灵"）。加固后每块板都要复跑"静止 170 秒自激=0"的判据。
+
+#  代价（已知）：音乐点要按住 2 秒才放；说话/播台词期间摸它"讲完再听"。
+
+#  2026-10-04（二）：**取消自动深睡**（四行第 13 列 120 → off）。起因：用户实测"2 分钟后睡着
+
+#  很死：叫它、晃它都醒不来"，且深睡中摸它本来就没反应 → 被当成"触摸失灵"。省电改为**物理
+
+#  开关断电**（电池正极串一个 SPST 开关：关=真断电，开=待命；见交接文档/开发指南的说明）。
+
+#  深睡机制本身保留（写 <秒数> 就能启用），但"深睡后摇/敲能不能唤醒"这块板尚未验证通过。
+
+product_tag|role_slug|lang|level_tag|io3|io9|io13|io14|remark|bgm|filter|led|sleep
+
+santa|santa_r05|zh|v1b|belly|hat|hand|foot|圣诞老人·立式摆件（IO3=肚子；2026-10-03 由 nose 改 belly、role 改 santa_r05 保 ag_santa_r05_zh 绑定、加灯环 12 颗 @IO45；2026-10-04 四块统一**加固版** bgm=hold + filter=on —— 这块板实机 45 秒自激 56 次把唤醒词/云对话打断成"失灵"；同天**取消自动深睡**（sleep=off）—— 深睡后用户摇/敲都唤不醒，且深睡中摸它本来就没反应，易被当成"触摸失灵"；省电改由物理开关断电）|hold|on|8x8|off
+
+bear_teddy|bear_r08|zh|v1b|belly|head|hand|foot|圣诞小熊·泰迪款（四触点=手/脚/肚子/头）；2026-10-04 四块统一**加固版**（bgm=hold + filter=on）+ **取消自动深睡**（sleep=off，开机后一直待命，配物理开关断电）|hold|on|8x8|off
+
+cookie_r25|cookie_r25|zh|v1b|belly|head|hat|foot|圣诞饼干·姜饼人款（四触点=肚子/头/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测：改回 on/off 后静止 170 秒自激 31 次，必须保留）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on|8x8|off
+
+elf|elf|zh|v1b|belly|hand|hat|foot|圣诞精灵·中文（四触点=肚子/手/帽子/脚）；**加固版** bgm=hold + filter=on（2026-10-03 实测自激 4 次/170 秒）+ 2026-10-04 **取消自动深睡**（sleep=off）|hold|on|8x8|off
+
+# 备用行 cookie_r25_bgm：四触点与 cookie_r25 完全一样、音乐点也开着，但第 10 列是 on
+
+#   （点一下就放）、第 11 列没写（filter=off）。2026-10-02 深夜起 cookie_r25 本行已是
+
+#   bgm=hold（长按 1 秒）+ filter=on；本行保留作**老档对照/回归基线** —— 它与
+
+#   santa / bear_teddy / elf 一样，改完掩码后必须逐字节相同（五档编译时一起编），平时不烧。
+
+cookie_r25_bgm|cookie_r25|zh|v1b|belly|head|hat|foot|显式历史对照入口；2026-10-09统一已验收功能，触摸0.045、音乐长按1秒、过滤开启、不深睡|hold|on|8x8|off
+
+girl_r36|girl_r36|zh|v1b|belly|head|hand|foot|圣诞女孩·立式摆件（四触点=肚子/头/手/脚；2026-10-22 新增·圣诞系；bgm=hold + filter=on + sleep=off；灯圈=IO8×8）|hold|on|8x8|off
+clown_r37|clown_r37|zh|v1b|belly|head|hand|foot|圣诞小丑·立式摆件（四触点=肚子/头/手/脚；2026-10-22 新增·圣诞系；bgm=hold + filter=on + sleep=off；灯圈=IO8×8）|hold|on|8x8|off
+skull_cup_r38|skull_cup_r38|zh|v1b|belly|head|hand|foot|万圣·红眼木头骷髅杯（四触点=肚子/头/手/脚；2026-10-22 新增·万圣系；bgm=hold + filter=on + sleep=off；灯圈=IO8×8）|hold|on|8x8|off
+rabbit_r26|rabbit_r26|zh|v1b|belly|head|hand|foot|圣诞兔子·发光款（四触点=肚子/头/手/脚；照 2026-10-04 统一加固版 bgm=hold + filter=on + sleep=off）；灯圈=IO8×8（2026-10-13 定案：用户确认"现在的 8 灯环"；代码级自启：LED_GPIO==8 && COUNT==8 → 灯效引擎+限亮 24）|hold|on|8x8|off
+
+skeleton_r31|skeleton_r31|zh|v1b|belly|head|hand|foot|骷髅怪·黑毛小鬼款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on|8x8|off
+
+skeleton_r32|skeleton_r32|zh|v1b|belly|head|hand|foot|骷髅怪·绅士款（四触点=肚子/头/手/脚；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off）|hold|on|8x8|off
+
+bear_r33|bear_r33|zh|v1b|belly|hat|hand|foot|圣诞小熊·皇家卫兵款（四触点=肚子/帽子/手/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on|8x8|off
+
+
+bear_r33t|bear_r33|zh|v1b|belly|hat|hand|foot|显式试验入口；2026-10-09统一已验收功能，保留皇家卫兵触点映射，参数同v1b|hold|on|8x8|off
+dachshund_r34|dachshund_r34|zh|v1b|belly|hat|nose|foot|腊肠犬·厨师款（四触点=肚子/帽子/鼻子/脚；2026-10-05 五款新产品之一·圣诞系；加固版 bgm=hold + filter=on + sleep=off）|hold|on|8x8|off
+
+broom_r35|broom_r35|zh|v1b|belly|off|off|off|魔法扫把（只有一个触点=肚子、其余三路 off；2026-10-05 五款新产品之一·万圣系；加固版 bgm=hold + filter=on + sleep=off；音乐点若没接线可把第 10 列改 off）|hold|on|8x8|off
+

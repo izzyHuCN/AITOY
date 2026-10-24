@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  ESP-Spot 150 槽一致性预检（50 角色 x zh|en|es；静态三向预检：不接真机 / 不烧录 / 不占串口）
 #
 #  一句话：把「资源包 / voices.json / 云端智控台 / 云端配方表」四份数据
@@ -52,7 +52,7 @@ $ShowPack    = Join-Path $Root "doll-voice\show-pack.py"
 $CsvDir      = Join-Path $Root "christmas-assets"
 $DbContainer = "xiaozhi-esp32-server-db"
 $DbName      = "xiaozhi_esp32_server"
-$DbPass      = "xiaozhi_db_pw"
+$DbPass      = "REDACTED"
 $MinPack     = 1MB
 $Langs       = @("zh", "en", "es")
 $LangSuffix  = @{ zh = "中文"; en = "English"; es = "Espanol" }

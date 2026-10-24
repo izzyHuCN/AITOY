@@ -398,15 +398,15 @@ struct blufi_frag_hdr {   // 分片时多 2 字节
  "board":"esp-spot","fw":"1.2.0","line":"doll","prov":"ble"}
 
 // 2) 状态推进（App 显示进度条）
-{"t":"state","s":"connecting","ssid":"MyHome-2.4G"}
+{"t":"state","s":"connecting","ssid":"REDACTED"}
 {"t":"state","s":"dhcp"}
 
 // 3) 成功（App 可以关配网页了）
-{"t":"done","ssid":"MyHome-2.4G","ip":"192.168.0.55","rssi":-52}
+{"t":"done","ssid":"REDACTED","ip":"192.168.0.55","rssi":-52}
 
 // 4) 失败（App 要显示原因并让用户重试/改密码）
 //    reason: auth(密码错) / notfound(没这个SSID) / timeout / dhcp / unknown
-{"t":"fail","reason":"auth","ssid":"MyHome-2.4G","code":202,"retry":2}
+{"t":"fail","reason":"auth","ssid":"REDACTED","code":202,"retry":2}
 
 // 5) 即将主动断开（App 别当异常）
 {"t":"bye","action":"reboot","in_ms":2000}

@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  Set up OFFLINE Spanish speech recognition (Vosk) for the self-hosted line.
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File setup-vosk-es.ps1
@@ -61,12 +61,12 @@ Write-Host "[2/5] compose 挂载已就位"
 # 3) console rows: model path + point the Spanish agents at it
 $json = '{"type": "vosk", "model_path": "' + $inContainer + '", "output_dir": "tmp/"}'
 $sql = "USE xiaozhi_esp32_server; UPDATE ai_model_config SET config_json='" + $json.Replace("'", "''") + "', is_enabled=1 WHERE id='ASR_VoskASR'; UPDATE ai_agent SET asr_model_id='ASR_VoskASR' WHERE id LIKE '%_es';"
-& docker exec $DB mysql -uroot -pxiaozhi_db_pw -e $sql 2>$null | Out-Null
+& docker exec $DB mysql -uroot -pREDACTED -e $sql 2>$null | Out-Null
 Write-Host "[3/5] 控制台：ASR_VoskASR 指向本地模型，7 个西语智能体已切换"
 
 # 4) clear the console cache and recreate the server so the mount applies
 foreach ($k in @("server:config", "sys:params", "model:data:ASR_VoskASR")) {
-    & docker exec $RD redis-cli -a xiaozhi_redis_pw --no-auth-warning DEL $k 2>$null | Out-Null
+    & docker exec $RD redis-cli -a REDACTED --no-auth-warning DEL $k 2>$null | Out-Null
 }
 & docker compose -f $Compose up -d 2>&1 | Select-Object -Last 1
 Start-Sleep -Seconds 25
@@ -75,13 +75,13 @@ Write-Host "[4/5] 容器已重建"
 
 # 5) verification session (simulated device)
 Write-Host "[5/5] 验证一条西语会话..."
-& docker exec $DB mysql -uroot -pxiaozhi_db_pw -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_es' WHERE mac_address='$DeviceId';" 2>$null | Out-Null
+& docker exec $DB mysql -uroot -pREDACTED -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_santa_es' WHERE mac_address='$DeviceId';" 2>$null | Out-Null
 Start-Sleep -Milliseconds 500
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = (& python (Join-Path $here "device_sim.py") --role santa --lang es --clip nose_1.ogg --device-id $DeviceId --turns 1 2>&1) -join "`n"
 $asr = if ($out -match "ASR\s*:\s*(.+)") { $Matches[1] } else { "(无)" }
 Write-Host ("      ASR 结果: {0}" -f $asr)
-& docker exec $DB mysql -uroot -pxiaozhi_db_pw -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_bear_zh' WHERE mac_address='$DeviceId';" 2>$null | Out-Null
+& docker exec $DB mysql -uroot -pREDACTED -e "USE xiaozhi_esp32_server; UPDATE ai_device SET agent_id='ag_bear_zh' WHERE mac_address='$DeviceId';" 2>$null | Out-Null
 Write-Host "      绑定已恢复为 ag_bear_zh"
 Write-Host ""
 Write-Host "完成。跑全量验证: powershell -File sweep_variants.ps1 -Variants es -Clip boot.ogg"

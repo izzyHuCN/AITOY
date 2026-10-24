@@ -1,4 +1,4 @@
-﻿# 玩偶触摸测试 · 自动验收记录
+# 玩偶触摸测试 · 自动验收记录
 
 - 时间：2026-10-07 19:05:45
 - 槽位：bear_r33-zh
@@ -112,7 +112,7 @@ I (1410) AudioCodec: audio volume: 100 / 100 (codec gain -3.6dB, source pinned) 
 ### A5 [未观察到]  云端对话（>> ASR / << 回复 + 本套音色后期）
 - 说明：云端有动静，但串口没抓到成对的 >> / <<（第 ⑧ 步说了吗？）
 ```
-261007 18:59:04[0.9.6-00000000000000][core.providers.tts.huoshan_double_stream_apikey]-INFO-[aitoy] 同源后期已装配 voice=saturn_zh_male_tiancaitongzhuo_tob rate=-6 pitch_factor=1.0 (原生 pitch=0 半音) fx=(无)
+261007 18:59:04[0.9.6-00000000000000][core.providers.tts.REDACTED]-INFO-[aitoy] 同源后期已装配 voice=saturn_zh_male_tiancaitongzhuo_tob rate=-6 pitch_factor=1.0 (原生 pitch=0 半音) fx=(无)
 ```
 
 ### A6 [未观察到]  反向项：本地台词没漏成云端 ASR（应 0 条）

@@ -1,0 +1,89 @@
+﻿mysql: [Warning] Using a password on the command line interface can be insecure.
+ERROR 1054 (42S22) at line 35: Unknown column 'a.agent_id' in 'field list'
+s
+@@@ S1 field-shape ai_device
+devices	distinct_mac	users	agent_null	alias_empty
+17	17	1	0	4
+s
+@@@ S2 mac format samples
+mac_address	len	is_lower	user_id	agent_id
+d0:cf:13:31:64:4c	17	1	2102406302298660866	ag_skeleton_r31_en
+d0:cf:13:31:64:48	17	1	2102406302298660866	ag_santa_r05_zh
+d0:cf:13:31:64:f4	17	1	2102406302298660866	ag_bear_r08_zh
+d0:cf:13:31:63:d4	17	1	2102406302298660866	ag_rabbit_r26_zh
+d0:cf:13:31:65:38	17	1	2102406302298660866	ag_bear_r08_zh
+aa:bb:cc:00:00:09	17	1	2102406302298660866	ag_reindeer_r07_es
+aa:bb:cc:00:00:0a	17	1	2102406302298660866	ag_duck_es
+aa:bb:cc:00:00:01	17	1	2102406302298660866	ag_bear_r08_zh
+aa:bb:cc:00:00:08	17	1	2102406302298660866	ag_pumpkin_r23_es
+aa:bb:cc:00:00:07	17	1	2102406302298660866	ag_tree_r09_en
+aa:bb:cc:00:00:06	17	1	2102406302298660866	ag_snowman_r15_en
+aa:bb:cc:00:00:05	17	1	2102406302298660866	ag_elf_r06_en
+aa:bb:cc:00:00:04	17	1	2102406302298660866	ag_skeleton_r31_zh
+aa:bb:cc:00:00:03	17	1	2102406302298660866	ag_gnome_r10_zh
+aa:bb:cc:00:00:02	17	1	2102406302298660866	ag_santa_r05_zh
+aa:bb:cc:00:00:1f	17	1	2102406302298660866	mem_repro_agent
+aa:bb:cc:00:00:1e	17	1	2102406302298660866	mem_clean_agent
+s
+@@@ S3 mac uniqueness / duplicate ownership
+s
+@@@ S4 history mac format vs device mac
+mac_address	len	is_lower	rows_	sess	matched_device	matched_device_ci
+aa:bb:cc:00:00:01	17	1	3394	31	1	1
+aa:bb:cc:00:00:02	17	1	2478	14	1	1
+aa:bb:cc:00:00:1e	17	1	625	231	1	1
+d0:cf:13:31:63:d4	17	1	506	48	1	1
+d0:cf:13:31:64:f4	17	1	276	11	1	1
+aa:bb:cc:00:00:1f	17	1	121	121	1	1
+d0:cf:13:31:64:4c	17	1	96	15	1	1
+d0:cf:13:31:64:48	17	1	50	12	1	1
+d0:cf:13:31:65:38	17	1	32	16	1	1
+s
+@@@ S5 histories with no device row (unbound/unknown mac)
+s
+@@@ S6 one mac across multiple agents (language switch evidence)
+mac_address	agents	agent_ids	sess	rows_
+d0:cf:13:31:63:d4	3	ag_bear_r08_zh,ag_cookie_r25_zh,ag_rabbit_r26_zh	48	506
+d0:cf:13:31:64:4c	2	ag_elf_r06_zh,ag_elf_zh	15	96
+s
+@@@ S7 session spanning multiple mac/agent
+s
+@@@ S8 mine simulation for real owner (user 2102406302298660866)
+total	agent_null
+17	0
+s
+@@@ S9 mine simulation for synthetic other user (9999999999999999999)
+total
+0
+s
+@@@ S10 cross-user mac access attempt (mac of real owner, filter by other user)
+rows_for_other_user
+0
+s
+@@@ S11 sessions per device (top 12 by rows)
+mac_address	sess	rows_	agents
+aa:bb:cc:00:00:01	31	3394	1
+aa:bb:cc:00:00:02	14	2478	1
+aa:bb:cc:00:00:1e	231	625	1
+d0:cf:13:31:63:d4	48	506	3
+d0:cf:13:31:64:f4	11	276	1
+aa:bb:cc:00:00:1f	121	121	1
+d0:cf:13:31:64:4c	15	96	2
+d0:cf:13:31:64:48	12	50	1
+d0:cf:13:31:65:38	16	32	1
+s
+@@@ S12 session->mac unique check (rows per session/mac)
+sessions	single_mac_sessions	multi_mac_sessions
+499	499	0
+s
+@@@ S13 agent.user_id state + memory model distribution
+agents	user_null	mem_nonempty
+179	179	6
+mem_model_id	c
+Memory_nomem	170
+Memory_mem_local_short	7
+MEM_CLEAN_Mem	1
+MEM_Mem_local_short_hang	1
+s
+@@@ S14 agent-level memory non-empty detail (agent, devices sharing it)
+SIM_EXIT=1

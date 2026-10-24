@@ -1,6 +1,6 @@
 """豆包语音合成 2.0（双向流式）—— 火山引擎新版控制台的「单 Key」鉴权 + AITOY 同源后期。
 
-本文件替换上游的 `huoshan_double_stream_apikey.py`，做两件事：
+本文件替换上游的 `REDACTED.py`，做两件事：
 
 1) **鉴权头换成单 Key**（原因是上游只发旧版头 `X-Api-App-Key`+`X-Api-Access-Key`，
    而新版控制台签发的单 Key 授权挂在 Key 上，用旧头会 401 `load grant: requested grant not found`；
@@ -28,6 +28,7 @@ import uuid
 from pathlib import Path
 
 import websockets
+from patches.aitoy_cost_guard import ledger, circuit_open, block_circuit, close_client, CostLimitError
 
 from config.logger import setup_logging
 from core.providers.tts.huoshan_double_stream import (
@@ -53,7 +54,7 @@ RECIPE_PATH = "/opt/xiaozhi-esp32-server/patches/voice_fx.json"
 #   `建立连接失败: server rejected WebSocket connection: HTTP 403`
 # → 这一段话没声音。同一时刻用同一把 Key / 同一 resource 直连（doll-voice\volc_tts.py）
 # 却成功，DeepSeek 直连也 200，所以不是 Key 失效也不是欠费；是火山的
-# `seed-tts-2.0` 资源在**并发/瞬时限流**下会拒新连接。上游在这里一次性放弃，
+# `REDACTED` 资源在**并发/瞬时限流**下会拒新连接。上游在这里一次性放弃，
 # 于是整句静音。这里按 0.6/1.5/3 s 退避重试（连首次共 4 次尝试）：
 # 最坏等待 5.1 s，远小于 tts_timeout（本项目 15 s），不会把外层
 # `future.result(timeout=tts_timeout)` 拖爆。
@@ -85,6 +86,22 @@ def _load_recipes():
 
 class TTSProvider(_UpstreamProvider):
     """单 Key 鉴权 + 与本地语音包同源的后期处理。"""
+
+    async def send_text(self, speaker, text, session_id):
+        try:
+            await asyncio.to_thread(ledger().reserve, 'tts_chars', len(text))
+        except CostLimitError:
+            await close_client(getattr(self, 'conn', None), 'TTS development usage cap')
+            await self.close()
+            raise
+        return await super().send_text(speaker, text, session_id)
+
+    def to_tts(self, text):
+        # Legacy non-streaming generation bypasses send_text; it needs the same cap.
+        ledger().reserve('tts_chars', len(text))
+        if circuit_open('volc_tts'):
+            raise CostLimitError('TTS retry circuit open')
+        return super().to_tts(text)
 
     def __init__(self, config, delete_audio_file):
         super().__init__(config, delete_audio_file)
@@ -166,6 +183,9 @@ class TTSProvider(_UpstreamProvider):
         403（并发/瞬时限流）通常是**秒级**的，退避一两次就能接上；
         全部尝试都失败才把最后一个异常抛出去，走原来那条 ERROR 路径。
         """
+        if circuit_open('volc_tts'):
+            await close_client(getattr(self, 'conn', None), 'TTS unavailable; retries paused')
+            raise CostLimitError('TTS retry circuit open')
         delays = tuple(AITOY_HANDSHAKE_RETRY_DELAYS or ())
         total = len(delays) + 1  # 首次 + len(delays) 次重试
         last_exc = None
@@ -183,6 +203,12 @@ class TTSProvider(_UpstreamProvider):
                     self.ws_url, additional_headers=ws_header, max_size=1000000000
                 )
             except Exception as exc:  # 含 403 与其它握手/网络失败
+                response = getattr(exc, 'response', None)
+                status = getattr(response, 'status_code', None) or getattr(exc, 'status_code', None)
+                if status in (401, 403):
+                    block_circuit('volc_tts')
+                    await close_client(getattr(self, 'conn', None), 'TTS authorization unavailable')
+                    raise
                 last_exc = exc
                 last_reason = _reject_reason(exc)
                 logger.bind(tag=TAG).warning(

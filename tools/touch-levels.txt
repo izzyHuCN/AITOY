@@ -44,9 +44,9 @@
 #  (motion_detect Kconfig: push 0.15g->0.30g, hold 40->80ms, gyro gate 60->40dps,
 #  shake 1.8g->2.5g / 3->4 peaks / 600->1500ms, board wake cooldown 1s->3s).
 #
-#  LEVEL v1b (2026-09-29 late night) IS THE FINAL ONE and the default of item 15:
-#  the user took it to the real machine and settled the matter in three sentences -
-#      touch  : v1's 0.050 is "just right"      -> unchanged (still 0.050/milli 50)
+#  LEVEL v1b (accepted update 2026-10-09) IS THE FINAL ONE and default of item 15:
+#  Current acceptance keeps the mild shake/maximum volume set and tunes touch 10%:
+#      touch  : 2026-10-09 accepted fine tune -> 0.045 / milli 45 (10% below old 0.050)
 #      shake  : v1 was "too dull again", it has to be "only a little lower than
 #               the original" -> every shake knob sits BETWEEN the stock value and
 #               v1's, and only a little above stock:
@@ -59,8 +59,8 @@
 #                   imu_push_cooldown_ms 1000 -> v1 1500 -> **1200**
 #      volume : "turn it all the way up" -> layer 1 (the 0-100 playback level)
 #               pinned to 100 (see the volume block below)
-#  It is v1's touch threshold to the digit, so - exactly like loud - it needs its
-#  own sens level to be tellable apart on the wire: v1b = 9 (v1 = 7, loud = 1).
+#  v1b keeps sens level 9; the accepted 2026-10-09 touch threshold is 0.045.
+#  Historical A/B levels remain available explicitly; normal products use v1b.
 #
 #  The 2026-09-29 evening level (v1, menuid 1) is KEPT as the previous one for A/B.
 #  Real-machine feedback on v2/v2s: "that was far too much - the pads were too
@@ -79,8 +79,9 @@ menuid|tag|threshold|threshold_text|sens_level|builddir|sdkconfig|title
 3|v2s|0.020|0.02|6|build-test-v2s|sdkconfig.console-test-v2s|stronger: 0.020 + same (for comparison)
 5|base|0.060|0.06|0|build-test-v0|sdkconfig.console-test-v0|baseline 0.06 (same params as build-test, freshly built so the boot log carries the level)
 6|loud|0.050|0.05|1|build-test-loud|sdkconfig.console-test-loud|LOUD level (2026-09-29): v1 touch + shake 0.050 with the playback volume pinned to 100 (A/B only - v1b supersedes it)
-7|v1b|0.050|0.05|9|build-test-v1b|sdkconfig.console-test-v1b|FINAL (2026-09-29 late night, default of item 15): touch 0.050 (= v1, "just right") + shake only a little above stock + playback volume 100
-8|v1c|0.050|0.05|8|build-test-v1c|sdkconfig.console-test-v1c|TEST 2026-10-07 one board only: touch 0.035 + shake much more sensitive (push 120mg/35ms/45dps, shake 1500mg/2 peaks/500ms, push cooldown 900ms)
+7|v1b|0.045|0.045|9|build-test-v1b|sdkconfig.console-test-v1b|ACCEPTED 2026-10-09 default: touch 0.045 + mild shake desense + volume 100 + hold1s/filter/sleepoff
+
+8|v1c|0.050|0.05|8|build-test-v1c|sdkconfig.console-test-v1c|EXPLICIT HISTORICAL TEST 2026-10-07 only: touch 0.050 + shake much more sensitive (push 120mg/35ms/45dps, shake 1500mg/2 peaks/500ms, push cooldown 900ms)
 
 #
 # Why "loud" (2026-09-29, menu id 6): the user asked whether every volume knob was

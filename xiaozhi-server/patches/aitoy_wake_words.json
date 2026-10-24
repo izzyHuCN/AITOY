@@ -1,10 +1,10 @@
 {
   "generated_by": "tools/gen-aitoy-wake-words.py",
   "source": "doll-voice/voices.json",
-  "source_md5": "49e8845820ef97a849c4406b1a149376",
+  "source_md5": "6353d9ce4fef56fed8f8a4c620334da5",
   "normalize_rule": "同 core/utils/util.py: remove_punctuation_and_length()：删除半/全角标点与空格，再统一小写",
   "key_source": "= 资源包 index.json 的 text 字段（设备实际发来的串，见 custom_wake_word.cc:174）；command 键只做体检、不进 map（撞键会串名）",
-  "count": 64,
+  "count": 91,
   "rows": [
     {
       "role": "santa",
@@ -1205,11 +1205,239 @@
       "wake_display": "Escoba Mágica",
       "display_key": "escobamágica",
       "command_key": "magicbroom"
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "zh",
+      "wake": "nan gua deng guai",
+      "wake_display": "南瓜灯怪",
+      "display_key": "南瓜灯怪",
+      "command_key": "nanguadengguai"
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "en",
+      "wake": "jack lantern",
+      "wake_display": "Jack-o'-Lantern",
+      "display_key": "jackolantern",
+      "command_key": "jacklantern"
+    },
+    {
+      "role": "pumpkin_light",
+      "lang": "es",
+      "wake": "jack lantern",
+      "wake_display": "Calabaza Linterna",
+      "display_key": "calabazalinterna",
+      "command_key": "jacklantern"
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "zh",
+      "wake": "qiu qian you ling",
+      "wake_display": "秋千幽灵",
+      "display_key": "秋千幽灵",
+      "command_key": "qiuqianyouling"
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "en",
+      "wake": "swing ghost",
+      "wake_display": "Swing Ghost",
+      "display_key": "swingghost",
+      "command_key": "swingghost"
+    },
+    {
+      "role": "swing_ghost",
+      "lang": "es",
+      "wake": "swing ghost",
+      "wake_display": "Fantasma del Columpio",
+      "display_key": "fantasmadelcolumpio",
+      "command_key": "swingghost"
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "zh",
+      "wake": "ku lou guai",
+      "wake_display": "骷髅怪·魔镜款",
+      "display_key": "骷髅怪·魔镜款",
+      "command_key": "kulouguai"
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "en",
+      "wake": "christmas skeleton",
+      "wake_display": "Skeleton · Mirror",
+      "display_key": "skeleton·mirror",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "skeleton_mirror",
+      "lang": "es",
+      "wake": "christmas skeleton",
+      "wake_display": "Esqueleto · Espejo",
+      "display_key": "esqueleto·espejo",
+      "command_key": "christmasskeleton"
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "zh",
+      "wake": "nan gua guai",
+      "wake_display": "南瓜怪·吊饰款",
+      "display_key": "南瓜怪·吊饰款",
+      "command_key": "nanguaguai"
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "en",
+      "wake": "pumpkin monster",
+      "wake_display": "Pumpkin Monster · Hanging",
+      "display_key": "pumpkinmonster·hanging",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "pumpkin_hat",
+      "lang": "es",
+      "wake": "pumpkin monster",
+      "wake_display": "Monstruo Calabaza · Colgante",
+      "display_key": "monstruocalabaza·colgante",
+      "command_key": "pumpkinmonster"
+    },
+    {
+      "role": "glow_spider",
+      "lang": "zh",
+      "wake": "ying guang zhi zhu",
+      "wake_display": "荧光蜘蛛",
+      "display_key": "荧光蜘蛛",
+      "command_key": "yingguangzhizhu"
+    },
+    {
+      "role": "glow_spider",
+      "lang": "en",
+      "wake": "glow spider",
+      "wake_display": "Glow Spider",
+      "display_key": "glowspider",
+      "command_key": "glowspider"
+    },
+    {
+      "role": "glow_spider",
+      "lang": "es",
+      "wake": "glow spider",
+      "wake_display": "Araña Brillante",
+      "display_key": "arañabrillante",
+      "command_key": "glowspider"
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "zh",
+      "wake": "du yan men ling",
+      "wake_display": "独眼门铃怪",
+      "display_key": "独眼门铃怪",
+      "command_key": "duyanmenling"
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "en",
+      "wake": "one eyed bell",
+      "wake_display": "One-Eyed Doorbell",
+      "display_key": "oneeyeddoorbell",
+      "command_key": "oneeyedbell"
+    },
+    {
+      "role": "one_eye_doorbell",
+      "lang": "es",
+      "wake": "one eyed bell",
+      "wake_display": "Timbre Tuerto",
+      "display_key": "timbretuerto",
+      "command_key": "oneeyedbell"
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "zh",
+      "wake": "gao mao wu po",
+      "wake_display": "高帽巫婆",
+      "display_key": "高帽巫婆",
+      "command_key": "gaomaowupo"
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "en",
+      "wake": "hat witch",
+      "wake_display": "Tall-Hat Witch",
+      "display_key": "tallhatwitch",
+      "command_key": "hatwitch"
+    },
+    {
+      "role": "witch_tallhat",
+      "lang": "es",
+      "wake": "hat witch",
+      "wake_display": "Bruja del Sombrero",
+      "display_key": "brujadelsombrero",
+      "command_key": "hatwitch"
+    },
+    {
+      "role": "witch_green",
+      "lang": "zh",
+      "wake": "lv pao wu po",
+      "wake_display": "绿袍巫婆",
+      "display_key": "绿袍巫婆",
+      "command_key": "lvpaowupo"
+    },
+    {
+      "role": "witch_green",
+      "lang": "en",
+      "wake": "green witch",
+      "wake_display": "Green Witch",
+      "display_key": "greenwitch",
+      "command_key": "greenwitch"
+    },
+    {
+      "role": "witch_green",
+      "lang": "es",
+      "wake": "green witch",
+      "wake_display": "Bruja Verde",
+      "display_key": "brujaverde",
+      "command_key": "greenwitch"
+    },
+    {
+      "role": "mummy",
+      "lang": "zh",
+      "wake": "beng dai guai",
+      "wake_display": "绷带怪",
+      "display_key": "绷带怪",
+      "command_key": "bengdaiguai"
+    },
+    {
+      "role": "mummy",
+      "lang": "en",
+      "wake": "mummy",
+      "wake_display": "Mummy",
+      "display_key": "mummy",
+      "command_key": "mummy"
+    },
+    {
+      "role": "mummy",
+      "lang": "es",
+      "wake": "mummy",
+      "wake_display": "Momia",
+      "display_key": "momia",
+      "command_key": "mummy"
     }
   ],
   "map": {
+    "arañabrillante": {
+      "es": "Araña Brillante"
+    },
     "barbadenavidad": {
       "es": "Barba de Navidad"
+    },
+    "brujadelsombrero": {
+      "es": "Bruja del Sombrero"
+    },
+    "brujaverde": {
+      "es": "Bruja Verde"
+    },
+    "calabazalinterna": {
+      "es": "Calabaza Linterna"
     },
     "cangurodenavidad": {
       "es": "Canguro de Navidad"
@@ -1280,11 +1508,20 @@
     "esqueleto": {
       "es": "Esqueleto"
     },
+    "esqueleto·espejo": {
+      "es": "Esqueleto · Espejo"
+    },
     "fantasmadehalloween": {
       "es": "Fantasma de Halloween"
     },
+    "fantasmadelcolumpio": {
+      "es": "Fantasma del Columpio"
+    },
     "galletadenavidad": {
       "es": "Galleta de Navidad"
+    },
+    "glowspider": {
+      "en": "Glow Spider"
     },
     "gnomodenavidad": {
       "es": "Gnomo de Navidad"
@@ -1292,20 +1529,38 @@
     "gorrodenavidad": {
       "es": "Gorro de Navidad"
     },
+    "greenwitch": {
+      "en": "Green Witch"
+    },
     "halloweenghost": {
       "en": "Halloween Ghost"
+    },
+    "jackolantern": {
+      "en": "Jack-o'-Lantern"
     },
     "magicbroom": {
       "en": "Magic Broom"
     },
+    "momia": {
+      "es": "Momia"
+    },
     "monstruocalabaza": {
       "es": "Monstruo Calabaza"
+    },
+    "monstruocalabaza·colgante": {
+      "es": "Monstruo Calabaza · Colgante"
+    },
+    "mummy": {
+      "en": "Mummy"
     },
     "muñecodenieve": {
       "es": "Muñeco de Nieve"
     },
     "niñodenavidad": {
       "es": "Niño de Navidad"
+    },
+    "oneeyeddoorbell": {
+      "en": "One-Eyed Doorbell"
     },
     "ositodenavidad": {
       "es": "Osito de Navidad"
@@ -1322,6 +1577,9 @@
     "pumpkinmonster": {
       "en": "Pumpkin Monster"
     },
+    "pumpkinmonster·hanging": {
+      "en": "Pumpkin Monster · Hanging"
+    },
     "ratóndenavidad": {
       "es": "Ratón de Navidad"
     },
@@ -1334,6 +1592,18 @@
     "skeleton": {
       "en": "Skeleton"
     },
+    "skeleton·mirror": {
+      "en": "Skeleton · Mirror"
+    },
+    "swingghost": {
+      "en": "Swing Ghost"
+    },
+    "tallhatwitch": {
+      "en": "Tall-Hat Witch"
+    },
+    "timbretuerto": {
+      "es": "Timbre Tuerto"
+    },
     "árboldenavidad": {
       "es": "Árbol de Navidad"
     },
@@ -1342,6 +1612,12 @@
     },
     "南瓜怪": {
       "zh": "南瓜怪"
+    },
+    "南瓜怪·吊饰款": {
+      "zh": "南瓜怪·吊饰款"
+    },
+    "南瓜灯怪": {
+      "zh": "南瓜灯怪"
     },
     "圣诞兔子": {
       "zh": "圣诞兔子"
@@ -1394,8 +1670,29 @@
     "圣诞麋鹿": {
       "zh": "圣诞麋鹿"
     },
+    "独眼门铃怪": {
+      "zh": "独眼门铃怪"
+    },
+    "秋千幽灵": {
+      "zh": "秋千幽灵"
+    },
+    "绷带怪": {
+      "zh": "绷带怪"
+    },
+    "绿袍巫婆": {
+      "zh": "绿袍巫婆"
+    },
+    "荧光蜘蛛": {
+      "zh": "荧光蜘蛛"
+    },
     "骷髅怪": {
       "zh": "骷髅怪"
+    },
+    "骷髅怪·魔镜款": {
+      "zh": "骷髅怪·魔镜款"
+    },
+    "高帽巫婆": {
+      "zh": "高帽巫婆"
     },
     "魔法扫把": {
       "zh": "魔法扫把"
@@ -1404,6 +1701,9 @@
   "same_key_multi_display": {},
   "conflicts": {},
   "command_keys": {
+    "bengdaiguai": [
+      "mummy/zh"
+    ],
     "christmasdeer": [
       "reindeer/en",
       "reindeer/es",
@@ -1414,18 +1714,47 @@
       "dachshund_r34/en",
       "dachshund_r34/es"
     ],
+    "duyanmenling": [
+      "one_eye_doorbell/zh"
+    ],
+    "gaomaowupo": [
+      "witch_tallhat/zh"
+    ],
+    "hatwitch": [
+      "witch_tallhat/en",
+      "witch_tallhat/es"
+    ],
+    "jacklantern": [
+      "pumpkin_light/en",
+      "pumpkin_light/es"
+    ],
     "kulouguai": [
       "skeleton/zh",
       "skeleton_r24/zh",
       "skeleton_r31/zh",
-      "skeleton_r32/zh"
+      "skeleton_r32/zh",
+      "skeleton_mirror/zh"
+    ],
+    "lvpaowupo": [
+      "witch_green/zh"
     ],
     "mofasaoba": [
       "broom_r35/zh"
     ],
+    "nanguadengguai": [
+      "pumpkin_light/zh"
+    ],
     "nanguaguai": [
       "pumpkin_monster/zh",
-      "pumpkin_r23/zh"
+      "pumpkin_r23/zh",
+      "pumpkin_hat/zh"
+    ],
+    "oneeyedbell": [
+      "one_eye_doorbell/en",
+      "one_eye_doorbell/es"
+    ],
+    "qiuqianyouling": [
+      "swing_ghost/zh"
     ],
     "santahat": [
       "hat/en",
@@ -1511,6 +1840,9 @@
     ],
     "wanshengyouling": [
       "pumpkin_pillow/zh"
+    ],
+    "yingguangzhizhu": [
+      "glow_spider/zh"
     ]
   }
 }

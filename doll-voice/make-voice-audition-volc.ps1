@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  火山（豆包）音色候选试听包 —— 任务 2 Step B
 #
 #  与 make-voice-audition.ps1（round 1~3，edge-tts）同一套产物结构，只换合成腿：
@@ -63,7 +63,7 @@
 #  Key 只从环境变量 AITOY_VOLC_KEY 或本机 MySQL 读，不落盘、不回显。
 # ===================================================================
 param(
-    [ValidateSet(4, 5, 6, 7, 8, 9, 10, 11)][int]$Round = 4,
+    [ValidateSet(4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)][int]$Round = 4,
     [string]$Out = "",
     [string[]]$Only = @(),
     [switch]$NoPost,
@@ -100,7 +100,7 @@ function Get-VolcKey {
     $ErrorActionPreference = "Continue"
     try {
         $sql = "USE xiaozhi_esp32_server; SELECT JSON_UNQUOTE(JSON_EXTRACT(config_json,'$.access_token')) FROM ai_model_config WHERE id='TTS_HuoshanApiKey';"
-        $raw = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -N -B -e $sql 2>$null
+        $raw = & docker exec $DB mysql -uroot -pREDACTED -N -B -e $sql 2>$null
         $k = ($raw | Where-Object { $_ -and $_.Trim().Length -gt 10 } | Select-Object -First 1)
         if ($k) { return $k.Trim() }
     } finally { $ErrorActionPreference = $prev }
@@ -905,6 +905,194 @@ $META11 = [ordered]@{
     "bear_r33-en" = @{ Text = "Mmm, I am the Christmas Bear. Come here. My gold buttons are polished and bright."; Hint = "皇家卫兵改**憨憨笨笨**（英文）：现役 en_male_michael 念 -6/0.96（低沉老成）。英文池里没有真童声，这一轮也**不升调**（0.94~1.02）——憨靠「慢 + 暖底子」，不是靠变调。第 1 条英式端庄最贴卫兵造型，第 4 条反派嗓偏捣蛋，第 6 条可以和现役 michael 直接 A/B。" }
     "bear_r33-es" = @{ Text = "Mmm, soy el Osito de Navidad. Ven aquí. Mis botones dorados brillan mucho."; Hint = "皇家卫兵改**憨憨笨笨**（西语）：现役 en_male_marcus 念 -6/0.94（英文嗓子念西语）。前两条是**西语原生男声 mx_male_marcelo**（B7 才发现的空闲原生嗓子），念西语最自然；3~6 是英文嗓子念西语，其中 3/4/5 与英文槽同嗓——选它们 = 三语同源，听感更连贯。" }
 }
+# ---- 第 12 轮候选表（2026-10-12）：万圣节 5 个**全新角色** × 3 语 = 15 槽 ----
+# 角色：荧光蜘蛛（glow_spider）/ 独眼门铃怪（one_eye_doorbell）/ 高帽巫婆（witch_tallhat）/
+#       绿袍巫婆（witch_green）/ 绷带怪（mummy）。
+# 候选全部从空闲池挑（现役 150 套未引用）；西语沿用既定妥协路线（mx 三把 + 英文音色念西语）。
+# 结构照第 7 轮：Rate/Pitch 逐候选自带，台词在 $META12（一句短 + 一句长，连读）；
+# 跨角色/跨槽复用同一把嗓子会在 _撞音色核对.txt 标出，供用户判断。
+$CAND12 = [ordered]@{
+    "glow_spider-zh" = @(
+        @{ Voice = "zh_female_mizai_uranus_bigtts";        Rate = 2;  Pitch = 1.06; Desc = "黑猫侦探咪仔·阴柔灵巧（蜘蛛感首选）" },
+        @{ Voice = "zh_female_tianmeitaozi_uranus_bigtts"; Rate = 2;  Pitch = 1.04; Desc = "甜美桃子·甜里带坏" },
+        @{ Voice = "zh_female_linjianvhai_uranus_bigtts";  Rate = 0;  Pitch = 1.03; Desc = "邻家女孩·清爽邻家" },
+        @{ Voice = "zh_female_tianmeixiaoyuan_uranus_bigtts"; Rate = 2; Pitch = 1.04; Desc = "甜美小源·软甜" }
+    )
+    "glow_spider-en" = @(
+        @{ Voice = "en_female_dacey_uranus_bigtts";    Rate = 2; Pitch = 1.03; Desc = "Dacey·轻巧女声" },
+        @{ Voice = "en_female_stokie_uranus_bigtts";   Rate = 2; Pitch = 1.04; Desc = "Stokie·灵动女声" },
+        @{ Voice = "en_female_anna_mars_bigtts";       Rate = 4; Pitch = 1.02; Desc = "Anna·清亮" },
+        @{ Voice = "en_female_sarah_mars_bigtts";      Rate = 2; Pitch = 1.03; Desc = "Sarah·柔和" }
+    )
+    "glow_spider-es" = @(
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts"; Rate = 2; Pitch = 1.04; Desc = "原生西语·活泼" },
+        @{ Voice = "mx_female_bv166narrator_uranus_bigtts"; Rate = 2; Pitch = 1.03; Desc = "原生西语·清晰" },
+        @{ Voice = "en_female_stokie_uranus_bigtts";        Rate = 2; Pitch = 1.04; Desc = "英文音色念西语" }
+    )
+
+    "one_eye_doorbell-zh" = @(
+        @{ Voice = "zh_male_sunwukong_uranus_bigtts";     Rate = 8; Pitch = 1.08; Desc = "猴哥·最卡通夸张（门铃警报腔）" },
+        @{ Voice = "zh_male_zhubajie_uranus_bigtts";      Rate = 8; Pitch = 1.05; Desc = "猪八戒·憨滑嘴碎（在役·撞南瓜怪，供判断）" },
+        @{ Voice = "zh_male_tangseng_uranus_bigtts";      Rate = 8; Pitch = 1.04; Desc = "唐僧·一本正经的滑稽" },
+        @{ Voice = "zh_male_dayi_uranus_bigtts";          Rate = 8; Pitch = 1.04; Desc = "大一·浑厚升调反差" },
+        @{ Voice = "zh_male_taocheng_uranus_bigtts";      Rate = 8; Pitch = 1.05; Desc = "小天·清爽小哥" }
+    )
+    "one_eye_doorbell-en" = @(
+        @{ Voice = "en_male_tim_uranus_bigtts";                 Rate = 8; Pitch = 1.06; Desc = "Tim·通用升调做贫" },
+        @{ Voice = "en_male_knightley_uranus_bigtts";           Rate = 8; Pitch = 1.04; Desc = "knightley·正经升调反差" },
+        @{ Voice = "en_male_fernando-martinez_uranus_bigtts";   Rate = 8; Pitch = 1.04; Desc = "开朗对话感（在役·撞腊肠犬，供判断）" },
+        @{ Voice = "en_male_motivational-coach_uranus_bigtts";  Rate = 8; Pitch = 1.06; Desc = "活力教练（在役·撞骷髅小鬼，供判断）" },
+        @{ Voice = "en_male_yangguangjieshuonan_uranus_bigtts"; Rate = 8; Pitch = 1.04; Desc = "幽默解说男（在役，供判断）" }
+    )
+    "one_eye_doorbell-es" = @(
+        @{ Voice = "mx_male_marcelo_uranus_bigtts"; Rate = 8; Pitch = 1.06; Desc = "原生西语男·加快升调" },
+        @{ Voice = "en_male_jackson_mars_bigtts";   Rate = 8; Pitch = 1.05; Desc = "英文音色念西语" },
+        @{ Voice = "en_male_smith_mars_bigtts";     Rate = 8; Pitch = 1.04; Desc = "英文音色念西语" }
+    )
+
+    "witch_tallhat-zh" = @(
+        @{ Voice = "zh_female_popo_uranus_bigtts";         Rate = -8; Pitch = 0.90; Desc = "婆婆·天然老声（高帽巫婆首选）" },
+        @{ Voice = "zh_female_jitangnv_uranus_bigtts";     Rate = -8; Pitch = 0.92; Desc = "鸡汤女·降调做老" },
+        @{ Voice = "zh_female_wanwanxiaohe_moon_bigtts";   Rate = -8; Pitch = 0.90; Desc = "湾湾小何·降调唠唠叨叨" }
+    )
+    "witch_tallhat-en" = @(
+        @{ Voice = "en_female_dacey_uranus_bigtts";    Rate = -8; Pitch = 0.88; Desc = "Dacey·降到最老" },
+        @{ Voice = "en_female_stokie_uranus_bigtts";   Rate = -8; Pitch = 0.88; Desc = "Stokie·降调年长" },
+        @{ Voice = "en_female_amanda_mars_bigtts";     Rate = -8; Pitch = 0.90; Desc = "Amanda·沉稳" }
+    )
+    "witch_tallhat-es" = @(
+        @{ Voice = "mx_female_bv166narrator_uranus_bigtts"; Rate = -8; Pitch = 0.90; Desc = "原生西语女·降调年长" },
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts"; Rate = -8; Pitch = 0.90; Desc = "原生西语女·降调" },
+        @{ Voice = "en_female_dacey_uranus_bigtts";         Rate = -8; Pitch = 0.88; Desc = "英文音色念西语" }
+    )
+
+    "witch_green-zh" = @(
+        @{ Voice = "zh_female_meilinvyou_uranus_bigtts";   Rate = 0;  Pitch = 1.04; Desc = "魅力女友·妖气轻佻" },
+        @{ Voice = "zh_female_gaolengyujie_moon_bigtts";   Rate = -2; Pitch = 1.02; Desc = "高冷御姐·冷艳妖异" },
+        @{ Voice = "zh_female_yuanqinvyou_moon_bigtts";    Rate = 0;  Pitch = 1.06; Desc = "撒娇学妹·甜妖" },
+        @{ Voice = "zh_female_sajiaonvyou_moon_bigtts";    Rate = 0;  Pitch = 1.04; Desc = "柔美女友·软糯" }
+    )
+    "witch_green-en" = @(
+        @{ Voice = "en_female_stokie_uranus_bigtts";  Rate = 0;  Pitch = 1.03; Desc = "Stokie·灵动妖气" },
+        @{ Voice = "en_female_dacey_uranus_bigtts";   Rate = -2; Pitch = 1.02; Desc = "Dacey·冷一点" },
+        @{ Voice = "en_female_sarah_mars_bigtts";     Rate = 0;  Pitch = 1.03; Desc = "Sarah·柔" },
+        @{ Voice = "en_female_anna_mars_bigtts";      Rate = 0;  Pitch = 1.02; Desc = "Anna·清亮" }
+    )
+    "witch_green-es" = @(
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts"; Rate = 0;  Pitch = 1.04; Desc = "原生西语女·活泼妖" },
+        @{ Voice = "en_female_stokie_uranus_bigtts";        Rate = 0;  Pitch = 1.03; Desc = "英文音色念西语" },
+        @{ Voice = "en_female_dacey_uranus_bigtts";         Rate = -2; Pitch = 1.02; Desc = "英文音色念西语" }
+    )
+
+    "mummy-zh" = @(
+        @{ Voice = "zh_male_wennuanahu_uranus_bigtts";   Rate = -8; Pitch = 0.92; Desc = "温暖阿虎·憨厚闷（绷带闷哑首选）" },
+        @{ Voice = "zh_male_yuanboxiaoshu_moon_bigtts";  Rate = -8; Pitch = 0.92; Desc = "渊博小叔·慢悠悠" },
+        @{ Voice = "zh_male_haoyuxiaoge_moon_bigtts";    Rate = -6; Pitch = 0.92; Desc = "浩宇小哥·降调放缓" }
+    )
+    "mummy-en" = @(
+        @{ Voice = "en_male_tim_uranus_bigtts";            Rate = -8; Pitch = 0.90; Desc = "Tim·降到闷哑" },
+        @{ Voice = "en_male_knightley_uranus_bigtts";      Rate = -8; Pitch = 0.90; Desc = "knightley·端庄降调" },
+        @{ Voice = "en_male_marcus_uranus_bigtts";         Rate = -8; Pitch = 0.90; Desc = "醇厚深沉（在役·撞骷髅绅士，供判断）" },
+        @{ Voice = "en_male_michael_uranus_bigtts";        Rate = -8; Pitch = 0.92; Desc = "慵懒磁性（在役，供判断）" },
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts"; Rate = -8; Pitch = 0.88; Desc = "威严反派降调反差（在役，供判断）" }
+    )
+    "mummy-es" = @(
+        @{ Voice = "mx_male_marcelo_uranus_bigtts"; Rate = -8; Pitch = 0.90; Desc = "原生西语男·降调闷" },
+        @{ Voice = "en_male_adam_mars_bigtts";      Rate = -8; Pitch = 0.90; Desc = "英文音色念西语" },
+        @{ Voice = "en_male_dryw_mars_bigtts";      Rate = -6; Pitch = 0.92; Desc = "英文音色念西语" }
+    )
+}
+
+# 第 12 轮的试听台词（万圣 5 新角色；一句短 + 一句长，连读）。Rate 逐候选写在 $CAND12。
+$META12 = [ordered]@{
+    "glow_spider-zh"       = @{ Text = "嘘……我在角落里织网呢。别怕，我的网会发光，晚上像挂了一串小星星——你要不要摸一下？"; Hint = "荧光蜘蛛：甜甜的小坏、灵巧轻飘，不要吓人。" }
+    "glow_spider-en"       = @{ Text = "Shh... I am weaving in the corner. Do not be scared: my web glows like little stars at night. Want to touch it?"; Hint = "英文女声四条：听哪把最灵巧。" }
+    "glow_spider-es"       = @{ Text = "Shh... estoy tejiendo en el rincón. No tengas miedo: mi telaraña brilla como estrellitas. ¿La quieres tocar?"; Hint = "原生西语女两条 + 英文音色念西语一条。" }
+    "one_eye_doorbell-zh"  = @{ Text = "叮咚——！我是独眼门铃，谁来了我都第一个知道！客人一到门口，我这一只眼睛就瞪得比谁都圆！"; Hint = "独眼门铃：警报腔、热心、滑稽，要能说会道不刺耳。" }
+    "one_eye_doorbell-en"  = @{ Text = "Ding-dong! I am the one-eyed doorbell. I know who is coming before anyone! When a guest arrives, my one eye goes wide open!"; Hint = "英文男声四条：选最贫最精神的。" }
+    "one_eye_doorbell-es"  = @{ Text = "¡Ding-dong! Soy el timbre de un solo ojo. ¡Sé quién llega antes que nadie! Cuando llega una visita, ¡mi ojo se abre grandote!"; Hint = "原生西语男 + 英文音色念西语。" }
+    "witch_tallhat-zh"     = @{ Text = "咕嘟咕嘟……高帽里的药汤快好啦。小宝贝，要不要来闻一闻？闻一下，鼻子会说话哦。"; Hint = "高帽巫婆：唠叨老辣微阴森，婆婆(popo)是天然老声首选。" }
+    "witch_tallhat-en"     = @{ Text = "Bubble, bubble... the potion in my tall hat is almost ready. Little one, come and have a sniff! One sniff and your nose will start to talk."; Hint = "英文女声降调做老：0.88 是底线，别太糊。" }
+    "witch_tallhat-es"     = @{ Text = "Burbujea, burbujea... la poción de mi sombrero ya casi está. Pequeñín, ¿quieres olerla? ¡Con solo olerla, tu nariz hablará!"; Hint = "原生西语女降调 + 英文音色念西语。" }
+    "witch_common-zh"      = @{ Text = "咕嘟咕嘟……高帽里的药汤快好啦。小宝贝，要不要来闻一闻？闻一下，鼻子会说话哦。"; Hint = "两巫婆共用音色重选：要老、妖、魔、恐怖；男声实验项若被接受即两巫婆同为该声。" }
+    "witch_common-en"      = @{ Text = "Bubble, bubble... the potion in my tall hat is almost ready. Little one, come and have a sniff! One sniff and your nose will start to talk."; Hint = "同上（两巫婆共用）。" }
+    "witch_common-es"      = @{ Text = "Burbujea, burbujea... la poción de mi sombrero ya casi está. Pequeñín, ¿quieres olerla? ¡Con solo olerla, tu nariz hablará!"; Hint = "同上（两巫婆共用）。" }
+    "witch_green-zh"       = @{ Text = "嘻嘻嘻……绿袍子飘呀飘，我是夜里飞得最轻的那个。你看见我的绿光了吗？——就在你背后哟。"; Hint = "绿袍巫婆：妖异轻佻的年轻巫婆，要媚不要凶。" }
+    "witch_green-en"       = @{ Text = "Hehehe... my green robe floats and floats. I am the lightest flyer of the night. Did you see my green glow? It is right behind you."; Hint = "英文女声四条：选最妖的。" }
+    "witch_green-es"       = @{ Text = "Je, je, je... mi túnica verde flota y flota. Soy la que vuela más ligero de la noche. ¿Viste mi luz verde? Está justo detrás de ti."; Hint = "原生西语女活泼 + 英文音色念西语。" }
+    "mummy-zh"             = @{ Text = "唔……我动作慢，别急。绷带缠得紧，可我心里软乎——你要不要，慢慢抱一下？"; Hint = "绷带怪：闷哑慢吞吞但暖，别做成恐怖片。" }
+    "mummy-en"             = @{ Text = "Mmm... I am slow, no rush. My bandages are tight, but my heart is soft. Would you like a slow, warm hug?"; Hint = "英文男声降调做闷：0.88~0.92。" }
+    "mummy-es"             = @{ Text = "Mmm... soy lento, sin prisa. Mis vendas aprietan, pero mi corazón es blando. ¿Me das un abrazo despacito?"; Hint = "原生西语男降调 + 英文音色念西语。" }
+}
+
+# ---- 第 13 轮候选表（2026-10-12）：第 12 轮试听后按用户反馈的**重选批** ----
+# 用户反馈（原话要点）：
+#   glow_spider 设计逻辑错——"蜘蛛的网里套了一个骷髅"，要**骷髅类声音：瘆人、恐怖、沙哑**（非女声）→ 3 语全重选。
+#   两个巫婆全部不通过（不够老/妖/魔/恐怖）——**两巫婆共用一个音色** → 出 witch_common 共用槽（选定后两角色共用）。
+#   mummy-zh 太温柔——**要凶一点狠一点** → 重选。
+# 台词沿用 $META12 对应条目（照第 9 轮先例：同句便于 A/B）。
+$CAND13 = [ordered]@{
+    "glow_spider-zh" = @(
+        @{ Voice = "zh_male_baqiqingshu_uranus_bigtts";  Rate = -6; Pitch = 0.90; Desc = "霸气青叔·低哑沙（在役·撞骷髅怪，骷髅系声底）" },
+        @{ Voice = "zh_male_xuanyijieshuo_uranus_bigtts"; Rate = -4; Pitch = 0.92; Desc = "悬疑解说·最瘆（在役·撞万圣幽灵，骷髅系声底）" },
+        @{ Voice = "zh_male_m191_uranus_bigtts";          Rate = -6; Pitch = 0.92; Desc = "云舟·沉稳低音" },
+        @{ Voice = "zh_male_liufei_uranus_bigtts";        Rate = -6; Pitch = 0.90; Desc = "刘飞·低哑" }
+    )
+    "glow_spider-en" = @(
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts"; Rate = -6; Pitch = 0.90; Desc = "威严反派·最瘆（在役，供判断）" },
+        @{ Voice = "en_male_marcus_uranus_bigtts";         Rate = -6; Pitch = 0.92; Desc = "醇厚低沉（在役）" },
+        @{ Voice = "en_male_michael_uranus_bigtts";        Rate = -6; Pitch = 0.92; Desc = "慵懒磁性（在役）" },
+        @{ Voice = "en_male_knightley_uranus_bigtts";      Rate = -6; Pitch = 0.92; Desc = "深沉端庄（在役）" }
+    )
+    "glow_spider-es" = @(
+        @{ Voice = "mx_male_marcelo_uranus_bigtts";        Rate = -6; Pitch = 0.90; Desc = "原生西语男·低哑" },
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts"; Rate = -6; Pitch = 0.90; Desc = "英文音色念西语·反派" },
+        @{ Voice = "en_male_marcus_uranus_bigtts";         Rate = -6; Pitch = 0.92; Desc = "英文音色念西语·低沉" }
+    )
+
+    "witch_common-zh" = @(
+        @{ Voice = "zh_female_popo_uranus_bigtts";       Rate = -10; Pitch = 0.85; Desc = "婆婆·更低更慢（上轮 0.90 不够老）" },
+        @{ Voice = "zh_male_baqiqingshu_uranus_bigtts";  Rate = -8;  Pitch = 0.88; Desc = "霸气青叔·男声老妖实验（恐怖方向）" },
+        @{ Voice = "zh_male_xuanyijieshuo_uranus_bigtts"; Rate = -8; Pitch = 0.90; Desc = "悬疑解说·男声阴森实验（恐怖方向）" },
+        @{ Voice = "zh_female_jitangnv_uranus_bigtts";   Rate = -10; Pitch = 0.88; Desc = "鸡汤女·降到底" }
+    )
+    "witch_common-en" = @(
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts"; Rate = -8; Pitch = 0.85; Desc = "威严反派·最魔（首选实验）" },
+        @{ Voice = "en_female_stokie_uranus_bigtts";       Rate = -10; Pitch = 0.85; Desc = "Stokie·女声降到最老最慢" },
+        @{ Voice = "en_female_dacey_uranus_bigtts";        Rate = -10; Pitch = 0.85; Desc = "Dacey·降到底" },
+        @{ Voice = "en_male_marcus_uranus_bigtts";         Rate = -8;  Pitch = 0.88; Desc = "醇厚低音·男声实验" }
+    )
+    "witch_common-es" = @(
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts"; Rate = -10; Pitch = 0.85; Desc = "原生西语女·降到底" },
+        @{ Voice = "mx_female_bv166narrator_uranus_bigtts"; Rate = -10; Pitch = 0.85; Desc = "原生西语女·降到底" },
+        @{ Voice = "en_male_evil-guy-oxley_uranus_bigtts";  Rate = -8;  Pitch = 0.85; Desc = "英文音色念西语·反派" }
+    )
+
+    "mummy-zh" = @(
+        @{ Voice = "zh_male_baqiqingshu_uranus_bigtts";  Rate = -6; Pitch = 0.88; Desc = "霸气青叔·凶狠低音（首选）" },
+        @{ Voice = "zh_male_xuanyijieshuo_uranus_bigtts"; Rate = -6; Pitch = 0.90; Desc = "悬疑解说·阴森" },
+        @{ Voice = "zh_male_dayi_uranus_bigtts";          Rate = -6; Pitch = 0.90; Desc = "大一·浑厚压嗓" },
+        @{ Voice = "zh_male_m191_uranus_bigtts";          Rate = -8; Pitch = 0.90; Desc = "云舟·沉稳低音" }
+    )
+}
+
+# ---- 第 14 轮候选表（2026-10-12）：巫婆共用音色的 zh/es 二轮补选 ----
+# 用户口径：en 定 dacey（-10/0.85，女声降到最老最慢）"非常适合"；zh/es 参照该方向补选。
+$CAND14 = [ordered]@{
+    "witch_common-zh" = @(
+        @{ Voice = "zh_female_popo_uranus_bigtts";       Rate = -12; Pitch = 0.80; Desc = "婆婆·极限压老（比上轮更低更慢）" },
+        @{ Voice = "zh_female_sophie_uranus_bigtts";     Rate = -10; Pitch = 0.85; Desc = "魅力苏菲·成熟压老" },
+        @{ Voice = "zh_female_cancan_uranus_bigtts";     Rate = -10; Pitch = 0.85; Desc = "知性灿灿·压老" },
+        @{ Voice = "zh_female_jitangnv_uranus_bigtts";   Rate = -12; Pitch = 0.82; Desc = "鸡汤女·极限压老" }
+    )
+    "witch_common-es" = @(
+        @{ Voice = "mx_female_bv166narrator_uranus_bigtts"; Rate = -12; Pitch = 0.80; Desc = "原生西语女·极限压老" },
+        @{ Voice = "mx_female_bv166dialogue_uranus_bigtts"; Rate = -12; Pitch = 0.80; Desc = "原生西语女·极限压老 B" },
+        @{ Voice = "mx_male_marcelo_uranus_bigtts";         Rate = -10; Pitch = 0.85; Desc = "原生西语男·低哑（对照）" },
+        @{ Voice = "mx_male_marcelo_uranus_bigtts";         Rate = -12; Pitch = 0.82; Desc = "原生西语男·更低（对照）" }
+    )
+}
+
 $META = [ordered]@{}
 if ($Round -eq 5) { $CAND = $CAND5 }
 if ($Round -eq 6) { $CAND = $CAND6; $META = $META6 }
@@ -913,6 +1101,9 @@ if ($Round -eq 8) { $CAND = $CAND8; $META = $META8 }
 if ($Round -eq 9) { $CAND = $CAND9; $META = $META9 }
 if ($Round -eq 10) { $CAND = $CAND10; $META = $META10 }
 if ($Round -eq 11) { $CAND = $CAND11; $META = $META11 }
+if ($Round -eq 12) { $CAND = $CAND12; $META = $META12 }
+if ($Round -eq 13) { $CAND = $CAND13; $META = $META12 }
+if ($Round -eq 14) { $CAND = $CAND14; $META = $META12 }
 
 # ---- 台词与配方：直接取该槽位的现役素材（听得就是这一套的那句话）----
 $voices = [System.IO.File]::ReadAllText((Join-Path $DOLL "voices.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -1043,7 +1234,7 @@ foreach ($slotName in $slotNames) {
             Start-Sleep -Seconds @(2, 5, 10)[[Math]::Min($try - 1, 2)]
         }
         if (-not $ok) {
-            if ($Round -eq 7 -or $Round -eq 8 -or $Round -eq 9 -or $Round -eq 10 -or $Round -eq 11) {
+            if ($Round -ge 7) {
                 # 第 7/8/9 轮：允许个别候选合成失败（标「池外」/「新音色」的音色 + 服务端偶发）——
                 # 丢弃该候选、继续后面的候选与槽位，跑完在控制台汇总（其余轮次仍是失败即 throw）。
                 Write-Host ("    [丢弃] 候选 {0}（{1}）合成失败：{2}" -f $idx, $pick.Voice, $(if ($err) { $err } else { "未知" }))

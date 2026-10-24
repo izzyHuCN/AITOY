@@ -16,8 +16,9 @@
             zh -> `#define CONFIG_SR_MN_CN_MULTINET7_QUANT 1` + `#define CONFIG_SR_MN_EN_NONE 1`
             en -> `#define CONFIG_SR_MN_EN_MULTINET7_QUANT 1` + `#define CONFIG_SR_MN_CN_NONE 1`
 
-没有编过的档记 SKIP（不算失败）。退出码：0 = 所有存在的 bin 都对；1 = 有 FAIL。
+默认要求所有目标存在；缺失即失败。--allow-missing仅供源码阶段，不用于发布。退出码：0 = 全部目标匹配；1 = 有 FAIL。
 """
+import argparse
 import io
 import os
 import re
@@ -48,9 +49,13 @@ def read_rows(path, skip_header_first_col):
 
 
 def main():
-    only = sys.argv[1] if len(sys.argv) > 1 else None
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tag", nargs="?")
+    parser.add_argument("--allow-missing", action="store_true", help="source-stage checks only; not a release pass")
+    args = parser.parse_args()
+    only = args.tag
     prof_rows = read_rows(PROFILES, "product_tag")
-    lv = {c[1]: c for c in read_rows(LEVELS, "编号") if len(c) > 6}
+    lv = {c[1]: c for c in read_rows(LEVELS, "menuid") if len(c) > 6}
 
     n_ok = n_fail = n_skip = 0
     fails = []
@@ -76,12 +81,20 @@ def main():
             hpath = os.path.join(bdir, "config", "sdkconfig.h")
             label = "%s/%s" % (tag, lang)
             if not os.path.exists(binp):
-                n_skip += 1
-                print("  [SKIP] %-24s 没编过（%s）" % (label, build))
+                if args.allow_missing:
+                    n_skip += 1
+                    print("  [SKIP] %-24s 没编过（%s）" % (label, build))
+                else:
+                    n_fail += 1
+                    fails.append(label)
+                    print("  [FAIL] %-24s 缺发布固件（%s）" % (label, build))
                 continue
             data = open(binp, "rb").read()
             text = data.decode("latin-1")          # 只做子串查找，不解码语义
             bad = []
+            for marker in ("local arbitration revision=3:", "touch fault guard enabled:", "latest-request"):
+                if marker not in text: bad.append("缺少已验收标记 " + marker)
+            if "MICPROBE" in text or "MIC_TEST:" in text: bad.append("混入诊断固件")
 
             want_pads = " ".join("%s=%s(%d)" % (PIN[i], pads[PADS[i]], CLIP_COUNT.get(pads[PADS[i]], 0))
                                  for i in range(4))

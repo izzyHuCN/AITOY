@@ -120,7 +120,7 @@ echo    1. 一键准备 + 全套体验  推荐 （选角色+语言：刷固件/资源包/绑定，再按卡摸
 echo    2. 火山线路体检             （单套跑一轮：引擎/音色/首字延迟/后期状态）
 echo    3. 音色一致性验证           （150 套自动报表，约 10 分钟）
 echo    4. 150 套交付验收            （逐套烧包+抓日志+自动核对，约 30 分钟）
-echo    5. 只烧一套资源包           （约 1 分钟，不重编固件；烧完会自动把云端绑定切到对应智能体）
+echo    5. 选择角色完整烧录          （自动匹配固件语言、资源及云端角色）
 echo.
 echo   --- 试听（火山音色 / BGM 音乐）---
 echo    6. 音色试听：火山候选       （三轮 21+30+9 = 60 槽顺序跑，约 30~45 分钟）
@@ -141,8 +141,8 @@ echo   --- 上壳前玩偶测试 ---
 echo   15. 玩偶触摸测试              （先选产品档：回车=santa·zh，另有 bear_teddy 小熊；固件走真实映射 + 资源包 + 绑 ag_角色_语言；再选档 v1b定稿/v1/v2/v2s/基线/自定义）
 echo   16. 玩偶触摸测试·自动验收      （一键抓开机+动作日志，自动判 A0~A6 并出验收记录）
 echo   17. 一键烧录·自动认板          （插上板子就烧：认口/读 MAC/查台账/四步烧录；没登记的板直接拒绝）
-echo   18. 打断优先级验收            （云端对话 > 触摸词 > BGM：抓 150 秒串口日志，按提示做 4 步手测；需先用第 15/17 项烧上 B4 固件）
-echo   19. 灵敏度口径门禁            （只读核对：四个触点 v1b 0.050 / BGM 0.080 / 唤醒 0.18 / 上行 36dB / 云端 VAD；不插板也能跑）
+echo   18. 打断优先级测试            （云端优先；触摸与BGM互相接管，不同触摸立即接管）
+echo   19. 灵敏度口径校验            （触摸0.045 / BGM0.080长按1秒 / 唤醒0.14 / 麦克风36dB）
 echo.
 echo    0. 退出
 echo.
@@ -241,10 +241,8 @@ echo   [提示] 语言只能是 zh / en / es，请重新输入（输 0 返回主菜单）
 echo.
 goto :prep_lang
 :prep_line
-set /p pline=线路（1 自建 / 2 小智 / 3 只出试听 不烧板子）: 
-set PLINE=console
-if "%pline%"=="2" set PLINE=official
-if "%pline%"=="3" goto :prep_audition
+set "PLINE=console"
+echo   正式发布统一使用已验收自建线路；自动匹配完整角色配置。
 call :detect_port
 set "PARG="
 if defined AITOY_PORT set "PARG=-Port !AITOY_PORT!"
@@ -364,7 +362,7 @@ goto :menu
 :pack
 cls
 echo ============================================================
-echo   只烧一套资源包（不重编固件，约 1 分钟）
+echo   角色完整匹配烧录（只写应用与选定角色资源，保留身份及网络）
 echo ============================================================
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%tools\list-roles.ps1" -Numbered > "%TEMP%\aitoy-roles.txt"
@@ -405,64 +403,28 @@ goto :pack_lang
 :pack_go
 call :detect_port
 set "PARG="
-if defined AITOY_PORT set "PARG=!AITOY_PORT!"
+if defined AITOY_PORT set "PARG=-Port !AITOY_PORT!"
 echo.
 echo   即将执行：flash-assets.bat %role% %lang% !PARG!
 echo   串口：!AITOY_PDESC!
-echo         不写端口时 flash-assets.bat 自己也会自动识别，并在板子深睡时等它出现。
+echo         自动核对固件语言及已验收配置后再烧录。
 echo.
 pause
-start "烧资源包 %role%-%lang% 看这个窗口" cmd /c "%HERE%flash-assets.bat %role% %lang% !PARG! & echo. & pause"
+start "完整匹配烧录" cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File %HERE%tools\loadtest\prep-group.ps1 -Role %role% -Lang %lang% !PARG! & echo. & pause"
 goto :menu
 
 :shell_test
 cls
 call :detect_port
 echo ============================================================
-echo   玩偶触摸测试：按产品档烧固件+资源包+云端绑定（上壳前摸五个点）
+echo   产品完整烧录：保留角色映射，统一已验收配置
+echo   触摸0.045 / BGM长按1秒 / 唤醒0.14 / 本地互相接管 / 云端优先
+echo   此入口固定v1b；历史灵敏度实验请显式运行build-test-sens.bat。
 echo ============================================================
-echo.
-echo   这一项依次做五件事（第 0 步先选**产品档**、再选档；串口：!AITOY_PDESC!）：
-echo     0a. 选产品档（回车 = santa 定稿档；表 = tools\touch-profiles.txt 唯一真源）：
-echo         每一行 = 一款产品：产品tag / 角色 / 语言 / 档位 / 四个引脚答什么（例：小熊=
-echo         IO3 肚子 / IO9 头 / IO13 手 / IO14 脚）。选中的档写到 _tmp\touch-profile.txt，
-echo         下面第 1~4 步（固件/资源包/绑定/身份卡）全部照它来；第 16 项按它验收。
-echo         回车 = santa（圣诞老人·立式摆件，四个触点 = belly/hat/hand/foot，另加灯环 12 颗 @IO45）；不自动睡（开机后一直待命，省电用电池上的物理开关断电）。
-echo     0b. 选档（回车 = 7 = v1b 定稿档）：
-echo              7 = v1b 定稿：触摸 0.050（= v1，真机"恰到好处"，不动）+ 摇晃只比原始
-echo                  低一点点（0.18g/45ms/58dps/1.9g/3 峰/700ms/1.2s）+ 播放音量 100
-echo              1 = v1 0.050（上一版，摇晃偏钝）｜ 2 = v2 0.035（偏猛）｜ 3 = v2s 0.020
-echo              5 = base 基线 0.060 ｜ 4 = 自定义阈值（当场填 0.005~0.060 的小数）
-echo              6 = loud：触摸/摇晃与 v1 一模一样（阈值 0.050），只把**第 1 层播放音量**
-echo                  从默认 70 拉到 100（开机压过 NVS 旧值）—— v1b 已经含了音量 100，
-echo                  这一档留着只作对照。想更响只有这一条路（第 1 层 0~100）；
-echo                  第 2 层（codec/功放模拟基准）与第 3 层（音频文件自身的 -18 LUFS）
-echo                  一个字都没动，见下面的三条说明。
-echo        档位表来自 tools\touch-levels.txt（唯一真源），选择写到 _tmp\touch-level.txt
-echo     1. 编译并烧**产品档**固件（build-test-profile.bat ^<产品tag^> flash）—— 中文唤醒 +
-echo        智控台 + **真实映射**（开机会打 touch pads ready (profile): IO3=... )
-echo        触点答哪几条 clip 由产品档那一行说了算；santa 档 = IO13 手点 hand_1/2、
-echo        IO14 脚点 foot_1/2、IO3 肚子点 belly_1..4、IO9 帽子点 hat_1（+ 灯环 12 颗 @IO45）
-echo        （例：熊档 = IO3 肚子 belly_1..4 / IO9 头 head_1..2 / IO13 手 hand_1..2 / IO14 脚 foot_1..2）
-echo     2. 烧 ^<角色^>-^<语言^>-assets.bin 到资源分区（约 1 分钟）
-echo     3. 把云端绑定切到 ag_^<角色^>_^<语言^>
-echo     4. 打印身份卡（本地 / 云端 / 唤醒词，全部来自产品档 + voices.json）
-echo.
-echo   [说明] v1b（定稿）= 触摸用 v1 的 0.050 + 摇晃"比一开始只低一点点" + 播放音量 100；
-echo          v1 = 只比基线低一小步（0.06 -^> 0.05）+ 摇晃轻微降敏（0.15g -^> 0.20g ...）；
-echo          v2/v2s 是上次调得太猛的那两份（0.035 / 0.020 + 成倍降敏），留作对照。
-echo          选 4 自定义：当场填阈值，摇晃/音量沿用 v1b 那份 —— 只差一个变量，A/B 才比得清。
-echo   [音量] 三层音量旋钮，本项只管第 1 层（0~100 那个数；v1b/loud/自定义 = 100 拉满）：
-echo            第 1 层 = 播放音量电平（NVS audio/output_volume，开机日志 "audio volume:"）
-echo            第 2 层 = codec/功放模拟基准（ES8311 pa 5.0V / dac 3.3V -^> -3.6dB 固定增益）
-echo            第 3 层 = 音频文件自身的响度（-18 LUFS，doll-voice 那边，别单改）
-echo   [说明] 每个档位编到自己的目录（build-test-v1b / -v1 / -v2 / -v2s / -v0 / -custom / -loud），
-echo          四个生产目录 build / build-en / build-console / build-console-en 一个字节都不动。
-echo   [说明] 唤醒词 = sheng dan lao ren，与生产同一套；测试映射只换 IO13/IO14 播哪条。
-echo.
-echo.
 call :profile_pick
 if errorlevel 1 goto :menu
+if /i "!PVTAG!"=="cookie_r25_bgm" goto :experimental_profile
+if /i "!PVTAG!"=="bear_r33t" goto :experimental_profile
 call :level_pick
 if errorlevel 1 goto :menu
 call :gate_protected_mac
@@ -472,6 +434,11 @@ if "%GATERC%"=="4" goto :shell_test_gate_back
 echo   准备好了就回车开始（Ctrl+C 取消）。
 pause
 start "玩偶触摸测试（按产品档）看这个窗口" cmd /c "%HERE%ESP-Spot测试菜单.bat shell_test_run"
+goto :menu
+
+:experimental_profile
+echo   此产品档为历史实验，不属于150套正式配置；请显式运行build-test-profile.bat。
+pause
 goto :menu
 
 :shell_test_gate_back
@@ -971,53 +938,12 @@ if not errorlevel 1 set "LVVOLPIN=1"
 exit /b 0
 
 :level_pick
-rem  第 15 项的选档：打印真源表 -> set /p -> 落盘 _tmp\touch-level.txt
-rem  1/2/3/5/6/7 = 真源表里的档（7 = v1b 定稿档）；4 = 自定义阈值（当场填数 ->
-rem  生成 sdkconfig.console-test-custom）。表里没有的编号 -> 提示后按默认 7 = v1b
-rem  （默认档只在这里写一次）。选完顺便把该档的**播放音量**（第 1 层）也读出来、
-rem  一起写进 _tmp\touch-level.txt —— 第 16 项验收记录要用它（只记录、不判 PASS/FAIL）。
 set "LVFILE=C:\AITOY\_tmp\touch-level.txt"
-set "CUSTOMBASE=%HERE%esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-test-v1b"
-set "CUSTOMSDK=%HERE%esp-spot\example\xiaozhi_wakeword_up\sdkconfig.console-test-custom"
-echo ------------------------------------------------------------
-echo   选档（回车 = 7 = v1b 定稿档，本次真机定稿；表 = tools\touch-levels.txt 唯一真源）
-echo ------------------------------------------------------------
-for /f "usebackq tokens=1-8 delims=|" %%a in (`findstr /r "^[0-9]" "%HERE%tools\touch-levels.txt"`) do echo     %%a 号  %%b   阈值 %%c   sens level %%e   产物 %%f\
-echo     4 = 自定义阈值（输入 0.030~0.060 之间的小数，例如 0.05）
-set /p LVSEL=请输入档位编号后回车（7/1/2/3/5/6，4=自定义，直接回车=7=v1b 定稿）: 
-if not defined LVSEL set "LVSEL=7"
-if "!LVSEL!"=="" set "LVSEL=7"
-if "!LVSEL!"=="4" (
-    call :profile_allows_custom
-    if errorlevel 1 (
-        echo   [提示] 4 号「自定义阈值」走的是 build-test-sens.bat＝老**测试映射**固件
-        echo          ^(IO3=nose IO9=hat IO13=hand IO14=foot^)，与产品档 !PVTAG!
-        echo          ^(IO3=!PVIO3! IO9=!PVIO9! IO13=!PVIO13! IO14=!PVIO14!^) 不是同一套映射 ——
-        echo          拿它去验这个产品档会验错，所以本次不填自定义阈值，按产品档的档位 !PVLEVEL! 编。
-        echo          要给这个产品档换阈值：改它那一行的档位 tag（或改那档的 sdkconfig）。
-        set "LVSEL=!PVDEFSEL!"
-        call :level_row "!PVDEFSEL!"
-    )
-)
-if "!LVSEL!"=="4" goto :level_custom
-call :level_row !LVSEL!
-if not defined LVTAG (
-    echo   [提示] "!LVSEL!" 不在档位表里 —— 按默认 7 = v1b 定稿档处理。
-    set "LVSEL=7"
-    call :level_row 7
-)
-if not defined LVTAG (
-    echo   [失败] 档位表 tools\touch-levels.txt 读不到 / 默认档也取不到 —— 修好它再跑第 15 项。
-    exit /b 1
-)
-rem  产品档优先：本项烧的是产品档固件，它的档位在产品档那一行里（santa 档例外，见子程序）。
-call :level_applyprofile
-if errorlevel 1 exit /b 1
+call :level_row v1b
+if not defined LVTAG exit /b 1
 call :level_volume
-echo   本次档位：!LVSEL! 号 = !LVTAG!   阈值 !LVTH!   sens level !LVSENS!   产物 !LVDIR!\
-echo   播放音量：!LVVOL! / 100（第 1 层；pin=!LVVOLPIN!。2/3 层见上面说明，本项不动）
-if defined LVVOLWHY echo   [提示] !LVVOLWHY!
 if not exist "C:\AITOY\_tmp\" mkdir "C:\AITOY\_tmp" >nul 2>nul
+echo   正式烧录固定为已验收v1b：threshold=!LVTH! sens=!LVSENS!
 > "!LVFILE!" echo # written by ESP-Spot test menu item 15 - the touch level in use. ASCII only.
 >>"!LVFILE!" echo sel=!LVSEL!
 >>"!LVFILE!" echo tag=!LVTAG!
@@ -1121,32 +1047,15 @@ cls
 call :detect_port
 call :level_load
 echo ============================================================
-echo   触摸读数（simple_touch：5 通道实时值 + 候选阈值同屏判定）
+echo   触摸读数：simple_touch 五通道实时采样、七组候选阈值
 echo ============================================================
-echo.
 echo   串口：!AITOY_PDESC!
-echo.
-echo   读数表每 10 秒重打一次表头，那几列是**固定**的候选阈值：
-echo     L1=0.060   L2=0.050   L3=0.035   L4=0.015   L5=0.008   L6=0.020
-echo   要盯的是「阈值跟你这一档相同」的那一列：
-if defined LVTAG (
-    echo     本次档位（第 15 项记录）= !LVTAG!  阈值 !LVTH!  sens level !LVSENS!
-    echo     -^> 请只看阈值 !LVTX! 那一列，别的列只当对照
-    echo        ^(自定义档填的数不在上面 6 列里时，就近拿 L2=0.050 那一列比大小^)
-    echo     本档音量（第 1 层）= !LVVOL! / 100（读数固件与娃娃无关，这里只作记录）
-) else (
-    echo     第 15 项还没记录档位（没有 _tmp\touch-level.txt）—— 先跑第 15 项选档，
-    echo     或按默认 v1b = 0.050 只看 L2 那一列。
-)
-echo.
-echo   全部档位（真源 tools\touch-levels.txt，改档位只改那一个文件）：
-for /f "usebackq tokens=1-8 delims=|" %%a in (`findstr /r "^[0-9]" "%HERE%tools\touch-levels.txt"`) do echo     %%a 号  %%b   阈值 %%c   sens level %%e
-echo.
-echo   [提醒] 读数固件没有 Wi-Fi / 喇叭，比娃娃实际环境干净；这里不乱触发只是最好情况。
-echo   [提醒] 本项会**覆盖板子上的固件**（烧进读数固件）；测完重跑第 15 项烧回娃娃固件。
-echo   [提醒] 读数表这版是 6 列：L2=0.050 是 v1b/v1（定稿）、L3=0.035 是 v2、L6=0.020 是 v2s。
-echo.
-echo   准备好了就回车开始读数（Ctrl+C 取消）。
+echo   L1=0.060  L2=0.050  L3=0.035  L4=0.015  L5=0.008  L6=0.020  L7=0.045
+echo   当前正式默认 v1b=0.045，请查看 L7；L2仅为历史v1对照。
+if defined LVTAG echo   上次菜单记录：!LVTAG! threshold=!LVTH! sens=!LVSENS!
+echo   本次仅替换活动应用用于读数，保留分区、身份与角色资源。
+echo   此应用没有联网或对话功能；完成后从第1/5/15/17项恢复正式角色应用。
+echo   历史候选档仅作对照，不能代替实物验收通过的0.045正式档。
 pause
 start "触摸读数" cmd /c "%HERE%flash-idf55.bat %HERE%esp-spot\example\simple_touch !AITOY_PORT! && %HERE%monitor-idf55.bat %HERE%esp-spot\example\simple_touch !AITOY_PORT! & echo. & pause"
 goto :menu
@@ -1322,7 +1231,7 @@ if "!LVVOL!"=="100" (
     echo                   ^(本档第 1 层播放音量 = !LVVOL!，没有压 NVS：设备里若存过别的值就以存的为准^)
 )
 echo                 -^> 第 16 项按**阈值数值** !LVTH! 比对（容差 0.001）：文本若是 ^<unlisted^> 也算过，
-echo                    因为比的是数不是文本（自定义档填的数不一定是表里那 6 个之一）
+echo                    因为比的是数不是文本（自定义档填的数不一定是表里那 7 个候选之一）
 echo                 motion desense: push_threshold_mg=... ^(v1b=180 ｜ v1=loud=200 ｜ v2/v2s=300 ｜ base/旧三档=150^)
 echo   摸点顺序（唤醒词来自产品档的角色，本档 = !PVROLE! !PVLANG!）：
 echo     IO3=!PVIO3! ｜ IO9=!PVIO9! ｜ IO13=!PVIO13! ｜ IO14=!PVIO14! 各摸一下
@@ -1418,7 +1327,7 @@ call :level_load
 if defined LVTAG (
     echo   档位：!LVTAG!（第 !LVSEL! 号）  阈值 !LVTH!  sens level !LVSENS!
 ) else (
-    echo   档位：没有 _tmp\touch-level.txt —— 先跑第 15 项选档；脚本会按默认 v1b 判（阈值 0.050）。
+    echo   档位：没有 _tmp\touch-level.txt —— 先跑第 15 项选档；脚本会按默认 v1b 判（阈值 0.045）。
 )
 call :profile_load
 if defined PVTAG (

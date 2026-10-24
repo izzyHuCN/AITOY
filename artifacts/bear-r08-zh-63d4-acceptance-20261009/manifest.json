@@ -1,0 +1,49 @@
+{
+  "board_mac": "d0:cf:13:31:63:d4",
+  "port": "COM10",
+  "role": "bear_r08",
+  "language": "zh",
+  "profile": "bear_teddy",
+  "touch_threshold": 0.045,
+  "reply_character_limit": 500,
+  "configured_flash_bytes": 16777216,
+  "files": [
+    {
+      "file": "bootloader.bin",
+      "offset": "0x0",
+      "size": 16096,
+      "sha256": "6db44bbb4a5f98fe518bb135d8f6f5d104506fdbdddcde856b14ae65e170db9d"
+    },
+    {
+      "file": "partition-table.bin",
+      "offset": "0x8000",
+      "size": 3072,
+      "sha256": "4811619cacae08ef2e0e71b7220c6033a346ca5da7ca179082408c963ef530b5"
+    },
+    {
+      "file": "ota-data.bin",
+      "offset": "0xd000",
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "file": "application.bin",
+      "offset": "0x20000",
+      "size": 2307088,
+      "sha256": "78f1c71fc93a3625f8cd4cb14b5b554494b3e92a65217268fc7bf786bf11abf3"
+    },
+    {
+      "file": "assets.bin",
+      "offset": "0x800000",
+      "size": 3116019,
+      "sha256": "58abc6964d69562c906132775e8f153609f1b35e14fe57d50c63c3339a500aa3"
+    }
+  ],
+  "deployment_status": "flashed_and_boot_verified_pending_user_acceptance",
+  "actual_write_files": [
+    "application.bin",
+    "assets.bin"
+  ],
+  "cloud_agent": "ag_bear_r08_zh",
+  "io14_disabled": false
+}

@@ -18,16 +18,10 @@ param(
     [Parameter(Mandatory=$true)][ValidateSet("zh", "en", "es")][string]$Lang,
     [string]$FirmwareProject = "C:\AITOY\esp-spot\example\xiaozhi_wakeword_up",
     [string]$OutDir = "C:\AITOY\doll-voice\packs",
-    # 2026-10-06 用户定：0.30 太钝（唤醒难触发），改 0.22。
-    #   文档刻度：原型机 20 偏灵敏（环境声误触发）、旧统一值 30 偏钝；22 取中间。
-    #   改这里 = 改所有新包的 index.json threshold（固件的 CONFIG_CUSTOM_WAKE_WORD_THRESHOLD
-    #   只在没有资源包时生效）。改完必须重打包并跑 verify-pack-contents.py。
-    # 2026-10-07（B5 · 用户第 3 条）：再降到 18。实际反馈是"叫名字要叫两次才应、玩偶肚子里隔
-    #   着一层布和棉花"，即云端触发（唤醒词）这一路偏钝；触摸/BGM 那两路才是偏灵敏，它们在
-    #   tools\touch-profiles.txt 单独调，不在这里。18 仍比原型机刻度的 20 更灵敏（数字小=更灵敏），
-    #   自激已由固件两层挡住（本地 clip 播放期不喂唤醒检测；云端 TTS 播放期唤醒检测本身是关的）。
-    #   若实测误唤醒偏多：把这里改回 20~22 后重打包（约 10 分钟），不用重编固件——这正是把阈值放包里的意义。
-    [int]$Threshold = 18,
+    # 2026-10-09：圣诞小熊实物验收通过后，全部150套统一为14（0.14）。
+    # 阈值写入资源包 index.json；固件默认仅在没有资源包时使用。
+    # 调整默认值后必须更新全部包，并运行 verify-pack-contents.py 和 check-wake-words.py。
+    [ValidateRange(1,99)][int]$Threshold = 14,
     [string]$PythonExe = "",
     [switch]$KeepSdkconfig
 )

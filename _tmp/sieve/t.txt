@@ -1,2 +1,0 @@
-file 'C:/AITOY/doll-voice/santa_r05/zh/ogg/boot.ogg'
-file 'C:/AITOY/doll-voice/santa_r05/zh/ogg/wake.ogg'

@@ -23,6 +23,35 @@ from core.handle.abortHandle import handleAbortMessage
 from core.handle.intentHandler import handle_user_intent
 from core.utils.output_counter import check_device_output_limit
 from core.handle.sendAudioHandle import send_stt_message, SentenceType
+from patches.aitoy_lighting import invalidate_lighting_reply, route_lighting_command
+# AITOY 2026-10-13 候选：nointent 下的定向本地工具路由（默认关闭；缺失/异常一律降级为空操作）
+try:
+    from patches.aitoy_local_route import route_local_tool as _aitoy_local_route
+except Exception:  # noqa: BLE001
+    async def _aitoy_local_route(conn, text):
+        return False
+
+# AITOY 2026-10-14 候选：综合新闻路由（默认关闭；缺失/异常一律降级为空操作）
+try:
+    from patches.aitoy_news import route_news as _aitoy_news_route
+except Exception:  # noqa: BLE001
+    async def _aitoy_news_route(conn, text):
+        return False
+
+# AITOY 2026-10-14 候选：指定城市天气路由（默认关闭；缺失/异常一律降级为空操作）
+try:
+    from patches.aitoy_city_weather import route_city_weather as _aitoy_city_weather_route
+except Exception:  # noqa: BLE001
+    async def _aitoy_city_weather_route(conn, text):
+        return False
+
+# AITOY 2026-10-15 候选：在线音乐点播路由（默认关闭；缺失/异常一律降级为空操作）
+try:
+    from patches.aitoy_music_route import route_music_command as _aitoy_music_route
+except Exception:  # noqa: BLE001
+    async def _aitoy_music_route(conn, text):
+        return False
+
 
 TAG = __name__
 
@@ -39,9 +68,23 @@ def _queue_tts(conn, item) -> bool:
     return True
 
 
+# AITOY 2026-10-13 候选：限时上行音频取证观察点（默认关闭；缺失/异常一律降级为空操作）
+try:
+    from patches.aitoy_audio_capture import observe_pre_vad as _aitoy_capture_pre
+    from patches.aitoy_audio_capture import observe_post_vad as _aitoy_capture_post
+except Exception:  # noqa: BLE001
+    def _aitoy_capture_pre(conn, pcm_frame):
+        return None
+
+    def _aitoy_capture_post(conn, have_voice):
+        return None
+
 async def handleAudioMessage(conn: "ConnectionHandler", pcm_frame):
     # 当前片段是否有人说话
+    # AITOY 2026-10-13 候选：VAD 前/后各观察一次（只读；不改 pcm_frame、不重复调用 VAD）
+    _aitoy_capture_pre(conn, pcm_frame)
     have_voice = conn.vad.is_vad(conn, pcm_frame)
+    _aitoy_capture_post(conn, have_voice)
     # 如果设备刚刚被唤醒，短暂忽略VAD检测
     if hasattr(conn, "just_woken_up") and conn.just_woken_up:
         have_voice = False
@@ -70,6 +113,7 @@ async def resume_vad_detection(conn: "ConnectionHandler"):
 
 
 async def startToChat(conn: "ConnectionHandler", text):
+    invalidate_lighting_reply(conn)
     # 检查输入是否是JSON格式（包含说话人信息）
     speaker_name = None
     actual_text = text
@@ -115,6 +159,27 @@ async def startToChat(conn: "ConnectionHandler", text):
     # manual 模式下不打断正在播放的内容
     if conn.client_is_speaking and conn.client_listen_mode != "manual":
         await handleAbortMessage(conn)
+
+    # Explicit light commands use advertised device MCP even in nointent mode.
+    # Return immediately so the websocket can receive the asynchronous tool result.
+    if await route_lighting_command(conn, actual_text):
+        return
+
+    # 定向本地工具（计算/日期/倒计时）：命中即本地出答案并播报，未命中完全走原聊天。
+    if await _aitoy_local_route(conn, actual_text):
+        return
+
+    # AITOY 2026-10-14 候选：综合新闻（命中即本模块播报，不再进意图分析/聊天）
+    if await _aitoy_news_route(conn, actual_text):
+        return
+
+    # AITOY 2026-10-14 候选：指定城市天气（命中即本模块播报，不再进意图分析/聊天）
+    if await _aitoy_city_weather_route(conn, actual_text):
+        return
+
+    # AITOY 2026-10-15 候选：在线音乐点播（命中即本模块播报，不再进意图分析/聊天）
+    if await _aitoy_music_route(conn, actual_text):
+        return
 
     # 首先进行意图分析，使用实际文本内容
     intent_handled = await handle_user_intent(conn, actual_text)

@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  对齐自检：板子(本地) / 云端绑定 / 固件语言 三向核对
 #
 #     powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-alignment.ps1
@@ -189,7 +189,7 @@ $cloudWhy = ""
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     $cloudWhy = "本机没有 docker 命令"
 } else {
-    $out = & docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT agent_id FROM ai_device WHERE mac_address='$DeviceId'" 2>$null
+    $out = & docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT agent_id FROM ai_device WHERE mac_address='$DeviceId'" 2>$null
     $code = $LASTEXITCODE
     foreach ($line in @($out)) {
         $t = "$line".Trim()
@@ -333,7 +333,7 @@ if ($null -ne $anchor) {
 Say "        （第 1 项会：刷固件[若与实测不符] -> 烧对应资源包 -> 把云端绑定切到 ag_<角色>_<语言>）"
 if ($null -ne $anchor -and $cloudAgent -ne "" -and $cloudAgent -ine $anchor.Agent -and $realProblems.Count -eq 1) {
     Say "        只想改绑定、不烧包（先跑 菜单第 13 项 -> 6 释放串口）："
-    Say ("        docker exec xiaozhi-esp32-server-db mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e `"UPDATE ai_device SET agent_id='{0}' WHERE mac_address='{1}'`"" -f $anchor.Agent, $DeviceId)
+    Say ("        docker exec xiaozhi-esp32-server-db mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e `"UPDATE ai_device SET agent_id='{0}' WHERE mac_address='{1}'`"" -f $anchor.Agent, $DeviceId)
 }
 Say $Bar
 exit 1

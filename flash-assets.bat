@@ -4,9 +4,9 @@ REM  Flash ONE doll variant's assets pack (wake word + touch clips)
 REM  AND align the cloud binding to the matching agent.
 REM
 REM     flash-assets.bat <role> <lang> [COM port] [MAC]
-REM     flash-assets.bat bear zh                  ¶Ë¿ÚÓë°å×Ó MAC ¶¼×Ô¶¯Ê¶±ğ
-REM     flash-assets.bat pumpkin_monster es COM5  ¶Ë¿ÚÏÔÊ½Ö¸¶¨£¨ÓÅÏÈÓÚ×Ô¶¯Ê¶±ğ£©
-REM     flash-assets.bat santa zh COM7 d0:cf:13:31:64:48   ¶Ë¿ÚÓë MAC ¶¼ÏÔÊ½Ö¸¶¨
+REM     flash-assets.bat bear zh                  ç«¯å£ä¸æ¿å­ MAC éƒ½è‡ªåŠ¨è¯†åˆ«
+REM     flash-assets.bat pumpkin_monster es COM5  ç«¯å£æ˜¾å¼æŒ‡å®šï¼ˆä¼˜å…ˆäºè‡ªåŠ¨è¯†åˆ«ï¼‰
+REM     flash-assets.bat santa zh COM7 d0:cf:13:31:64:48   ç«¯å£ä¸ MAC éƒ½æ˜¾å¼æŒ‡å®š
 REM
 REM  The app is character independent, so switching doll = writing the
 REM  8 MB assets partition at 0x800000 with packs\<role>-<lang>-assets.bin
@@ -24,52 +24,52 @@ REM  correct ROW_COUNT returns 0 and looks like a false failure).
 REM  Targets THIS machine's docker DB (self-hosted console line). On the
 REM  xiaozhi.me line the binding is changed in the web console instead.
 REM
-REM  2026-09-29 ¸Ä£ºÔÆ¶Ë°ó¶¨µÄÄ¿±ê MAC ²»ÔÙĞ´ËÀ¡£
-REM  ÒÔÇ° DEVICE_MAC=d0:cf:13:31:64:4c£¨¾É°å£©¶¤ÔÚÕâÀï£¬»»Ò»¿é°å×ÓÒÔºóÄÇÌõ UPDATE
-REM  ¸ÄµÄÊÇ**¾É°åÄÇÒ»ĞĞ**£¬ĞÂ°åÒ»ĞĞ¶¯¶¼²»¶¯ ¡ª¡ª ±íÏÖÊÇ"°üÉÕ½øÈ¥ÁË¡¢»½ĞÑÒ²¶Ô£¬µ«Ò»Ëµ»°
-REM  ÔÆ¶Ë²»ÈÏ"£¬±ÈÖ±½Ó±¨´í¸üÄÑ²é¡£ÏÖÔÚ¸Ä³ÉÈı¼¶£º
-REM      ¢Ù µÚ 4 ¸ö²ÎÊıÏÔÊ½¸ø MAC   -> ÓÃËü£¨¹æ·¶»¯ + Ğ£Ñé£¬¸ø´í¾Í±¨´íÍ£ÏÂ£©
-REM      ¢Ú Ã»ÏÔÊ½¸ø                -> tools\find-board-mac.ps1 µ±³¡´Ó USB ÈÏ£¨Î¨Ò»ÊµÏÖ£©
-REM      ¢Û ÈÏ²»µ½                  -> ÖĞÎÄÌáÊ¾ + **Ìø¹ı°ó¶¨**£¨×ÊÔ´°üÕÕÉÕ£¬Ã÷È·Ëµ"°ó¶¨Î´¸Ä"£©
-REM  ÈÏ MAC ÔÚ :align Àï×ö£¨ÄÇÊ±°å×Ó¸ÕĞ´Íê¡¢Ò»¶¨Ã¶¾Ù×Å£©£¬²»ÔÚ¿ªÍ·×ö£¨ÄÇÊ±Ëü¿ÉÄÜÕıÉîË¯£©¡£
+REM  2026-09-29 æ”¹ï¼šäº‘ç«¯ç»‘å®šçš„ç›®æ ‡ MAC ä¸å†å†™æ­»ã€‚
+REM  ä»¥å‰ DEVICE_MAC=d0:cf:13:31:64:4cï¼ˆæ—§æ¿ï¼‰é’‰åœ¨è¿™é‡Œï¼Œæ¢ä¸€å—æ¿å­ä»¥åé‚£æ¡ UPDATE
+REM  æ”¹çš„æ˜¯**æ—§æ¿é‚£ä¸€è¡Œ**ï¼Œæ–°æ¿ä¸€è¡ŒåŠ¨éƒ½ä¸åŠ¨ â€”â€” è¡¨ç°æ˜¯"åŒ…çƒ§è¿›å»äº†ã€å”¤é†’ä¹Ÿå¯¹ï¼Œä½†ä¸€è¯´è¯
+REM  äº‘ç«¯ä¸è®¤"ï¼Œæ¯”ç›´æ¥æŠ¥é”™æ›´éš¾æŸ¥ã€‚ç°åœ¨æ”¹æˆä¸‰çº§ï¼š
+REM      â‘  ç¬¬ 4 ä¸ªå‚æ•°æ˜¾å¼ç»™ MAC   -> ç”¨å®ƒï¼ˆè§„èŒƒåŒ– + æ ¡éªŒï¼Œç»™é”™å°±æŠ¥é”™åœä¸‹ï¼‰
+REM      â‘¡ æ²¡æ˜¾å¼ç»™                -> tools\find-board-mac.ps1 å½“åœºä» USB è®¤ï¼ˆå”¯ä¸€å®ç°ï¼‰
+REM      â‘¢ è®¤ä¸åˆ°                  -> ä¸­æ–‡æç¤º + **è·³è¿‡ç»‘å®š**ï¼ˆèµ„æºåŒ…ç…§çƒ§ï¼Œæ˜ç¡®è¯´"ç»‘å®šæœªæ”¹"ï¼‰
+REM  è®¤ MAC åœ¨ :align é‡Œåšï¼ˆé‚£æ—¶æ¿å­åˆšå†™å®Œã€ä¸€å®šæšä¸¾ç€ï¼‰ï¼Œä¸åœ¨å¼€å¤´åšï¼ˆé‚£æ—¶å®ƒå¯èƒ½æ­£æ·±ç¡ï¼‰ã€‚
 REM
 REM  Exit codes: 0 = written (+binding aligned / hint printed),
 REM              2 = pack missing, 3 = no serial port in time,
 REM              4 = esptool failed, 5 = write not verified
 REM ===================================================================
 setlocal enabledelayedexpansion
-title ÉÕÂ¼×ÊÔ´°ü
+title çƒ§å½•èµ„æºåŒ…
 
 set ROLE=%~1
 set LANG=%~2
-REM ¶Ë¿Ú£ºµÚ 3 ¸ö²ÎÊı = ÏÔÊ½Ö¸¶¨£¨ÓÅÏÈ£©£»Ã»¸ø = ×Ô¶¯Ê¶±ğ£¨Î¨Ò»ÊµÏÖ tools\find-com-port.ps1£©
-REM   WANT = ÏÔÊ½ÒªµÄÄÇ¸ö¿Ú£¨¿Õ = Ã»Ö¸¶¨£¬½»¸øÌ½²â½Å±¾×Ô¼ºÈÏ£©
-REM   PORT = ±¾´ÎÕæÕıÒªÓÃµÄ¿Ú£¬ÓÉÏÂÃæµÄµÈ´ıÑ­»·¶¨ÏÂÀ´
-REM          £¨ÒÔÇ° %3 Ö»³öÏÖÔÚºá·ùÀï£¬ÕæÉÕµÄÊ±ºòÓÃµÄÊÇ list-ports.ps1 µÄÊä³ö ¡ª¡ª
-REM            ÏÔÊ½¶Ë¿ÚÆäÊµÃ»ÉúĞ§£¬Õâ´ÎÒ»²¢ĞŞµô£©
+REM ç«¯å£ï¼šç¬¬ 3 ä¸ªå‚æ•° = æ˜¾å¼æŒ‡å®šï¼ˆä¼˜å…ˆï¼‰ï¼›æ²¡ç»™ = è‡ªåŠ¨è¯†åˆ«ï¼ˆå”¯ä¸€å®ç° tools\find-com-port.ps1ï¼‰
+REM   WANT = æ˜¾å¼è¦çš„é‚£ä¸ªå£ï¼ˆç©º = æ²¡æŒ‡å®šï¼Œäº¤ç»™æ¢æµ‹è„šæœ¬è‡ªå·±è®¤ï¼‰
+REM   PORT = æœ¬æ¬¡çœŸæ­£è¦ç”¨çš„å£ï¼Œç”±ä¸‹é¢çš„ç­‰å¾…å¾ªç¯å®šä¸‹æ¥
+REM          ï¼ˆä»¥å‰ %3 åªå‡ºç°åœ¨æ¨ªå¹…é‡Œï¼ŒçœŸçƒ§çš„æ—¶å€™ç”¨çš„æ˜¯ list-ports.ps1 çš„è¾“å‡º â€”â€”
+REM            æ˜¾å¼ç«¯å£å…¶å®æ²¡ç”Ÿæ•ˆï¼Œè¿™æ¬¡ä¸€å¹¶ä¿®æ‰ï¼‰
 set WANT=%~3
 set PORT=%WANT%
-set "PORTDESC=×Ô¶¯Ê¶±ğ"
+set "PORTDESC=è‡ªåŠ¨è¯†åˆ«"
 if not "%WANT%"=="" set "PORTDESC=%WANT%"
 set PACK=C:\AITOY\doll-voice\packs\%ROLE%-%LANG%-assets.bin
 REM how many 2-second waits for the port (150 = 5 minutes); tests set it low
 set MAXTRIES=%PORT_WAIT_TRIES%
 if "%MAXTRIES%"=="" set MAXTRIES=150
 set OFFSET=0x800000
-REM ÔÆ¶Ë°ó¶¨Ä¿±ê°å×Ó ¡ª¡ª **²»Ğ´ËÀ**£ºÏÔÊ½£¨µÚ 4 ¸ö²ÎÊı£©ÓÅÏÈ -> ·ñÔòµ±³¡´Ó USB ÈÏ
-REM   WANTMAC   = ÏÔÊ½ÒªµÄÄÇ¸ö MAC£¨¿Õ = Ã»Ö¸¶¨£¬½»¸øÌ½²â½Å±¾µ±³¡ÈÏ£©
-REM   DEVICE_MAC= ±¾´ÎÕæÕıÒªÓÃµÄ MAC£¬ÓÉÏÂÃæµÄ :resolve_mac ¶¨ÏÂÀ´£¨ÈÏ²»µ½¾ÍÊÇ¿Õ£©
-REM   MACDESC   = ¸øÈË¿´µÄÒ»¾ä»°£¨×Ô¶¯Ê¶±ğ / xxxx ÏÔÊ½Ö¸¶¨£©
+REM äº‘ç«¯ç»‘å®šç›®æ ‡æ¿å­ â€”â€” **ä¸å†™æ­»**ï¼šæ˜¾å¼ï¼ˆç¬¬ 4 ä¸ªå‚æ•°ï¼‰ä¼˜å…ˆ -> å¦åˆ™å½“åœºä» USB è®¤
+REM   WANTMAC   = æ˜¾å¼è¦çš„é‚£ä¸ª MACï¼ˆç©º = æ²¡æŒ‡å®šï¼Œäº¤ç»™æ¢æµ‹è„šæœ¬å½“åœºè®¤ï¼‰
+REM   DEVICE_MAC= æœ¬æ¬¡çœŸæ­£è¦ç”¨çš„ MACï¼Œç”±ä¸‹é¢çš„ :resolve_mac å®šä¸‹æ¥ï¼ˆè®¤ä¸åˆ°å°±æ˜¯ç©ºï¼‰
+REM   MACDESC   = ç»™äººçœ‹çš„ä¸€å¥è¯ï¼ˆè‡ªåŠ¨è¯†åˆ« / xxxx æ˜¾å¼æŒ‡å®šï¼‰
 set WANTMAC=%~4
 set DEVICE_MAC=
-set "MACDESC=×Ô¶¯Ê¶±ğ£¨´Ó USB ¶Á£©"
-if not "%WANTMAC%"=="" set "MACDESC=%WANTMAC%£¨ÏÔÊ½Ö¸¶¨£©"
-REM ÈÏ MAC µÄÖØÊÔ´ÎÊı£¨Ã¿´ÎµÈ 2 Ãë£©£»°å×Ó¸ÕÉÕÍê£¬Õı³£µÚÒ»´Î¾ÍÈÏµ½£»²âÊÔ¿É°ÑËüÉèĞ¡
+set "MACDESC=è‡ªåŠ¨è¯†åˆ«ï¼ˆä» USB è¯»ï¼‰"
+if not "%WANTMAC%"=="" set "MACDESC=%WANTMAC%ï¼ˆæ˜¾å¼æŒ‡å®šï¼‰"
+REM è®¤ MAC çš„é‡è¯•æ¬¡æ•°ï¼ˆæ¯æ¬¡ç­‰ 2 ç§’ï¼‰ï¼›æ¿å­åˆšçƒ§å®Œï¼Œæ­£å¸¸ç¬¬ä¸€æ¬¡å°±è®¤åˆ°ï¼›æµ‹è¯•å¯æŠŠå®ƒè®¾å°
 set MACMAX=%MAC_WAIT_TRIES%
 if "%MACMAX%"=="" set MACMAX=5
 set DB=xiaozhi-esp32-server-db
 set AGENT=ag_%ROLE%_%LANG%
-set TMPOUT=%TEMP%\aitoy-flash.tmp
+set TMPOUT=%TEMP%\aitoy-flash-%RANDOM%-%RANDOM%.tmp
 set TMPCNT=%TEMP%\aitoy-agent-cnt.tmp
 set TMPBACK=%TEMP%\aitoy-agent-back.tmp
 set TMPMAC=%TEMP%\aitoy-dev-mac-cnt.tmp
@@ -77,28 +77,29 @@ set TMPMAC=%TEMP%\aitoy-dev-mac-cnt.tmp
 if "%ROLE%"=="" goto :usage
 if "%LANG%"=="" goto :usage
 if not exist "%PACK%" (
-    echo [ERROR] Ã»ÓĞÕâ¸ö×ÊÔ´°ü: %PACK%
-    echo         ÏÈÉú³É: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\doll-voice\build-pack.ps1 -Role %ROLE% -Lang %LANG%
+    echo [ERROR] æ²¡æœ‰è¿™ä¸ªèµ„æºåŒ…: %PACK%
+    echo         å…ˆç”Ÿæˆ: powershell -NoProfile -ExecutionPolicy Bypass -File C:\AITOY\doll-voice\build-pack.ps1 -Role %ROLE% -Lang %LANG%
     exit /b 2
 )
 
 echo ============================================================
-echo   ÉÕÂ¼×ÊÔ´°ü: %ROLE% / %LANG%
-echo   ÎÄ¼ş: %PACK%
-echo   ·ÖÇø: assets @ %OFFSET%  (´®¿Ú %PORTDESC%)
-echo   °å×Ó: %MACDESC%
-echo   ÉÕÍê×Ô¶¯°ÑÔÆ¶Ë°ó¶¨ÇĞµ½: %AGENT%
+echo   çƒ§å½•èµ„æºåŒ…: %ROLE% / %LANG%
+echo   æ–‡ä»¶: %PACK%
+echo   åˆ†åŒº: assets @ %OFFSET%  (ä¸²å£ %PORTDESC%)
+echo   æ¿å­: %MACDESC%
+echo   çƒ§å®Œè‡ªåŠ¨æŠŠäº‘ç«¯ç»‘å®šåˆ‡åˆ°: %AGENT%
 echo ============================================================
 
 REM --- ESP-IDF 5.5 environment (same block as the other scripts) ---
 set MSYSTEM=
 set IDF_SKIP_TOOLS_CHECK=1
 set IDF_SKIP_CHECK_SUBMODULES=1
+if not defined PROCESSOR_ARCHITECTURE set PROCESSOR_ARCHITECTURE=AMD64
 set IDF_PATH=C:\AITOY\esp-idf-5.5
 set PATH=C:\Espressif\tools\idf-python\3.11.2;C:\Espressif\tools\idf-git\2.44.0\cmd;%PATH%
 call C:\AITOY\esp-idf-5.5\export.bat
 if errorlevel 1 (
-    echo [ERROR] ESP-IDF 5.5 »·¾³¼¤»îÊ§°Ü
+    echo [ERROR] ESP-IDF 5.5 ç¯å¢ƒæ¿€æ´»å¤±è´¥
     exit /b 4
 )
 
@@ -106,9 +107,9 @@ REM --- A leftover monitor keeps the port open and makes esptool fail ---
 powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'python.exe' -and $_.CommandLine -match 'idf_monitor' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }" >nul 2>nul
 ping -n 3 127.0.0.1 >nul
 
-REM --- µÈ¶Ë¿Ú£»°å×Ó»áÉîË¯¡¢USB ¿Ú¸ú×ÅÏûÊ§£¬ËùÒÔÃ¿Ò»ÂÖ¶¼µ±³¡ÖØÈÏÒ»´Î ---
-REM     ÏÔÊ½¸øÁË¿Ú = µÈÄÇÒ»¸ö³öÏÖ£»Ã»¸ø = ×Ô¶¯Ê¶±ğ£¨Î¨Ò»ÊµÏÖ tools\find-com-port.ps1£©
-REM     Á½¸ö·ÖÖ§¶¼Ö»ÈÏ"Ã÷È·ÈÏ³öÀ´µÄ¿Ú"£ºÄÃ²»µ½¾Í¼ÌĞøµÈ£¬¾ø²»ÄÃ±ğµÄ¿ÚÈ¥ÉÕ
+REM --- ç­‰ç«¯å£ï¼›æ¿å­ä¼šæ·±ç¡ã€USB å£è·Ÿç€æ¶ˆå¤±ï¼Œæ‰€ä»¥æ¯ä¸€è½®éƒ½å½“åœºé‡è®¤ä¸€æ¬¡ ---
+REM     æ˜¾å¼ç»™äº†å£ = ç­‰é‚£ä¸€ä¸ªå‡ºç°ï¼›æ²¡ç»™ = è‡ªåŠ¨è¯†åˆ«ï¼ˆå”¯ä¸€å®ç° tools\find-com-port.ps1ï¼‰
+REM     ä¸¤ä¸ªåˆ†æ”¯éƒ½åªè®¤"æ˜ç¡®è®¤å‡ºæ¥çš„å£"ï¼šæ‹¿ä¸åˆ°å°±ç»§ç»­ç­‰ï¼Œç»ä¸æ‹¿åˆ«çš„å£å»çƒ§
 set /a TRIES=0
 :waitport
 set PORT=
@@ -120,58 +121,60 @@ if defined WANT (
 if not defined PORT (
     set /a TRIES+=1
     if !TRIES! GEQ %MAXTRIES% goto :noport
-    echo   µÈ´ı´®¿Ú %PORTDESC%£¨°å×ÓÔÚÉîË¯¾ÍÇÃ°å×Ó / °´ KEY / °Î²åµç³Ø£©... !TRIES!/%MAXTRIES%
+    echo   ç­‰å¾…ä¸²å£ %PORTDESC%ï¼ˆæ¿å­åœ¨æ·±ç¡å°±æ•²æ¿å­ / æŒ‰ KEY / æ‹”æ’ç”µæ± ï¼‰... !TRIES!/%MAXTRIES%
     ping -n 3 127.0.0.1 >nul
     goto :waitport
 )
 goto :port_ok
 
-REM ÎªÊ²Ã´ÈÆÒ»¸ö±êÇ©£ºcmd ¶Ô"Ç¶Ì×Á½²ãµÄ exit /b"»á¶ªµôÍË³öÂë£¨Êµ²â·µ»Ø 0£©£¬
-REM   ËùÒÔÕâÀïÏÈÌøµ½¶¥²ã±êÇ©£¬ÈÃ exit /b 3 ÔÚ¶¥²ãÖ´ĞĞ ¡ª¡ª ÍË³öÂë 3 ²ÅÕæµÄ´«µÃ³öÈ¥¡£
+REM ä¸ºä»€ä¹ˆç»•ä¸€ä¸ªæ ‡ç­¾ï¼šcmd å¯¹"åµŒå¥—ä¸¤å±‚çš„ exit /b"ä¼šä¸¢æ‰é€€å‡ºç ï¼ˆå®æµ‹è¿”å› 0ï¼‰ï¼Œ
+REM   æ‰€ä»¥è¿™é‡Œå…ˆè·³åˆ°é¡¶å±‚æ ‡ç­¾ï¼Œè®© exit /b 3 åœ¨é¡¶å±‚æ‰§è¡Œ â€”â€” é€€å‡ºç  3 æ‰çœŸçš„ä¼ å¾—å‡ºå»ã€‚
 :noport
-echo [ERROR] µÈ²»µ½´®¿Ú %PORTDESC%£¨°å×Ó¿ÉÄÜÔÚÉîË¯£©¡£ÇÃÒ»ÏÂ°å×Ó / °´ KEY / °Î²åµç³ØºóÖØÊÔ¡£
+echo [ERROR] ç­‰ä¸åˆ°ä¸²å£ %PORTDESC%ï¼ˆæ¿å­å¯èƒ½åœ¨æ·±ç¡ï¼‰ã€‚æ•²ä¸€ä¸‹æ¿å­ / æŒ‰ KEY / æ‹”æ’ç”µæ± åé‡è¯•ã€‚
 exit /b 3
 
 :port_ok
-echo   ´®¿Ú: !PORT!  ¡ª¡ª ¿ªÊ¼Ğ´Èë×ÊÔ´·ÖÇø£¨Ô¼ 1 ·ÖÖÓ£¬²»Òª°ÎÏß£©
-REM Êä³ö´æÎÄ¼şÔÙÕû¶Î´ò³öÀ´£ºÎªÁËÄÜÄÃ esptool ×Ô¼ºµÄ "Hash of data verified" µ±ÅĞ¾İ
-python -m esptool --chip esp32s3 -p !PORT! write_flash %OFFSET% "%PACK%" > "%TMPOUT%" 2>&1
+echo   ä¸²å£: !PORT!  â€”â€” å¼€å§‹å†™å…¥èµ„æºåˆ†åŒºï¼ˆçº¦ 1 åˆ†é’Ÿï¼Œä¸è¦æ‹”çº¿ï¼‰
+REM è¾“å‡ºå­˜æ–‡ä»¶å†æ•´æ®µæ‰“å‡ºæ¥ï¼šä¸ºäº†èƒ½æ‹¿ esptool è‡ªå·±çš„ "Hash of data verified" å½“åˆ¤æ®
+"C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe" -m esptool --chip esp32s3 -p !PORT! write_flash %OFFSET% "%PACK%" > "%TMPOUT%" 2>&1
 set ESPCODE=%errorlevel%
 type "%TMPOUT%"
 findstr /c:"Hash of data verified" "%TMPOUT%" >nul
 if errorlevel 1 (
     echo.
-    echo [ERROR] Õâ´Î²»ËãÉÕ³É¹¦£ºesptool Êä³öÀïÃ»ÓĞ "Hash of data verified"£¨exit %ESPCODE%£©
-    echo         ³£¼ûÔ­Òò£º¼àÊÓÆ÷Õ¼×Å´®¿Ú£¨±¾½Å±¾ÒÑ×Ô¶¯ÇåÀí£©¡¢°å×ÓË¯¹ıÈ¥ÁË¡¢USB Ïß½Ó´¥²»Á¼¡£
-    echo         ÖØÅÜ±¾½Å±¾¼´¿É£»ÔÆ¶Ë°ó¶¨Õâ´Î²»¶¯¡£
+    echo [ERROR] è¿™æ¬¡ä¸ç®—çƒ§æˆåŠŸï¼šesptool è¾“å‡ºé‡Œæ²¡æœ‰ "Hash of data verified"ï¼ˆexit %ESPCODE%ï¼‰
+    echo         å¸¸è§åŸå› ï¼šç›‘è§†å™¨å ç€ä¸²å£ï¼ˆæœ¬è„šæœ¬å·²è‡ªåŠ¨æ¸…ç†ï¼‰ã€æ¿å­ç¡è¿‡å»äº†ã€USB çº¿æ¥è§¦ä¸è‰¯ã€‚
+    echo         é‡è·‘æœ¬è„šæœ¬å³å¯ï¼›äº‘ç«¯ç»‘å®šè¿™æ¬¡ä¸åŠ¨ã€‚
     del "%TMPOUT%" >nul 2>nul
     exit /b 5
 )
 if not "%ESPCODE%"=="0" (
     echo.
-    echo [ERROR] esptool ÍË³öÂë %ESPCODE%£¨Êı¾İÃ»Ğ´Íê£©¡£ÖØÅÜÒ»´Î£»»¹²»ĞĞ¾Í»»Ïß/»»¿Ú¡£
-    echo         ÔÆ¶Ë°ó¶¨Õâ´Î²»¶¯¡£
+    echo [ERROR] esptool é€€å‡ºç  %ESPCODE%ï¼ˆæ•°æ®æ²¡å†™å®Œï¼‰ã€‚é‡è·‘ä¸€æ¬¡ï¼›è¿˜ä¸è¡Œå°±æ¢çº¿/æ¢å£ã€‚
+    echo         äº‘ç«¯ç»‘å®šè¿™æ¬¡ä¸åŠ¨ã€‚
     del "%TMPOUT%" >nul 2>nul
     exit /b 4
 )
 
 del "%TMPOUT%" >nul 2>nul
 echo.
-echo [OK] ×ÊÔ´°üÒÑĞ´Èë %ROLE% / %LANG%
+echo [OK] èµ„æºåŒ…å·²å†™å…¥ %ROLE% / %LANG%
 echo [OK] PACK_FLASHED %ROLE%/%LANG%
 call :align
-echo      ½ÓÏÂÀ´£ºµÈ´ıÖØÆôÈÕÖ¾£¬»òÖ±½Ó¿ªÊ¼ÑéÊÕ£¨doll-test-21.bat£©
+if not "!ALIGNRC!"=="0" exit /b !ALIGNRC!
+echo      æ¥ä¸‹æ¥ï¼šç­‰å¾…é‡å¯æ—¥å¿—ï¼Œæˆ–ç›´æ¥å¼€å§‹éªŒæ”¶ï¼ˆdoll-test-21.batï¼‰
 exit /b 0
 
 REM ===================================================================
-REM  :align ¡ª¡ª ÉÕÍê°ü°ÑÔÆ¶Ë°ó¶¨ÇĞµ½ ag_<½ÇÉ«>_<ÓïÑÔ>£¨±¾µØÉí·İÓëÔÆ¶ËÈËÉè±ØĞëÍ¬Ô´£©
-REM  Éí·İ¿¨ÀïµÄÖĞÎÄÏÔÊ¾Ãû/»½ĞÑ´Ê´Ó doll-voice\voices.json ¶Á£¨Î¨Ò»ÕæÔ´£©£¬
-REM  ²»ÔÚ±¾ÎÄ¼şÀïÔÙ³­Ò»·İ ¡ª¡ª ³­Â©Ò»´¦¾ÍÊÇÒ»´Î"»½²»ĞÑ"µÄÊÂ¹Ê¡£
+REM  :align â€”â€” çƒ§å®ŒåŒ…æŠŠäº‘ç«¯ç»‘å®šåˆ‡åˆ° ag_<è§’è‰²>_<è¯­è¨€>ï¼ˆæœ¬åœ°èº«ä»½ä¸äº‘ç«¯äººè®¾å¿…é¡»åŒæºï¼‰
+REM  èº«ä»½å¡é‡Œçš„ä¸­æ–‡æ˜¾ç¤ºå/å”¤é†’è¯ä» doll-voice\voices.json è¯»ï¼ˆå”¯ä¸€çœŸæºï¼‰ï¼Œ
+REM  ä¸åœ¨æœ¬æ–‡ä»¶é‡Œå†æŠ„ä¸€ä»½ â€”â€” æŠ„æ¼ä¸€å¤„å°±æ˜¯ä¸€æ¬¡"å”¤ä¸é†’"çš„äº‹æ•…ã€‚
 REM ===================================================================
 :align
+set "ALIGNRC=5"
 echo.
 echo ------------------------------------------------------------
-echo   ×Ô¶¯¶ÔÆëÔÆ¶Ë°ó¶¨£¨±¾µØÉí·İ Óë ÔÆ¶ËÈËÉè ±ØĞëÍ¬Ò»Ì×£©
+echo   è‡ªåŠ¨å¯¹é½äº‘ç«¯ç»‘å®šï¼ˆæœ¬åœ°èº«ä»½ ä¸ äº‘ç«¯äººè®¾ å¿…é¡»åŒä¸€å¥—ï¼‰
 echo ------------------------------------------------------------
 set DISP=
 set WAKE=
@@ -182,79 +185,80 @@ for /f "usebackq tokens=1,* delims==" %%a in (`powershell -NoProfile -ExecutionP
     if /i "%%a"=="WAKE" set WAKE=%%b
 )
 if not "%HAVECFG%"=="1" (
-    echo   [ÌáÊ¾] ¶Á²»µ½ %ROLE%-%LANG% µÄÉí·İĞÅÏ¢£¨doll-voice\voices.json£©¡ª¡ª Ìø¹ı×Ô¶¯°ó¶¨¡£
-    echo          ÏÈÅÜ powershell -NoProfile -File C:\AITOY\tools\list-roles.ps1 ¿´Çå½ÇÉ«ÓëÓïÑÔ¡£
+    echo   [æç¤º] è¯»ä¸åˆ° %ROLE%-%LANG% çš„èº«ä»½ä¿¡æ¯ï¼ˆdoll-voice\voices.jsonï¼‰â€”â€” è·³è¿‡è‡ªåŠ¨ç»‘å®šã€‚
+    echo          å…ˆè·‘ powershell -NoProfile -File C:\AITOY\tools\list-roles.ps1 çœ‹æ¸…è§’è‰²ä¸è¯­è¨€ã€‚
     goto :eof
 )
 
-REM ÏÈÈÏÕâ´ÎÒª¸ÄÄÄÒ»ĞĞ£¨°å×Ó MAC£©£ºÏÔÊ½ÓÅÏÈ -> ×Ô¶¯Ê¶±ğ¡£ÈÏ²»µ½¾ÍÖ»Ìø¹ı°ó¶¨ ¡ª¡ª
-REM °üÒÑ¾­ÉÕºÃÁË£¬²»¸ÃÒòÎªÈÏ²»³ö MAC ¾Í°ÑÕâ´ÎÉÕÂ¼ÅĞ³ÉÊ§°Ü¡£
+REM å…ˆè®¤è¿™æ¬¡è¦æ”¹å“ªä¸€è¡Œï¼ˆæ¿å­ MACï¼‰ï¼šæ˜¾å¼ä¼˜å…ˆ -> è‡ªåŠ¨è¯†åˆ«ã€‚è®¤ä¸åˆ°å°±åªè·³è¿‡ç»‘å®š â€”â€”
+REM åŒ…å·²ç»çƒ§å¥½äº†ï¼Œä¸è¯¥å› ä¸ºè®¤ä¸å‡º MAC å°±æŠŠè¿™æ¬¡çƒ§å½•åˆ¤æˆå¤±è´¥ã€‚
 call :resolve_mac
 if not defined DEVICE_MAC goto :align_nomac
-echo   °å×Ó MAC£º!DEVICE_MAC!   £¨!MACDESC!£©
+echo   æ¿å­ MACï¼š!DEVICE_MAC!   ï¼ˆ!MACDESC!ï¼‰
 
-REM ÏÈÈ·ÈÏÔÆ¶ËÕæÓĞÕâ¸öÖÇÄÜÌå£ºÃ»ÓĞ¾Í±ğĞ´°ó¶¨£¨Ğ´½øÈ¥ = Éè±¸Ö¸Ïò²»´æÔÚµÄ agent£¬
-REM ±íÏÖÊÇ"Á¬µÃÉÏµ«Ã»ÈËÓ¦´ğ"£¬±È²»°ó¶¨¸üÄÑ²é£©
-docker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT COUNT(*) FROM ai_agent WHERE id='%AGENT%'" > "%TMPCNT%" 2>nul
+REM å…ˆç¡®è®¤äº‘ç«¯çœŸæœ‰è¿™ä¸ªæ™ºèƒ½ä½“ï¼šæ²¡æœ‰å°±åˆ«å†™ç»‘å®šï¼ˆå†™è¿›å» = è®¾å¤‡æŒ‡å‘ä¸å­˜åœ¨çš„ agentï¼Œ
+REM è¡¨ç°æ˜¯"è¿å¾—ä¸Šä½†æ²¡äººåº”ç­”"ï¼Œæ¯”ä¸ç»‘å®šæ›´éš¾æŸ¥ï¼‰
+docker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT COUNT(*) FROM ai_agent WHERE id='%AGENT%'" > "%TMPCNT%" 2>nul
 set AGCNT=
 for /f "usebackq tokens=*" %%c in ("%TMPCNT%") do set AGCNT=%%c
 del "%TMPCNT%" >nul 2>nul
 
-REM ÔÙÈ·ÈÏ ai_device ÀïÓĞ**Õâ¿é°å×Ó**µÄĞĞ£ºĞÂ°åµÚÒ»´ÎÉÏµçÁªÍøÊ±ÔÆ¶Ë²Å»á¸øËü½¨ĞĞ¡£
-REM Ã»ÕâÒ»ĞĞÊ± UPDATE Ó°Ïì 0 ĞĞ¡¢»Ø¶ÁÊÇ¿ÕµÄ£¬»á´ò³öÒ»¾äºÜÎóµ¼µÄ"°ó¶¨Ã»ÉúĞ§" ¡ª¡ª ÏÈÅĞµô¡£
-docker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT COUNT(*) FROM ai_device WHERE mac_address='!DEVICE_MAC!'" > "%TMPMAC%" 2>nul
+REM å†ç¡®è®¤ ai_device é‡Œæœ‰**è¿™å—æ¿å­**çš„è¡Œï¼šæ–°æ¿ç¬¬ä¸€æ¬¡ä¸Šç”µè”ç½‘æ—¶äº‘ç«¯æ‰ä¼šç»™å®ƒå»ºè¡Œã€‚
+REM æ²¡è¿™ä¸€è¡Œæ—¶ UPDATE å½±å“ 0 è¡Œã€å›è¯»æ˜¯ç©ºçš„ï¼Œä¼šæ‰“å‡ºä¸€å¥å¾ˆè¯¯å¯¼çš„"ç»‘å®šæ²¡ç”Ÿæ•ˆ" â€”â€” å…ˆåˆ¤æ‰ã€‚
+docker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT COUNT(*) FROM ai_device WHERE mac_address='!DEVICE_MAC!'" > "%TMPMAC%" 2>nul
 set DEVCNT=
 for /f "usebackq tokens=*" %%c in ("%TMPMAC%") do set DEVCNT=%%c
 del "%TMPMAC%" >nul 2>nul
 
 if "!AGCNT!"=="1" (
     if "!DEVCNT!"=="1" (
-    docker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'" >nul 2>nul
-    REM »Ø¶ÁĞ£Ñé£¨²»ÓÃ ROW_COUNT£º±¾À´¾Í°ó¶ÔÊ±Ëü·µ»Ø 0£¬»á¼ÙÊ§°Ü£©
-    docker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT agent_id FROM ai_device WHERE mac_address='!DEVICE_MAC!'" > "%TMPBACK%" 2>nul
+    docker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'" >nul 2>nul
+    REM å›è¯»æ ¡éªŒï¼ˆä¸ç”¨ ROW_COUNTï¼šæœ¬æ¥å°±ç»‘å¯¹æ—¶å®ƒè¿”å› 0ï¼Œä¼šå‡å¤±è´¥ï¼‰
+    docker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT agent_id FROM ai_device WHERE mac_address='!DEVICE_MAC!'" > "%TMPBACK%" 2>nul
     set BACK=
     for /f "usebackq tokens=*" %%v in ("%TMPBACK%") do set BACK=%%v
     del "%TMPBACK%" >nul 2>nul
     if /i "!BACK!"=="%AGENT%" (
-        echo   [OK] ÔÆ¶Ë°ó¶¨ = %AGENT%£¨ÒÑ»Ø¶ÁÈ·ÈÏ£©
-        echo        Éí·İ¿¨£º±¾µØ=%DISP%¡¤%LANG% £ü ÔÆ¶Ë=%AGENT% £ü »½ĞÑ´Ê=%WAKE%
-        echo        ÌáÊ¾£º»½ĞÑÒ»´Î¼´ÉúĞ§£»ÈôÌı¸Ğ²»¶ÔÏÈÅÜ²Ëµ¥µÚ 13 Ïî -^> 7 ¶ÔÆë×Ô¼ì¡£
+        set "ALIGNRC=0"
+        echo   [OK] äº‘ç«¯ç»‘å®š = %AGENT%ï¼ˆå·²å›è¯»ç¡®è®¤ï¼‰
+        echo        èº«ä»½å¡ï¼šæœ¬åœ°=%DISP%Â·%LANG% ï½œ äº‘ç«¯=%AGENT% ï½œ å”¤é†’è¯=%WAKE%
+        echo        æç¤ºï¼šå”¤é†’ä¸€æ¬¡å³ç”Ÿæ•ˆï¼›è‹¥å¬æ„Ÿä¸å¯¹å…ˆè·‘èœå•ç¬¬ 13 é¡¹ -^> 7 å¯¹é½è‡ªæ£€ã€‚
     ) else (
-        echo   [Ê§°Ü] ÔÆ¶Ë°ó¶¨Ã»ÉúĞ§£º»Ø¶Á = "!BACK!"£¨Ó¦Îª %AGENT%£©
-        echo          Õâ¸ö MAC ÊÇ·ñÔÚ ai_device ±íÀï£º!DEVICE_MAC!
-        echo          ÊÖ¹¤ĞŞ£¨°Ñ %AGENT% »»³É±¾µØÄÇÌ×£©£ºdocker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'"
+        echo   [å¤±è´¥] äº‘ç«¯ç»‘å®šæ²¡ç”Ÿæ•ˆï¼šå›è¯» = "!BACK!"ï¼ˆåº”ä¸º %AGENT%ï¼‰
+        echo          è¿™ä¸ª MAC æ˜¯å¦åœ¨ ai_device è¡¨é‡Œï¼š!DEVICE_MAC!
+        echo          æ‰‹å·¥ä¿®ï¼ˆæŠŠ %AGENT% æ¢æˆæœ¬åœ°é‚£å¥—ï¼‰ï¼šdocker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'"
     )
     ) else (
-        echo   [ÌáÊ¾] ai_device Àï»¹Ã»ÓĞÕâ¿é°å×Ó£¨MAC !DEVICE_MAC!£©¡ª¡ª ±¾´Î²»¸Ä°ó¶¨¡£
-        echo          ĞÂ°åÒªÏÈÉÏµçÁªÍøÅÜÒ»´Î£¬ÔÆ¶Ë²Å»á×Ô¶¯¸øËü½¨ĞĞ£»½¨ÍêÖØÅÜ±¾½Å±¾¼´¿É¡£
-        echo          ²éÒÑÓĞÉè±¸£ºdocker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT id,mac_address,agent_id FROM ai_device"
+        echo   [æç¤º] ai_device é‡Œè¿˜æ²¡æœ‰è¿™å—æ¿å­ï¼ˆMAC !DEVICE_MAC!ï¼‰â€”â€” æœ¬æ¬¡ä¸æ”¹ç»‘å®šã€‚
+        echo          æ–°æ¿è¦å…ˆä¸Šç”µè”ç½‘è·‘ä¸€æ¬¡ï¼Œäº‘ç«¯æ‰ä¼šè‡ªåŠ¨ç»™å®ƒå»ºè¡Œï¼›å»ºå®Œé‡è·‘æœ¬è„šæœ¬å³å¯ã€‚
+        echo          æŸ¥å·²æœ‰è®¾å¤‡ï¼šdocker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "SELECT id,mac_address,agent_id FROM ai_device"
     )
 ) else (
     if "!AGCNT!"=="0" (
-        echo   [ÌáÊ¾] ÔÆ¶ËÈ± %AGENT%£ºÏÈÅÜ²Ëµ¥µÚ 1 Ïî»òµÚ 12 Ïî£¨ÒôÉ«¾ØÕóÍ¬²½£©½¨³öÕâ¸öÖÇÄÜÌå£»
-        echo          ±¾´Î²»¸Ä°ó¶¨ ¡ª¡ª Éè±¸ÓëÔÆ¶Ë¶¼²»»áÖ¸Ïò²»´æÔÚµÄ agent£¬²»»á³öÏÖĞÂµÄ´íÅä¡£
+        echo   [æç¤º] äº‘ç«¯ç¼º %AGENT%ï¼šå…ˆè·‘èœå•ç¬¬ 1 é¡¹æˆ–ç¬¬ 12 é¡¹ï¼ˆéŸ³è‰²çŸ©é˜µåŒæ­¥ï¼‰å»ºå‡ºè¿™ä¸ªæ™ºèƒ½ä½“ï¼›
+        echo          æœ¬æ¬¡ä¸æ”¹ç»‘å®š â€”â€” è®¾å¤‡ä¸äº‘ç«¯éƒ½ä¸ä¼šæŒ‡å‘ä¸å­˜åœ¨çš„ agentï¼Œä¸ä¼šå‡ºç°æ–°çš„é”™é…ã€‚
     ) else (
-        echo   [ÌáÊ¾] ¶Á²»µ½ÔÆ¶ËÊı¾İ¿â£¨Docker Ã»Æğ£¿ÏÈÅÜ²Ëµ¥µÚ 8 Ïî£©¡ª¡ª ±¾´Î²»¸Ä°ó¶¨¡£
-        echo          ÊÖ¹¤ĞŞ£ºdocker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'"
+        echo   [æç¤º] è¯»ä¸åˆ°äº‘ç«¯æ•°æ®åº“ï¼ˆDocker æ²¡èµ·ï¼Ÿå…ˆè·‘èœå•ç¬¬ 8 é¡¹ï¼‰â€”â€” æœ¬æ¬¡ä¸æ”¹ç»‘å®šã€‚
+        echo          æ‰‹å·¥ä¿®ï¼šdocker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='!DEVICE_MAC!'"
     )
 )
 goto :eof
 
 REM ===================================================================
-REM  :resolve_mac ¡ª¡ª ¶¨ÏÂÕâ´ÎÒª¸Ä ai_device µÄÄÄÒ»ĞĞ£¨Î¨Ò»ÊµÏÖ tools\find-board-mac.ps1£©
-REM  ³ö²Î DEVICE_MAC£ºÈÏµÃ³öÀ´ = Ğ¡Ğ´Ã°ºÅ·Ö¸ôµÄ MAC£¨Óë ai_device.mac_address Í¬¸ñÊ½£©£»
-REM                    ÈÏ²»³öÀ´ = ¿Õ£¨µ÷ÓÃ·½Ìø¹ı°ó¶¨£¬²¢ËµÇå"°ó¶¨Î´¸Ä"£©¡£
-REM  ÈÏ MAC ·ÅÔÚÕâÀï£¨:align£¬°å×Ó¸ÕĞ´Íê£©¶ø²»ÊÇ½Å±¾¿ªÍ·£º¿ªÍ·°å×Ó¿ÉÄÜÕıÉîË¯¡¢USB ¿Ú
-REM  Õû¸öÏûÊ§£¬ÄÇÊ±ÈÏ²»µ½»á°×°×Ìø¹ı°ó¶¨¡£
-REM  ÏÔÊ½¸øÁË MAC »¹ÈÏ²»µ½ = ²ÎÊıĞ´´íÁË -> Ì½²â½Å±¾»á´òÖĞÎÄÌáÊ¾£¨-Mac Ğ£Ñé²»¹ı£©£¬
-REM  ÕâÀïÖ»°ÑÖØÊÔÅÜÍê£¬²»ÁíÍâ±àÀíÓÉ¡£
+REM  :resolve_mac â€”â€” å®šä¸‹è¿™æ¬¡è¦æ”¹ ai_device çš„å“ªä¸€è¡Œï¼ˆå”¯ä¸€å®ç° tools\find-board-mac.ps1ï¼‰
+REM  å‡ºå‚ DEVICE_MACï¼šè®¤å¾—å‡ºæ¥ = å°å†™å†’å·åˆ†éš”çš„ MACï¼ˆä¸ ai_device.mac_address åŒæ ¼å¼ï¼‰ï¼›
+REM                    è®¤ä¸å‡ºæ¥ = ç©ºï¼ˆè°ƒç”¨æ–¹è·³è¿‡ç»‘å®šï¼Œå¹¶è¯´æ¸…"ç»‘å®šæœªæ”¹"ï¼‰ã€‚
+REM  è®¤ MAC æ”¾åœ¨è¿™é‡Œï¼ˆ:alignï¼Œæ¿å­åˆšå†™å®Œï¼‰è€Œä¸æ˜¯è„šæœ¬å¼€å¤´ï¼šå¼€å¤´æ¿å­å¯èƒ½æ­£æ·±ç¡ã€USB å£
+REM  æ•´ä¸ªæ¶ˆå¤±ï¼Œé‚£æ—¶è®¤ä¸åˆ°ä¼šç™½ç™½è·³è¿‡ç»‘å®šã€‚
+REM  æ˜¾å¼ç»™äº† MAC è¿˜è®¤ä¸åˆ° = å‚æ•°å†™é”™äº† -> æ¢æµ‹è„šæœ¬ä¼šæ‰“ä¸­æ–‡æç¤ºï¼ˆ-Mac æ ¡éªŒä¸è¿‡ï¼‰ï¼Œ
+REM  è¿™é‡ŒåªæŠŠé‡è¯•è·‘å®Œï¼Œä¸å¦å¤–ç¼–ç†ç”±ã€‚
 REM ===================================================================
 :resolve_mac
 set DEVICE_MAC=
 set /a MTRIES=0
 :mac_try
 if defined WANTMAC (
-    REM ÏÔÊ½¸øµÄ MAC ²»ÍÌ stderr£º¸ø´íÁËÒªÈÃÌ½²â½Å±¾×Ô¼º°ÑÄÇ¾äÖĞÎÄĞ£ÑéÌáÊ¾´ò³öÀ´
+    REM æ˜¾å¼ç»™çš„ MAC ä¸å stderrï¼šç»™é”™äº†è¦è®©æ¢æµ‹è„šæœ¬è‡ªå·±æŠŠé‚£å¥ä¸­æ–‡æ ¡éªŒæç¤ºæ‰“å‡ºæ¥
     for /f "usebackq tokens=*" %%m in (`powershell -NoProfile -ExecutionPolicy Bypass -File "C:\AITOY\tools\find-board-mac.ps1" -Mac %WANTMAC%`) do set DEVICE_MAC=%%m
 ) else (
     for /f "usebackq tokens=*" %%m in (`powershell -NoProfile -ExecutionPolicy Bypass -File "C:\AITOY\tools\find-board-mac.ps1" 2^>nul`) do set DEVICE_MAC=%%m
@@ -268,29 +272,29 @@ goto :mac_try
 goto :eof
 
 REM ===================================================================
-REM  :align_nomac ¡ª¡ª ÈÏ²»³ö°å×Ó MAC£ºÖ»Ìø¹ı°ó¶¨£¬**²»¸ÄÈÎºÎÒ»ĞĞ**£¨×ÊÔ´°üÒÑ¾­ÉÕºÃÁË£©
-REM  ÎªÊ²Ã´µ¥¶ÀÒ»¸ö±êÇ©£ºÕâ¶ÎÒª´ò¶àĞĞÖĞÎÄÌáÊ¾£¬Èû½ø if ¿éÀï¿É¶ÁĞÔÌ«²î¡£
+REM  :align_nomac â€”â€” è®¤ä¸å‡ºæ¿å­ MACï¼šåªè·³è¿‡ç»‘å®šï¼Œ**ä¸æ”¹ä»»ä½•ä¸€è¡Œ**ï¼ˆèµ„æºåŒ…å·²ç»çƒ§å¥½äº†ï¼‰
+REM  ä¸ºä»€ä¹ˆå•ç‹¬ä¸€ä¸ªæ ‡ç­¾ï¼šè¿™æ®µè¦æ‰“å¤šè¡Œä¸­æ–‡æç¤ºï¼Œå¡è¿› if å—é‡Œå¯è¯»æ€§å¤ªå·®ã€‚
 REM ===================================================================
 :align_nomac
 echo.
-echo   [ÌáÊ¾] Ã»Ê¶±ğµ½°å×Ó MAC ¡ª¡ª **±¾´Î°ó¶¨Î´¸Ä**£¨×ÊÔ´°üÒÑ¾­ÉÕ½øÈ¥ÁË£¬²»Ó°ÏìÊ¹ÓÃ£©¡£
-echo          MAC ÊÇ´Ó USB ÉÏ¶ÁµÄ£¨ESP32-S3 Ô­Éú USB µÄĞòÁĞºÅ¾ÍÊÇ MAC£©¡£¶Á²»µ½³£¼ûÔ­Òò£º
-echo            1) °å×Ó¸ÕĞ´ÍêÕıÔÚÖØÆô£¬USB ¿Ú»¹Ã»ÖØĞÂÃ¶¾Ù³öÀ´ -^> µÈÁ½ÃëÖØÅÜ±¾½Å±¾£»
-echo            2) °å×ÓÔÚÉîË¯ / USB ÏßÊÇ´¿³äµçÏß -^> ÇÃÒ»ÏÂ°å×Ó»ò°´ KEY£¬ÔÙÅÜ²Ëµ¥µÚ 13 Ïî -^> 1 Ìå¼ì£»
-echo            3) Í¬Ê±²åÁËÁ½¿é°å×Ó£¨ÈÏ²»³ö¸ÃÓÃÄÄ¿é£©-^> °ÎµôÒ»¿é£¬»òÏÔÊ½Ö¸¶¨£º
-echo               flash-assets.bat %ROLE% %LANG% [COM¿Ú] d0:cf:13:31:64:48
-echo          ÔÆ¶Ë°ó¶¨ÒªÊÖ¹¤ÇĞµÄ»°£ºdocker exec %DB% mysql -uroot -pxiaozhi_db_pw -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='<°å×ÓMAC>'"
+echo   [æç¤º] æ²¡è¯†åˆ«åˆ°æ¿å­ MAC â€”â€” **æœ¬æ¬¡ç»‘å®šæœªæ”¹**ï¼ˆèµ„æºåŒ…å·²ç»çƒ§è¿›å»äº†ï¼Œä¸å½±å“ä½¿ç”¨ï¼‰ã€‚
+echo          MAC æ˜¯ä» USB ä¸Šè¯»çš„ï¼ˆESP32-S3 åŸç”Ÿ USB çš„åºåˆ—å·å°±æ˜¯ MACï¼‰ã€‚è¯»ä¸åˆ°å¸¸è§åŸå› ï¼š
+echo            1) æ¿å­åˆšå†™å®Œæ­£åœ¨é‡å¯ï¼ŒUSB å£è¿˜æ²¡é‡æ–°æšä¸¾å‡ºæ¥ -^> ç­‰ä¸¤ç§’é‡è·‘æœ¬è„šæœ¬ï¼›
+echo            2) æ¿å­åœ¨æ·±ç¡ / USB çº¿æ˜¯çº¯å……ç”µçº¿ -^> æ•²ä¸€ä¸‹æ¿å­æˆ–æŒ‰ KEYï¼Œå†è·‘èœå•ç¬¬ 13 é¡¹ -^> 1 ä½“æ£€ï¼›
+echo            3) åŒæ—¶æ’äº†ä¸¤å—æ¿å­ï¼ˆè®¤ä¸å‡ºè¯¥ç”¨å“ªå—ï¼‰-^> æ‹”æ‰ä¸€å—ï¼Œæˆ–æ˜¾å¼æŒ‡å®šï¼š
+echo               flash-assets.bat %ROLE% %LANG% [COMå£] d0:cf:13:31:64:48
+echo          äº‘ç«¯ç»‘å®šè¦æ‰‹å·¥åˆ‡çš„è¯ï¼šdocker exec %DB% mysql -uroot -pREDACTED -N -B --default-character-set=utf8mb4 xiaozhi_esp32_server -e "UPDATE ai_device SET agent_id='%AGENT%' WHERE mac_address='<æ¿å­MAC>'"
 goto :eof
 
 :usage
-echo ÓÃ·¨: flash-assets.bat ^<½ÇÉ«^> ^<ÓïÑÔ^> [COM¿Ú] [°å×ÓMAC]
-echo   ½ÇÉ«: ¼û powershell -NoProfile -File C:\AITOY\tools\list-roles.ps1£¨15 ¸ö£¬Èç santa / elf / tree£©
-echo   ÓïÑÔ: zh en es
-echo   ¶Ë¿Ú: ²»Ğ´ = ×Ô¶¯Ê¶±ğ£»Ğ´ÁË¾ÍÓÃÄã¸øµÄ£¨ÓÅÏÈ£©
-echo   °å×ÓMAC: ²»Ğ´ = ×Ô¶¯Ê¶±ğ£¨tools\find-board-mac.ps1 ´Ó USB ¶Á£©£»
-echo            Ğ´ÁË¾ÍÓÃÄã¸øµÄ£¨ÓÅÏÈ£©¡£**ÈÏ²»µ½Ê±Ìø¹ı°ó¶¨¡¢Ö»ÉÕ°ü**£¬²¢Ã÷È·Ëµ"°ó¶¨Î´¸Ä"¡£
-echo   Àı:   flash-assets.bat bear zh                                  £¨¶Ë¿ÚÓë MAC ¶¼×Ô¶¯Ê¶±ğ£©
-echo          flash-assets.bat santa zh COM7                           £¨¶Ë¿ÚÏÔÊ½£¬MAC ×Ô¶¯£©
-echo          flash-assets.bat santa zh COM7 d0:cf:13:31:64:48        £¨¶Ë¿ÚÓë MAC ¶¼ÏÔÊ½£©
-echo   ÉÕÍê»á×Ô¶¯°ÑÔÆ¶Ë°ó¶¨ÇĞµ½ ag^<½ÇÉ«^>_^<ÓïÑÔ^>£¨È±¸ÃÖÇÄÜÌå / È±¸ÃÉè±¸ĞĞÊ±Ö»ÌáÊ¾¡¢²»¸Ä°ó¶¨£©
+echo ç”¨æ³•: flash-assets.bat ^<è§’è‰²^> ^<è¯­è¨€^> [COMå£] [æ¿å­MAC]
+echo   è§’è‰²: è§ powershell -NoProfile -File C:\AITOY\tools\list-roles.ps1ï¼ˆ15 ä¸ªï¼Œå¦‚ santa / elf / treeï¼‰
+echo   è¯­è¨€: zh en es
+echo   ç«¯å£: ä¸å†™ = è‡ªåŠ¨è¯†åˆ«ï¼›å†™äº†å°±ç”¨ä½ ç»™çš„ï¼ˆä¼˜å…ˆï¼‰
+echo   æ¿å­MAC: ä¸å†™ = è‡ªåŠ¨è¯†åˆ«ï¼ˆtools\find-board-mac.ps1 ä» USB è¯»ï¼‰ï¼›
+echo            å†™äº†å°±ç”¨ä½ ç»™çš„ï¼ˆä¼˜å…ˆï¼‰ã€‚**è®¤ä¸åˆ°æ—¶è·³è¿‡ç»‘å®šã€åªçƒ§åŒ…**ï¼Œå¹¶æ˜ç¡®è¯´"ç»‘å®šæœªæ”¹"ã€‚
+echo   ä¾‹:   flash-assets.bat bear zh                                  ï¼ˆç«¯å£ä¸ MAC éƒ½è‡ªåŠ¨è¯†åˆ«ï¼‰
+echo          flash-assets.bat santa zh COM7                           ï¼ˆç«¯å£æ˜¾å¼ï¼ŒMAC è‡ªåŠ¨ï¼‰
+echo          flash-assets.bat santa zh COM7 d0:cf:13:31:64:48        ï¼ˆç«¯å£ä¸ MAC éƒ½æ˜¾å¼ï¼‰
+echo   çƒ§å®Œä¼šè‡ªåŠ¨æŠŠäº‘ç«¯ç»‘å®šåˆ‡åˆ° ag^<è§’è‰²^>_^<è¯­è¨€^>ï¼ˆç¼ºè¯¥æ™ºèƒ½ä½“ / ç¼ºè¯¥è®¾å¤‡è¡Œæ—¶åªæç¤ºã€ä¸æ”¹ç»‘å®šï¼‰
 exit /b 2

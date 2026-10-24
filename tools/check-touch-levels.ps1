@@ -30,7 +30,7 @@
 #
 #  退出码：0 = 全一致；1 = 有不一致（明细见输出）；2 = 真源文件缺失/读不到
 # ===================================================================
-param([string]$Root = "C:\AITOY")
+param([string]$Root = "C:\AITOY", [switch]$SourceOnly)
 
 $ErrorActionPreference = "Stop"
 $bad  = 0
@@ -82,6 +82,7 @@ else {
         $pat = '(?s)if\s+/i?\s*"%LEVEL%"=="' + [regex]::Escape($r.Tag) + '"\s*\((.*?)\r?\n\)'
         $m = [regex]::Match($bat, $pat)
         if (-not $m.Success) { Bad ("build-test-sens.bat 里没有档位块 %LEVEL%==$($r.Tag)"); continue }
+        $badBeforeBlock = $bad
         $blk = $m.Groups[1].Value
         # 摇晃降敏的期望值不在真源表里（表是固定 8 字段），它住在 build-test-sens.bat，
         # 所以这里抓出来给第 3 步用 —— 以后加档只改 bat + 表，不用再来改本脚本。
@@ -107,7 +108,7 @@ else {
             if (-not $mm.Success) { Bad ("build-test-sens.bat 档位 $($r.Tag) 缺 set $k=$($want[$k])") }
             elseif ($mm.Groups[1].Value.Trim() -ne $want[$k]) { Bad ("build-test-sens.bat 档位 $($r.Tag)：set $k=$($mm.Groups[1].Value.Trim())，真源要 $($want[$k])") }
         }
-        if ($m.Success) { Ok ("build-test-sens.bat：档位 $($r.Tag) 的 5 个 set 与真源一致") }
+        if ($bad -eq $badBeforeBlock) { Ok ("build-test-sens.bat：档位 $($r.Tag) 的 5 个 set 与真源一致") }
     }
 }
 
@@ -174,6 +175,31 @@ foreach ($r in $rows) {
     }
 }
 
+# 已验收默认档除阈值之外的关键参数也必须完整一致，不能依赖旧 Kconfig 默认值。
+$v1b = @($rows | Where-Object { $_.Tag -eq "v1b" })
+if ($v1b.Count -ne 1 -or $v1b[0].Thresh -ne "0.045" -or $v1b[0].Sens -ne 9) {
+    Bad "已验收默认 v1b 必须 threshold=0.045 / sens_level=9"
+} else {
+    $acceptedPath = Join-Path $Root ("esp-spot\example\xiaozhi_wakeword_up\" + $v1b[0].Sdkconf)
+    if (Test-Path -LiteralPath $acceptedPath) {
+        $acceptedText = [System.IO.File]::ReadAllText($acceptedPath)
+        $accepted = @{
+            TOUCH_CHARGE_TIMES = "234"; TOUCH_SAMPLE_PERIOD_MS = "11"
+            TOUCH_FILTER = "y"; TOUCH_ACTIVE_DEBOUNCE = "3"
+            BGM_TOUCH_CHANNEL = "7"; BGM_HOLD_MS = "1000"; DEEP_SLEEP_TIMEOUT = "0"
+            OUTPUT_VOLUME = "100"; OUTPUT_VOLUME_PIN = "y"
+            PUSH_THRESHOLD_MG = "180"; PUSH_MIN_HOLD_MS = "45"; PUSH_GYRO_GATE_DPS = "58"
+            SHAKE_THRESHOLD_MG = "1900"; SHAKE_MIN_PEAKS = "3"; SHAKE_COOLDOWN_MS = "700"
+            IMU_PUSH_COOLDOWN_MS = "1200"
+        }
+        foreach ($key in $accepted.Keys) {
+            $expected = "CONFIG_ESP_SPOT_" + $key + "=" + $accepted[$key]
+            if ($acceptedText -match ("(?m)^" + [regex]::Escape($expected) + "\s*$")) { Ok ("已验收 v1b：" + $expected) }
+            else { Bad ("已验收 v1b 缺少或不一致：" + $expected) }
+        }
+    }
+}
+
 # ---- 4) 读数固件（simple_touch）的候选列 ------------------------------
 $calPath = Join-Path $Root "esp-spot\example\simple_touch\main\main.c"
 if (-not (Test-Path -LiteralPath $calPath)) { Bad "读数固件 main.c 不在" }
@@ -207,19 +233,21 @@ else {
 
 # ---- 6) 已编过的 bin（不在就 skip）-----------------------------------
 foreach ($r in $rows) {
+    if ($SourceOnly) { Skip ("档位 $($r.Tag)：SourceOnly 跳过旧构建产物"); continue }
     $bin = Join-Path $Root ("esp-spot\example\xiaozhi_wakeword_up\" + $r.Builddir + "\xiaozhi.bin")
     if (-not (Test-Path -LiteralPath $bin)) { Skip ("档位 $($r.Tag)：$($r.Builddir)\xiaozhi.bin 不在（没编过，跳过）"); continue }
     $bytes = [System.IO.File]::ReadAllBytes($bin)
     $txt = [System.Text.Encoding]::GetEncoding(28591).GetString($bytes)
-    $hit1 = $txt.Contains("touch sensitivity: threshold=" + $r.Text)
-    $hit2 = $txt.Contains("sens level " + $r.Sens)
+    $hit1 = $txt -match ("touch sensitivity: threshold=" + [regex]::Escape($r.Text) + "(?:0)?(?=\s)")
+    $hit2 = $txt.Contains("sens level " + $r.Sens + ")")
     if ($hit1 -and $hit2) { Ok ("$($r.Builddir)\xiaozhi.bin：有 threshold=$($r.Text) 与 sens level $($r.Sens)") }
     else { Bad ("$($r.Builddir)\xiaozhi.bin 里 grep 不到 threshold=$($r.Text) / sens level $($r.Sens)（这份 bin 不是这一档）") }
 }
 
 # ---- 7) 第 15 项记录的本档位 -----------------------------------------
 $sel = Join-Path $Root "_tmp\touch-level.txt"
-if (-not (Test-Path -LiteralPath $sel)) { Skip "_tmp\touch-level.txt 不在（第 15 项还没选过档）" }
+if ($SourceOnly) { Skip "SourceOnly 跳过历史 _tmp 选档记录" }
+elseif (-not (Test-Path -LiteralPath $sel)) { Skip "_tmp\touch-level.txt 不在（第 15 项还没选过档）" }
 else {
     $kv = @{}
     foreach ($ln in [System.IO.File]::ReadAllLines($sel)) {

@@ -4,7 +4,7 @@ r"""B3 服务端参数改动（dry-run 默认，--apply 才写）。
 
 改 3 个全局参数 + 1 行 VAD 模型配置（计划 D3 / D6 / D12）：
   sys_params 302 close_connection_no_voice_time : 120 -> 20     （没人在说话就早点收工，省 token）
-  sys_params 105 device_max_output_size         : 0   -> 12000  （一次回复的字符上限，防止长篇大论）
+  sys_params 105 device_max_output_size         : 500 -> 0      （禁用每日累计限制；单次回复500由独立限流器实施）
   sys_params 311 enable_websocket_ping          : false -> true （长连接保活，减少"启动困难/重连"）
   ai_model_config(VAD_SileroVAD).config_json    : threshold 0.5 -> 0.4
                                                  min_silence_duration_ms 700 -> 400（语音停顿判定更快，回复更快）
@@ -25,13 +25,13 @@ import time
 
 DB = "xiaozhi-esp32-server-db"
 USER = "root"
-PW = "xiaozhi_db_pw"
+PW = "REDACTED"
 SCHEMA = "xiaozhi_esp32_server"
 BACKUP = r"C:\AITOY\xiaozhi-server\b3-db-before.json"
 
 WANT_PARAMS = {
     "302": ("close_connection_no_voice_time", "60"),   # 2026-10-07 用户反馈首句慢：空闲收工 20 s -> 60 s（会话保持更久，下次唤醒不必重开会话）
-    "105": ("device_max_output_size", "500"),      # 2026-10-07 用户改：单次回复上限 500 字（B3 时是 12000）
+    "105": ("device_max_output_size", "0"),      # 2026-10-08 修正：此参数是日累计额度，不能冒充单次500字
     "311": ("enable_websocket_ping", "true"),
 }
 WANT_VAD = {"threshold": 0.4, "min_silence_duration_ms": 400}

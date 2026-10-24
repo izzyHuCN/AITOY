@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  Generate the printable acceptance checklist for all 135 doll variants
 #  (45 roles read from voices.json x zh/en/es).
 #
@@ -125,7 +125,7 @@ Add-Line "| 5 | 云端对话 | 说下面 3 句 → 回复语言正确、口吻�
 Add-Line "| 6 | 背景音乐 | 摸第 5 个触摸点（IO7）→ 3 首**随机**播、不连播同一首、不爆音；该点不播台词 | 人工 |"
 Add-Line ""
 Add-Line "> **云侧音色现状（2026-09-26 深夜：现役 = 火山）**：
-> - **自建线**：**135 个智能体**（45 角色 × 3 语）全部用**火山（豆包）2.0 双向流式**（``TTS_HuoshanApiKey`` + ``seed-tts-2.0``）；
+> - **自建线**：**135 个智能体**（45 角色 × 3 语）全部用**火山（豆包）2.0 双向流式**（``TTS_HuoshanApiKey`` + ``REDACTED``）；
 >   音色 = ``doll-voice\voices.json`` 的 ``volc_voice``，语速 = ``speech_rate``，变调 = ``tts_pitch`` 百分比。
 >   变调/回声由云计算：``patches\aitoy_tts_fx.py``（流式回声 FIR + 火山原生 pitch）+ ``patches\voice_fx.json``
 >   （由 ``doll-voice\make-voice-fx.py`` 从 voices.json **自动派生**）→ 与本地包同源；服务器日志有 ``[aitoy] 同源后期已装配 ...``。

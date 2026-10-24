@@ -8,8 +8,8 @@ ROOT=${ROOT:-/opt/xiaozhi}
 ENV_FILE=${ENV_FILE:-"$ROOT/.env"}
 if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 DB_NAME=${AITOY_DB_NAME:-xiaozhi_esp32_server}
-DB_PW=${AITOY_DB_PASSWORD:-xiaozhi_db_pw}
-REDIS_PW=${AITOY_REDIS_PASSWORD:-xiaozhi_redis_pw}
+DB_PW=${AITOY_DB_PASSWORD:REDACTED}
+REDIS_PW=${AITOY_REDIS_PASSWORD:-REDACTED}
 FILE=${1:-}
 if [ -z "$FILE" ] || [ ! -f "$FILE" ]; then
     echo "用法: restore.sh <备份文件.sql.gz>"

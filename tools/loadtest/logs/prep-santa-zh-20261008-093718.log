@@ -98,3 +98,154 @@ SerializationVersion: 1.1.0.1
       | [904/2215] Linking C static library esp-idf\mbedtls\libmbedtls.a
       | [916/2215] Linking C static library esp-idf\esp_pm\libesp_pm.a
       | [924/2215] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
+      | [935/2215] Linking C static library esp-idf\xtensa\libxtensa.a
+      | [946/2215] Linking C static library esp-idf\esp_driver_touch_sens\libesp_driver_touch_sens.a
+      | [948/2215] Linking C static library esp-idf\json\libjson.a
+      | [959/2215] Linking C static library esp-idf\esp_driver_cam\libesp_driver_cam.a
+      | [960/2215] Linking C static library esp-idf\esp_lcd\libesp_lcd.a
+      | [963/2215] Linking C static library esp-idf\console\libconsole.a
+      | [964/2215] Linking C static library esp-idf\protobuf-c\libprotobuf-c.a
+      | [983/2215] Linking C static library esp-idf\usb\libusb.a
+      | [1783/2215] Linking C static library esp-idf\espressif__esp_sccb_intf\libespressif__esp_sccb_intf.a
+      | [1844/2215] Linking C static library esp-idf\espressif__touch_sensor_lowlevel\libespressif__touch_sensor_lowlevel.a
+      | [1846/2215] Linking C static library esp-idf\unity\libunity.a
+      | [1855/2215] Linking C static library esp-idf\esp_https_server\libesp_https_server.a
+      | [1856/2215] Linking C static library esp-idf\protocomm\libprotocomm.a
+      | [1868/2215] Linking C static library esp-idf\wear_levelling\libwear_levelling.a
+      | [1877/2215] Linking C static library esp-idf\mqtt\libmqtt.a
+      | [1888/2215] Linking C static library esp-idf\spiffs\libspiffs.a
+      | [1921/2215] Linking C static library esp-idf\78__esp-opus\lib78__esp-opus.a
+      | [1947/2215] Linking C static library esp-idf\lvgl__lvgl\liblvgl__lvgl.a
+      | [2000/2215] Linking C static library esp-idf\espressif__button\libespressif__button.a
+      | [2002/2215] Linking C static library esp-idf\espressif__dl_fft\libespressif__dl_fft.a
+      | [2004/2215] Linking C static library esp-idf\espressif__esp_io_expander\libespressif__esp_io_expander.a
+      | [2005/2215] Linking C static library esp-idf\espressif__esp_codec_dev\libespressif__esp_codec_dev.a
+      | [2006/2215] Linking C static library esp-idf\espressif__esp_lcd_touch\libespressif__esp_lcd_touch.a
+      | [2020/2215] Linking C static library esp-idf\espressif__esp-dsp\libespressif__esp-dsp.a
+      | [2026/2215] Linking C static library esp-idf\espressif__esp_cam_sensor\libespressif__esp_cam_sensor.a
+      | [2027/2215] Linking C static library esp-idf\espressif__usb_host_uvc\libespressif__usb_host_uvc.a
+      | [2048/2215] Linking C static library esp-idf\espressif__knob\libespressif__knob.a
+      | [2053/2215] Linking CXX static library esp-idf\espressif__freetype\output\libfreetype.a
+      | [2077/2215] Linking C static library esp-idf\espressif__touch_button_sensor\libespressif__touch_button_sensor.a
+      | [2078/2215] Linking C static library esp-idf\esp_eth\libesp_eth.a
+      | [2079/2215] Linking C static library esp-idf\app_trace\libapp_trace.a
+      | [2080/2215] Linking C static library esp-idf\cmock\libcmock.a
+      | [2082/2215] Linking C static library esp-idf\esp_local_ctrl\libesp_local_ctrl.a
+      | [2083/2215] Linking C static library esp-idf\esp_hid\libesp_hid.a
+      | [2084/2215] Linking C static library esp-idf\espcoredump\libespcoredump.a
+      | [2085/2215] Linking C static library esp-idf\nvs_sec_provider\libnvs_sec_provider.a
+      | [2086/2215] Linking C static library esp-idf\rt\librt.a
+      | [2087/2215] Linking C static library esp-idf\touch_element\libtouch_element.a
+      | [2088/2215] Linking C static library esp-idf\fatfs\libfatfs.a
+      | [2089/2215] Linking C static library esp-idf\perfmon\libperfmon.a
+      | [2090/2215] Linking C static library esp-idf\78__esp-opus-encoder\lib78__esp-opus-encoder.a
+      | [2091/2215] Linking C static library esp-idf\78__esp_lcd_nv3023\lib78__esp_lcd_nv3023.a
+      | [2092/2215] Linking C static library esp-idf\wifi_provisioning\libwifi_provisioning.a
+      | [2093/2215] Linking C static library esp-idf\espressif__i2c_bus\libespressif__i2c_bus.a
+      | [2094/2215] Linking C static library esp-idf\78__esp-wifi-connect\lib78__esp-wifi-connect.a
+      | [2095/2215] Linking C static library esp-idf\espressif__adc_battery_estimation\libespressif__adc_battery_estimation.a
+      | [2096/2215] Linking C static library esp-idf\espressif__adc_mic\libespressif__adc_mic.a
+      | [2097/2215] Linking C static library esp-idf\78__esp-ml307\lib78__esp-ml307.a
+      | [2098/2215] Linking C static library esp-idf\espressif__esp-sr\libespressif__esp-sr.a
+      | [2099/2215] Linking C static library esp-idf\espressif__esp_io_expander_tca9554\libespressif__esp_io_expander_tca9554.a
+      | [2100/2215] Linking C static library esp-idf\espressif__esp_lcd_axs15231b\libespressif__esp_lcd_axs15231b.a
+      | [2101/2215] Linking C static library esp-idf\espressif__esp_io_expander_tca95xx_16bit\libespressif__esp_io_expander_tca95xx_16bit.a
+      | [2102/2215] Linking C static library esp-idf\78__xiaozhi-fonts\lib78__xiaozhi-fonts.a
+      | [2103/2215] Linking C static library esp-idf\espressif__esp_lcd_ili9341\libespressif__esp_lcd_ili9341.a
+      | [2104/2215] Linking C static library esp-idf\espressif__esp_lcd_panel_io_additions\libespressif__esp_lcd_panel_io_additions.a
+      | [2105/2215] Linking C static library esp-idf\espressif__esp_lcd_gc9a01\libespressif__esp_lcd_gc9a01.a
+      | [2106/2215] Linking C static library esp-idf\espressif__esp_lcd_st7701\libespressif__esp_lcd_st7701.a
+      | [2107/2215] Linking C static library esp-idf\espressif__esp_lcd_st77916\libespressif__esp_lcd_st77916.a
+      | [2108/2215] Linking C static library esp-idf\espressif__esp_lcd_st7796\libespressif__esp_lcd_st7796.a
+      | [2109/2215] Linking C static library esp-idf\espressif__esp_lcd_spd2010\libespressif__esp_lcd_spd2010.a
+      | [2110/2215] Linking C static library esp-idf\espressif__esp_lcd_touch_gt1151\libespressif__esp_lcd_touch_gt1151.a
+      | [2111/2215] Linking C static library esp-idf\espressif__esp_lcd_touch_ft5x06\libespressif__esp_lcd_touch_ft5x06.a
+      | [2112/2215] Linking C static library esp-idf\espressif__esp_lcd_touch_cst816s\libespressif__esp_lcd_touch_cst816s.a
+      | [2113/2215] Linking C static library esp-idf\espressif__esp_lcd_touch_gt911\libespressif__esp_lcd_touch_gt911.a
+      | [2114/2215] Linking C static library esp-idf\espressif__esp_lcd_touch_st7123\libespressif__esp_lcd_touch_st7123.a
+      | [2116/2215] Linking C static library esp-idf\espressif__led_strip\libespressif__led_strip.a
+      | [2117/2215] Linking C static library esp-idf\espressif__esp_mmap_assets\libespressif__esp_mmap_assets.a
+      | [2118/2215] Linking C static library esp-idf\espressif__esp_video\libespressif__esp_video.a
+      | [2119/2215] Linking CXX static library esp-idf\espressif__esp_lvgl_port\liblvgl_port_lib.a
+      | [2120/2215] Linking C static library esp-idf\motion_detect\libmotion_detect.a
+      | [2121/2215] Linking C static library esp-idf\tny-robotics__sh1106-esp-idf\libtny-robotics__sh1106-esp-idf.a
+      | [2122/2215] Linking C static library esp-idf\espressif2022__esp_emote_gfx\libespressif2022__esp_emote_gfx.a
+      | [2123/2215] Linking C static library esp-idf\espressif2022__image_player\libespressif2022__image_player.a
+      | [2124/2215] Linking C static library esp-idf\waveshare__esp_lcd_sh8601\libwaveshare__esp_lcd_sh8601.a
+      | [2125/2215] Linking C static library esp-idf\waveshare__esp_lcd_touch_cst9217\libwaveshare__esp_lcd_touch_cst9217.a
+      | [2126/2215] Linking C static library esp-idf\wvirgil123__sscma_client\libwvirgil123__sscma_client.a
+      | [2127/2215] Linking C static library esp-idf\touch_button\libtouch_button.a
+      | [2209/2215] Linking C static library esp-idf\main\libmain.a
+      | [2212/2215] Linking CXX executable xiaozhi.elf
+      | Successfully created esp32s3 image.
+      |   failed.
+      | FAILED: CMakeFiles/flash C:/AITOY/esp-spot/example/xiaozhi_wakeword_up/build-console/CMakeFiles/flash
+      | ninja: build stopped: subcommand failed.
+      | ninja failed with exit code 1, output of the command is in the C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-console\log\idf_py_stderr_output_16312 and C:\AITOY\esp-spot\example\xiaozhi_wakeword_up\build-console\log\idf_py_stdout_output_16312
+      | [ERROR] flash failed
+      [失败] 固件烧录没成功 —— 看上面带 [ERROR] 的行；多半是板子在深睡：
+             敲板子 / 按 KEY / 拔插电池唤醒它，关掉串口监视窗口，再重跑本项。
+      [OK] 固件含 BGM 触摸点（二进制里有 bgm=IO）
+
+[2/4] 烧资源包 -> santa/zh（约 1 分钟，会看到写入百分比；烧完自动切云端绑定）
+      |
+      |   串口: COM8  —— 开始写入资源分区（约 1 分钟，不要拔线）
+      | esptool.py v4.12.0
+      | Serial port COM8
+      |
+      | A fatal error occurred: Could not open COM8, the port is busy or doesn't exist.
+      | (could not open port 'COM8': PermissionError(13, '拒绝访问。', None, 5))
+      |
+      |
+      | [ERROR] 这次不算烧成功：esptool 输出里没有 "Hash of data verified"（exit 2）
+      |         常见原因：监视器占着串口（本脚本已自动清理）、板子睡过去了、USB 线接触不良。
+      |         重跑本脚本即可；云端绑定这次不动。
+      [失败] 资源包烧录没成功（exit 5）
+
+[3/4] 跳过绑定（前面有步骤失败：固件烧录、资源包烧录）
+      云端仍是上一组 —— 这样设备与云端不会错配。修好前面再重跑，或手动执行：
+      UPDATE ai_device SET agent_id='ag_santa_zh' WHERE mac_address='d0:cf:13:31:65:38';
+
+============================================================
+  全套体验卡：圣诞老人 · zh（santa）
+  身份卡：本地=圣诞老人·zh ｜ 云端=ag_santa_zh ｜ 唤醒词=sheng dan lao ren
+============================================================
+  按 ① -> ② -> ③ -> ④ 走一遍，就是这套玩偶的全部体验。
+
+  ① 唤醒（说这个词）:
+     说：「sheng dan lao ren」    （设备端显示名：圣诞老人）
+     应听到本地应答: 哎，我在这儿呢！
+
+  ② 摸四个触摸点（本地音频，断网也响）：
+     鼻子 IO3 点一下 : 哎呀，别挠我的鼻子，好痒呀！
+     鼻子 IO3 长按   : 哈哈，鼻子都让你按红啦，它可是要认路的！
+     帽子 IO9        : 圣诞帽，戴上它，就听得见所有小朋友的心愿。
+     肚子 IO13 连摸 4 次会换 4 句:
+       1) 肚子圆圆的，装得下全世界的饼干。
+       2) 咕噜噜，你听，它在说想吃姜饼人啦。
+       3) 摸摸肚子，福气多多，圣诞快乐！
+       4) 呵呵呵，再摸我可要笑出声啦。
+     脖子 IO14       : 这里挂着我的小铃铛，叮叮当，圣诞快乐！
+
+  ③ 摸第 5 个点（音乐专用，IO7）：随机播 3 首 BGM 之一（该角色包里有 3 首）
+     摸 10 次看：三首是否都出现／有没有连着播同一首／音量是否压过台词
+     如果完全不出声：先确认线接在 IO7，且固件 Kconfig 的 BGM 通道不是 0
+
+  ④ 云端对话 3 句（christmas 家族；现在云端也是火山音色，应与本地同一把嗓子）:
+       讲一个圣诞故事
+       我今年想要一个拼图，你觉得呢？
+       你叫什么名字？
+
+  判据：①开机日志 OTA server in use 与本线路一致 ②voice pack 10/10（有音乐会多一行 bgm 计数）
+        ③唤醒有本地应答 ④四个触摸点各自出声 ⑤（接了第 5 个点）音乐随机、不连播同一首、无爆音
+        ⑥三轮对话：语言对、口吻像该角色、对话音色 == 本地触摸音色
+
+============================================================
+  [失败] 有步骤没成功：固件烧录、资源包烧录
+  日志：C:\AITOY\tools\loadtest\logs\prep-santa-zh-20261008-093718.log
+  常见原因：板子在深睡（敲板子/按 KEY 后重跑）、服务器没起（先跑菜单第 8 项）
+============================================================
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261008094901
+**********************

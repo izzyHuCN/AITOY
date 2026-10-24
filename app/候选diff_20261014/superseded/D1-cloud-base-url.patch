@@ -1,0 +1,35 @@
+--- a/lib/api/api_client.dart
++++ b/lib/api/api_client.dart
+@@ -47,18 +47,30 @@
+   /// 本地 Docker。
+   ///
+   /// ⚠️ 真机调试时 127.0.0.1 指向手机自己，必须换成**本机内网 IP**（IP 会变，见 02 §3.1）：
+   ///    http://192.168.x.x:8002/xiaozhi
+   /// Android 模拟器访问宿主机用 10.0.2.2（02 里也是这个值）：
+   ///    http://10.0.2.2:8002/xiaozhi
+   static const String localDockerBaseUrl = 'http://127.0.0.1:8002/xiaozhi';
+ 
+-  /// 云服务器（**上线前必须替换**为真实域名/IP）
+-  static const String cloudBaseUrl = 'http://REPLACE_WITH_SERVER_HOST:8002/xiaozhi';
++  /// 云服务器。
++  ///
++  /// 2026-10-14：占位主机名换成**当前可用的路 B 公网智控台**（nginx 反代到 80，
++  /// `/xiaozhi` 前缀不变）。原来写 `REPLACE_WITH_SERVER_HOST:8002` 时，release 一登录
++  /// 就「连不上服务器」且后端收不到任何请求，极难定位（见本文件 :204 的历史教训）。
++  ///
++  /// ⚠️ 这仍然是**明文 HTTP**：明文豁免只写在 `android/app/src/debug/` 源集
++  ///    （network_security_config 放行 8.138.210.26），release 源集没有豁免 →
++  ///    **release 包走这条会连不上，这是故意的**。正式 HTTPS 域名到位前不要放开：
++  ///    见 C:\AITOY\app\待云端配合.md 的 P0「N8 HTTPS 反代」。
++  ///
++  /// 手机真机联调不必等这里：设置页手填 `http://8.138.210.26/xiaozhi` 即可
++  /// （自定义地址优先于本常量，见下面 baseUrl getter）。
++  static const String cloudBaseUrl = 'http://8.138.210.26/xiaozhi';
+ 
+   /// 统一超时。极简 App 里转圈超过 15 秒用户就以为卡死了，宁可快速失败给重试按钮
+   static const Duration timeout = Duration(seconds: 15);
+ 
+   /// 上传/下载类接口（音频、固件 OTA）用更长的超时
+   static const Duration longTimeout = Duration(seconds: 60);
+ }
+ 

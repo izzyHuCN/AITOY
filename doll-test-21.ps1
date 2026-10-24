@@ -142,12 +142,12 @@ function Invoke-OneVariant([string]$role, [string]$lang, [int]$index, [int]$tota
     }
     $flashLog = Join-Path $LOGDIR ("flash-{0}-{1}.txt" -f $role, $lang)
     if (-not $NoFlash) {
-        & cmd /c "`"$FLASH`" $role $lang $Port > `"$flashLog`" 2>&1"
+        & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $ROOT "tools\loadtest\prep-group.ps1") -Role $role -Lang $lang -Port $Port *> $flashLog
     }
     $flashCode = $LASTEXITCODE
     $flashText = ""
     if (Test-Path $flashLog) { $flashText = [System.IO.File]::ReadAllText($flashLog) }
-    $flashOk = $NoFlash -or ($flashCode -eq 0) -or ($flashText -match "资源包已写入")
+    $flashOk = $NoFlash -or ($flashCode -eq 0)
     if (-not $flashOk) {
         $why = "未知"
         if ($flashText -match "没有这个资源包") { $why = "缺资源包" }

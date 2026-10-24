@@ -13148,11 +13148,11 @@ class Leg {
 ````cpp
 /** 复制为同目录LocalSecrets.h后修改；不要把实际场地密码提交公开仓库。 */
 #pragma once
-#define TOYDOG_WIFI_SSID "Your-2.4GHz-SSID"
-#define TOYDOG_WIFI_PASSWORD "Your-WiFi-Password"
+#define TOYDOG_WIFI_SSID "REDACTED"
+#define TOYDOG_WIFI_PASSWORD "REDACTED"
 #define TOYDOG_OTA_HOSTNAME "toydog-reset"  // 第二台改为toydog-reset-02，并保持固定。
-#define TOYDOG_OTA_PASSWORD "Your-OTA-Password"
-#define TOYDOG_TELNET_PASSWORD "Your-Console-Password"
+#define TOYDOG_OTA_PASSWORD "REDACTED"
+#define TOYDOG_TELNET_PASSWORD "REDACTED"
 #define TOYDOG_TELNET_PORT 23
 ````
 
@@ -13259,19 +13259,19 @@ class MotorDriver {
 #include "LocalSecrets.h"
 #endif
 #ifndef TOYDOG_WIFI_SSID
-#define TOYDOG_WIFI_SSID "Symbo-Launchpad"
+#define TOYDOG_WIFI_SSID "REDACTED"
 #endif
 #ifndef TOYDOG_WIFI_PASSWORD
-#define TOYDOG_WIFI_PASSWORD "CHANGE-ME-WIFI"
+#define TOYDOG_WIFI_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_OTA_HOSTNAME
 #define TOYDOG_OTA_HOSTNAME "toydog-reset"
 #endif
 #ifndef TOYDOG_OTA_PASSWORD
-#define TOYDOG_OTA_PASSWORD "ChangeMe-OTA-2026"
+#define TOYDOG_OTA_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_TELNET_PASSWORD
-#define TOYDOG_TELNET_PASSWORD "ChangeMe-Console-2026"
+#define TOYDOG_TELNET_PASSWORD "REDACTED"
 #endif
 #ifndef TOYDOG_TELNET_PORT
 #define TOYDOG_TELNET_PORT 23

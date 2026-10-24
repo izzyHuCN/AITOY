@@ -1,7 +1,0 @@
-[NO-BOM] C:\AITOY\_tmp\_ast_check.ps1
-[NO-BOM] C:\AITOY\_tmp\_ast_check2.ps1
-[NO-BOM] C:\AITOY\_tmp\_ast_check3.ps1
-[NO-BOM] C:\AITOY\_tmp\_edit_menu_bat.ps1
-
-ps1 with non-ASCII: fine 60 / missing BOM 4
-run again with -Fix to add the BOM (content unchanged, 3 bytes added)

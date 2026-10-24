@@ -119,8 +119,8 @@ REM                      shake_threshold_mg=1900 shake_min_peaks=3 shake_cooldow
 REM                      imu_push_cooldown_ms=1200
 REM      audio volume: 100 / 100 (codec gain -3.6dB, source ...) volume default=100 pin=1
 if /i "%LEVEL%"=="v1b" (
-    set MILLI=50
-    set PAT=0.05
+    set MILLI=45
+    set PAT=0.045
     set SENSLEVEL=9
     set PUSHMG=180
     set PUSHMS=45
@@ -144,6 +144,27 @@ REM  触摸 0.060 -> 0.050（只降 0.01，不再用 0.035/0.020）；
 REM  摇晃 push 0.15g->0.20g / 保持 40->50ms / 门限 60->55dps / 板级冷却 1s->1.5s；
 REM  shake 峰值 1.8g->2.0g，shake 峰数 3 与冷却 600ms 保持旧值。
 REM  时序/滤波（charge 234 / 全扫 11ms）与基线一致，一个字没动。
+REM v1c: historical experiment only; not the accepted release default.
+if /i "%LEVEL%"=="v1c" (
+    set MILLI=50
+    set PAT=0.05
+    set SENSLEVEL=8
+    set PUSHMG=180
+    set PUSHMS=45
+    set PUSHGY=58
+    set SHAKEMG=2000
+    set SHAKEPK=3
+    set SHAKECD=800
+    set IMUCD=1200
+    set VOLUME=100
+    set VOLPIN=1
+    set LOUDCHK=1
+    set DIR=build-test-v1c
+    set SDKCONF=%XZ%\sdkconfig.console-test-v1c
+    set VARIANT=HISTORICAL EXPERIMENT v1c - NOT RELEASE DEFAULT
+    goto :level_ok
+)
+
 if /i "%LEVEL%"=="v1" (
     set MILLI=50
     set PAT=0.05
@@ -410,7 +431,7 @@ ping -n 3 127.0.0.1 >nul
 cd /d %XZ%
 echo === %VARIANT% ===
 echo === -DSDKCONFIG=%SDKCONF% -B %BUILDDIR% ===
-idf.py -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" build
+"C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe" "%IDF_PATH%\tools\idf.py" -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" build
 if errorlevel 1 ( echo [ERROR] build failed & exit /b 1 )
 
 echo.
@@ -542,7 +563,7 @@ if not defined PORT (
     exit /b 3
 )
 echo === flashing %DIR% to !PORT! ===
-idf.py -DSDKCONFIG="%SDKCONF%" -B "%BUILDDIR%" -p !PORT! flash
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\AITOY\tools\flash-app-safe.ps1" -Port !PORT! -App "%BUILDDIR%\xiaozhi.bin"
 if errorlevel 1 ( echo [ERROR] flash failed & exit /b 1 )
 echo [OK] 已烧录：%VARIANT%   串口 !PORT!
 if defined CUSTOMCHK (

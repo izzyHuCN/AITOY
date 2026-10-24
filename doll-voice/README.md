@@ -191,7 +191,7 @@ C:\AITOY\flash-assets.bat bear zh    # 或只烧某一套的资源分区（约 1
 > 只有在资源分区没有 sr 模型时才回退到编译期 `CONFIG_CUSTOM_WAKE_WORD`）——所以换唤醒词**不用重编固件**，
 > 烧一次 assets 分区即可（约 1 分钟）。
 
-唤醒词阈值统一 **22**（=0.22；2026-10-06 用户定：30 太钝、唤醒难触发；20 又会被环境声误触发，取中间。改 `build-pack.ps1` 的 `$Threshold` 后要重打全部资源包并跑 `doll-voice\verify-pack-contents.py`）。中文唤醒词用**拼音串**（`mn7_cn` 的既有可用写法），
+唤醒词阈值统一 **14**（=0.14；2026-10-09 圣诞小熊实物已验证冷启动和关闭通话后均可直接叫名，全部150套同步该配置。默认值在 `build-pack.ps1` 的 `$Threshold`；调整后必须更新全部资源包并运行 `doll-voice\verify-pack-contents.py` 与 `tools\check-wake-words.py`）。中文唤醒词用**拼音串**（`mn7_cn` 的既有可用写法），
 英文用**普通英文文本**（esp-sr 文档：MultiNet6/7 的 API 只接受字素输入）。
 
 ---
@@ -230,7 +230,7 @@ C:\AITOY\flash-assets.bat bear zh    # 或只烧某一套的资源分区（约 1
 
 见 §4。**本地包和云端对话用同一把嗓子**，现役（火山）机制是：
 - 本地：`make-pack-tts.ps1` 调 `volc_tts.py` 合成 → ffmpeg `fx（如回声） + rubberband 变调 + loudnorm -18` → ogg；
-- 云端：`patches\huoshan_double_stream_apikey.py`（单 Key 鉴权 + 同源后期）+ `patches\aitoy_tts_fx.py`
+- 云端：`patches\REDACTED.py`（单 Key 鉴权 + 同源后期）+ `patches\aitoy_tts_fx.py`
   （流式回声 FIR + 火山原生 pitch 换算）+ `patches\voice_fx.json`（**106 条配方**，由 voices.json 派生）
   → **同一条链**；服务器日志有 `[aitoy] 同源后期已装配 ...`；
 - 语速：云端用火山原生标度（补丁用原始 `ttsRate` 覆盖上游的 edge 百分比换算）；
@@ -357,14 +357,14 @@ bear-en-assets.bin
   size      : 3189204 bytes
   checksum  : 0x2B8B   files: 21   clips: 19
   language  : en
-  threshold : 0.3
+  threshold : 0.14
   wake word : 'christmas bear' -> display 'Christmas Bear' (wake)
 
 bear-zh-assets.bin
   size      : 3108622 bytes
   checksum  : 0x1485   files: 21   clips: 19
   language  : cn
-  threshold : 0.3
+  threshold : 0.14
   wake word : 'sheng dan xiao xiong' -> display '圣诞小熊' (wake)
 ```
 

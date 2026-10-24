@@ -1,4 +1,4 @@
-﻿# 玩偶触摸测试 · 自动验收记录
+# 玩偶触摸测试 · 自动验收记录
 
 - 时间：2026-10-07 19:00:27
 - 槽位：santa_r05-zh
@@ -134,7 +134,7 @@ I (100850) DollVoice: play wake.ogg (6160 bytes)
 I (44680) Application: >> 圣诞小熊
 I (46120) Application: <<  到——站好喽，你说。
 I (70700) Application: <<  时间过得真快，换岗的鼓声都响啦。立正——抱一个，圣诞快乐！
-261007 18:59:04[0.9.6-00000000000000][core.providers.tts.huoshan_double_stream_apikey]-INFO-[aitoy] 同源后期已装配 voice=saturn_zh_male_tiancaitongzhuo_tob rate=-6 pitch_factor=1.0 (原生 pitch=0 半音) fx=(无)
+261007 18:59:04[0.9.6-00000000000000][core.providers.tts.REDACTED]-INFO-[aitoy] 同源后期已装配 voice=saturn_zh_male_tiancaitongzhuo_tob rate=-6 pitch_factor=1.0 (原生 pitch=0 半音) fx=(无)
 ```
 
 ### A6 [未观察到]  反向项：本地台词没漏成云端 ASR（应 0 条）

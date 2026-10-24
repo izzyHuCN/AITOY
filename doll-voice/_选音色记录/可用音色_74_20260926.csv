@@ -1,130 +1,130 @@
 ﻿音色ID,系列,resource_id,测试语种,结果,音频字节数,时长s,首字ms,总耗时ms,判定,试听文件,备注
-en_female_amanda_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,560,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_anna_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,507,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_dacey_uranus_bigtts,uranus,seed-tts-2.0,en,ok,45201,5.64,77,4041,可用,C:\AITOY\火山探测_20260926\audition\en\en_female_dacey_uranus_bigtts.mp3,
-en_female_sarah_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,524,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_stokie_uranus_bigtts,uranus,seed-tts-2.0,en,ok,40401,5.04,77,3843,可用,C:\AITOY\火山探测_20260926\audition\en\en_female_stokie_uranus_bigtts.mp3,
-en_male_adam_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,614,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_dryw_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,530,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_jackson_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,972,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_smith_mars_bigtts,mars,volc.service_type.10029,en,fail,0,0,0,538,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_tim_uranus_bigtts,uranus,seed-tts-2.0,en,ok,45777,5.71,77,3662,可用,C:\AITOY\火山探测_20260926\audition\en\en_male_tim_uranus_bigtts.mp3,
-multi_female_gaolengyujie_moon_bigtts,moon,volc.service_type.10029,es,fail,0,0,0,504,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-multi_female_shuangkuaisisi_moon_bigtts,moon,volc.service_type.10029,es,fail,0,0,0,425,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-multi_male_jingqiangkanye_moon_bigtts,moon,volc.service_type.10029,es,fail,0,0,0,685,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-multi_male_wanqudashu_moon_bigtts,moon,volc.service_type.10029,es,fail,0,0,0,707,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_cancan_mars_bigtts,mars,volc.service_type.10029,zh,fail,0,0,0,533,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_cancan_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,33681,4.2,61,3441,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_cancan_uranus_bigtts.mp3,
-zh_female_daimengchuanmei_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,441,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_gaolengyujie_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,520,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_gufengshaoyu_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,41553,5.18,61,3682,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_gufengshaoyu_uranus_bigtts.mp3,
-zh_female_jitangnv_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,41361,5.16,61,3741,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_jitangnv_uranus_bigtts.mp3,
-zh_female_kailangjiejie_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,575,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_linjianvhai_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,511,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_linjianvhai_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,30225,3.77,61,3791,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_linjianvhai_uranus_bigtts.mp3,
-zh_female_liuchangnv_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,36945,4.61,63,3790,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_liuchangnv_uranus_bigtts.mp3,
-zh_female_meilinvyou_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,764,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_meilinvyou_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,33489,4.18,77,3590,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_meilinvyou_uranus_bigtts.mp3,
-zh_female_meituojieer_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,624,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_mizai_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,25233,3.14,63,3590,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_mizai_uranus_bigtts.mp3,
-zh_female_peiqi_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,33681,4.2,61,3804,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_peiqi_uranus_bigtts.mp3,
-zh_female_popo_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,53649,6.7,8561,11224,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_popo_uranus_bigtts.mp3,
-zh_female_qingchezizi_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,529,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_qingxinnvsheng_mars_bigtts,mars,volc.service_type.10029,zh,fail,0,0,0,690,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_qingxinnvsheng_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,36177,4.51,63,4063,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_qingxinnvsheng_uranus_bigtts.mp3,
-zh_female_sajiaonvyou_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,788,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_sajiaoxuemei_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,34449,4.3,77,3573,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_sajiaoxuemei_uranus_bigtts.mp3,
-zh_female_shuangkuaisisi_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,615,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_shuangkuaisisi_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,28689,3.58,63,3569,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_shuangkuaisisi_uranus_bigtts.mp3,
-zh_female_sophie_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,28113,3.5,93,3713,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_sophie_uranus_bigtts.mp3,
-zh_female_tianmeitaozi_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,34257,4.27,63,3539,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_tianmeitaozi_uranus_bigtts.mp3,
-zh_female_tianmeixiaoyuan_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,769,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_tianmeixiaoyuan_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,35217,4.39,77,3558,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_tianmeixiaoyuan_uranus_bigtts.mp3,
-zh_female_tianmeiyueyue_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,552,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_vv_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,35409,4.42,63,3697,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_vv_uranus_bigtts.mp3,
-zh_female_wanqudashu_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,623,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_wanwanxiaohe_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,578,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_xiaohe_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,27153,3.38,61,3416,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_xiaohe_uranus_bigtts.mp3,
-zh_female_xinlingjitang_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,594,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_yuanqinvyou_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,466,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_female_zhixingnvsheng_mars_bigtts,mars,volc.service_type.10029,zh,fail,0,0,0,667,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_aojiaobazong_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,825,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_baqiqingshu_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,29265,3.65,63,3728,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_baqiqingshu_uranus_bigtts.mp3,
-zh_male_beijingxiaoye_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,528,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_dayi_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,26001,3.24,77,3541,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_dayi_uranus_bigtts.mp3,
-zh_male_guangxiyuanzhou_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,565,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_guozhoudege_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,637,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_haoyuxiaoge_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,503,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_jieshuoxiaoming_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,555,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_jingqiangkanye_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,511,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_linjiananhai_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,554,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_liufei_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,27921,3.48,61,3501,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_liufei_uranus_bigtts.mp3,
-zh_male_m191_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,27345,3.41,77,3442,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_m191_uranus_bigtts.mp3,
-zh_male_naiqimengwa_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,51537,6.43,61,3849,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_naiqimengwa_uranus_bigtts.mp3,
-zh_male_qingshuangnanda_mars_bigtts,mars,volc.service_type.10029,zh,fail,0,0,0,509,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_ruyayichen_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,40785,5.09,63,3783,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_ruyayichen_uranus_bigtts.mp3,
-zh_male_shaonianzixin_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,574,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_shaonianzixin_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,31185,3.89,61,3700,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_shaonianzixin_uranus_bigtts.mp3,
-zh_male_shenyeboke_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,639,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_sunwukong_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,43473,5.42,77,4090,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_sunwukong_uranus_bigtts.mp3,
-zh_male_tangseng_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,36945,4.61,78,4261,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_tangseng_uranus_bigtts.mp3,
-zh_male_taocheng_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,25617,3.19,63,4490,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_taocheng_uranus_bigtts.mp3,
-zh_male_wennuanahu_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,1132,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_wennuanahu_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,28881,3.6,77,4434,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_wennuanahu_uranus_bigtts.mp3,
-zh_male_wenrouxiaoge_mars_bigtts,mars,volc.service_type.10029,zh,fail,0,0,0,1351,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_xuanyijieshuo_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,34065,4.25,77,4572,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_xuanyijieshuo_uranus_bigtts.mp3,
-zh_male_yangguangqingnian_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,856,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_yangguangqingnian_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,24273,3.02,77,3611,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_yangguangqingnian_uranus_bigtts.mp3,
-zh_male_yuanboxiaoshu_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,700,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_yuzhouzixuan_moon_bigtts,moon,volc.service_type.10029,zh,fail,0,0,0,915,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-zh_male_zhubajie_uranus_bigtts,uranus,seed-tts-2.0,zh,ok,41937,5.23,63,3975,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_zhubajie_uranus_bigtts.mp3,
-en_female_amanda_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,788,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_anna_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,785,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_dacey_uranus_bigtts,uranus,seed-tts-2.0,es,ok,34449,4.3,61,3917,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_female_dacey_uranus_bigtts.mp3,
-en_female_sarah_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,733,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_female_stokie_uranus_bigtts,uranus,seed-tts-2.0,es,ok,33297,4.15,77,3864,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_female_stokie_uranus_bigtts.mp3,
-en_male_adam_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,857,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_dryw_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,873,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_jackson_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,933,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_smith_mars_bigtts,mars,volc.service_type.10029,es,fail,0,0,0,841,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
-en_male_tim_uranus_bigtts,uranus,seed-tts-2.0,es,ok,26193,3.26,77,3956,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_male_tim_uranus_bigtts.mp3,
-saturn_zh_female_cancan_tob,saturn,seed-tts-2.0,zh,ok,14673,1.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_cancan_tob.mp3,
-saturn_zh_female_keainvsheng_tob,saturn,seed-tts-2.0,zh,ok,19665,2.448000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_keainvsheng_tob.mp3,
-saturn_zh_female_tiaopigongzhu_tob,saturn,seed-tts-2.0,zh,ok,17745,2.208000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_tiaopigongzhu_tob.mp3,
-saturn_zh_male_shuanglangshaonian_tob,saturn,seed-tts-2.0,zh,ok,15249,1.896000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_male_shuanglangshaonian_tob.mp3,
-saturn_zh_male_tiancaitongzhuo_tob,saturn,seed-tts-2.0,zh,ok,15057,1.872000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_male_tiancaitongzhuo_tob.mp3,
-zh_female_mizai_saturn_bigtts,saturn,seed-tts-2.0,zh,ok,15249,1.896000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_female_mizai_saturn_bigtts.mp3,
-zh_female_xueayi_saturn_bigtts,saturn,seed-tts-2.0,zh,ok,21201,2.640000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_female_xueayi_saturn_bigtts.mp3,
-zh_male_dayi_saturn_bigtts,saturn,seed-tts-2.0,zh,ok,12369,1.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_male_dayi_saturn_bigtts.mp3,
-es_female_bv084_uranus_bigtts,uranus,seed-tts-2.0,es,ok,26961,3.360000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_female_bv084_uranus_bigtts.mp3,
-es_female_ht_mx_f6_uranus_bigtts,uranus,seed-tts-2.0,es,ok,26769,3.336000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_female_ht_mx_f6_uranus_bigtts.mp3,
-es_male_dani_uranus_bigtts,uranus,seed-tts-2.0,es,ok,24081,3.000000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_male_dani_uranus_bigtts.mp3,
-es_male_guillem_uranus_bigtts,uranus,seed-tts-2.0,es,ok,27345,3.408000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_male_guillem_uranus_bigtts.mp3,
-mx_female_bv065_uranus_bigtts,uranus,seed-tts-2.0,es,ok,35601,4.440000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_female_bv065_uranus_bigtts.mp3,
-mx_female_leslie_uranus_bigtts,uranus,seed-tts-2.0,es,ok,45393,5.664000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_female_leslie_uranus_bigtts.mp3,
-mx_male_bv165narrator_uranus_bigtts,uranus,seed-tts-2.0,es,ok,24849,3.096000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_male_bv165narrator_uranus_bigtts.mp3,
-mx_male_marcelo_uranus_bigtts,uranus,seed-tts-2.0,es,ok,23505,2.928000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_male_marcelo_uranus_bigtts.mp3,
-en_female_allison_uranus_bigtts,uranus,seed-tts-2.0,en,ok,33681,4.200000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_allison_uranus_bigtts.mp3,
-en_female_jane_uranus_bigtts,uranus,seed-tts-2.0,en,ok,39633,4.944000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_jane_uranus_bigtts.mp3,
-en_female_joanne_uranus_bigtts,uranus,seed-tts-2.0,en,ok,36369,4.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_joanne_uranus_bigtts.mp3,
-en_female_rachel_p1_uranus_bigtts,uranus,seed-tts-2.0,en,ok,36945,4.608000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_rachel_p1_uranus_bigtts.mp3,
-en_female_wenrouzhishijieshuonv_uranus_bigtts,uranus,seed-tts-2.0,en,ok,33681,4.200000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_wenrouzhishijieshuonv_uranus_bigtts.mp3,
-en_male_adam-imitation_uranus_bigtts,uranus,seed-tts-2.0,en,ok,33297,4.152000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_adam-imitation_uranus_bigtts.mp3,
-en_male_cowboy-bob_uranus_bigtts,uranus,seed-tts-2.0,en,ok,38673,4.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_cowboy-bob_uranus_bigtts.mp3,
-en_male_david_uranus_bigtts,uranus,seed-tts-2.0,en,ok,39825,4.968000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_david_uranus_bigtts.mp3,
-en_male_diyuwenrounan_uranus_bigtts,uranus,seed-tts-2.0,en,ok,40017,4.992000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_diyuwenrounan_uranus_bigtts.mp3,
-en_male_evil-guy-oxley_uranus_bigtts,uranus,seed-tts-2.0,en,ok,44049,5.496000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_evil-guy-oxley_uranus_bigtts.mp3,
-en_male_father-christmas_uranus_bigtts,uranus,seed-tts-2.0,en,ok,51921,6.480000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_father-christmas_uranus_bigtts.mp3,
-en_male_fernando-martinez_uranus_bigtts,uranus,seed-tts-2.0,en,ok,45201,5.640000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_fernando-martinez_uranus_bigtts.mp3,
-en_male_godfather_uranus_bigtts,uranus,seed-tts-2.0,en,ok,41361,5.160000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_godfather_uranus_bigtts.mp3,
-en_male_gollum_uranus_bigtts,uranus,seed-tts-2.0,en,ok,70737,8.832000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_gollum_uranus_bigtts.mp3,
-en_male_joker_uranus_bigtts,uranus,seed-tts-2.0,en,ok,38673,4.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_joker_uranus_bigtts.mp3,
-en_male_josh_uranus_bigtts,uranus,seed-tts-2.0,en,ok,30609,3.816000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_josh_uranus_bigtts.mp3,
-en_male_knightley_uranus_bigtts,uranus,seed-tts-2.0,en,ok,41361,5.160000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_knightley_uranus_bigtts.mp3,
-en_male_marcus_uranus_bigtts,uranus,seed-tts-2.0,en,ok,36177,4.512000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_marcus_uranus_bigtts.mp3,
-en_male_michael_uranus_bigtts,uranus,seed-tts-2.0,en,ok,27921,3.480000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_michael_uranus_bigtts.mp3,
-en_male_motivational-coach_uranus_bigtts,uranus,seed-tts-2.0,en,ok,46161,5.760000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_motivational-coach_uranus_bigtts.mp3,
-en_male_ronald_uranus_bigtts,uranus,seed-tts-2.0,en,ok,40593,5.064000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_ronald_uranus_bigtts.mp3,
-en_male_simba_p1_uranus_bigtts,uranus,seed-tts-2.0,en,ok,34641,4.320000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_simba_p1_uranus_bigtts.mp3,
-en_male_valentino_uranus_bigtts,uranus,seed-tts-2.0,en,ok,36369,4.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_valentino_uranus_bigtts.mp3,
-en_male_yangguangjieshuonan_uranus_bigtts,uranus,seed-tts-2.0,en,ok,37713,4.704000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_yangguangjieshuonan_uranus_bigtts.mp3,
+en_female_amanda_mars_bigtts,mars,REDACTED,en,fail,0,0,0,560,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_anna_mars_bigtts,mars,REDACTED,en,fail,0,0,0,507,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_dacey_uranus_bigtts,uranus,REDACTED,en,ok,45201,5.64,77,4041,可用,C:\AITOY\火山探测_20260926\audition\en\en_female_dacey_uranus_bigtts.mp3,
+en_female_sarah_mars_bigtts,mars,REDACTED,en,fail,0,0,0,524,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_stokie_uranus_bigtts,uranus,REDACTED,en,ok,40401,5.04,77,3843,可用,C:\AITOY\火山探测_20260926\audition\en\en_female_stokie_uranus_bigtts.mp3,
+en_male_adam_mars_bigtts,mars,REDACTED,en,fail,0,0,0,614,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_dryw_mars_bigtts,mars,REDACTED,en,fail,0,0,0,530,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_jackson_mars_bigtts,mars,REDACTED,en,fail,0,0,0,972,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_smith_mars_bigtts,mars,REDACTED,en,fail,0,0,0,538,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_tim_uranus_bigtts,uranus,REDACTED,en,ok,45777,5.71,77,3662,可用,C:\AITOY\火山探测_20260926\audition\en\en_male_tim_uranus_bigtts.mp3,
+multi_female_gaolengyujie_moon_bigtts,moon,REDACTED,es,fail,0,0,0,504,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+multi_female_shuangkuaisisi_moon_bigtts,moon,REDACTED,es,fail,0,0,0,425,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+multi_male_jingqiangkanye_moon_bigtts,moon,REDACTED,es,fail,0,0,0,685,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+multi_male_wanqudashu_moon_bigtts,moon,REDACTED,es,fail,0,0,0,707,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_cancan_mars_bigtts,mars,REDACTED,zh,fail,0,0,0,533,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_cancan_uranus_bigtts,uranus,REDACTED,zh,ok,33681,4.2,61,3441,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_cancan_uranus_bigtts.mp3,
+zh_female_daimengchuanmei_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,441,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_gaolengyujie_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,520,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_gufengshaoyu_uranus_bigtts,uranus,REDACTED,zh,ok,41553,5.18,61,3682,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_gufengshaoyu_uranus_bigtts.mp3,
+zh_female_jitangnv_uranus_bigtts,uranus,REDACTED,zh,ok,41361,5.16,61,3741,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_jitangnv_uranus_bigtts.mp3,
+zh_female_kailangjiejie_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,575,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_linjianvhai_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,511,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_linjianvhai_uranus_bigtts,uranus,REDACTED,zh,ok,30225,3.77,61,3791,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_linjianvhai_uranus_bigtts.mp3,
+zh_female_liuchangnv_uranus_bigtts,uranus,REDACTED,zh,ok,36945,4.61,63,3790,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_liuchangnv_uranus_bigtts.mp3,
+zh_female_meilinvyou_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,764,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_meilinvyou_uranus_bigtts,uranus,REDACTED,zh,ok,33489,4.18,77,3590,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_meilinvyou_uranus_bigtts.mp3,
+zh_female_meituojieer_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,624,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_mizai_uranus_bigtts,uranus,REDACTED,zh,ok,25233,3.14,63,3590,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_mizai_uranus_bigtts.mp3,
+zh_female_peiqi_uranus_bigtts,uranus,REDACTED,zh,ok,33681,4.2,61,3804,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_peiqi_uranus_bigtts.mp3,
+zh_female_popo_uranus_bigtts,uranus,REDACTED,zh,ok,53649,6.7,8561,11224,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_popo_uranus_bigtts.mp3,
+zh_female_qingchezizi_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,529,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_qingxinnvsheng_mars_bigtts,mars,REDACTED,zh,fail,0,0,0,690,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_qingxinnvsheng_uranus_bigtts,uranus,REDACTED,zh,ok,36177,4.51,63,4063,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_qingxinnvsheng_uranus_bigtts.mp3,
+zh_female_sajiaonvyou_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,788,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_sajiaoxuemei_uranus_bigtts,uranus,REDACTED,zh,ok,34449,4.3,77,3573,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_sajiaoxuemei_uranus_bigtts.mp3,
+zh_female_shuangkuaisisi_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,615,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_shuangkuaisisi_uranus_bigtts,uranus,REDACTED,zh,ok,28689,3.58,63,3569,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_shuangkuaisisi_uranus_bigtts.mp3,
+zh_female_sophie_uranus_bigtts,uranus,REDACTED,zh,ok,28113,3.5,93,3713,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_sophie_uranus_bigtts.mp3,
+zh_female_tianmeitaozi_uranus_bigtts,uranus,REDACTED,zh,ok,34257,4.27,63,3539,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_tianmeitaozi_uranus_bigtts.mp3,
+zh_female_tianmeixiaoyuan_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,769,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_tianmeixiaoyuan_uranus_bigtts,uranus,REDACTED,zh,ok,35217,4.39,77,3558,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_tianmeixiaoyuan_uranus_bigtts.mp3,
+zh_female_tianmeiyueyue_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,552,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_vv_uranus_bigtts,uranus,REDACTED,zh,ok,35409,4.42,63,3697,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_vv_uranus_bigtts.mp3,
+zh_female_wanqudashu_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,623,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_wanwanxiaohe_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,578,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_xiaohe_uranus_bigtts,uranus,REDACTED,zh,ok,27153,3.38,61,3416,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_female_xiaohe_uranus_bigtts.mp3,
+zh_female_xinlingjitang_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,594,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_yuanqinvyou_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,466,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_female_zhixingnvsheng_mars_bigtts,mars,REDACTED,zh,fail,0,0,0,667,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_aojiaobazong_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,825,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_baqiqingshu_uranus_bigtts,uranus,REDACTED,zh,ok,29265,3.65,63,3728,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_baqiqingshu_uranus_bigtts.mp3,
+zh_male_beijingxiaoye_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,528,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_dayi_uranus_bigtts,uranus,REDACTED,zh,ok,26001,3.24,77,3541,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_dayi_uranus_bigtts.mp3,
+zh_male_guangxiyuanzhou_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,565,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_guozhoudege_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,637,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_haoyuxiaoge_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,503,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_jieshuoxiaoming_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,555,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_jingqiangkanye_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,511,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_linjiananhai_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,554,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_liufei_uranus_bigtts,uranus,REDACTED,zh,ok,27921,3.48,61,3501,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_liufei_uranus_bigtts.mp3,
+zh_male_m191_uranus_bigtts,uranus,REDACTED,zh,ok,27345,3.41,77,3442,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_m191_uranus_bigtts.mp3,
+zh_male_naiqimengwa_uranus_bigtts,uranus,REDACTED,zh,ok,51537,6.43,61,3849,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_naiqimengwa_uranus_bigtts.mp3,
+zh_male_qingshuangnanda_mars_bigtts,mars,REDACTED,zh,fail,0,0,0,509,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_ruyayichen_uranus_bigtts,uranus,REDACTED,zh,ok,40785,5.09,63,3783,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_ruyayichen_uranus_bigtts.mp3,
+zh_male_shaonianzixin_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,574,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_shaonianzixin_uranus_bigtts,uranus,REDACTED,zh,ok,31185,3.89,61,3700,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_shaonianzixin_uranus_bigtts.mp3,
+zh_male_shenyeboke_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,639,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_sunwukong_uranus_bigtts,uranus,REDACTED,zh,ok,43473,5.42,77,4090,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_sunwukong_uranus_bigtts.mp3,
+zh_male_tangseng_uranus_bigtts,uranus,REDACTED,zh,ok,36945,4.61,78,4261,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_tangseng_uranus_bigtts.mp3,
+zh_male_taocheng_uranus_bigtts,uranus,REDACTED,zh,ok,25617,3.19,63,4490,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_taocheng_uranus_bigtts.mp3,
+zh_male_wennuanahu_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,1132,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_wennuanahu_uranus_bigtts,uranus,REDACTED,zh,ok,28881,3.6,77,4434,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_wennuanahu_uranus_bigtts.mp3,
+zh_male_wenrouxiaoge_mars_bigtts,mars,REDACTED,zh,fail,0,0,0,1351,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_xuanyijieshuo_uranus_bigtts,uranus,REDACTED,zh,ok,34065,4.25,77,4572,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_xuanyijieshuo_uranus_bigtts.mp3,
+zh_male_yangguangqingnian_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,856,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_yangguangqingnian_uranus_bigtts,uranus,REDACTED,zh,ok,24273,3.02,77,3611,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_yangguangqingnian_uranus_bigtts.mp3,
+zh_male_yuanboxiaoshu_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,700,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_yuzhouzixuan_moon_bigtts,moon,REDACTED,zh,fail,0,0,0,915,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+zh_male_zhubajie_uranus_bigtts,uranus,REDACTED,zh,ok,41937,5.23,63,3975,可用,C:\AITOY\火山探测_20260926\audition\zh\zh_male_zhubajie_uranus_bigtts.mp3,
+en_female_amanda_mars_bigtts,mars,REDACTED,es,fail,0,0,0,788,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_anna_mars_bigtts,mars,REDACTED,es,fail,0,0,0,785,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_dacey_uranus_bigtts,uranus,REDACTED,es,ok,34449,4.3,61,3917,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_female_dacey_uranus_bigtts.mp3,
+en_female_sarah_mars_bigtts,mars,REDACTED,es,fail,0,0,0,733,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_female_stokie_uranus_bigtts,uranus,REDACTED,es,ok,33297,4.15,77,3864,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_female_stokie_uranus_bigtts.mp3,
+en_male_adam_mars_bigtts,mars,REDACTED,es,fail,0,0,0,857,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_dryw_mars_bigtts,mars,REDACTED,es,fail,0,0,0,873,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_jackson_mars_bigtts,mars,REDACTED,es,fail,0,0,0,933,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_smith_mars_bigtts,mars,REDACTED,es,fail,0,0,0,841,不可用,,InvalidStatus: server rejected WebSocket connection: HTTP 403
+en_male_tim_uranus_bigtts,uranus,REDACTED,es,ok,26193,3.26,77,3956,出声（待听）,C:\AITOY\火山探测_20260926\audition\es\en_male_tim_uranus_bigtts.mp3,
+saturn_zh_female_cancan_tob,saturn,REDACTED,zh,ok,14673,1.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_cancan_tob.mp3,
+saturn_zh_female_keainvsheng_tob,saturn,REDACTED,zh,ok,19665,2.448000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_keainvsheng_tob.mp3,
+saturn_zh_female_tiaopigongzhu_tob,saturn,REDACTED,zh,ok,17745,2.208000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_female_tiaopigongzhu_tob.mp3,
+saturn_zh_male_shuanglangshaonian_tob,saturn,REDACTED,zh,ok,15249,1.896000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_male_shuanglangshaonian_tob.mp3,
+saturn_zh_male_tiancaitongzhuo_tob,saturn,REDACTED,zh,ok,15057,1.872000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\saturn_zh_male_tiancaitongzhuo_tob.mp3,
+zh_female_mizai_saturn_bigtts,saturn,REDACTED,zh,ok,15249,1.896000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_female_mizai_saturn_bigtts.mp3,
+zh_female_xueayi_saturn_bigtts,saturn,REDACTED,zh,ok,21201,2.640000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_female_xueayi_saturn_bigtts.mp3,
+zh_male_dayi_saturn_bigtts,saturn,REDACTED,zh,ok,12369,1.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\zh_saturn\zh_male_dayi_saturn_bigtts.mp3,
+es_female_bv084_uranus_bigtts,uranus,REDACTED,es,ok,26961,3.360000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_female_bv084_uranus_bigtts.mp3,
+es_female_ht_mx_f6_uranus_bigtts,uranus,REDACTED,es,ok,26769,3.336000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_female_ht_mx_f6_uranus_bigtts.mp3,
+es_male_dani_uranus_bigtts,uranus,REDACTED,es,ok,24081,3.000000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_male_dani_uranus_bigtts.mp3,
+es_male_guillem_uranus_bigtts,uranus,REDACTED,es,ok,27345,3.408000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\es_male_guillem_uranus_bigtts.mp3,
+mx_female_bv065_uranus_bigtts,uranus,REDACTED,es,ok,35601,4.440000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_female_bv065_uranus_bigtts.mp3,
+mx_female_leslie_uranus_bigtts,uranus,REDACTED,es,ok,45393,5.664000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_female_leslie_uranus_bigtts.mp3,
+mx_male_bv165narrator_uranus_bigtts,uranus,REDACTED,es,ok,24849,3.096000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_male_bv165narrator_uranus_bigtts.mp3,
+mx_male_marcelo_uranus_bigtts,uranus,REDACTED,es,ok,23505,2.928000,0,0,可用,C:\AITOY\火山探测_20260926udition\es_uranus\mx_male_marcelo_uranus_bigtts.mp3,
+en_female_allison_uranus_bigtts,uranus,REDACTED,en,ok,33681,4.200000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_allison_uranus_bigtts.mp3,
+en_female_jane_uranus_bigtts,uranus,REDACTED,en,ok,39633,4.944000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_jane_uranus_bigtts.mp3,
+en_female_joanne_uranus_bigtts,uranus,REDACTED,en,ok,36369,4.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_joanne_uranus_bigtts.mp3,
+en_female_rachel_p1_uranus_bigtts,uranus,REDACTED,en,ok,36945,4.608000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_rachel_p1_uranus_bigtts.mp3,
+en_female_wenrouzhishijieshuonv_uranus_bigtts,uranus,REDACTED,en,ok,33681,4.200000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_female_wenrouzhishijieshuonv_uranus_bigtts.mp3,
+en_male_adam-imitation_uranus_bigtts,uranus,REDACTED,en,ok,33297,4.152000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_adam-imitation_uranus_bigtts.mp3,
+en_male_cowboy-bob_uranus_bigtts,uranus,REDACTED,en,ok,38673,4.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_cowboy-bob_uranus_bigtts.mp3,
+en_male_david_uranus_bigtts,uranus,REDACTED,en,ok,39825,4.968000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_david_uranus_bigtts.mp3,
+en_male_diyuwenrounan_uranus_bigtts,uranus,REDACTED,en,ok,40017,4.992000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_diyuwenrounan_uranus_bigtts.mp3,
+en_male_evil-guy-oxley_uranus_bigtts,uranus,REDACTED,en,ok,44049,5.496000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_evil-guy-oxley_uranus_bigtts.mp3,
+en_male_father-christmas_uranus_bigtts,uranus,REDACTED,en,ok,51921,6.480000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_father-christmas_uranus_bigtts.mp3,
+en_male_fernando-martinez_uranus_bigtts,uranus,REDACTED,en,ok,45201,5.640000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_fernando-martinez_uranus_bigtts.mp3,
+en_male_godfather_uranus_bigtts,uranus,REDACTED,en,ok,41361,5.160000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_godfather_uranus_bigtts.mp3,
+en_male_gollum_uranus_bigtts,uranus,REDACTED,en,ok,70737,8.832000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_gollum_uranus_bigtts.mp3,
+en_male_joker_uranus_bigtts,uranus,REDACTED,en,ok,38673,4.824000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_joker_uranus_bigtts.mp3,
+en_male_josh_uranus_bigtts,uranus,REDACTED,en,ok,30609,3.816000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_josh_uranus_bigtts.mp3,
+en_male_knightley_uranus_bigtts,uranus,REDACTED,en,ok,41361,5.160000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_knightley_uranus_bigtts.mp3,
+en_male_marcus_uranus_bigtts,uranus,REDACTED,en,ok,36177,4.512000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_marcus_uranus_bigtts.mp3,
+en_male_michael_uranus_bigtts,uranus,REDACTED,en,ok,27921,3.480000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_michael_uranus_bigtts.mp3,
+en_male_motivational-coach_uranus_bigtts,uranus,REDACTED,en,ok,46161,5.760000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_motivational-coach_uranus_bigtts.mp3,
+en_male_ronald_uranus_bigtts,uranus,REDACTED,en,ok,40593,5.064000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_ronald_uranus_bigtts.mp3,
+en_male_simba_p1_uranus_bigtts,uranus,REDACTED,en,ok,34641,4.320000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_simba_p1_uranus_bigtts.mp3,
+en_male_valentino_uranus_bigtts,uranus,REDACTED,en,ok,36369,4.536000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_valentino_uranus_bigtts.mp3,
+en_male_yangguangjieshuonan_uranus_bigtts,uranus,REDACTED,en,ok,37713,4.704000,0,0,可用,C:\AITOY\火山探测_20260926udition\en_uranus\en_male_yangguangjieshuonan_uranus_bigtts.mp3,

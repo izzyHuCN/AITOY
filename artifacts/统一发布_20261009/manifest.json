@@ -1,0 +1,330 @@
+{
+  "date": "2026-10-09",
+  "status": "release_checks_passed",
+  "role_suites": 150,
+  "normal_role_firmware_variants": 22,
+  "built_firmware_targets": 28,
+  "accepted_settings": {
+    "CONFIG_ESP_SPOT_TOUCH_THRESHOLD_MILLI": "45",
+    "CONFIG_ESP_SPOT_TOUCH_SENS_LEVEL": "9",
+    "CONFIG_ESP_SPOT_TOUCH_CHARGE_TIMES": "234",
+    "CONFIG_ESP_SPOT_TOUCH_SAMPLE_PERIOD_MS": "11",
+    "CONFIG_ESP_SPOT_TOUCH_FILTER": "y",
+    "CONFIG_ESP_SPOT_TOUCH_ACTIVE_DEBOUNCE": "3",
+    "CONFIG_ESP_SPOT_BGM_TOUCH_CHANNEL": "7",
+    "CONFIG_ESP_SPOT_BGM_HOLD_MS": "1000",
+    "CONFIG_ESP_SPOT_OUTPUT_VOLUME": "100",
+    "CONFIG_ESP_SPOT_OUTPUT_VOLUME_PIN": "y",
+    "CONFIG_ESP_SPOT_DEEP_SLEEP_TIMEOUT": "0",
+    "CONFIG_ESP_SPOT_IMU_PUSH_COOLDOWN_MS": "1200",
+    "CONFIG_ESP_SPOT_PUSH_THRESHOLD_MG": "180",
+    "CONFIG_ESP_SPOT_PUSH_MIN_HOLD_MS": "45",
+    "CONFIG_ESP_SPOT_PUSH_GYRO_GATE_DPS": "58",
+    "CONFIG_ESP_SPOT_SHAKE_THRESHOLD_MG": "1900",
+    "CONFIG_ESP_SPOT_SHAKE_MIN_PEAKS": "3",
+    "CONFIG_ESP_SPOT_SHAKE_COOLDOWN_MS": "700",
+    "CONFIG_CUSTOM_WAKE_WORD_THRESHOLD": "14"
+  },
+  "local_arbitration_revision": 3,
+  "wake_threshold": 0.14,
+  "firmware": [
+    {
+      "target": "en-bear_r33",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_r33\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "b18522dc295921de3daa20e1f6551b2b2ff71c13a28c8386b437dda5633d7007",
+      "missing": [],
+      "seconds": 1436
+    },
+    {
+      "target": "en-bear_r33t",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_r33t\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "bce12bee89e0198dd71314c7cf11b0cb954aefec7133e9b56cd778d36cf8f3a2",
+      "missing": [],
+      "seconds": 1436
+    },
+    {
+      "target": "en-bear_teddy",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-bear_teddy\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "9a5007d452e0abe04acf68e0705ac627fb2031c39b9e1736bdd9a2979f3376ed",
+      "missing": [],
+      "seconds": 1225
+    },
+    {
+      "target": "en-broom_r35",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-broom_r35\\xiaozhi.bin",
+      "bytes": 2928224,
+      "sha256": "e10d30bd4ecf60b6f8ff6cc5c6a852fb3734b9e32b1d937b99ce4d5beffc9e38",
+      "missing": [],
+      "seconds": 1337
+    },
+    {
+      "target": "en-cookie_r25",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-cookie_r25\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "e1b9e77ce64e93d205968f08b9a5cdc94288115f0485f462c3bd94da05c81b51",
+      "missing": [],
+      "seconds": 1336
+    },
+    {
+      "target": "en-cookie_r25_bgm",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-cookie_r25_bgm\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "b739dc7ab863d08df7998669b388293a445f4ed540fade14090f804171047fcc",
+      "missing": [],
+      "seconds": 1082
+    },
+    {
+      "target": "en-dachshund_r34",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-dachshund_r34\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "d9ce57a0eb4f5e0635bd96448e2e3e3be219c037c0dab192afe0b72b565fc27a",
+      "missing": [],
+      "seconds": 1385
+    },
+    {
+      "target": "en-elf",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-elf\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "d7908e0c8179293718cb0a3f7902be20459ff20e35021d24390243353672d647",
+      "missing": [],
+      "seconds": 1385
+    },
+    {
+      "target": "en-rabbit_r26",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-rabbit_r26\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "db2f9ecb070810c0d9de2d378a27595cfd0004026ac06b0f6907d33ae1b64d61",
+      "missing": [],
+      "seconds": 459
+    },
+    {
+      "target": "en-santa",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-santa\\xiaozhi.bin",
+      "bytes": 2928128,
+      "sha256": "ac3c9f058f826072e0a5b1a9510bfa81b5f5f17d18befe627aad49bbd7a51ab1",
+      "missing": [],
+      "seconds": 1284
+    },
+    {
+      "target": "en-skeleton_r31",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r31\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "2f36d13cbe0f06878f64d190a0d9a3e43cc769a13265b43372babdd8503593d4",
+      "missing": [],
+      "seconds": 397
+    },
+    {
+      "target": "en-skeleton_r32",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-en-skeleton_r32\\xiaozhi.bin",
+      "bytes": 2928256,
+      "sha256": "0017a066e742f2ba7fc4bf130b78f289463194e6c53e0195bc0524e102a6a590",
+      "missing": [],
+      "seconds": 381
+    },
+    {
+      "target": "generic-en",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console-en\\xiaozhi.bin",
+      "bytes": 2928224,
+      "sha256": "a6c87339b361423ef630e68eb1ee7dfdbfd225fb0a4c7c1e6b1cddaf458bbbe9",
+      "missing": [],
+      "seconds": 1518
+    },
+    {
+      "target": "generic-zh",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-console\\xiaozhi.bin",
+      "bytes": 2306688,
+      "sha256": "1a9dccb704f2d5249e069a0dc29104b5b8dc31f4113c5cf3a562aa921d281843",
+      "missing": [],
+      "seconds": 1527
+    },
+    {
+      "target": "test-v1b",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-test-v1b\\xiaozhi.bin",
+      "bytes": 2306848,
+      "sha256": "e9f71a67c2126fc159fd5884d7f9d44842d8c7127f91dfc27bb71f678d513558",
+      "missing": [],
+      "seconds": 1501,
+      "repair_log": "test-v1b-repair.log"
+    },
+    {
+      "target": "zh-bear_r33",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-bear_r33\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "d89e6bb27022ba9b35c60a085990c4b977316970dca2945285d6a1280ea52736",
+      "missing": [],
+      "seconds": 2327
+    },
+    {
+      "target": "zh-bear_r33t",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-bear_r33t\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "2d82f3b535577523a458fe78a7fc667c57702f779391f653c04b02f9dff74bee",
+      "missing": [],
+      "seconds": 2328
+    },
+    {
+      "target": "zh-bear_teddy",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-bear_teddy\\xiaozhi.bin",
+      "bytes": 2306720,
+      "sha256": "b260e889c00178cde0ec8a7edacee551615d4e072cc6cc71ab9d2f851080c0a4",
+      "missing": [],
+      "seconds": 2328
+    },
+    {
+      "target": "zh-broom_r35",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-broom_r35\\xiaozhi.bin",
+      "bytes": 2306688,
+      "sha256": "7a7e84c9adc394abf8028e3e781d7d442ba7958f155216f672c83016c13d0121",
+      "missing": [],
+      "seconds": 1878
+    },
+    {
+      "target": "zh-cookie_r25",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-cookie_r25\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "6f6533c19bd6390ca515d8e0bffe473068c4e2030cd3aeb3200e136607251802",
+      "missing": [],
+      "seconds": 1880
+    },
+    {
+      "target": "zh-cookie_r25_bgm",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-cookie_r25_bgm\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "491f335346b5cea54ed28555bc072de73d4a4aac04ad7d7f325e60c92a23ef71",
+      "missing": [],
+      "seconds": 1879
+    },
+    {
+      "target": "zh-dachshund_r34",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-dachshund_r34\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "70ec85fa0ee59dcdd97143a2ab3a8565124f7cc84142faee5e751e139a9a5397",
+      "missing": [],
+      "seconds": 1279
+    },
+    {
+      "target": "zh-elf",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-elf\\xiaozhi.bin",
+      "bytes": 2306704,
+      "sha256": "ed0e92b0b9335e0b5ee899adb34b7beed520407c312e07f90a156f71edc2eab3",
+      "missing": [],
+      "seconds": 1270
+    },
+    {
+      "target": "zh-rabbit_r26",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-rabbit_r26\\xiaozhi.bin",
+      "bytes": 2306720,
+      "sha256": "c04967f083b972ee9fa3e24bd07e5169e04d1cd7769a7996df68fa729fe838c2",
+      "missing": [],
+      "seconds": 1130
+    },
+    {
+      "target": "zh-santa",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-santa\\xiaozhi.bin",
+      "bytes": 2306560,
+      "sha256": "3f5787d077d775f740455a9a08f2225c05f6259bae1d98d7b8a9aab83b71a5c4",
+      "missing": [],
+      "seconds": 1246
+    },
+    {
+      "target": "zh-skeleton_r31",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-skeleton_r31\\xiaozhi.bin",
+      "bytes": 2306720,
+      "sha256": "27263e958f94a2ded4952b7928a5c1e54e67ba597f99e92afbc3b2342124207a",
+      "missing": [],
+      "seconds": 628
+    },
+    {
+      "target": "zh-skeleton_r32",
+      "exit": 0,
+      "ok": true,
+      "binary": "C:\\AITOY\\esp-spot\\example\\xiaozhi_wakeword_up\\build-skeleton_r32\\xiaozhi.bin",
+      "bytes": 2306720,
+      "sha256": "0a2da9a9e59d145669871b1746ccf8b10295bc85061b60e0c5be82c1b8db0122",
+      "missing": [],
+      "seconds": 621
+    },
+    {
+      "target": "simple-touch-health",
+      "binary": "C:\\AITOY\\esp-spot\\example\\simple_touch\\build\\simple_touch.bin",
+      "bytes": 231280,
+      "sha256": "950f4f0906671ab0e0be52978d2269e26d38808cd1d4eedb559d8230c4b66e27",
+      "ok": true
+    }
+  ],
+  "verification": {
+    "strict_menu_plans": {
+      "count": 150,
+      "fail": 0
+    },
+    "product_bins": {
+      "count": 24,
+      "fail": 0,
+      "skip": 0
+    },
+    "sensitivity": {
+      "pass": 15,
+      "fail": 0,
+      "skip": 0
+    },
+    "safe_flash_layout_regressions": 3,
+    "prep_gate_cases": 6,
+    "single_reply_limit_tests": 2
+  },
+  "scope": "All 150 software configurations validated; not a claim of 150 separate hardware acceptance tests. Historical A/B sensitivity presets are not normal release targets."
+}

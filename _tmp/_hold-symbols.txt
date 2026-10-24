@@ -1,8 +1,0 @@
-== cookie_r25 : 3 个 hold 符号
-4201ce4c W _ZN7EspSpot13OnBgmShortTapEPvS0_
-4201d378 W _ZN7EspSpot14OnBgmHoldPressEPvS0_
-4201da34 W _ZN7EspSpot9AddBgmPadEl
-== santa : 0 个 hold 符号
-== bear_teddy : 0 个 hold 符号
-== elf : 0 个 hold 符号
-== cookie_r25_bgm : 0 个 hold 符号

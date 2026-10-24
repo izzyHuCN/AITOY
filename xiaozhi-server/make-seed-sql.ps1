@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  从本机正在跑的自建栈导出"种子数据"（迁移 / 重建用）
 #
 #     powershell -NoProfile -File make-seed-sql.ps1
@@ -29,7 +29,7 @@ if (-not $running) { throw "容器 $DB 没在跑（先 docker desktop start + co
 
 # 现查库里的行数：头注与自检都用它，别再写死（写死过 135，库已经 150 → 头注在骗人）
 $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
-$liveRow = & docker exec $DB mysql -uroot -pxiaozhi_db_pw -D xiaozhi_esp32_server -N -B -e "SELECT (SELECT COUNT(*) FROM ai_agent),(SELECT COUNT(*) FROM ai_tts_voice),(SELECT COUNT(*) FROM ai_device);" 2>$null
+$liveRow = & docker exec $DB mysql -uroot -pREDACTED -D xiaozhi_esp32_server -N -B -e "SELECT (SELECT COUNT(*) FROM ai_agent),(SELECT COUNT(*) FROM ai_tts_voice),(SELECT COUNT(*) FROM ai_device);" 2>$null
 $liveCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEap
 if ($liveCode -ne 0) { throw "查库行数失败（容器里 mysql exit $liveCode）" }
@@ -44,7 +44,7 @@ $tmpLocal = Join-Path $env:TEMP "aitoy-seed.sql"
 $tmpRemote = "/tmp/aitoy-seed.sql"
 
 Write-Host "[1/4] 容器内导出（字节级，不经 PowerShell 的编码）..."
-$cmd = "mysqldump -uroot -pxiaozhi_db_pw --no-create-info --complete-insert --skip-add-locks --skip-comments --default-character-set=utf8mb4 xiaozhi_esp32_server {0} > {1} 2>/dev/null" -f ($TABLES -join " "), $tmpRemote
+$cmd = "mysqldump -uroot -pREDACTED --no-create-info --complete-insert --skip-add-locks --skip-comments --default-character-set=utf8mb4 xiaozhi_esp32_server {0} > {1} 2>/dev/null" -f ($TABLES -join " "), $tmpRemote
 $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
 & docker exec $DB sh -c $cmd
 $code = $LASTEXITCODE

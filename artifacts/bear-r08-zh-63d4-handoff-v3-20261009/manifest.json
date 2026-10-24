@@ -1,0 +1,25 @@
+{
+  "board_mac": "d0:cf:13:31:63:d4",
+  "port": "COM10",
+  "role": "bear_r08",
+  "touch_threshold": 0.045,
+  "wake_threshold": 0.14,
+  "local_arbitration_revision": 3,
+  "deployment_status": "flashed_boot_verified_user_confirmed_local_handoff_cold_wake_and_rewake",
+  "files": [
+    {
+      "file": "application.bin",
+      "offset": "0x20000",
+      "size": 2306704,
+      "sha256": "41c11645215804cf371f39076eb8f8b0d1ce099920c0fdeb91f43eab3912246d"
+    },
+    {
+      "file": "assets.bin",
+      "offset": "0x800000",
+      "size": 3115648,
+      "sha256": "4e76827acf30dfb7f9ebca49ce0f286ae2fd5f6d6798ed4538854456fd91a3f1"
+    }
+  ],
+  "cold_start_no_key_verified": true,
+  "voice_reopen_after_close_verified": true
+}

@@ -1,4 +1,4 @@
-﻿# ===================================================================
+# ===================================================================
 #  把 doll-voice\voices.json 的音色矩阵同步到自建智控台（MySQL）
 #
 #  用法：
@@ -241,7 +241,7 @@ if ($WhatIf) { exit 0 }
 $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
 if ($T.Mode -eq "local") {
     # 本机：用 cmd 重定向保证字节级 UTF-8，别用 PowerShell 管道（坑 1：中文会变乱码）
-    $cmd = 'docker exec -i {0} mysql -uroot -pxiaozhi_db_pw --default-character-set=utf8mb4 < "{1}"' -f $T.Db, $SQLFILE
+    $cmd = 'docker exec -i {0} mysql -uroot -pREDACTED --default-character-set=utf8mb4 < "{1}"' -f $T.Db, $SQLFILE
     & cmd /c $cmd 2>&1 | Where-Object { $_ -notmatch "Using a password" } | ForEach-Object { Write-Host ("  " + $_) }
     $code = $LASTEXITCODE
 } else {

@@ -1,0 +1,15 @@
+{
+  "_comment": "Jack-o'-Lantern (luminoso) · Paquete de voz táctil (versión 12 frases / 4 zonas: manos, pies, cabeza, barriga). Borrador v1, 2026-10-12.",
+  "boot": "¡Pum! ¡Ya estoy encendido! Soy Jack-o'-Lantern, con una lucecita en la barriga.",
+  "wake": "¡Aquí estoy! Shh... mi llama tiembla cuando viene el viento. ¡Cuídame!",
+  "belly_1": "Mi barriga brilla más que nada: luciérnagas en verano, velita ahora.",
+  "belly_2": "Acércate, mi luz es tibia, nunca quema.",
+  "belly_3": "Pídeme un deseo: si parpadeo tres veces, lo escuché.",
+  "belly_4": "¡No me hagas cosquillas! Tiemblo y suelto chispitas de risa.",
+  "hand_1": "Mis brazos son cortos, no puedo cargarme solo: llévame tú.",
+  "hand_2": "A ver quién tiene la mano más caliente; la mía brilla en secreto.",
+  "foot_1": "Mis pies son los bultitos de abajo; me siento muy firme.",
+  "foot_2": "Dame un empujoncito y me tambaleo tres veces, con llama y todo.",
+  "head_1": "Acaríciame la cabeza, pero esquiva el tallo, no te vayas a pinchar.",
+  "head_2": "Mi tapa está floja; eso sí, no me apagues de un soplido."
+}
