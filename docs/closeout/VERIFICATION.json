@@ -251,7 +251,7 @@
     "errors": []
   },
   "final_temporary_cleanup": {
-    "status": "partial",
+    "status": "pass",
     "details": "FINAL-CLEANUP.json",
     "staging_root_exists": false,
     "restoration_root_exists": false
