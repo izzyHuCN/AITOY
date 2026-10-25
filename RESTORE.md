@@ -46,3 +46,18 @@ Windows 运行旧 Python 检查脚本可使用 python -X utf8，原生 MSVC 检�
 ## 5. 主分卷之外的补充归档
 
 Release 中的 support-delta、support-final、rewind-extra、desktop-audio-final 和 closeout-audit 的 .tar.zst.age 文件为独立补充胶囊。使用同一私钥先以 age 解密，再解压 zstd/tar。AITOY-history-before-cleanup.bundle.age 解密后是 git bundle。应同时下载这些资源，具体校验值和用途见 docs/closeout/。主分卷恢复脚本只处理 originals-index.json 中的分卷。
+
+## 6. 只恢复服务器登录资料（2026-10-25 已实测）
+
+归档解密密钥与SSH登录私钥不同：本机 identity.txt 解开GitHub加密备份后，才能取得原SSH密钥。本地已清理不代表登录资料丢失。
+
+为避免为取一个小文件而顺序读取大分卷，Release 新增 `server-access-recovery-20261025.tar.age`，包含原部署、展会及同事连接密钥与原路径/SHA-256清单；不包含归档解密密钥。
+
+```powershell
+gh release download closeout-20261024 --repo izzyHuCN/aitoy-archive --pattern server-access-recovery-20261025.tar.age
+age --decrypt --identity <identity.txt路径> --output server-access.tar server-access-recovery-20261025.tar.age
+```
+
+先验证密文SHA-256，再在仅当前用户可读的临时目录中解包tar并核对 MANIFEST.json。`expo.key` 已于2026-10-25实际验证可登录 `ecs-user@8.138.210.26`。临时恢复的SSH私钥用完清理；不要打印或提交私钥正文。完整分卷内仍有原件，这个小包是便捷入口，不取代完整归档。
+
+密文 SHA-256：`04f67f8d6cab49fba8dcbfd277946b941f706b15a8892ef08232d864b8139826`；已从GitHub独立下载并解密、逐把核对SHA-256通过。
