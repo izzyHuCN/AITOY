@@ -61,3 +61,9 @@ age --decrypt --identity <identity.txt路径> --output server-access.tar server-
 先验证密文SHA-256，再在仅当前用户可读的临时目录中解包tar并核对 MANIFEST.json。`expo.key` 已于2026-10-25实际验证可登录 `ecs-user@8.138.210.26`。临时恢复的SSH私钥用完清理；不要打印或提交私钥正文。完整分卷内仍有原件，这个小包是便捷入口，不取代完整归档。
 
 密文 SHA-256：`04f67f8d6cab49fba8dcbfd277946b941f706b15a8892ef08232d864b8139826`；已从GitHub独立下载并解密、逐把核对SHA-256通过。
+
+## 7. 云服务器到期后的换云恢复（2026-11-04）
+
+当前ECS的持久文件、数据库、容器修改、固定镜像及系统配置另存于 aitoy-archive 的 `cloud-preservation-20261104` 私有Release。沿用本机归档identity.txt解密；下载backup-index.json和restore-tools-20261104.zip，按[完整说明](https://github.com/izzyHuCN/aitoy-archive/blob/main/docs/cloud-preservation/20261104/CLOUD_RESTORE_20261104.md)校验并恢复。
+
+本轮已验证两个数据库在全新隔离容器恢复、管理端离线启动与HTTP响应；完整语音进程和实机联网仍需在新云验收。新IP、域名、云防火墙、TLS和第三方账号需要重设或复核，不直接覆盖新系统的/etc或Docker内部目录。
